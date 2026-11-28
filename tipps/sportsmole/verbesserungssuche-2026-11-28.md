@@ -857,3 +857,56 @@ Je Liga: (a) Fehlermaß Heimsieg mit Saison-xG-Differenz gegen Punkte der letzte
 - Sauberer Test: „Quote + Ballbesitz“ nur auf Zeitraum I eingestellt, dann als Spielregel „Über 2,5, wenn mindestens 2 % Vorteil“:
   - Zeitraum I (eingestellt): +2.8 % je Einsatz (287 Wetten, Treffer 62 %; ±9.8)
   - Zeitraum II (ungesehen): +6.6 % je Einsatz (165 Wetten, Treffer 62 %; ±13.6)
+
+# Teil F · Team-Seiten: mehr oder aktuellere Infos je Team? (Probe vom 29.11.2026, 00:16–00:25 Uhr)
+
+Auftrag des Nutzers (28.11.2026): „Finde heraus ob du auf Team Seiten je Team mehr Infos oder aktuelle Infos je Team erhältst.“
+Probe von Hand (ein Abruf je Seite, gleiche Kennung wie `teamnews2.py`, nichts umgangen); **nichts am System geändert**.
+
+## Kurz
+- **Ja – aber nicht bei Sports Mole selbst und nicht einheitlich bei den Vereinen.** Den größten Zugewinn bringen die
+  **Teamseiten der Quellen, die das System schon nutzt** (LigaInsider, FútbolFantasy, Fantacalcio): Sie führen mehr als die
+  Listen, die `teamnews2.py` heute liest, und tragen einen Zeitstempel.
+- Ob das die Trefferquote hebt, ist **nicht belegt** (Team-Seiten haben kein Archiv, an alten Spielen nicht prüfbar).
+
+## Was jede Seitenart liefert
+- **Sports Mole, Teamseite** (`/football/<team>/` mit News, Squad, Injury News): nichts Neues gegenüber der Vorschau. „Injury
+  News“ Köln: jüngster Eintrag 7 Tage alt und über Bayern; „News“: fast nur Transfergerüchte; „Squad“ nennt als Trainer Lukas
+  Kwasniok, die Vorschau und der Verein René Wagner – die Seite ist veraltet.
+- **LigaInsider, Teamseite** (`/<verein>/<nr>/`, dazu `/verein/news/`): voraussichtliche Aufstellung mit „Letzte Aktualisierung“
+  (Dortmund: 27.11.2026 15:49), Tabelle „Gegen <Gegner> fehlen“ (Spieler, Grund, fehlt seit), „Aktuelle Themen des Vereins“,
+  Meldungen je Spieler mit Alter („Schwäbe-Einsatz gegen Elversberg weiterhin fraglich – vor 3 Tagen“, „Lochoshvili fällt gegen
+  Elversberg aus – vor 2 Tagen“, „Ache noch keine Option für die Startelf“), Spielplan mit Pokal.
+- **FútbolFantasy, Teamseite** (`/laliga/equipos/<team>`): „Sancionados“ (Barcelona: Fermín López, Rot, 1/2) – **die Sperren, die
+  `teamnews2.py` bisher nicht lesen kann**; „Estado físico de la plantilla“ (seit wann, Stufe der Rückkehr, „Baja confirmada
+  para la jornada 14“); Ereignis-Protokoll mit Uhrzeit („28/11 18:20 Convocatoria disponible“, „18:22 Rodri recuperado“,
+  „15:04 Abdelkarim pasa de duda a baja“); Meldungen bis 23:42 Uhr am Vorabend.
+- **Fantacalcio, wahrscheinliche Aufstellungen** (`/probabili-formazioni-serie-a`): je Spiel Startelf mit Einsatzchance je
+  Spieler, Bank, „Ballottaggi“, „Squalificati“, „Diffidati“, „Infortunati“ mit Grund und Rückkehr, „In dubbio“, Stand je Spiel
+  (Torino–Lazio: 28.11.2026 17:17, Anstoß 18:00).
+- **Offizielle Vereinsseiten** (23 Vereine probiert): brauchbar mit lesbarem Text u. a. fc.de (Personal-Update 24.11.,
+  Pressekonferenz 26.11. mit Wortlaut des Trainers, Startelf), elchecf.es (Trainer-Vorschau, „Parte médico“), realmadrid.com
+  (Convocatoria, Partes médicos), sslazio.it (Convocati), juventus.com (Bollettino medico), inter.it, liverpoolfc.com („team
+  news“ mit Trainerzitaten), mancity.com (Pressekonferenz), malagacf.com, sv07elversberg.de, bvb.de. Nur leere Hülle:
+  eintracht.de, rbleipzig.com, chelseafc.com; vfb.de nur Navigation. Gesperrt (403): atleticodemadrid.com, athletic-club.eus,
+  manutd.com, ein Einzelartikel bei elchecf.es; fcbayern.com Zeitüberschreitung. Jede Seite ist anders aufgebaut – kein
+  einheitliches Werkzeug möglich; Sperren-Übersichten fehlen dort; Vereine schreiben, was sie schreiben wollen.
+- **Liga-Seiten** (bundesliga.com, premierleague.com, laliga.com, legaseriea.it): Tabelle, Spielplan, Videos – keine Teamnews.
+
+## Gegenprobe am 28.11. (Schritt 2)
+- Köln, Marvin Schwäbe (Tor, Kapitän): in der Tagesliste „fraglich – nur Sports Mole, nicht bestätigt“. Die LigaInsider-
+  **Teamseite** und fc.de (Pressekonferenz 26.11.: „müssen wir abwarten … wissen dann Samstag Bescheid“) führten ihn; nur die
+  LigaInsider-**Liste** nicht. Er spielte.
+- Köln, Alessio Castro-Montes: „nur LigaInsider“; fc.de meldete die Wadenverletzung am 24.11.
+- Köln, Luka Lochoshvili: LigaInsider-Meldung „fällt aus“ (2 Tage vor dem Spiel) – er saß laut LigaInsider auf der Bank. Auch
+  diese Seiten irren.
+- Elche, Thomas Lemar: „nur FútbolFantasy“; elchecf.es führt „Parte médico | Thomas Lemar“ (Artikel selbst gesperrt).
+- Köln, Spiele danach: Tagesliste nennt 05.12. Augsburg; LigaInsider und fc.de zeigen davor das Pokal-Achtelfinale am 01.12.
+  (in den FootyStats-Ligadaten nicht enthalten).
+
+## Vorschlag (nicht umgesetzt – nur auf ausdrücklichen Wunsch)
+- `teamnews2.py` liest zusätzlich die Teamseiten derselben Länderquellen (Sperren Spanien, „Gegen X fehlen“ und Meldungen
+  Deutschland, wahrscheinliche Aufstellung/„In dubbio“ Italien) und gibt den Stand (Datum, Uhrzeit) aus.
+- Offizielle Vereinsseite nur als dritte Stimme von Hand, wenn Sports Mole und Länderquelle sich widersprechen.
+- Passt zu Weg B (Teamnews als Einwand): ein „letzter Blick“ kurz vor dem Senden; und die einzige Teamnews-Angabe, die an alten
+  Spielen etwas zeigte (3+ neue Ausfälle bei Stammspielern, Teil D), wird damit vor dem Anstoß zählbar.
