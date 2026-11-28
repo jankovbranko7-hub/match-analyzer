@@ -561,7 +561,7 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    mehrfach allein 3+ Tore“ und **nicht** für die feste Unter-2,5-Gegenangabe (Schritt 6); es wird genannt mit „unterklassiger
    Gegner – zählt hier nicht“. Steht die Spielklasse des Pokalgegners nicht in der Quelle, gilt die vorsichtige Seite: Es zählt
    **nicht** für die Favoriten-Bedingung (Über 2,5), aber **weiter** für die Unter-2,5-Gegenangabe. Europapokal-Gegner sind nicht
-   unterklassig. In den Rang-2-Blöcken bleibt das Spiel stehen (mit dem Hinweis), nur für diese zwei Regeln zählt es nicht.
+   unterklassig. In den Blöcken der letzten 6 bleibt das Spiel stehen (mit dem Hinweis), nur für diese zwei Regeln zählt es nicht.
    Die Einstufung selbst ist kein Rang-Grund; sie schließt Märkte aus und gibt den Vorrang aus Schritt 7.
 5. **Spielbild je Team** – drei Fragen: **Trifft es? Kassiert es? Gewinnt es?** Die Zahlen dazu
    kommen aus FootyStats (Rang 2–3), Sports Mole korrigiert mit den Teamnews (Rang 1): fehlt z. B.
