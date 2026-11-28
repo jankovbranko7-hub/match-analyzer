@@ -515,6 +515,25 @@ Abkürzungen: SK = Kontrolldurchgang Stufe 1 · UK = unabhängige Kontrolle · N
   Tipp nicht dreht (neue Sperre beim klaren Favoriten, Birmingham – Bolton), die Teamnews-Seite auf „nicht eindeutig“ setzt. Heute
   nach „im Zweifel nicht eindeutig“ und der Festlegung „keine neue Schwächung“ entschieden: geteilt, Spielen: nein.
 
+### 28.11.2026 · Schritt 2 (La Liga, Serie A, Bundesliga)
+- **Ablauf (N), selbst festgestellt 20:00:** Die fünf Bearbeiter waren 13:28–13:31 fertig, Stufe 1 (Claude) um 13:34 abgeschlossen;
+  danach brach die Sitzung ab (Ursache für Claude nicht erkennbar) und lief erst um 20:00 weiter, als der Nutzer „Auswertung“
+  schrieb. **Kein Tipp von Schritt 2 ging vor Anpfiff an den Nutzer; Stufe 3 (Prüfer), die Stichprobe von Hand und die
+  Grenzfall-Runde für 2d (Elche – Atlético, „Spielen: ja“) sind nicht gelaufen.** Die Tipps stehen mit dem Stand von 13:34 nur zur
+  Auswertung in der Tagesliste; nach Anpfiff nichts geändert. Die Tagesliste war bis 20:00 auch nicht committet. Lehre für den
+  Ablauf (keine Tippregel): den Prüfer sofort nach dem letzten Bearbeiter-Bericht starten, die Tagesliste gleich nach dem Einfügen
+  der Abschnitte committen und pushen, und während Agenten laufen einen Weckruf setzen, damit die Sitzung von selbst weiterläuft
+  und der Nutzer bei einer Verzögerung sofort Bescheid bekommt.
+- Uhrzeit im Chat geschätzt statt abgelesen („Stand 13:24“, laut `date` 13:20) – M – selbst, im nächsten Zwischenstand berichtigt
+  (Wiederholung 20.11., 22.11., 26.11.).
+- Elche/Atlético: Le Normand „3 Gelbe und 1 Rote Karte“ aus den FS-Spielerdaten; aus den Karten der 13 FS-Ligaspiele nachgezählt
+  Rot 23.08., Gelb 10.10., Gelb 22.11. – H (Hinweis) – SK (Claude, Stufe 1). Kein Tipp-Grund (Sperre steht nur auf der Sammelseite).
+- Von den Bearbeitern im eigenen Kontrolldurchgang berichtigt (ohne Tippwirkung): 2a Artikelsatz „all but one … single-goal margin“
+  falsch (G), Mickelson nicht zu „fehlt“ verschärft (F); 2b unbelegte Zusätze gestrichen (E), Tabellenangaben des Artikels durch den
+  Spieltag überholt (G); 2c Ismajli „fehlt“ ohne Listenwort (F), Trainer-Angabe ohne Beleg (E); 2d mögliche veränderte Elf als
+  Grund entfernt (F, Lehre 17b), Tore unvollständig aufgezählt (H); 2e Platzverweis-Prüfung nur für ein Spiel (B/E), Gegnerplätze
+  als Rang 2 (C/K).
+
 ---
 
 ## Lehren bisher
