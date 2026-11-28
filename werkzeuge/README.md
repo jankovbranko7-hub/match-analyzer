@@ -25,6 +25,11 @@ Sports-Mole-Check (seit 20.11.2026):
 - `tippanalyse.py` – Auswertung aller Tipps aller Monate (Wettart, Kennzeichnung, Grenzfall, zweitbester Markt, geänderte Tipps,
   Liga, verfehlte Tor-Tipps), getrennt vor/seit 1.4; seit 1.4: „Spielen: ja/nein“ mit Zählerstand der gespielten Tipps (Bericht an
   den Nutzer ab 50), Kräfteverhältnis, Schattentipp, Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13), Zweitquelle Teamnews (Merkmal 14), Tipp und „Spielen“ ohne Zweitquelle (Merkmal 15).
+- `rueckblick.py --cache <Ordner> [--min 8]` (seit 28.11.2026, Wunsch des Nutzers „Ok teste es“) – Rückblick-Test an alten
+  Spielen (12 Ligen × 4 abgeschlossene Spielzeiten aus FS `league-matches`): wie oft „der Tabellenhöhere“, ein „klarer Favorit“
+  nach Schritt 4b (drei feste Strengen als Annäherung) und die Tor-Muster der letzten 6 eintrafen, dazu eine einfache
+  Tor-Erwartungs-Rechnung als Vergleich. Nur Zahlenseite, ohne Teamnews, ohne Quoten; kein Teil des Tipp-Systems. Ergebnis:
+  `tipps/sportsmole/rueckblick-2026-11-28.md`.
 - `sm_spiel.py liste` – alle Vorschauen der Übersicht: Tag | Liga | Anstoß (deutsche Zeit) | Paarung | URL.
 - `sm_spiel.py tag "<Liga>" [Wochentag]` – nur eine Liga, ohne Wochentag der erste Tag (heute).
 - `sm_spiel.py "<Heim-Teil>" "<Gast-Teil>"` – Vorschau-Artikel und Spielseite (ohne Datenanalyse:
