@@ -39,7 +39,13 @@ Sports-Mole-Check (seit 20.11.2026):
   Wettart, Grenzfall. Nur Auswertung – die Quoten fließen in keinen Tipp ein.
 - `b_suche.py --cache <Ordner>` (seit 28.11.2026, Wunsch des Nutzers „tief graben“) – Verbesserungssuche an alten Spielen mit
   Quoten: welche Kennzahlen des Datenblatts etwas vorhersagen, 4b-Näherung und Tor-Muster am Preis, Märkte, Saisonphase, Ligen.
-  Ergebnis beider Werkzeuge: `tipps/sportsmole/verbesserungssuche-2026-11-28.md`. Keine Regel geändert.
+- `b_lage.py --cache <Ordner>` (28.11.2026) – Lage-Check an alten Spielen: Serien, Dringlichkeit, Trainerwechsel, Belastung (mit
+  Europapokal-Terminen), Aufsteiger, Form-Zeiträume, Form gegen Erwartung, Tor-Serien und Tor-Profile – je Faktor gegen
+  Saisonstärke und Markt, Gegenprobe auf zwei Zeiträumen und je Liga.
+- `b_aufstellung.py laden|auswerten --cache <Ordner> [--saisons …]` (28.11.2026) – lädt Aufstellungen alter Spiele (ein FS-Abruf
+  `match` je Spiel, beachtet das Stundenlimit) und prüft Regel 7c/7b: neue Ausfälle von Stammspielern, nach Position, Torjäger,
+  Rückkehrer.
+  Ergebnis aller vier Werkzeuge: `tipps/sportsmole/verbesserungssuche-2026-11-28.md`. Keine Regel geändert.
 - `rueckblick.py --cache <Ordner> [--min 8]` (seit 28.11.2026, Wunsch des Nutzers „Ok teste es“) – Rückblick-Test an alten
   Spielen (12 Ligen × 4 abgeschlossene Spielzeiten aus FS `league-matches`): wie oft „der Tabellenhöhere“, ein „klarer Favorit“
   nach Schritt 4b (drei feste Strengen als Annäherung) und die Tor-Muster der letzten 6 eintrafen, dazu eine einfache

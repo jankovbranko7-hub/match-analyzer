@@ -1,57 +1,152 @@
-# Verbesserungssuche für den Sports-Mole-Check 1.5 · 28.11.2026
+# Verbesserungssuche für den Sports-Mole-Check 1.5 · 28.11.2026 (zweite, gründliche Fassung)
 
 Wunsch des Nutzers vom 28.11.2026: (1) die bisherigen Tipps am Preis nachrechnen, (2) „tief graben“ nach Verbesserungen für 1.5.
-**Es ist keine Regel geändert** – das hier sind Befunde und Vorschläge; über jede Änderung entscheidet der Nutzer, eine nach der
-anderen. Werkzeuge: `werkzeuge/tipps_preis.py` (Teil A), `werkzeuge/b_suche.py` (Teil B); Lauf 28.11.2026, 23:34–23:36 `date`.
-Quoten aus FootyStats, nur zur Auswertung – in keinen Tipp des Sports-Mole-Checks ist eine Quote eingeflossen.
+Die erste Fassung (23:37) war zu dünn – sechs Kennzahlen, der Kern des Systems (Lage, Teamnews) blieb ungeprüft; der Nutzer hat
+das zu Recht bemängelt. Diese Fassung ersetzt sie. **Es ist keine Regel geändert** – Befunde und Vorschläge; über jede Änderung
+entscheidet der Nutzer, eine nach der anderen. Quoten (FootyStats) dienen nur der Auswertung; in keinen Tipp des
+Sports-Mole-Checks ist eine Quote eingeflossen.
+
+**Was geprüft wurde** (Läufe 28.11.2026, 23:34–23:52 `date`):
+- Teil A – die 100 bisherigen Tipps am Preis, nach allen Merkmalen der Tageslisten (`werkzeuge/tipps_preis.py`).
+- Teil B – Kennzahlen des Datenblatts, 4b-Näherung, Tor-Muster, Märkte, Saisonphase, Ligen: 15.467 Ligaspiele mit Quoten
+  (`werkzeuge/b_suche.py`).
+- Teil C – der Lage-Check: 45 zählbare Lage-Faktoren (Serien, Dringlichkeit, Trainerwechsel, Belastung mit Europapokal-Terminen,
+  Aufsteiger, Form gegen Erwartung, Tor-Serien, Tor-Profile), Form-Zeiträume von 3 Spielen bis zur ganzen Saison, Gegenprobe auf
+  zwei getrennten Zeiträumen und Liga für Liga (`werkzeuge/b_lage.py`).
+- Teil D – Teamnews über die tatsächlichen Aufstellungen: 1.346 Spiele der Saison 2025/26 (Bundesliga, Premier League, La Liga,
+  Serie A) mit Startelf, Wechseln, Torschützen und Positionen – neue Ausfälle von Stammspielern (Regel 7c), nach Position
+  (Regel 7b), Torjäger, Rückkehrer (`werkzeuge/b_aufstellung.py`).
+- Dazu ein Abgleich mit veröffentlichten Studien (Quellen am Ende der Kurzfassung).
+
+**So ist jeder Faktor geprüft:** (1) Gewinnt das betroffene Team öfter oder seltener, als seine Saisonstärke erwarten lässt – ist
+der Faktor also echt? (2) Öfter oder seltener, als der Markt erwartet – weiß die Quote es schon? (3) Hält es auf zwei getrennten
+Zeiträumen (2022/23–2024/25 und 2025/26–2026/27)?
+
+**Grenzen:** Nicht prüfbar bleibt, was Sports Mole in Worten weiß und sich nicht zählen lässt. In Teil D ist nur die Startelf zu
+sehen, nicht der Grund (Verletzung, Sperre und Schonung sind nicht zu trennen); eine Saison in vier Ligen ist für kleine Effekte
+knapp. Bei rund 100 geprüften Faktoren fallen einige allein durch Zufall auf – ernst genommen ist nur, was auf beiden Zeiträumen
+in dieselbe Richtung zeigt. Der Zeitpunkt der FootyStats-Quoten vor dem Anpfiff ist nicht bekannt.
 
 ## Kurzfassung (Claude)
 
-**Teil A – die 100 bisherigen Tipps am Preis (20.–28.11.):**
-- 55 Treffer; der Markt hätte bei diesen Märkten 59 erwartet. Ergebnis mit Einsatz 1: **−10,6 Einsätze (−10,6 % je Einsatz)**,
-  Schwankungsbreite ±17 Punkte. Allein durch die Marge wären −5,1 % zu erwarten gewesen – der Unterschied dazu ist bei 100 Tipps
-  Zufall oder nicht, das lässt sich noch nicht sagen. **Ein Zeichen, dass die Tipps den Markt schlagen, gibt es bisher nicht.**
-- „beide einig“: 20 Treffer von 31 (Markt erwartete 18,2), +4,2 %. „geteilt“: 34 von 67 (erwartet 39,6), −16,9 %. Das stützt die
-  Regel aus 1.4, nur „beide einig“ zu spielen – bei 31 Tipps aber nur als Richtung.
-- **Grenzfall:** 10 Treffer von 27 (Markt erwartete 15,9), −39 %. Ohne Grenzfall: 45 von 73 (erwartet 43,1), ±0 %. Das ist der
-  deutlichste Unterschied in den eigenen Tipps.
-- 78 der 100 Tipps waren Tor-Märkte: 42 Treffer (erwartet 44,9), −8,8 Einsätze. 22 Sieg-Tipps: 13 Treffer (erwartet 14,0), −1,8.
+### 1 · Die 100 bisherigen Tipps am Preis
+- 55 Treffer; der Markt hätte bei diesen Märkten 59 erwartet. Mit Einsatz 1: **−10,6 % je Einsatz** (±17 Punkte). Durch die Marge
+  allein wären −5,1 % zu erwarten. Ein Zeichen, dass die Tipps den Markt schlagen, gibt es bisher nicht – aber auch keinen Beweis
+  des Gegenteils.
+- **„beide einig“ ohne Grenzfall:** 19 von 28 (Markt erwartete 16,3), +11 %. **„geteilt“ mit Grenzfall:** 9 von 24 (erwartet
+  13,9), −36 %. Kennzeichnung und Grenzfall trennen also in die richtige Richtung.
+- Tor-Tipps mit „beide einig“: 16 von 24 (erwartet 13,9). Die eigenen Tor-Tipps waren also nicht schlechter als die Sieg-Tipps –
+  das spricht gegen meinen ersten Vorschlag, Tor-Märkte ganz auf Beobachtung zu setzen.
+- Die Merkmale „Rang-2-Blöcke einig“, „neue Rang-1-Gegenangabe“ und „gegensätzliche Profile“ trennen bei 38 Tipps nichts Belastbares.
 
-**Teil B – was 15.467 alte Spiele über die Zahlenseite von 1.5 sagen:**
-1. **Für die Sieg-Richtung zählen die Saisonwerte, nicht die letzten 6.** Am meisten sagt die xG-Differenz der Saison, dann die
-   Tordifferenz, dann die Punkte je Spiel; die Punkte der letzten 6 sagen deutlich weniger und bringen neben den Saisonwerten
-   nichts mehr (Gewicht −0,04 gegen +0,51 für die xG-Differenz). Das System gewichtet umgekehrt (Rang 2 vor Rang 3).
-2. **Der Spielort entscheidet mit.** Ein „klarer Favorit“ nach 4b gewinnt daheim in 73 % / 71 % (Einstellen / Nachprüfen) und
-   liegt am Preis bei +2,1 % / −0,2 %; auswärts gewinnt er in 56 % / 53 % und liegt bei −1,5 % / −7,8 %.
-3. **Tor-Märkte lassen sich aus dem Datenblatt kaum vorhersagen.** Alle Tor-Zahlen zusammen verbessern die Vorhersage gegenüber
-   dem bloßen Liga-Durchschnitt nur um ein halbes Prozent; der Markt ist viermal so weit. Die Tor-Muster der letzten 6 liegen am
-   Preis bei −3 bis −5 %.
-4. **In Spielen mit klarem Favoriten sind alle vier Tor-Märkte teuer** (−5 bis −8 %); Beide treffen – Ja ist dort der schlechteste
-   (−8,2 %). Der Ausschluss aus 1.4 wird am Preis gestützt.
-5. **Drei Märkte sind von Haus aus teurer:** Auswärtssieg (−12,3 % blind), Beide treffen – Nein (−8,7 %), Unter 2,5 (−7,8 %) –
-   gegenüber Über 2,5 (−5,2 %), Beide treffen – Ja (−5,1 %), Heimsieg (−6,0 %).
-6. **Die feste Unter-2,5-Gegenangabe hält auch am Preis** (Unter mit einem Team mit mehrfach 3+ Toren: −10,0 %, ohne: −6,0 %).
-7. **Früh in der Saison trägt die Tabelle weniger:** Bei 6 bis 14 Saisonspielen gewinnt der klar Tabellenhöhere in 56 %, ab 22
-   Spielen in 62–64 %.
-8. **Die Ligen unterscheiden sich:** Einen hohen Favoriten (Markt ab 70 %) gibt es in Portugal, den Niederlanden und Schottland in
-   21–25 % der Spiele, in Bundesliga und Premier League in 15 %, in 2. Bundesliga, Championship und League One nur in 2–4 %.
-9. **Keine der Auswahlen schlägt den Preis nachweisbar.** Die besten liegen um null (Heim-Favoriten), der Rest im Minus.
+### 2 · Der Lage-Check an 15.467 Spielen – das wichtigste Ergebnis
+**Fast alles, was der Lage-Check zählt, sagt über die Saisonzahlen hinaus nichts:**
+- **Serien:** sieglos seit 4+ Spielen → Team gewinnt 30,1 % (nach Saisonstärke erwartet 30,0 %). Ungeschlagen seit 5+ → 50,4 %
+  (erwartet 50,4 %). 3+ Siege in Folge → 51,6 % (erwartet 51,8 %). „Serie gegen Serie“ (ungeschlagen gegen sieglos) → 54,8 %
+  (erwartet 58,5 %) – eher schwächer als gedacht.
+- **Dringlichkeit:** Abstiegskampf im letzten Saisondrittel → 28,1 % (erwartet 27,7 %); gegen ein Team, für das es um nichts geht
+  → 29,4 % (erwartet 27,8 %, Markt 30,1 %). Bestätigt die Regel „Dringlichkeit allein reicht nicht“.
+- **Trainerwechsel:** erstes Spiel 34,0 % (erwartet 33,1 %), Spiele 2–4 32,8 % (erwartet 33,9 %). Kein Schub. (Stand der Forschung:
+  der „Trainereffekt“ ist überwiegend Rückkehr zum Normalmaß.)
+- **Belastung:** höchstens 3 Tage Pause → 41,6 % (erwartet 40,9 %); Europapokal in den 4 Tagen davor → 52,3 % (erwartet 52,4 %).
+  Kein Nachteil messbar; nur „Europapokal davor und auswärts“ liegt leicht darunter (43,5 % gegen 45,3 %, nicht gesichert).
+- **Kleine echte Effekte** (1 bis 3 Punkte): 3+ Niederlagen in Folge (26,4 % gegen 28,9 %), Aufsteiger auswärts (24,2 % gegen
+  25,9 %), Heimserie ungeschlagen 5+ (56,3 % gegen 54,4 %, nur im ersten Zeitraum).
 
-## Vorschläge für 1.5 (keiner ist umgesetzt; Reihenfolge = meine Empfehlung)
+### 3 · Tor-Serien zeigen am Preis in die falsche Richtung
+- **Tor-Flaute:** Ist ein Team seit 2+ Spielen ohne Tor, trifft „Beide treffen – Nein“ in 45,1 % / 43,5 % (zwei Zeiträume), der
+  Markt erwartete 48,4 % / 47,4 % – **−13 % / −14 % je Einsatz**, in 10 von 12 Ligen im Minus. „Beide treffen – Ja“ liegt im selben
+  Fall bei −0,2 % / +1,6 %.
+- **Gegentor-Serien:** Kassieren beide Teams seit 6+ Spielen immer, trifft „Über 2,5“ in 52 % (Markt 55 %) – −11 % auf beiden Zeiträumen.
+- **Tor-Profile:** Haben beide Teams in der Saison 65 %+ über 2,5, trifft „Über 2,5“ in 61 % / 60 % (Markt 62 % / 64 %) – −7 % / −12 %.
+- **Torjäger fehlt:** „Beide treffen – Nein“ trifft dann in 40,8 % (Markt 46,1 %), −18 % (211 Spiele, eine Saison).
+- Lesart: Solche Serien sind für jeden sichtbar, die Quote hat sie schon mehr als eingepreist. Als Grund für einen Tor-Tipp
+  schaden sie eher. Zwei der drei Fehltipps von Schritt 2 am 28.11. (Elche – Atlético, Stuttgart – Frankfurt) ruhten auf solchen
+  Flauten.
 
-| Nr. | Vorschlag | Beleg | Wirkung |
-|---|---|---|---|
-| 1 | **Preisbuch:** zu jedem Tipp nach der Kontrolle Quote und Markt-Wahrscheinlichkeit notieren (neues Merkmal, von Claude eingetragen; Bearbeiter und Prüfer sehen es nicht) | Nur so zeigt sich, ob „Spielen: ja“ den Markt schlägt – nach rund 100 Tipps statt nach Hunderten | ändert keinen Tipp; reine Messung |
-| 2 | **Grenzfall → immer „Spielen: nein“** | eigene Tipps: 10 von 27 (erwartet 15,9) gegen 45 von 73 (erwartet 43,1) – 27 Fälle, unter der 50er-Grenze | weniger gespielte Tipps; kein Tipp ändert sich |
-| 3 | **Sieg-Richtung aus Saisonwerten:** in Schritt 4b statt „letzte 6 alle Wb.“ und „letzte 6 Liga“ die Bausteine „xG-Differenz der Saison“ und „Tordifferenz der Saison“ | 15.467 Spiele, auf ungesehenen Spielen nachgeprüft | andere Einstufung „klarer Favorit“; ändert Tipps |
-| 4 | **Spielort als eigener Baustein; Vorrang Sieg-Markt nur für Heim-Favoriten** | Heim 73 %/71 % und um null am Preis, auswärts 56 %/53 % und im Minus | weniger Auswärtssieg-Tipps über den Vorrang |
-| 5 | **Tor-Märkte nur noch als Beobachtung** („Spielen: ja“ nur bei Sieg-Märkten) | Tor-Märkte aus dem Datenblatt kaum vorhersagbar; Muster am Preis −3 bis −5 % | deutlich weniger gespielte Tipps |
-| 6 | **Spielauswahl:** Vorprüfung nach Saison-Tordifferenz und Heimrecht ordnen; Ligen mit seltenen Favoriten (2. Bundesliga, Championship, League One) bewusst wählen oder meiden | Befunde 1, 2 und 8 | der Nutzer wählt weiter selbst |
-| 7 | **Ablauf:** Prüfer sofort nach dem letzten Bearbeiter starten, Liste sofort sichern, Weckruf setzen | Ausfall von Schritt 2 am 28.11. | kein Tipp ändert sich |
+### 4 · Form und Stärke
+- **Je länger der Zeitraum, desto besser:** letzte 3 schlechter als letzte 6, schlechter als 10, als 15, als die ganze Saison –
+  bei Punkten wie bei der xG-Differenz. Die xG-Differenz der Saison ist die beste Einzelzahl; die letzten 6 bringen daneben fast
+  nichts (Fehlermaß 0,6361 → 0,6354). Das gilt in allen zwölf Ligen.
+- **„Heiß“ und „kalt“** (Punkte der letzten 6 gegen die Erwartung des Marktes): kein Gewicht neben dem Markt (+0,005). Auffällig
+  nur „heiß gegen kalt“ (52 % statt 44 %, auf beiden Zeiträumen im Plus) – aber nur 250 Fälle; beobachten, nicht regeln.
+- **Spielort:** Ein klarer Favorit gewinnt daheim in 71–73 % und liegt am Preis um null; auswärts 53–56 % und im Minus.
+- **Saisonphase:** Bis zum 14. Saisonspiel gewinnt der klar Tabellenhöhere in 56 %, ab dem 22. in 62–64 %.
 
-**Was die Vorschläge nicht leisten:** Sie machen die Zahlenseite treffsicherer und das Spielen billiger. Ob der
-Sports-Mole-Check Gewinn bringt, hängt daran, ob sein eigentlicher Teil – Teamnews, Lage, Abwägung – mehr weiß als die Quote.
-Das ist an alten Spielen nicht prüfbar und nach 100 Tipps noch nicht zu sehen; Vorschlag 1 würde es messen.
+### 5 · Teamnews an den Aufstellungen (1.346 Spiele)
+- **Ein oder zwei neue Ausfälle von Stammspielern ändern nichts Messbares** (37,2 % gegen erwartete 36,9 %; 37,9 % gegen 38,7 %).
+- **Erst ab drei neuen Ausfällen wird es deutlich:** 35,5 % statt 41,4 % (Markt erwartete 40,1 %). Fehlen höchstens 70 % der
+  Stammelf: 36,6 % statt 39,4 %.
+- **Nach Position (Regel 7b):** Stammtorwart fehlt neu → kein Effekt (39,8 % gegen 38,6 %). Ein Abwehrspieler → kein Effekt. Zwei
+  oder mehr Abwehrspieler → 35,9 % statt 41,3 %. Mittelfeld und Angriff: je etwa 3 Punkte weniger.
+- **Für Tor-Märkte gibt die Position keine Richtung:** Fehlt Abwehr oder Torwart neu, trifft „Über 2,5“ in 52,7 % (Markt 52,5 %);
+  fehlt ein Angreifer, trifft „Unter 2,5“ in 46,6 % (Markt 47,1 %). Die Logik „Abwehr fehlt → mehr Tore“ zeigt sich nicht.
+- **Torjäger nicht in der Startelf:** Team gewinnt 35,6 % statt 38,7 %, schießt aber nicht weniger Tore (1,42 je Spiel).
+- Vorsicht: eine Saison, vier Ligen, und „fehlt“ schließt Schonung ein.
+
+### 6 · Wie sicher ist der „sicherste Markt“ überhaupt?
+- Nur in 13 % aller Spiele gibt es einen Markt, den die Quote bei 70 % oder mehr sieht (fast immer ein Sieg-Markt); in 77 % der
+  Spiele liegt auch der sicherste der sechs Märkte bei höchstens 65 %, meist um 57–62 %. Wer zu jedem gewählten Spiel einen Tipp
+  macht, tippt also meist auf etwas, das in etwa 6 von 10 Fällen eintrifft – egal wie gut die Analyse ist. **Die Auswahl der
+  Spiele bestimmt die Trefferquote stärker als die Analyse.**
+
+### 7 · Was vorhersagt – und was nicht
+- **Trägt:** Saisonstärke (xG-Differenz, Tordifferenz, Punkte je Spiel), Heimrecht, mehrere neue Ausfälle zugleich – und, besser
+  als alles zusammen, der Markt.
+- **Trägt nicht oder kaum:** Serien, letzte 3 bis 6 Spiele, Dringlichkeit, Trainerwechsel, Belastung, einzelne Ausfälle,
+  Tor-Profile und Tor-Flauten.
+- Das deckt sich mit der Forschung: Märkte sind schwer zu schlagen, Wetten auf Serien und „Momentum“ verlieren, der Trainereffekt
+  ist überwiegend Rückkehr zum Normalmaß.
+
+## Vorschläge für 1.5 (keiner ist umgesetzt)
+
+**Stark belegt** (Tausende Fälle, beide Zeiträume, alle Ligen):
+
+| Nr. | Vorschlag | Beleg |
+|---|---|---|
+| 1 | **Serien sind kein Rang-1-Grund mehr** (sieglos, ungeschlagen, Siege/Niederlagen in Folge): im Lage-Check nennen, aber „keine Richtung über die Saisonzahlen hinaus“ | Kurzfassung 2 |
+| 2 | **Tor-Flauten, Gegentor-Serien und Tor-Profile nicht als Grund für einen Tor-Markt** – sie bleiben im Datenblatt, tragen aber keinen Tipp auf Beide treffen – Nein, Unter oder Über | Kurzfassung 3 |
+| 3 | **Saison vor Form:** für die Sieg-Richtung zählen xG-Differenz, Tordifferenz und Punkte je Spiel der Saison; die letzten 6 nur ergänzend. In Schritt 4b die zwei „letzte 6“-Bausteine durch „xG-Differenz der Saison“ und „Tordifferenz der Saison“ ersetzen | Kurzfassung 4; Teil B |
+| 4 | **Trainerwechsel und Belastung wie Dringlichkeit behandeln:** allein keine Richtung | Kurzfassung 2 |
+
+**Mittel belegt:**
+
+| Nr. | Vorschlag | Beleg |
+|---|---|---|
+| 5 | **Spielort als eigener Baustein; Vorrang Sieg-Markt nur für Heim-Favoriten** | Kurzfassung 4 |
+| 6 | **Teamnews nach Menge statt nach Einzelspieler:** Richtung erst, wenn beim selben Team 3 oder mehr Stammspieler neu fehlen (oder 2+ in der Abwehr); ein einzelner neuer Ausfall – auch Torwart oder Torjäger – gibt keine Richtung. Für Tor-Märkte gibt die Position keine Richtung | Kurzfassung 5 (eine Saison; lässt sich mit weiteren Spielzeiten härten) |
+| 7 | **Aufsteiger auswärts** als feste Gegenangabe gegen einen Auswärtssieg des Aufsteigers | Kurzfassung 2 |
+
+**Schwach belegt – weiter messen:**
+
+| Nr. | Vorschlag | Beleg |
+|---|---|---|
+| 8 | **Grenzfall → immer „Spielen: nein“** | 27 eigene Tipps (Kurzfassung 1) |
+| 9 | **Spielauswahl:** Spiele mit klarem Heim-Favoriten bevorzugen; Vorprüfung nach Saisonstärke und Heimrecht ordnen | Kurzfassung 6 |
+
+**Messung und Ablauf (ändern keinen Tipp):**
+
+| Nr. | Vorschlag | Zweck |
+|---|---|---|
+| 10 | **Preisbuch:** zu jedem Tipp nach der Kontrolle Quote und Markt-Wahrscheinlichkeit notieren (Bearbeiter und Prüfer sehen es nicht) | zeigt nach rund 100 Tipps, ob „Spielen: ja“ den Markt schlägt |
+| 11 | **Ablauf:** Prüfer sofort nach dem letzten Bearbeiter starten, Liste sofort sichern, Weckruf setzen | Ausfall von Schritt 2 am 28.11. |
+
+**Zurückgenommen aus der ersten Fassung:** „Tor-Märkte nur noch als Beobachtung“ – die eigenen Tor-Tipps mit „beide einig“ waren
+nicht schlechter (16 von 24). Der Befund bleibt, dass sich Tor-Märkte aus Zahlen kaum vorhersagen lassen; ein Verbot trägt er nicht.
+
+**Was die Vorschläge leisten und was nicht:** Sie nehmen Gründe aus dem System, die nachweislich nichts tragen oder in die
+falsche Richtung zeigen, und stellen die Zahlen nach vorn, die tragen. Das sollte Fehltipps aus Scheingründen verringern. Ob 1.5
+damit Gewinn bringt, ist damit nicht gesagt – dafür müsste der Rest (was Sports Mole in Worten weiß, die Abwägung) mehr wissen
+als die Quote. Das misst nur Vorschlag 10.
+
+**Quellen zum Stand der Forschung** (Zusammenfassungen und Auszüge gelesen, nicht die vollständigen Arbeiten):
+- Markt-Effizienz und Favoriten: [Angelini / De Angelis / Singleton](https://cris.unibo.it/retrieve/8c5e3d3d-d36f-4279-b566-da91767d1a5c/information_efficiency_angelini_de_angelis_singleton.pdf) ·
+  [Goddard / Asimakopoulos](https://www.stat.berkeley.edu/%7Ealdous/157/Papers/goddard.pdf) · [arXiv 1710.02824](https://pdf.arxiv.org/pdf/1710.02824)
+- Serien und Momentum: [„Gambling on Momentum“, arXiv 2211.06052](https://www.arxiv.org/pdf/2211.06052) ·
+  [Journal of Sports Economics 2014](https://ideas.repec.org/a/sae/jospec/v15y2014i6p636-649.html)
+- Trainereffekt: [Flepp / Franck 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8670813) ·
+  [Tinbergen-Papier](https://papers.tinbergen.nl/25054.pdf)
+- Messen am Schlusskurs der Quote: [Karl Whelan](https://www.karlwhelan.com/?p=2595)
 
 ---
 
@@ -93,6 +188,33 @@ Das ist an alten Spielen nicht prüfbar und nach 100 Tipps noch nicht zu sehen; 
 ### Vergleich an denselben Spielen
 - zweitbester Markt des Systems: 38 Tipps · Treffer 27 (Markt erwartete 21.3) · Gewinn/Verlust +6.58 Einsätze = +17.3 % je Einsatz (±26) · mittlere Quote 1.83 · Preis im Mittel -5.0 %
 - der Markt, den die Quote selbst am wahrscheinlichsten nannte: 100 Tipps · Treffer 62 (Markt erwartete 66.4) · Gewinn/Verlust -9.16 Einsätze = -9.2 % je Einsatz (±15) · mittlere Quote 1.47 · Preis im Mittel -3.9 %
+
+### Nach den Merkmalen der Tageslisten
+- Rang-2-Blöcke einig: ja: 10 Tipps · Treffer 4 (Markt erwartete 5.9) · Gewinn/Verlust -3.51 Einsätze = -35.1 % je Einsatz (±53) · mittlere Quote 1.73 · Preis im Mittel -4.0 %
+- Rang-2-Blöcke einig: nein: 28 Tipps · Treffer 14 (Markt erwartete 16.5) · Gewinn/Verlust -4.98 Einsätze = -17.8 % je Einsatz (±32) · mittlere Quote 1.69 · Preis im Mittel -5.5 %
+- neue Rang-1-Gegenangabe: ja: 8 Tipps · Treffer 5 (Markt erwartete 4.8) · Gewinn/Verlust +0.36 Einsätze = +4.5 % je Einsatz (±60) · mittlere Quote 1.63 · Preis im Mittel -4.7 %
+- neue Rang-1-Gegenangabe: nein: 30 Tipps · Treffer 13 (Markt erwartete 17.6) · Gewinn/Verlust -8.85 Einsätze = -29.5 % je Einsatz (±31) · mittlere Quote 1.72 · Preis im Mittel -5.2 %
+- gegensätzliche Profile: ja: 5 Tipps · Treffer 4 (Markt erwartete 3.1) · Gewinn/Verlust +0.68 Einsätze = +13.6 % je Einsatz (±52) · mittlere Quote 1.62 · Preis im Mittel -4.2 %
+- gegensätzliche Profile: nein: 32 Tipps · Treffer 13 (Markt erwartete 18.6) · Gewinn/Verlust -9.57 Einsätze = -29.9 % je Einsatz (±31) · mittlere Quote 1.73 · Preis im Mittel -5.2 %
+- Tipp vor Anpfiff geändert: 4 Tipps · Treffer 1 (Markt erwartete 2.1) · Gewinn/Verlust -2.35 Einsätze = -58.8 % je Einsatz (±71) · mittlere Quote 1.88 · Preis im Mittel -5.7 %
+- Europapokal (Champions/Europa/Conference League): 42 Tipps · Treffer 25 (Markt erwartete 27.0) · Gewinn/Verlust -3.34 Einsätze = -8.0 % je Einsatz (±25) · mittlere Quote 1.56 · Preis im Mittel -4.2 %
+
+### Mit oder gegen den Markt getippt
+- der Markt sah den getippten Ausgang bei mindestens 60 %: 47 Tipps · Treffer 29 (Markt erwartete 33.0) · Gewinn/Verlust -7.27 Einsätze = -15.5 % je Einsatz (±20) · mittlere Quote 1.39 · Preis im Mittel -3.5 %
+- zwischen 50 und 60 %: 30 Tipps · Treffer 15 (Markt erwartete 16.3) · Gewinn/Verlust -4.31 Einsätze = -14.4 % je Einsatz (±31) · mittlere Quote 1.73 · Preis im Mittel -5.9 %
+- unter 50 % (Tipp gegen die Markt-Meinung): 23 Tipps · Treffer 11 (Markt erwartete 9.7) · Gewinn/Verlust +1.02 Einsätze = +4.4 % je Einsatz (±46) · mittlere Quote 2.25 · Preis im Mittel -7.1 %
+- Tipp = der Markt, den die Quote selbst am wahrscheinlichsten nannte: 41 Tipps · Treffer 25 (Markt erwartete 28.0) · Gewinn/Verlust -5.79 Einsätze = -14.1 % je Einsatz (±22) · mittlere Quote 1.43 · Preis im Mittel -3.7 %
+- Tipp ≠ wahrscheinlichster Markt laut Quote: 59 Tipps · Treffer 30 (Markt erwartete 31.0) · Gewinn/Verlust -4.77 Einsätze = -8.1 % je Einsatz (±24) · mittlere Quote 1.87 · Preis im Mittel -6.0 %
+
+### Tor-Märkte und Sieg-Märkte
+- Sieg-Märkte: 22 Tipps · Treffer 13 (Markt erwartete 14.0) · Gewinn/Verlust -1.79 Einsätze = -8.1 % je Einsatz (±36) · mittlere Quote 1.63 · Preis im Mittel -3.5 %
+- Tor-Märkte: 78 Tipps · Treffer 42 (Markt erwartete 44.9) · Gewinn/Verlust -8.77 Einsätze = -11.2 % je Einsatz (±19) · mittlere Quote 1.71 · Preis im Mittel -5.5 %
+- Tor-Märkte, beide einig: 24 Tipps · Treffer 16 (Markt erwartete 13.9) · Gewinn/Verlust +2.69 Einsätze = +11.2 % je Einsatz (±34) · mittlere Quote 1.68 · Preis im Mittel -5.7 %
+- Sieg-Märkte, beide einig: 7 Tipps · Treffer 4 (Markt erwartete 4.3) · Gewinn/Verlust -1.39 Einsätze = -19.9 % je Einsatz (±57) · mittlere Quote 1.70 · Preis im Mittel -4.2 %
+- beide einig und kein Grenzfall: 28 Tipps · Treffer 19 (Markt erwartete 16.3) · Gewinn/Verlust +3.17 Einsätze = +11.3 % je Einsatz (±31) · mittlere Quote 1.70 · Preis im Mittel -5.4 %
+- geteilt und kein Grenzfall: 43 Tipps · Treffer 25 (Markt erwartete 25.7) · Gewinn/Verlust -2.64 Einsätze = -6.1 % je Einsatz (±25) · mittlere Quote 1.67 · Preis im Mittel -4.8 %
+- beide einig und Grenzfall: 3 Tipps · Treffer 1 (Markt erwartete 1.9) · Gewinn/Verlust -1.87 Einsätze = -62.3 % je Einsatz (±62) · mittlere Quote 1.57 · Preis im Mittel -4.7 %
+- geteilt und Grenzfall: 24 Tipps · Treffer 9 (Markt erwartete 13.9) · Gewinn/Verlust -8.66 Einsätze = -36.1 % je Einsatz (±35) · mittlere Quote 1.73 · Preis im Mittel -5.1 %
 
 ### Einzelne Tipps (Datei · Spiel · Tipp · Quote · Markt-Wahrscheinlichkeit · Ergebnis)
 - 2026-11-20 · Troyes – Le Havre · Beide treffen – Nein · 2.10 · 44 % · 3:1 ❌
@@ -287,3 +409,190 @@ Das ist an alten Spielen nicht prüfbar und nach 100 Tipps noch nicht zu sehen; 
 - Favorit 60–70 %: Favorit gewinnt 64 % · Remis 21 % · Favorit verliert 15 % (2007 Spiele)
 - Favorit 70–80 %: Favorit gewinnt 74 % · Remis 17 % · Favorit verliert 8 % (1155 Spiele)
 - Favorit 80–100 %: Favorit gewinnt 85 % · Remis 9 % · Favorit verliert 6 % (611 Spiele)
+
+---
+
+# Teil C · Ausgabe von `b_lage.py`
+
+## Verbesserungssuche 1.5 · Lage-Faktoren an alten Spielen
+- 15467 Ligaspiele mit Quoten (zwölf Ligen, 2022/23 bis 28.11.2026), beide Teams mit mindestens 6 Saisonspielen.
+
+Lesehilfe: „nach Saisonstärke erwartet“ zeigt, ob der Faktor über die Saisonzahlen hinaus etwas sagt; „Markt erwartete“ zeigt,
+ob die Quote es schon weiß. ⚠ = der Unterschied zum Markt ist größer als die doppelte Zufallsschwankung.
+
+### 1 · Serien (Liga, laufende Saison – wie im Lage-Check gezählt)
+- sieglos seit 4 oder mehr Ligaspielen: 5802 Fälle · Team gewinnt 30.1 % · nach Saisonstärke erwartet 30.0 % · Markt erwartete 30.5 % · Einsatz auf das Team -11.3 % · auf den Gegner -6.0 %
+- sieglos seit 6 oder mehr: 2895 Fälle · Team gewinnt 28.2 % · nach Saisonstärke erwartet 28.1 % · Markt erwartete 28.7 % · Einsatz auf das Team -12.9 % · auf den Gegner -6.0 %
+- ungeschlagen seit 5 oder mehr: 4188 Fälle · Team gewinnt 50.4 % · nach Saisonstärke erwartet 50.4 % · Markt erwartete 50.1 % · Einsatz auf das Team -6.4 % · auf den Gegner -21.4 %
+- ungeschlagen seit 8 oder mehr: 1782 Fälle · Team gewinnt 58.5 % · nach Saisonstärke erwartet 56.4 % · Markt erwartete 56.4 % · Einsatz auf das Team -2.2 % · auf den Gegner -29.8 %
+- 3 oder mehr Siege in Folge: 2212 Fälle · Team gewinnt 51.6 % · nach Saisonstärke erwartet 51.8 % · Markt erwartete 51.4 % · Einsatz auf das Team -5.7 % · auf den Gegner -16.9 %
+- 5 oder mehr Siege in Folge: 659 Fälle · Team gewinnt 60.1 % · nach Saisonstärke erwartet 59.9 % · Markt erwartete 59.1 % · Einsatz auf das Team -4.3 % · auf den Gegner -28.5 %
+- 3 oder mehr Niederlagen in Folge: 1973 Fälle · Team gewinnt 26.4 % · nach Saisonstärke erwartet 28.9 % · Markt erwartete 29.5 % · Einsatz auf das Team -19.2 % · auf den Gegner -3.6 % ⚠ weicht vom Markt ab
+- 4 oder mehr Niederlagen in Folge: 893 Fälle · Team gewinnt 25.0 % · nach Saisonstärke erwartet 27.1 % · Markt erwartete 27.7 % · Einsatz auf das Team -20.5 % · auf den Gegner -6.3 %
+- Heimteam daheim ungeschlagen seit 5 oder mehr: 2828 Fälle · Team gewinnt 56.3 % · nach Saisonstärke erwartet 54.4 % · Markt erwartete 54.5 % · Einsatz auf das Team -0.1 % · auf den Gegner -22.1 % ⚠ weicht vom Markt ab
+- Heimteam daheim sieglos seit 4 oder mehr: 1897 Fälle · Team gewinnt 33.4 % · nach Saisonstärke erwartet 35.7 % · Markt erwartete 35.5 % · Einsatz auf das Team -12.2 % · auf den Gegner -0.1 % ⚠ weicht vom Markt ab
+- Gast auswärts sieglos seit 5 oder mehr: 2720 Fälle · Team gewinnt 22.6 % · nach Saisonstärke erwartet 23.1 % · Markt erwartete 23.8 % · Einsatz auf das Team -14.5 % · auf den Gegner -5.9 %
+- Gast auswärts 3 oder mehr Siege in Folge: 742 Fälle · Team gewinnt 47.8 % · nach Saisonstärke erwartet 47.1 % · Markt erwartete 46.9 % · Einsatz auf das Team -5.5 % · auf den Gegner -11.1 %
+- letztes Spiel mit 3 oder mehr Toren Unterschied verloren: 2401 Fälle · Team gewinnt 32.5 % · nach Saisonstärke erwartet 33.0 % · Markt erwartete 33.9 % · Einsatz auf das Team -12.9 % · auf den Gegner -5.4 %
+- letztes Spiel mit 3 oder mehr Toren Unterschied gewonnen: 2421 Fälle · Team gewinnt 45.9 % · nach Saisonstärke erwartet 45.7 % · Markt erwartete 45.6 % · Einsatz auf das Team -8.1 % · auf den Gegner -14.9 %
+- Serie gegen Serie: Team ungeschlagen seit 5+, Gegner sieglos seit 4+: 761 Fälle · Team gewinnt 54.8 % · nach Saisonstärke erwartet 58.5 % · Markt erwartete 57.6 % · Einsatz auf das Team -9.3 % · auf den Gegner -22.4 %
+
+### 2 · Dringlichkeit der Punkte (letztes Saisondrittel)
+- Team im Abstiegskampf (höchstens 3 Punkte über dem Strich): 3599 Fälle · Team gewinnt 28.1 % · nach Saisonstärke erwartet 27.7 % · Markt erwartete 28.5 % · Einsatz auf das Team -10.3 % · auf den Gegner -6.4 %
+- Team im Abstiegskampf gegen Team, für das es um nichts geht: 415 Fälle · Team gewinnt 29.4 % · nach Saisonstärke erwartet 27.8 % · Markt erwartete 30.1 % · Einsatz auf das Team -7.7 % · auf den Gegner +2.0 %
+- Team, für das es um nichts geht (8+ Punkte von Abstieg und Platz 6): 1419 Fälle · Team gewinnt 33.6 % · nach Saisonstärke erwartet 34.8 % · Markt erwartete 33.4 % · Einsatz auf das Team -5.1 % · auf den Gegner -5.3 %
+- Team unter den ersten 3 im letzten Saisondrittel: 1637 Fälle · Team gewinnt 59.9 % · nach Saisonstärke erwartet 57.2 % · Markt erwartete 58.2 % · Einsatz auf das Team -0.1 % · auf den Gegner -16.9 %
+- Abstiegskampf in den letzten 5 Spielen der Saison: 1429 Fälle · Team gewinnt 30.7 % · nach Saisonstärke erwartet 28.2 % · Markt erwartete 29.7 % · Einsatz auf das Team -4.7 % · auf den Gegner -7.2 %
+- Abstiegskampf daheim (letztes Saisondrittel): 1820 Fälle · Team gewinnt 33.8 % · nach Saisonstärke erwartet 34.2 % · Markt erwartete 34.5 % · Einsatz auf das Team -9.3 % · auf den Gegner -6.7 %
+
+### 3 · Trainerwechsel in der laufenden Saison (wo FS die Trainer führt)
+- 1. Spiel unter dem neuen Trainer: 809 Fälle · Team gewinnt 34.0 % · nach Saisonstärke erwartet 33.1 % · Markt erwartete 34.4 % · Einsatz auf das Team -10.7 % · auf den Gegner -10.8 %
+- 2. bis 4. Spiel unter dem neuen Trainer: 2126 Fälle · Team gewinnt 32.8 % · nach Saisonstärke erwartet 33.9 % · Markt erwartete 34.8 % · Einsatz auf das Team -15.1 % · auf den Gegner -5.8 %
+- 5. bis 10. Spiel unter dem neuen Trainer: 3982 Fälle · Team gewinnt 36.0 % · nach Saisonstärke erwartet 35.3 % · Markt erwartete 36.0 % · Einsatz auf das Team -7.9 % · auf den Gegner -8.4 %
+
+### 4 · Belastung (Ruhetage aus Liga- und Europapokalspielen; nationale Pokalspiele führt FS nicht)
+- höchstens 3 Tage seit dem letzten Spiel: 4931 Fälle · Team gewinnt 41.6 % · nach Saisonstärke erwartet 40.9 % · Markt erwartete 41.0 % · Einsatz auf das Team -6.2 % · auf den Gegner -15.2 %
+- höchstens 3 Tage Pause, Gegner mindestens 6: 1053 Fälle · Team gewinnt 54.5 % · nach Saisonstärke erwartet 52.1 % · Markt erwartete 52.4 % · Einsatz auf das Team -2.1 % · auf den Gegner -24.5 %
+- Europapokal in den 4 Tagen davor: 1787 Fälle · Team gewinnt 52.3 % · nach Saisonstärke erwartet 52.4 % · Markt erwartete 53.0 % · Einsatz auf das Team -7.4 % · auf den Gegner -13.4 %
+- Europapokal davor, Gegner ohne Europapokal davor: 1485 Fälle · Team gewinnt 55.8 % · nach Saisonstärke erwartet 55.4 % · Markt erwartete 56.1 % · Einsatz auf das Team -5.3 % · auf den Gegner -12.5 %
+- Europapokal davor und auswärts: 857 Fälle · Team gewinnt 43.5 % · nach Saisonstärke erwartet 45.3 % · Markt erwartete 45.7 % · Einsatz auf das Team -11.9 % · auf den Gegner -4.5 %
+- Europapokal in den 4 Tagen danach: 1479 Fälle · Team gewinnt 55.7 % · nach Saisonstärke erwartet 54.2 % · Markt erwartete 55.2 % · Einsatz auf das Team -3.5 % · auf den Gegner -5.7 %
+- Europapokal davor UND danach: 520 Fälle · Team gewinnt 53.5 % · nach Saisonstärke erwartet 54.4 % · Markt erwartete 54.2 % · Einsatz auf das Team -4.3 % · auf den Gegner -7.3 %
+- mindestens 10 Tage Pause (z. B. nach Länderspielpause): 4714 Fälle · Team gewinnt 36.6 % · nach Saisonstärke erwartet 37.4 % · Markt erwartete 37.5 % · Einsatz auf das Team -12.0 % · auf den Gegner -9.6 %
+
+### 5 · Aufsteiger und Tabellenlage
+- Aufsteiger (erste Saison in der Liga), daheim: 2891 Fälle · Team gewinnt 39.3 % · nach Saisonstärke erwartet 39.0 % · Markt erwartete 38.6 % · Einsatz auf das Team -5.8 % · auf den Gegner -11.2 %
+- Aufsteiger, auswärts: 2882 Fälle · Team gewinnt 24.2 % · nach Saisonstärke erwartet 25.9 % · Markt erwartete 26.4 % · Einsatz auf das Team -20.8 % · auf den Gegner -2.2 % ⚠ weicht vom Markt ab
+- Tabellenführer: 1305 Fälle · Team gewinnt 63.8 % · nach Saisonstärke erwartet 63.7 % · Markt erwartete 62.4 % · Einsatz auf das Team -0.6 % · auf den Gegner -21.9 %
+- Tabellenletzter: 1711 Fälle · Team gewinnt 22.2 % · nach Saisonstärke erwartet 22.8 % · Markt erwartete 23.9 % · Einsatz auf das Team -17.5 % · auf den Gegner -2.8 %
+- Spitzenspiel: beide unter den ersten 4 – Heimteam: 522 Fälle · Team gewinnt 43.7 % · nach Saisonstärke erwartet 44.4 % · Markt erwartete 44.4 % · Einsatz auf das Team -9.2 % · auf den Gegner -13.8 %
+
+### 6 · Wie viele letzte Spiele sollen zählen? (Heimsieg ja/nein, Fehlermaß auf den Nachprüf-Spielen, kleiner = besser)
+(nur Spiele, in denen beide Teams mindestens 15 Saisonspiele hatten: Einstellen 7900, Nachprüfen 2627)
+- Grundwert: 0.6860
+- letzte 3: Punkte 0.6738 · xG-Differenz 0.6624
+- letzte 6: Punkte 0.6639 · xG-Differenz 0.6494
+- letzte 10: Punkte 0.6524 · xG-Differenz 0.6414
+- letzte 15: Punkte 0.6439 · xG-Differenz 0.6379
+- ganze Saison: Punkte 0.6370 · xG-Differenz 0.6361
+- Saison-xG-Differenz + xG-Differenz der letzten 6: 0.6354
+- Markt: 0.6182
+
+### 7 · „Heiß“ oder „kalt“: Form gegen die Erwartung (Punkte der letzten 6 minus die Punkte, die der Markt in diesen Spielen erwartete)
+- heiß: in den letzten 6 mindestens 4 Punkte mehr als erwartet: 2788 Fälle · Team gewinnt 41.4 % · nach Saisonstärke erwartet 42.2 % · Markt erwartete 41.1 % · Einsatz auf das Team -8.2 % · auf den Gegner -11.1 %
+- sehr heiß: mindestens 6 Punkte mehr als erwartet: 614 Fälle · Team gewinnt 39.4 % · nach Saisonstärke erwartet 41.6 % · Markt erwartete 39.9 % · Einsatz auf das Team -11.2 % · auf den Gegner -15.2 %
+- kalt: mindestens 4 Punkte weniger als erwartet: 2735 Fälle · Team gewinnt 35.7 % · nach Saisonstärke erwartet 34.9 % · Markt erwartete 36.0 % · Einsatz auf das Team -9.2 % · auf den Gegner -5.4 %
+- sehr kalt: mindestens 6 Punkte weniger als erwartet: 491 Fälle · Team gewinnt 34.4 % · nach Saisonstärke erwartet 36.5 % · Markt erwartete 38.1 % · Einsatz auf das Team -20.6 % · auf den Gegner -8.8 %
+- heiß gegen kalt (Team +4, Gegner −4): 250 Fälle · Team gewinnt 52.0 % · nach Saisonstärke erwartet 45.3 % · Markt erwartete 43.5 % · Einsatz auf das Team +13.2 % · auf den Gegner -15.5 % ⚠ weicht vom Markt ab
+- Gewicht der Form neben dem Markt (Heimsieg; 0 = der Markt weiß schon alles): +0.005 je Punkt Unterschied je Spiel (Markt-Gewicht 1.02)
+
+### 8 · Tor-Serien und Tor-Märkte (eingetroffen · vom Markt erwartet · Ertrag)
+- ein Team seit 2+ Spielen ohne Tor → Beide treffen – Nein: 2194 Fälle · eingetroffen 44.7 % · Markt erwartete 48.1 % · -13.5 % je Einsatz (2194 Wetten, Treffer 45 %; ±4.2) ⚠ weicht vom Markt ab
+- ein Team seit 3+ Spielen ohne Tor → Beide treffen – Nein: 659 Fälle · eingetroffen 45.2 % · Markt erwartete 49.0 % · -13.4 % je Einsatz (659 Wetten, Treffer 45 %; ±7.5)
+- ein Team seit 3+ Spielen ohne Tor → Unter 2,5: 659 Fälle · eingetroffen 46.0 % · Markt erwartete 49.9 % · -13.9 % je Einsatz (659 Wetten, Treffer 46 %; ±7.4) ⚠ weicht vom Markt ab
+- beide Teams treffen seit 6+ Spielen immer → Beide treffen – Ja: 618 Fälle · eingetroffen 59.1 % · Markt erwartete 57.5 % · -2.2 % je Einsatz (618 Wetten, Treffer 59 %; ±6.7)
+- beide Teams kassieren seit 6+ Spielen immer → Beide treffen – Ja: 515 Fälle · eingetroffen 56.1 % · Markt erwartete 56.4 % · -6.5 % je Einsatz (515 Wetten, Treffer 56 %; ±7.4)
+- beide Teams kassieren seit 6+ Spielen immer → Über 2,5: 515 Fälle · eingetroffen 52.2 % · Markt erwartete 55.0 % · -10.7 % je Einsatz (515 Wetten, Treffer 52 %; ±7.7)
+- ein Team seit 3+ Spielen zu null → Beide treffen – Nein: 679 Fälle · eingetroffen 45.7 % · Markt erwartete 48.0 % · -11.5 % je Einsatz (679 Wetten, Treffer 46 %; ±7.5)
+- ein Team seit 3+ Spielen zu null → Unter 2,5: 679 Fälle · eingetroffen 46.1 % · Markt erwartete 47.3 % · -9.4 % je Einsatz (679 Wetten, Treffer 46 %; ±7.7)
+- Heimteam trifft seit 8+ Spielen, Gast kassiert seit 8+ Spielen → Über 2,5: 183 Fälle · eingetroffen 66.1 % · Markt erwartete 64.0 % · -1.3 % je Einsatz (183 Wetten, Treffer 66 %; ±10.8)
+- gegensätzliche Profile (ein Team 5+ von 6 über, das andere höchstens 1 von 6) → Über 2,5: 395 Fälle · eingetroffen 54.2 % · Markt erwartete 52.4 % · -2.0 % je Einsatz (395 Wetten, Treffer 54 %; ±9.3)
+- Europapokal davor bei einem Team → Über 2,5: 1636 Fälle · eingetroffen 57.3 % · Markt erwartete 57.3 % · -4.8 % je Einsatz (1636 Wetten, Treffer 57 %; ±4.2)
+- letztes Saisondrittel, für beide geht es um nichts → Über 2,5: 121 Fälle · eingetroffen 56.2 % · Markt erwartete 49.6 % · +5.7 % je Einsatz (121 Wetten, Treffer 56 %; ±17.2)
+- letzte 3 Spieltage der Saison → Über 2,5: 1324 Fälle · eingetroffen 60.6 % · Markt erwartete 56.7 % · +1.4 % je Einsatz (1324 Wetten, Treffer 61 %; ±4.6) ⚠ weicht vom Markt ab
+- Gewicht neben dem Markt für Über 2,5: letzte 6 beider Teams +0.088 · Saison beider Teams -0.281 (Markt-Gewicht 1.07; 0 = der Markt weiß es schon)
+- Gewicht neben dem Markt für Beide treffen – Ja: letzte 6 beider Teams +0.027 · Saison beider Teams +0.042 (Markt-Gewicht 0.88; 0 = der Markt weiß es schon)
+
+### 9 · Gegenprobe der auffälligen Befunde: hält es auf beiden Zeiträumen? (Einstellen 2022/23–2024/25 | Nachprüfen 2025/26–2026/27)
+Je Zeile: eingetroffen / vom Markt erwartet / Ertrag. Nur was auf BEIDEN Zeiträumen in dieselbe Richtung zeigt, ist ernst zu nehmen.
+- Beide treffen – Ja, wenn ein Team seit 2+ Spielen ohne Tor ist: 54.9 % / 51.6 % / -0.2 % je Einsatz (1576 Wetten, Treffer 55 %; ±4.6) | 56.5 % / 52.6 % / +1.6 % je Einsatz (618 Wetten, Treffer 56 %; ±7.3)
+- Beide treffen – Nein im selben Fall: 45.1 % / 48.4 % / -13.2 % je Einsatz (1576 Wetten, Treffer 45 %; ±4.9) | 43.5 % / 47.4 % / -14.3 % je Einsatz (618 Wetten, Treffer 44 %; ±8.0)
+- Über 2,5, wenn ein Team seit 2+ Spielen ohne Tor ist: 53.3 % / 50.5 % / -1.1 % je Einsatz (1576 Wetten, Treffer 53 %; ±4.8) | 56.6 % / 51.0 % / +6.4 % je Einsatz (618 Wetten, Treffer 57 %; ±7.7)
+- Sieg des Teams, das seit 2+ Spielen ohne Tor ist: 33.0 % / 32.2 % / -7.1 % je Einsatz (1635 Wetten, Treffer 33 %; ±7.9) | 24.7 % / 30.3 % / -30.8 % je Einsatz (643 Wetten, Treffer 25 %; ±11.0)
+- Über 2,5 an den letzten 3 Spieltagen der Saison: 61.6 % / 56.2 % / +4.1 % je Einsatz (1002 Wetten, Treffer 62 %; ±5.4) | 57.5 % / 58.2 % / -6.8 % je Einsatz (322 Wetten, Treffer 57 %; ±9.2)
+- Beide treffen – Ja an den letzten 3 Spieltagen: 58.7 % / 55.7 % / -0.2 % je Einsatz (1002 Wetten, Treffer 59 %; ±5.4) | 61.5 % / 58.2 % / -0.7 % je Einsatz (322 Wetten, Treffer 61 %; ±8.9)
+- Sieg gegen ein Team mit 3+ Niederlagen in Folge: 45.5 % / 45.6 % / -4.0 % je Einsatz (1440 Wetten, Treffer 45 %; ±6.3) | 47.7 % / 46.7 % / -2.6 % je Einsatz (533 Wetten, Treffer 48 %; ±10.0)
+- Sieg des Heimteams, das daheim seit 5+ ungeschlagen ist: 57.4 % / 54.7 % / +2.1 % je Einsatz (2073 Wetten, Treffer 57 %; ±4.8) | 53.4 % / 53.7 % / -6.1 % je Einsatz (755 Wetten, Treffer 53 %; ±7.3)
+- Sieg gegen ein Heimteam, das daheim seit 4+ sieglos ist: 40.3 % / 38.5 % / +0.5 % je Einsatz (1363 Wetten, Treffer 40 %; ±7.5) | 42.1 % / 39.4 % / -1.8 % je Einsatz (534 Wetten, Treffer 42 %; ±11.1)
+- Sieg gegen einen Aufsteiger, der auswärts spielt: 50.9 % / 49.7 % / -1.9 % je Einsatz (2058 Wetten, Treffer 51 %; ±4.8) | 49.5 % / 48.8 % / -2.8 % je Einsatz (824 Wetten, Treffer 50 %; ±7.5)
+- Sieg des „heißen“ Teams gegen ein „kaltes“ (+4 / −4 Punkte gegen die Erwartung): 51.1 % / 43.7 % / +10.6 % je Einsatz (180 Wetten, Treffer 51 %; ±19.0) | 54.3 % / 43.1 % / +19.9 % je Einsatz (70 Wetten, Treffer 54 %; ±30.0)
+- Sieg gegen ein „sehr kaltes“ Team (−6 Punkte gegen die Erwartung): 38.7 % / 37.7 % / -1.9 % je Einsatz (367 Wetten, Treffer 39 %; ±16.2) | 29.0 % / 37.6 % / -29.3 % je Einsatz (124 Wetten, Treffer 29 %; ±23.3)
+- Sieg des Teams mit höchstens 3 Tagen Pause gegen ausgeruhten Gegner: 54.9 % / 53.4 % / -3.0 % je Einsatz (723 Wetten, Treffer 55 %; ±7.5) | 53.6 % / 50.2 % / -0.1 % je Einsatz (330 Wetten, Treffer 54 %; ±11.7)
+- Sieg des Tabellenführers: 64.1 % / 63.1 % / -1.0 % je Einsatz (918 Wetten, Treffer 64 %; ±5.5) | 63.3 % / 60.8 % / +0.2 % je Einsatz (387 Wetten, Treffer 63 %; ±8.7)
+- Sieg eines Teams unter den ersten 3 im letzten Saisondrittel: 61.2 % / 58.5 % / +1.5 % je Einsatz (1240 Wetten, Treffer 61 %; ±5.3) | 55.7 % / 57.3 % / -5.0 % je Einsatz (397 Wetten, Treffer 56 %; ±9.7)
+- Über 2,5, wenn beide Teams seit 6+ Spielen immer kassieren: 52.4 % / 54.9 % / -10.7 % je Einsatz (347 Wetten, Treffer 52 %; ±9.3) | 51.8 % / 55.3 % / -10.9 % je Einsatz (168 Wetten, Treffer 52 %; ±13.6)
+- Unter 2,5, wenn beide Teams seit 6+ Spielen immer kassieren: 47.6 % / 45.1 % / -2.9 % je Einsatz (347 Wetten, Treffer 48 %; ±11.4) | 48.2 % / 44.7 % / +0.5 % je Einsatz (168 Wetten, Treffer 48 %; ±16.5)
+
+### 10 · Tor-Profile: Überschätzt der Markt „Tor-Teams“ und „Minimalisten“? (Einstellen | Nachprüfen)
+- Über 2,5, wenn beide Teams in der Saison mindestens 65 % über 2,5 haben: 60.8 % / 61.8 % / -6.5 % je Einsatz (627 Wetten, Treffer 61 %; ±6.1) | 59.6 % / 63.6 % / -11.6 % je Einsatz (265 Wetten, Treffer 60 %; ±9.2)
+- Unter 2,5 im selben Fall: 39.2 % / 38.2 % / -6.8 % je Einsatz (627 Wetten, Treffer 39 %; ±9.6) | 40.4 % / 36.4 % / -2.9 % je Einsatz (265 Wetten, Treffer 40 %; ±15.0)
+- Unter 2,5, wenn beide Teams in der Saison höchstens 40 % über 2,5 haben: 57.4 % / 56.5 % / -4.2 % je Einsatz (455 Wetten, Treffer 57 %; ±7.8) | 55.4 % / 55.5 % / -5.6 % je Einsatz (166 Wetten, Treffer 55 %; ±13.3)
+- Über 2,5 im selben Fall: 42.6 % / 43.5 % / -10.0 % je Einsatz (455 Wetten, Treffer 43 %; ±9.9) | 44.6 % / 44.5 % / -6.7 % je Einsatz (166 Wetten, Treffer 45 %; ±16.4)
+- Beide treffen – Ja, wenn bei beiden Teams in der Saison mindestens 65 % beide trafen: 58.1 % / 58.9 % / -6.9 % je Einsatz (470 Wetten, Treffer 58 %; ±7.4) | 60.2 % / 60.0 % / -5.0 % je Einsatz (254 Wetten, Treffer 60 %; ±9.8)
+- Beide treffen – Nein, wenn bei beiden höchstens 40 %: 51.1 % / 51.5 % / -7.2 % je Einsatz (415 Wetten, Treffer 51 %; ±9.0) | 47.2 % / 51.2 % / -13.7 % je Einsatz (123 Wetten, Treffer 47 %; ±16.7)
+- Beide treffen – Ja im selben Fall (höchstens 40 %): 48.9 % / 48.5 % / -6.2 % je Einsatz (415 Wetten, Treffer 49 %; ±9.5) | 52.8 % / 48.8 % / +1.4 % je Einsatz (123 Wetten, Treffer 53 %; ±17.6)
+- Über 2,5, wenn beide in den letzten 6 mindestens 5-mal über lagen: 60.3 % / 61.3 % / -6.1 % je Einsatz (277 Wetten, Treffer 60 %; ±9.3) | 57.6 % / 62.9 % / -11.8 % je Einsatz (125 Wetten, Treffer 58 %; ±13.9)
+- Unter 2,5, wenn beide in den letzten 6 höchstens 1-mal über lagen: 62.0 % / 55.7 % / +5.5 % je Einsatz (121 Wetten, Treffer 62 %; ±15.2) | 41.4 % / 53.8 % / -23.8 % je Einsatz (29 Wetten, Treffer 41 %; ±34.7)
+
+### 11 · Hält das Wichtigste in jeder Liga? (alle Spielzeiten)
+Je Liga: (a) Fehlermaß Heimsieg mit Saison-xG-Differenz gegen Punkte der letzten 6 – kleiner = besser; (b) Beide treffen – Nein nach Tor-Flaute (2+ Spiele ohne Tor): eingetroffen / Markt erwartete / Ertrag
+- Bundesliga: (a) Saison 0.6194 gegen letzte 6 0.6534 · (b) 42 % / 44 % / -12 % (110 Spiele)
+- 2. Bundesliga: (a) Saison 0.6619 gegen letzte 6 0.6849 · (b) 47 % / 40 % / +5 % (116 Spiele)
+- Premier League: (a) Saison 0.6279 gegen letzte 6 0.6563 · (b) 47 % / 45 % / -4 % (176 Spiele)
+- Championship: (a) Saison 0.6550 gegen letzte 6 0.6711 · (b) 44 % / 49 % / -18 % (291 Spiele)
+- League One: (a) Saison 0.6545 gegen letzte 6 0.6666 · (b) 45 % / 48 % / -13 % (337 Spiele)
+- La Liga: (a) Saison 0.6347 gegen letzte 6 0.6572 · (b) 45 % / 53 % / -20 % (191 Spiele)
+- Serie A: (a) Saison 0.6112 gegen letzte 6 0.6373 · (b) 45 % / 52 % / -18 % (214 Spiele)
+- Ligue 1: (a) Saison 0.6255 gegen letzte 6 0.6497 · (b) 46 % / 48 % / -11 % (174 Spiele)
+- Eredivisie: (a) Saison 0.6088 gegen letzte 6 0.6435 · (b) 38 % / 44 % / -19 % (122 Spiele)
+- Liga Portugal: (a) Saison 0.5782 gegen letzte 6 0.6266 · (b) 45 % / 52 % / -19 % (176 Spiele)
+- Süper Lig: (a) Saison 0.6174 gegen letzte 6 0.6576 · (b) 44 % / 46 % / -12 % (156 Spiele)
+- Schottland Premiership: (a) Saison 0.5956 gegen letzte 6 0.6386 · (b) 47 % / 49 % / -11 % (131 Spiele)
+
+---
+
+# Teil D · Ausgabe von `b_aufstellung.py`
+
+## Verbesserungssuche 1.5 · Teamnews an alten Spielen (Aufstellungen)
+- Spiele mit vollständigen Aufstellungen: 1346; ausgewertete Team-Einsätze (ab dem 7. Saisonspiel): 1965
+- „Stammspieler“ = stand in mindestens 60 % der bisherigen Saisonspiele in der Startelf. „fehlt neu“ = Stammspieler, startete im
+  letzten Ligaspiel, steht heute nicht in der Startelf (Verletzung, Sperre oder Schonung – der Grund ist nicht zu sehen).
+
+### 1 · Neue Ausfälle von Stammspielern (Regel 7c)
+- kein Stammspieler fehlt neu: 506 Fälle · Team gewinnt 36.4 % · nach Saisonstärke erwartet 35.9 % · Markt erwartete 36.5 % · Tore 1.39 : 1.33 · Einsatz auf das Team -10.5 % · auf den Gegner -12.2 %
+- genau 1 Stammspieler fehlt neu: 712 Fälle · Team gewinnt 37.2 % · nach Saisonstärke erwartet 36.9 % · Markt erwartete 37.2 % · Tore 1.35 : 1.39 · Einsatz auf das Team -7.6 % · auf den Gegner -15.3 %
+- 2 Stammspieler fehlen neu: 443 Fälle · Team gewinnt 37.9 % · nach Saisonstärke erwartet 38.7 % · Markt erwartete 38.5 % · Tore 1.37 : 1.34 · Einsatz auf das Team -12.4 % · auf den Gegner -13.0 %
+- 3 oder mehr fehlen neu: 304 Fälle · Team gewinnt 35.5 % · nach Saisonstärke erwartet 41.4 % · Markt erwartete 40.1 % · Tore 1.38 : 1.43 · Einsatz auf das Team -20.8 % · auf den Gegner +1.1 % ◆ weicht von der Saisonstärke ab
+- 2+ fehlen neu, beim Gegner keiner: 171 Fälle · Team gewinnt 36.8 % · nach Saisonstärke erwartet 40.6 % · Markt erwartete 38.7 % · Tore 1.30 : 1.51 · Einsatz auf das Team -16.2 % · auf den Gegner -8.9 %
+
+### 2 · Wie vollständig ist die Stammelf?
+- alle Stammspieler in der Startelf: 179 Fälle · Team gewinnt 38.0 % · nach Saisonstärke erwartet 38.1 % · Markt erwartete 39.2 % · Tore 1.54 : 1.31 · Einsatz auf das Team -9.7 % · auf den Gegner -11.4 %
+- höchstens 70 % der Stammspieler in der Startelf: 686 Fälle · Team gewinnt 36.6 % · nach Saisonstärke erwartet 39.4 % · Markt erwartete 38.5 % · Tore 1.42 : 1.44 · Einsatz auf das Team -14.0 % · auf den Gegner -3.1 %
+- 5 oder mehr Wechsel in der Startelf gegenüber dem letzten Spiel: 497 Fälle · Team gewinnt 37.6 % · nach Saisonstärke erwartet 39.7 % · Markt erwartete 38.4 % · Tore 1.46 : 1.45 · Einsatz auf das Team -13.5 % · auf den Gegner -17.8 %
+- keine Änderung der Startelf: 68 Fälle · Team gewinnt 36.8 % · nach Saisonstärke erwartet 34.5 % · Markt erwartete 34.4 % · Tore 1.22 : 1.31 · Einsatz auf das Team -7.0 % · auf den Gegner -2.3 %
+
+### 3 · Der wichtigste Torschütze (mindestens 3 Tore und ein Viertel der Teamtore)
+- Torjäger steht in der Startelf: 608 Fälle · Team gewinnt 36.8 % · nach Saisonstärke erwartet 36.2 % · Markt erwartete 36.8 % · Tore 1.37 : 1.33 · Einsatz auf das Team -8.5 % · auf den Gegner -14.5 %
+- Torjäger steht nicht in der Startelf: 222 Fälle · Team gewinnt 35.6 % · nach Saisonstärke erwartet 38.7 % · Markt erwartete 37.4 % · Tore 1.42 : 1.44 · Einsatz auf das Team -13.7 % · auf den Gegner -3.2 %
+- Torjäger fehlt neu (startete zuletzt): 104 Fälle · Team gewinnt 37.5 % · nach Saisonstärke erwartet 39.2 % · Markt erwartete 37.0 % · Tore 1.43 : 1.42 · Einsatz auf das Team -10.3 % · auf den Gegner -10.8 %
+
+### 4 · Rückkehrer (Stammspieler, im letzten Spiel nicht dabei, heute in der Startelf)
+- 1 Rückkehrer: 501 Fälle · Team gewinnt 34.1 % · nach Saisonstärke erwartet 38.1 % · Markt erwartete 38.3 % · Tore 1.34 : 1.40 · Einsatz auf das Team -21.0 % · auf den Gegner -11.0 % ⚠ weicht vom Markt ab
+- 2 oder mehr Rückkehrer: 122 Fälle · Team gewinnt 44.3 % · nach Saisonstärke erwartet 41.1 % · Markt erwartete 39.9 % · Tore 1.48 : 1.23 · Einsatz auf das Team +5.2 % · auf den Gegner -31.3 %
+
+### 5 · Neue Ausfälle nach Position (Regel 7b)
+- Stammtorwart fehlt neu: 128 Fälle · Team gewinnt 39.8 % · nach Saisonstärke erwartet 38.6 % · Markt erwartete 38.6 % · Tore 1.43 : 1.32 · Einsatz auf das Team -1.9 % · auf den Gegner -7.5 %
+- 1 Abwehr-Stammspieler fehlt neu: 698 Fälle · Team gewinnt 37.2 % · nach Saisonstärke erwartet 38.3 % · Markt erwartete 37.9 % · Tore 1.32 : 1.32 · Einsatz auf das Team -10.7 % · auf den Gegner -13.2 %
+- 2+ Abwehr-Stammspieler fehlen neu: 167 Fälle · Team gewinnt 35.9 % · nach Saisonstärke erwartet 41.3 % · Markt erwartete 40.4 % · Tore 1.40 : 1.43 · Einsatz auf das Team -20.6 % · auf den Gegner -5.5 %
+- 1+ Mittelfeld-Stammspieler fehlt neu: 717 Fälle · Team gewinnt 35.3 % · nach Saisonstärke erwartet 38.1 % · Markt erwartete 37.9 % · Tore 1.35 : 1.44 · Einsatz auf das Team -16.6 % · auf den Gegner -7.5 %
+- 1+ Angriffs-Stammspieler fehlt neu: 586 Fälle · Team gewinnt 36.5 % · nach Saisonstärke erwartet 39.8 % · Markt erwartete 39.1 % · Tore 1.38 : 1.42 · Einsatz auf das Team -14.7 % · auf den Gegner -4.5 %
+
+### 6 · Tor-Märkte und Aufstellung (eingetroffen · vom Markt erwartet · Ertrag)
+- bei einem Team fehlt der Torjäger → Beide treffen – Nein: 211 Spiele · eingetroffen 40.8 % · Markt erwartete 46.1 % · Ertrag -17.9 %
+- bei einem Team fehlt der Torjäger → Unter 2,5: 211 Spiele · eingetroffen 44.5 % · Markt erwartete 47.5 % · Ertrag -12.4 %
+- bei einem Team fehlen 2+ Stammspieler neu → Über 2,5: 579 Spiele · eingetroffen 53.9 % · Markt erwartete 53.1 % · Ertrag -4.0 %
+- bei einem Team fehlen 2+ Stammspieler neu → Beide treffen – Ja: 579 Spiele · eingetroffen 55.6 % · Markt erwartete 53.8 % · Ertrag -2.9 %
+- beide Teams mit voller Stammelf → Über 2,5: nur 12 Fälle – zu wenige
+- bei einem Team fehlen 1+ Abwehr-Stammspieler oder der Stammtorwart neu → Über 2,5: 679 Spiele · eingetroffen 52.7 % · Markt erwartete 52.5 % · Ertrag -4.5 %
+- bei einem Team fehlen 1+ Abwehr-Stammspieler oder der Stammtorwart neu → Beide treffen – Ja: 679 Spiele · eingetroffen 54.3 % · Markt erwartete 53.8 % · Ertrag -5.1 %
+- bei einem Team fehlt 1+ Angriffs-Stammspieler neu → Unter 2,5: 487 Spiele · eingetroffen 46.6 % · Markt erwartete 47.1 % · Ertrag -7.9 %

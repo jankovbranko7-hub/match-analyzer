@@ -534,6 +534,13 @@ Abkürzungen: SK = Kontrolldurchgang Stufe 1 · UK = unabhängige Kontrolle · N
   Grund entfernt (F, Lehre 17b), Tore unvollständig aufgezählt (H); 2e Platzverweis-Prüfung nur für ein Spiel (B/E), Gegnerplätze
   als Rang 2 (C/K).
 
+### 28.11.2026 · Verbesserungssuche (kein Tipp betroffen)
+- Erste Fassung der Verbesserungssuche (23:37) war zu dünn: sechs Kennzahlen in einer Rechnung, der Kern des Systems (Lage-Check,
+  Teamnews) blieb ungeprüft, obwohl der Nutzer „tief graben“ verlangt hatte; ein Vorschlag daraus (Tor-Märkte nur Beobachtung)
+  musste in der zweiten Fassung zurückgenommen werden – E/M – N (vom Nutzer bemängelt). Zweite Fassung mit Lage-Faktoren,
+  Aufstellungen, Gegenprobe auf zwei Zeiträumen und je Liga nachgeliefert. Lehre: bei einem Auftrag „gründlich“ zuerst
+  aufschreiben, welche Teile des Systems geprüft werden müssen, und offen sagen, was noch fehlt, bevor Vorschläge kommen.
+
 ---
 
 ## Lehren bisher
