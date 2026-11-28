@@ -34,6 +34,12 @@ Sports-Mole-Check (seit 20.11.2026):
 - `tippanalyse.py` – Auswertung aller Tipps aller Monate (Wettart, Kennzeichnung, Grenzfall, zweitbester Markt, geänderte Tipps,
   Liga, verfehlte Tor-Tipps), getrennt vor/seit 1.4; seit 1.4: „Spielen: ja/nein“ mit Zählerstand der gespielten Tipps (Bericht an
   den Nutzer ab 50), Kräfteverhältnis, Schattentipp, Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13), Zweitquelle Teamnews (Merkmal 14), Tipp und „Spielen“ ohne Zweitquelle (Merkmal 15).
+- `tipps_preis.py --cache <Ordner>` (seit 28.11.2026, Wunsch des Nutzers) – rechnet alle ausgewerteten Tipps der Tageslisten mit
+  den FootyStats-Quoten nach: Treffer gegen die laut Markt erwarteten Treffer, Gewinn/Verlust je Einsatz, nach Kennzeichnung,
+  Wettart, Grenzfall. Nur Auswertung – die Quoten fließen in keinen Tipp ein.
+- `b_suche.py --cache <Ordner>` (seit 28.11.2026, Wunsch des Nutzers „tief graben“) – Verbesserungssuche an alten Spielen mit
+  Quoten: welche Kennzahlen des Datenblatts etwas vorhersagen, 4b-Näherung und Tor-Muster am Preis, Märkte, Saisonphase, Ligen.
+  Ergebnis beider Werkzeuge: `tipps/sportsmole/verbesserungssuche-2026-11-28.md`. Keine Regel geändert.
 - `rueckblick.py --cache <Ordner> [--min 8]` (seit 28.11.2026, Wunsch des Nutzers „Ok teste es“) – Rückblick-Test an alten
   Spielen (12 Ligen × 4 abgeschlossene Spielzeiten aus FS `league-matches`): wie oft „der Tabellenhöhere“, ein „klarer Favorit“
   nach Schritt 4b (drei feste Strengen als Annäherung) und die Tor-Muster der letzten 6 eintrafen, dazu eine einfache
