@@ -16,6 +16,10 @@ Sports-Mole-Checks ist eine Quote eingeflossen.
 - Teil D – Teamnews über die tatsächlichen Aufstellungen: 1.346 Spiele der Saison 2025/26 (Bundesliga, Premier League, La Liga,
   Serie A) mit Startelf, Wechseln, Torschützen und Positionen – neue Ausfälle von Stammspielern (Regel 7c), nach Position
   (Regel 7b), Torjäger, Rückkehrer (`werkzeuge/b_aufstellung.py`).
+- Teil E – Feinsuche nach dem Nicht-Standardmäßigen (29.11.2026, Wunsch des Nutzers: „das gewisse Etwas, das minimal, aber
+  ausschlaggebend ist“): 55 feine Signale aus Torminuten, Schüssen, Schüssen aufs Tor, Ecken, Fouls, Karten, Ballbesitz,
+  gefährlichen Angriffen, xG, Schiedsrichter und Direktvergleich, dazu rund 60 Ja/Nein-Faktoren zu Ansporn (rechnerisch
+  gerettet / abgestiegen / muss gewinnen), letztem Spiel, Glück und Pech, Anstoßzeit (`werkzeuge/b_fein.py`).
 - Dazu ein Abgleich mit veröffentlichten Studien (Quellen am Ende der Kurzfassung).
 
 **So ist jeder Faktor geprüft:** (1) Gewinnt das betroffene Team öfter oder seltener, als seine Saisonstärke erwarten lässt – ist
@@ -98,6 +102,41 @@ in dieselbe Richtung zeigt. Der Zeitpunkt der FootyStats-Quoten vor dem Anpfiff 
 - Das deckt sich mit der Forschung: Märkte sind schwer zu schlagen, Wetten auf Serien und „Momentum“ verlieren, der Trainereffekt
   ist überwiegend Rückkehr zum Normalmaß.
 
+### 8 · Feinsuche: das Nicht-Standardmäßige (29.11.2026)
+Gesucht: kleine Signale, die über Tabelle und Form hinausgehen. Maßstab: Es muss **neben der Quote** auf beiden Zeiträumen in
+dieselbe Richtung zeigen. Von 55 Signalen und rund 60 Ja/Nein-Faktoren hat das **genau eines** geschafft.
+
+- **Der eine Fund – das Ballbesitz-Duell:** Treffen zwei Teams aufeinander, die beide gewohnt sind, den Ball zu haben (Summe der
+  Saison-Ballbesitzwerte in den obersten 10 %, ab 112 %), fällt „Über 2,5“ öfter, als der Markt erwartet: 62,5 % statt 58,0 %
+  (2022/23), 63,7 % statt 59,4 %, 61,1 % statt 59,9 %, 67,3 % statt 59,9 % (2025/26). In der laufenden Saison ist es umgekehrt
+  (56,5 % statt 67,7 %, nur 85 Spiele) – und der Markt setzt diese Spiele jetzt deutlich höher an als früher. Bei einer
+  „Einbahnstraße“ (ein Team ab 58 % Ballbesitz, das andere höchstens 45 %) gibt es den Effekt nicht. Als Spielregel auf
+  ungesehenen Spielen: +6,6 % je Einsatz bei 165 Wetten (±14) – zu wenig für eine Regel, genug für ein Beobachtungsmerkmal.
+- **Was Tore erklärt – auch wenn die Quote es schon weiß** (nützlich fürs Spielbild, nicht für den Preis):
+  - **Der Heim-Angriff gegen die Gast-Abwehr entscheidet über „Über 2,5“** (Stärke 9,0 / 6,3) – der Gast-Angriff gegen die
+    Heim-Abwehr fast gar nicht (2,3 / 0,7).
+  - **„Beide treffen“ hängt am schwächeren der beiden Angriffe** (5,7 / 5,2) – nicht an der Summe der Tore.
+  - **Chancen zählen, nicht Tore:** Schüsse aufs Tor (13,5 / 6,7) und xG sagen mehr als die Zahl der Spiele über 2,5. Teams mit
+    „zu vielen Toren für ihre Chancen“ überschätzt der Markt sogar leicht (neben der Quote −1,8 / −1,6; Anteil über 2,5 −1,3 / −2,0).
+  - **Foul-reiche Paarungen** haben weniger Tore (−7,2 / −1,8) – eingepreist.
+- **Was den Sieg erklärt:** Schüsse aufs Tor (für minus gegen) sind so stark wie die xG-Differenz; „trifft zuerst“ und die Tore der
+  ersten Halbzeit sagen ebenfalls viel. 2022–2025 wusste das alles noch mehr als die Quote (Stärke neben der Quote 4 bis 5), seit
+  2025/26 nicht mehr (unter 1,5): **Der Markt hat die Chancen-Zahlen inzwischen eingepreist.**
+- **Ansporn – was auf dem Spiel steht** (letzte 8 Spieltage, rechnerisch geprüft): Team im Abstiegskampf 29,6 % / 31,2 % – der
+  Markt erwartete 29,3 % / 31,2 %. Gegen ein Team, für das es um nichts mehr geht: uneinheitlich. Schon abgestiegene Teams,
+  feststehende Meister, „für beide geht es um nichts“: nichts, was auf beiden Zeiträumen hält. **Zwei schwache Hinweise:** Teams
+  im Titelrennen gewinnen öfter als erwartet (66,7 % statt 63,5 %; 71,6 % statt 61,7 %, zusammen 372 Spiele), und im Kellerduell
+  fällt „Unter 2,5“ etwas öfter (55,9 % statt 51,5 %; 54,1 % statt 50,5 %, zusammen 296 Spiele) – beides unter der Schwelle.
+- **Das letzte Spiel** (spätes Gegentor, Platzverweis, Kantersieg, verdient oder unverdient gewonnen): keine Wirkung.
+- **Glück und Pech gegenüber xG:** vollständig eingepreist (Pech-Team gewinnt 29,8 %, Markt erwartete 30,1 %).
+- **Schiedsrichter, Wochentag, Anstoßzeit, Monat:** nichts neben der Quote.
+- **Direktvergleich:** Tore früherer Duelle und „Revanche“ sagen neben der Quote nichts (+1,5 / −0,2; 28,0 % statt 28,4 %) –
+  das Verbot im System kostet nichts.
+
+**Lesart:** Das „gewisse Etwas“ steckt in öffentlichen Zahlen kaum noch. Was früher ein Vorteil war (Chancen statt Ergebnisse),
+kennt der Markt heute. Für das Spielbild bleibt aber Handfestes: auf Chancen statt auf Tore schauen, „Über“ am Heim-Angriff gegen
+die Gast-Abwehr festmachen, „Beide treffen“ am schwächeren Angriff, und Ballbesitz-Duelle als eigenes Muster kennen.
+
 ## Vorschläge für 1.5 (keiner ist umgesetzt)
 
 **Stark belegt** (Tausende Fälle, beide Zeiträume, alle Ligen):
@@ -130,6 +169,13 @@ in dieselbe Richtung zeigt. Der Zeitpunkt der FootyStats-Quoten vor dem Anpfiff 
 |---|---|---|
 | 10 | **Preisbuch:** zu jedem Tipp nach der Kontrolle Quote und Markt-Wahrscheinlichkeit notieren (Bearbeiter und Prüfer sehen es nicht) | zeigt nach rund 100 Tipps, ob „Spielen: ja“ den Markt schlägt |
 | 11 | **Ablauf:** Prüfer sofort nach dem letzten Bearbeiter starten, Liste sofort sichern, Weckruf setzen | Ausfall von Schritt 2 am 28.11. |
+
+**Aus der Feinsuche (29.11.) – fürs Spielbild, keine Tippregel:**
+
+| Nr. | Vorschlag | Beleg |
+|---|---|---|
+| 12 | **Spielbild der Tor-Märkte umstellen:** „trifft es?“ aus Chancen (xG, Schüsse aufs Tor) statt aus Toren und Über-Anteilen; „Über 2,5“ zuerst am Heim-Angriff gegen die Gast-Abwehr prüfen; „Beide treffen“ am schwächeren der beiden Angriffe | Kurzfassung 8 |
+| 13 | **Neues Beobachtungsmerkmal „Ballbesitz-Duell“** (beide Teams ballbesitzstark) – nur mitschreiben und auswerten | Kurzfassung 8 (ein Fund von über 100 Prüfungen; in der laufenden Saison bisher nicht) |
 
 **Zurückgenommen aus der ersten Fassung:** „Tor-Märkte nur noch als Beobachtung“ – die eigenen Tor-Tipps mit „beide einig“ waren
 nicht schlechter (16 von 24). Der Befund bleibt, dass sich Tor-Märkte aus Zahlen kaum vorhersagen lassen; ein Verbot trägt er nicht.
@@ -596,3 +642,218 @@ Je Liga: (a) Fehlermaß Heimsieg mit Saison-xG-Differenz gegen Punkte der letzte
 - bei einem Team fehlen 1+ Abwehr-Stammspieler oder der Stammtorwart neu → Über 2,5: 679 Spiele · eingetroffen 52.7 % · Markt erwartete 52.5 % · Ertrag -4.5 %
 - bei einem Team fehlen 1+ Abwehr-Stammspieler oder der Stammtorwart neu → Beide treffen – Ja: 679 Spiele · eingetroffen 54.3 % · Markt erwartete 53.8 % · Ertrag -5.1 %
 - bei einem Team fehlt 1+ Angriffs-Stammspieler neu → Unter 2,5: 487 Spiele · eingetroffen 46.6 % · Markt erwartete 47.1 % · Ertrag -7.9 %
+
+---
+
+# Teil E · Ausgabe von `b_fein.py`
+
+## Feinsuche: das Nicht-Standardmäßige an alten Spielen
+- 15467 Ligaspiele mit Quoten (zwölf Ligen, 2022/23 bis 28.11.2026), beide Teams mit mindestens 6 Saisonspielen.
+- Zwei getrennte Zeiträume: I = 2022/23–2024/25, II = 2025/26–2026/27. Zahlen in Klammern = Stärke des Zusammenhangs
+  (ab etwa 2 klar über der Zufallsschwankung; das Vorzeichen zeigt die Richtung).
+
+### 1 · Warum ergibt die Paarung viele oder wenige Tore? (alle Signale)
+
+**Ziel: Über 2,5** – je Signal: allein (I / II) · neben der Quote (I / II)
+- ★ Ballbesitz beider Teams zusammen (zwei Ballbesitz-Teams?): allein +11.4 / +6.8 · neben der Quote +3.9 / +2.4
+- Tore über xG (beide Teams, Saison) – „zu viele Tore für die Chancen“: allein +7.7 / +3.1 · neben der Quote -1.8 / -1.6
+- Anteil über 2,5 (beide Teams): allein +10.9 / +4.7 · neben der Quote -1.3 / -2.0
+- Anteil zu null (beide Teams): allein +0.0 / +1.7 · neben der Quote +1.1 / +2.2
+- Tore beider Teams (für + gegen), Saison: allein +12.4 / +5.6 · neben der Quote -1.1 / -2.0
+- Angriff trifft auf Abwehr: Heim-xG + Gast-xG-gegen: allein +9.0 / +6.3 · neben der Quote +1.8 / +0.9
+- Chancenqualität: xG je Schuss (beide Teams): allein +4.3 / +1.0 · neben der Quote +1.2 / +0.9
+- Ungleichheit: Abstand im Ballbesitz: allein +7.5 / +3.6 · neben der Quote +1.2 / +0.8
+- wer zuerst trifft, gewinnt? Anteil „traf zuerst“ (beide Teams): allein +5.3 / +4.1 · neben der Quote +0.8 / +1.5
+- Tore über xG, letzte 6: allein +6.3 / +0.8 · neben der Quote -0.6 / -2.3
+- Schiedsrichter: Tore je Spiel bisher: allein +6.1 / +5.0 · neben der Quote +0.6 / +2.4
+- Anteil Remis (beide Teams): allein -3.8 / -0.7 · neben der Quote +0.6 / +1.2
+- Anteil über 3,5 (beide Teams): allein +11.4 / +5.4 · neben der Quote -0.5 / -0.9
+- Anteil Spiele „beide treffen“ (beide Teams): allein +7.0 / +2.2 · neben der Quote -0.4 / -1.6
+- Saisonphase: verbleibende Spiele: allein -3.0 / -1.1 · neben der Quote -1.3 / -0.3
+- Angriff trifft auf Abwehr: Gast-xG + Heim-xG-gegen: allein +2.3 / +0.7 · neben der Quote -0.3 / -1.8
+- späte Tore (ab 76.) in Spielen beider Teams: allein +7.4 / +3.5 · neben der Quote -0.2 / -1.2
+- Anteil 0:0 (beide Teams): allein -5.9 / -1.3 · neben der Quote +0.2 / +1.4
+- Platzverweise beider Teams: allein -1.0 / -0.6 · neben der Quote +0.4 / +0.2
+- Ungleichheit: Abstand der Punkte je Spiel: allein +6.7 / +3.6 · neben der Quote -1.3 / -0.1
+- xG beider Teams (für + gegen), Saison: allein +9.2 / +6.5 · neben der Quote +1.2 / -1.1
+- xG beider Teams, letzte 6: allein +8.1 / +6.4 · neben der Quote +0.9 / -0.2
+- Schüsse beider Teams (für + gegen): allein +4.0 / +5.7 · neben der Quote +0.2 / -1.0
+- Schüsse aufs Tor beider Teams (für + gegen): allein +13.5 / +6.7 · neben der Quote +1.6 / -0.5
+- Ecken beider Teams (für + gegen): allein +5.6 / +3.2 · neben der Quote +1.9 / -0.4
+- Fouls beider Teams: allein -7.2 / -1.8 · neben der Quote -1.9 / +1.6
+- Gelbe Karten beider Teams: allein -4.4 / -1.7 · neben der Quote -0.2 / +0.3
+- gefährliche Angriffe beider Teams (für + gegen): allein +8.1 / +2.6 · neben der Quote +2.7 / -1.0
+- Tore der ersten Halbzeit in Spielen beider Teams: allein +9.0 / +6.1 · neben der Quote -1.7 / +0.4
+- die schwächere der beiden Tor-Erwartungen (wer trifft eher nicht?): allein +1.5 / +2.2 · neben der Quote +1.0 / -0.4
+- Anteil ohne eigenes Tor (beide Teams): allein -9.7 / -4.3 · neben der Quote -0.7 / +0.1
+- Schiedsrichter: Gelbe Karten je Spiel bisher: allein -3.4 / -0.0 · neben der Quote -0.5 / +1.3
+- Direktvergleich: Tore je Spiel in früheren Duellen: allein +7.5 / +3.2 · neben der Quote +1.5 / -0.2
+
+**Ziel: Beide treffen – Ja** – je Signal: allein (I / II) · neben der Quote (I / II)
+- Ballbesitz beider Teams zusammen (zwei Ballbesitz-Teams?): allein +3.7 / +4.6 · neben der Quote +1.6 / +2.6
+- Saisonphase: verbleibende Spiele: allein -1.9 / -1.6 · neben der Quote -1.4 / -1.3
+- Chancenqualität: xG je Schuss (beide Teams): allein +2.6 / +0.7 · neben der Quote +1.2 / +1.4
+- gefährliche Angriffe beider Teams (für + gegen): allein +4.1 / +3.8 · neben der Quote +1.4 / +1.2
+- Ungleichheit: Abstand der Punkte je Spiel: allein -3.2 / -2.4 · neben der Quote -1.0 / -1.4
+- Anteil über 3,5 (beide Teams): allein +6.6 / +4.8 · neben der Quote +0.7 / +0.7
+- Schüsse beider Teams (für + gegen): allein +1.4 / +4.1 · neben der Quote -0.7 / -1.1
+- wer zuerst trifft, gewinnt? Anteil „traf zuerst“ (beide Teams): allein +1.3 / +2.5 · neben der Quote +0.7 / +1.5
+- Schiedsrichter: Tore je Spiel bisher: allein +3.9 / +3.9 · neben der Quote +0.7 / +1.3
+- Tore über xG, letzte 6: allein +2.8 / +1.3 · neben der Quote -0.8 / -0.6
+- Schiedsrichter: Gelbe Karten je Spiel bisher: allein -1.3 / -0.9 · neben der Quote +0.9 / +0.5
+- Tore über xG (beide Teams, Saison) – „zu viele Tore für die Chancen“: allein +5.1 / +3.3 · neben der Quote +0.6 / +0.4
+- Angriff trifft auf Abwehr: Gast-xG + Heim-xG-gegen: allein +3.3 / +3.7 · neben der Quote -1.6 / -0.3
+- xG beider Teams, letzte 6: allein +4.9 / +5.0 · neben der Quote +1.1 / +0.3
+- Ecken beider Teams (für + gegen): allein +2.2 / +2.9 · neben der Quote -0.4 / -0.3
+- Anteil ohne eigenes Tor (beide Teams): allein -4.3 / -4.8 · neben der Quote -0.3 / -2.2
+- Anteil über 2,5 (beide Teams): allein +6.2 / +4.9 · neben der Quote +0.2 / +0.7
+- Tore beider Teams (für + gegen), Saison: allein +7.3 / +5.0 · neben der Quote +0.8 / +0.2
+- die schwächere der beiden Tor-Erwartungen (wer trifft eher nicht?): allein +5.7 / +5.2 · neben der Quote +0.5 / +0.2
+- Schüsse aufs Tor beider Teams (für + gegen): allein +8.1 / +4.9 · neben der Quote +1.8 / +0.2
+- Angriff trifft auf Abwehr: Heim-xG + Gast-xG-gegen: allein +2.3 / +1.9 · neben der Quote +1.8 / +0.0
+- xG beider Teams (für + gegen), Saison: allein +4.5 / +5.1 · neben der Quote +0.3 / -0.3
+- Fouls beider Teams: allein -2.6 / -3.6 · neben der Quote +0.5 / -1.1
+- Gelbe Karten beider Teams: allein -0.4 / -1.6 · neben der Quote +1.0 / -0.6
+- Platzverweise beider Teams: allein +0.0 / -0.7 · neben der Quote +0.8 / -0.1
+- späte Tore (ab 76.) in Spielen beider Teams: allein +3.8 / +3.0 · neben der Quote +0.5 / -0.3
+- Tore der ersten Halbzeit in Spielen beider Teams: allein +5.3 / +4.2 · neben der Quote -0.2 / +0.3
+- Anteil Spiele „beide treffen“ (beide Teams): allein +6.3 / +3.5 · neben der Quote +0.9 / -0.1
+- Anteil 0:0 (beide Teams): allein -2.5 / -2.2 · neben der Quote +0.3 / -0.3
+- Anteil zu null (beide Teams): allein -3.2 / +0.4 · neben der Quote -0.5 / +2.1
+- Anteil Remis (beide Teams): allein -0.5 / -1.6 · neben der Quote +0.5 / -0.7
+- Ungleichheit: Abstand im Ballbesitz: allein -1.3 / -1.6 · neben der Quote +0.7 / -0.7
+- Direktvergleich: Tore je Spiel in früheren Duellen: allein +3.2 / +1.0 · neben der Quote +0.9 / -0.7
+
+### 2 · Wer gewinnt? (alle Signale; positiv = spricht für das Heimteam)
+
+**Ziel: Heimsieg** – je Signal: allein (I / II) · neben der Quote (I / II)
+- Schüsse aufs Tor (für − gegen): allein +32.7 / +19.8 · neben der Quote +5.0 / +1.3
+- trifft zuerst (Anteil): allein +27.0 / +16.1 · neben der Quote +3.7 / +1.2
+- erste Halbzeit: Tore für − gegen: allein +27.8 / +17.6 · neben der Quote +1.2 / +2.0
+- Tordifferenz, Saison: allein +31.8 / +19.2 · neben der Quote +1.9 / +1.0
+- xG-Differenz, Saison: allein +32.7 / +19.7 · neben der Quote +4.8 / +0.7
+- Schüsse (für − gegen): allein +31.5 / +18.9 · neben der Quote +4.2 / +0.4
+- Torwart-/Abwehrglück: xG-gegen minus Gegentore, Saison: allein +13.8 / +7.3 · neben der Quote +0.3 / +1.0
+- gefährliche Angriffe (für − gegen): allein +29.9 / +17.6 · neben der Quote +3.3 / +0.3
+- Chancenverwertung: Tore je Schuss aufs Tor: allein +11.8 / +6.8 · neben der Quote -2.3 / -0.2
+- Abschlussglück: Tore minus xG, Saison: allein +19.6 / +9.4 · neben der Quote -1.3 / -0.2
+- Pech: Punkte nach xG minus echte Punkte, letzte 6: allein -12.9 / -6.6 · neben der Quote +0.2 / +1.4
+- Direktvergleich: Tordifferenz im letzten Duell: allein +15.9 / +9.1 · neben der Quote -0.2 / -0.2
+- Punkte gegen die Markt-Erwartung, Saison: allein +12.6 / +6.1 · neben der Quote +0.2 / +0.2
+- Pech: Punkte nach xG minus echte Punkte, Saison: allein -20.0 / -10.7 · neben der Quote +0.7 / +0.1
+- Punkte je Spiel, Saison: allein +31.1 / +18.3 · neben der Quote +1.6 / +0.1
+- Punkte gegen die Markt-Erwartung, letzte 6: allein +6.5 / +2.9 · neben der Quote +1.0 / -1.2
+- Ecken (für − gegen): allein +28.8 / +15.6 · neben der Quote +2.8 / -0.9
+- Ballbesitz: allein +28.6 / +16.3 · neben der Quote +2.7 / -0.3
+- Fouls: allein -9.8 / -5.0 · neben der Quote -0.6 / +0.0
+- Gelbe Karten: allein -12.6 / -4.5 · neben der Quote -1.7 / +0.2
+- späte Tore (ab 76.): für − gegen: allein +23.1 / +11.0 · neben der Quote +0.3 / -1.6
+- dreht Rückstände (Punkte je Spiel nach 0:1): allein +19.4 / +10.8 · neben der Quote -0.2 / +0.5
+
+**Ziel: Auswärtssieg** – je Signal: allein (I / II) · neben der Quote (I / II)
+- späte Tore (ab 76.): für − gegen: allein -21.6 / -10.6 · neben der Quote +1.1 / +1.7
+- erste Halbzeit: Tore für − gegen: allein -28.1 / -16.3 · neben der Quote -2.9 / -0.5
+- Fouls: allein +8.6 / +4.4 · neben der Quote -0.5 / -0.4
+- Pech: Punkte nach xG minus echte Punkte, Saison: allein +19.7 / +10.1 · neben der Quote -0.3 / -0.5
+- dreht Rückstände (Punkte je Spiel nach 0:1): allein -19.9 / -10.1 · neben der Quote -1.1 / -0.3
+- trifft zuerst (Anteil): allein -25.5 / -15.0 · neben der Quote -2.2 / -0.3
+- Torwart-/Abwehrglück: xG-gegen minus Gegentore, Saison: allein -12.4 / -6.2 · neben der Quote +0.7 / +0.1
+- Chancenverwertung: Tore je Schuss aufs Tor: allein -12.7 / -6.7 · neben der Quote +0.8 / +0.1
+- Ballbesitz: allein -27.2 / -16.0 · neben der Quote -1.1 / -0.1
+- Abschlussglück: Tore minus xG, Saison: allein -20.1 / -9.4 · neben der Quote -0.1 / -0.2
+- Punkte gegen die Markt-Erwartung, letzte 6: allein -5.1 / -3.6 · neben der Quote +0.0 / +0.3
+- xG-Differenz, Saison: allein -31.9 / -18.6 · neben der Quote -4.0 / +0.4
+- Tordifferenz, Saison: allein -31.1 / -18.2 · neben der Quote -1.7 / +0.2
+- Punkte je Spiel, Saison: allein -30.4 / -17.2 · neben der Quote -1.7 / +0.9
+- Pech: Punkte nach xG minus echte Punkte, letzte 6: allein +12.0 / +7.8 · neben der Quote -0.6 / +0.2
+- Punkte gegen die Markt-Erwartung, Saison: allein -12.1 / -4.8 · neben der Quote -0.1 / +1.0
+- Schüsse aufs Tor (für − gegen): allein -31.7 / -18.6 · neben der Quote -3.8 / +0.1
+- Schüsse (für − gegen): allein -30.7 / -17.8 · neben der Quote -3.6 / +0.6
+- Ecken (für − gegen): allein -28.1 / -15.1 · neben der Quote -2.5 / +0.9
+- gefährliche Angriffe (für − gegen): allein -29.1 / -16.8 · neben der Quote -2.7 / +0.1
+- Gelbe Karten: allein +12.5 / +3.4 · neben der Quote +1.7 / -1.3
+- Direktvergleich: Tordifferenz im letzten Duell: allein -15.8 / -8.2 · neben der Quote -0.2 / +1.2
+
+### 3 · Funde: Signale, die NEBEN der Quote auf beiden Zeiträumen halten (★)
+- Über 2,5 ← Ballbesitz beider Teams zusammen (zwei Ballbesitz-Teams?): neben der Quote +3.9 / +2.4
+
+### 4 · Ansporn: Was steht auf dem Spiel? (letzte 8 Spieltage; eingetroffen / Markt erwartete / Ertrag (Fälle), Zeitraum I | II)
+★ = weicht auf beiden Zeiträumen in dieselbe Richtung vom Markt ab.
+- Sieg des Teams im Abstiegskampf (höchstens 3 Punkte über dem Strich): 29.6 % / 29.3 % / -6.0 % (1508) | 31.2 % / 31.2 % / -12.8 % (532)
+- … gegen ein Team, für das es rechnerisch um nichts mehr geht: 34.4 % / 35.7 % / -10.1 % (122) | 42.6 % / 35.2 % / +21.0 % (47)
+- … daheim gegen ein solches Team: 39.7 % / 43.1 % / -17.8 % (58) | zu wenige (22)
+- Sieg des Teams, für das es um nichts mehr geht (rechnerisch gerettet, Platz 6 außer Reichweite): 31.0 % / 32.1 % / -9.5 % (596) | 33.7 % / 31.7 % / +3.8 % (184)
+- Sieg GEGEN ein Team, für das es um nichts mehr geht: 43.6 % / 43.5 % / -4.9 % (596) | 44.6 % / 44.0 % / -1.9 % (184)
+- Sieg des rechnerisch schon abgestiegenen Teams: 18.9 % / 20.0 % / -13.5 % (180) | 20.6 % / 21.0 % / -17.8 % (68)
+- Sieg gegen ein schon abgestiegenes Team: 61.7 % / 59.6 % / +1.1 % (180) | 48.5 % / 58.4 % / -22.6 % (68)
+- Sieg des Teams im Titelrennen (Platz 1–2, höchstens 3 Punkte Abstand): 66.7 % / 63.5 % / +4.3 % (291) | 71.6 % / 61.7 % / +15.1 % (81)
+- Sieg des schon feststehenden Meisters: 54.2 % / 63.3 % / -14.7 % (59) | zu wenige (25)
+- Kellerduell: beide im Abstiegskampf – Heimsieg: 35.1 % / 43.5 % / -24.7 % (211) | 44.7 % / 43.4 % / -5.0 % (85)
+- Kellerduell: beide im Abstiegskampf – Unter 2,5: 55.9 % / 51.5 % / +2.4 % (211) | 54.1 % / 50.5 % / +1.5 % (85)
+- für beide geht es um nichts mehr – Über 2,5: 56.8 % / 53.4 % / +1.2 % (95) | zu wenige (28)
+- für mindestens ein Team geht es um nichts mehr – Über 2,5: 58.5 % / 55.4 % / +0.4 % (501) | 57.1 % / 56.7 % / -6.0 % (156)
+- ein Team schon abgestiegen – Über 2,5: 64.4 % / 59.6 % / +2.9 % (174) | 50.0 % / 58.8 % / -18.9 % (66)
+- ein Team im Abstiegskampf – Beide treffen – Nein: 46.9 % / 47.4 % / -7.9 % (1297) | 48.1 % / 44.9 % / -1.8 % (447)
+- letzter Spieltag – Über 2,5: 64.1 % / 58.6 % / +4.3 % (345) | 60.8 % / 60.3 % / -6.6 % (102)
+- letzte 3 Spieltage – Über 2,5: 61.6 % / 56.1 % / +4.1 % (1056) | 57.4 % / 58.1 % / -6.8 % (338)
+- erste Saisonhälfte, Spieltage 7–10 – Über 2,5: 53.5 % / 53.7 % / -6.2 % (1673) | 55.3 % / 55.5 % / -4.3 % (1116)
+
+### 5 · Was im letzten Spiel geschah (Zeitraum I | II)
+- Sieg des Teams, das zuletzt durch ein spätes Gegentor (ab 85.) Punkte verlor: 37.9 % / 36.5 % / -3.4 % (1584) | 40.4 % / 37.4 % / +2.6 % (678)
+- Sieg des Teams, das zuletzt durch ein spätes Tor Punkte gewann: 39.5 % / 38.3 % / -3.4 % (1588) | 41.1 % / 39.1 % / -3.3 % (676)
+- Sieg des Teams, das zuletzt einen Platzverweis hatte: 36.5 % / 37.1 % / -10.1 % (1949) | 40.4 % / 36.7 % / -0.3 % (712)
+- Sieg des Teams, das zuletzt klar besser war (xG +1,0) und trotzdem verlor: 41.4 % / 40.2 % / -6.5 % (348) | 42.9 % / 40.9 % / -3.5 % (205)
+- Sieg GEGEN das Team, das zuletzt klar schlechter war (xG −1,0) und trotzdem gewann: 39.6 % / 39.6 % / -11.4 % (346) | 35.3 % / 39.7 % / -17.0 % (204)
+- Sieg des Teams, das zuletzt 3+ Tore schoss: 43.7 % / 43.1 % / -6.3 % (3702) | 41.4 % / 42.9 % / -11.2 % (1504)
+- Sieg des Teams, das zuletzt 3+ Tore kassierte: 34.9 % / 35.7 % / -9.4 % (3681) | 34.4 % / 35.7 % / -14.1 % (1504)
+- Über 2,5, wenn ein Team zuletzt 0:0 spielte: 52.5 % / 51.5 % / -4.6 % (1338) | 53.9 % / 51.5 % / +0.1 % (540)
+- Über 2,5, wenn beide Teams zuletzt 3+ Tore kassierten: 52.2 % / 53.3 % / -7.4 % (324) | 53.6 % / 54.2 % / -7.6 % (140)
+- Beide treffen – Ja, wenn beide Teams zuletzt 3+ Tore schossen: 55.4 % / 55.8 % / -6.9 % (307) | 57.9 % / 58.3 % / -6.1 % (133)
+
+### 6 · Glück und Pech gegenüber den Chancen (xG) – Zeitraum I | II
+- Sieg des Teams mit viel Pech (nach xG mindestens 5 Punkte mehr verdient): 29.8 % / 30.1 % / -9.9 % (5052) | 30.6 % / 31.3 % / -14.4 % (1833)
+- Sieg des Teams mit viel Glück (mindestens 5 Punkte mehr als verdient): 50.0 % / 49.4 % / -4.9 % (4736) | 47.8 % / 48.1 % / -5.8 % (1588)
+- Pech-Team gegen Glück-Team (+4 / −4): 23.8 % / 22.2 % / -6.3 % (1687) | 22.6 % / 24.2 % / -20.1 % (553)
+- Unter 2,5, wenn beide Teams deutlich mehr Tore als Chancen hatten (je +0,5 je Spiel): 39.4 % / 38.6 % / -8.0 % (753) | 42.6 % / 32.3 % / +8.9 % (54)
+- Über 2,5, wenn beide Teams deutlich weniger Tore als Chancen hatten (je −0,5): 46.8 % / 45.9 % / -5.3 % (139) | 53.2 % / 48.6 % / +5.2 % (141)
+- Beide treffen – Ja, wenn beide Teams viele Chancen zulassen (xG-gegen je 1,6+): 53.7 % / 56.3 % / -9.2 % (287) | 56.0 % / 59.4 % / -10.8 % (341)
+- Beide treffen – Nein, wenn ein Team kaum Chancen hat (xG unter 0,9): 51.0 % / 51.1 % / -6.7 % (357) | zu wenige (24)
+
+### 7 · Anstoß, Schiedsrichter, Direktvergleich (Zeitraum I | II)
+- Über 2,5 am Freitag oder Montag: 51.4 % / 51.7 % / -7.3 % (1517) | 55.0 % / 52.1 % / +1.4 % (604)
+- Über 2,5 unter der Woche (Dienstag bis Donnerstag): 51.5 % / 51.6 % / -6.5 % (1545) | 49.9 % / 51.7 % / -8.0 % (527)
+- Über 2,5 bei frühem Anstoß (vor 13 Uhr Weltzeit): 55.0 % / 54.7 % / -5.4 % (1405) | 53.9 % / 54.8 % / -6.0 % (623)
+- Über 2,5 bei spätem Anstoß (ab 19 Uhr Weltzeit): 50.4 % / 52.3 % / -9.9 % (2399) | 52.0 % / 53.0 % / -6.2 % (1057)
+- Über 2,5 im August/September: 50.6 % / 52.0 % / -8.1 % (401) | 51.5 % / 52.8 % / -6.1 % (169)
+- Über 2,5 im Dezember/Januar: 52.7 % / 52.5 % / -5.8 % (2519) | 52.0 % / 51.0 % / -2.0 % (952)
+- Über 2,5 bei Schiedsrichter mit 3,2+ Toren je Spiel: 56.4 % / 57.0 % / -6.3 % (1059) | 62.3 % / 59.0 % / -0.2 % (302)
+- Unter 2,5 bei Schiedsrichter mit höchstens 2,4 Toren je Spiel: 51.5 % / 50.5 % / -4.9 % (1616) | 54.3 % / 50.7 % / +3.7 % (376)
+- Über 2,5, wenn frühere Duelle im Schnitt 3,5+ Tore hatten: 58.7 % / 57.4 % / -3.4 % (1788) | 59.7 % / 59.0 % / -3.6 % (683)
+- Unter 2,5, wenn frühere Duelle im Schnitt höchstens 1,5 Tore hatten: 52.6 % / 51.3 % / -3.7 % (815) | 49.5 % / 52.1 % / -8.5 % (200)
+- Sieg des Teams, das das letzte Duell mit 2+ Toren Unterschied verlor („Revanche“): 28.0 % / 28.4 % / -10.8 % (3620) | 28.5 % / 29.4 % / -16.2 % (1385)
+
+### 8 · Der Fund genauer: Ballbesitz-Duell und Über 2,5 (eingetroffen / Markt erwartete / Ertrag (Fälle; Abweichung vom Markt))
+- „Ballbesitz-Duell“ = Summe der Saison-Ballbesitzwerte beider Teams in den obersten 10 % (ab 112 %, Schwelle aus Zeitraum I)
+  - 2022/23: 62.5 % / 58.0 % / +3.1 % (355; +1.8)
+  - 2023/24: 63.7 % / 59.4 % / +1.5 % (375; +1.7)
+  - 2024/25: 61.1 % / 59.9 % / -4.6 % (375; +0.5)
+  - 2025/26: 67.3 % / 59.9 % / +9.4 % (339; +2.8)
+  - 2026/27: 56.5 % / 67.7 % / -18.7 % (85; -2.3)
+  - Bundesliga: 77.8 % / 70.9 % / +6.7 % (126; +1.7)
+  - 2. Bundesliga: 64.6 % / 60.6 % / +2.2 % (48; +0.6)
+  - Premier League: 67.5 % / 61.7 % / +5.4 % (169; +1.6)
+  - Championship: 57.9 % / 52.5 % / +4.6 % (171; +1.4)
+  - League One: 54.7 % / 54.0 % / -3.5 % (148; +0.2)
+  - La Liga: 61.5 % / 62.6 % / -7.2 % (148; -0.3)
+  - Serie A: 47.5 % / 49.1 % / -6.8 % (120; -0.4)
+  - Ligue 1: 60.9 % / 62.5 % / -7.3 % (128; -0.4)
+  - Eredivisie: 71.4 % / 66.6 % / +2.9 % (119; +1.1)
+  - Liga Portugal: 62.4 % / 55.3 % / +8.0 % (125; +1.6)
+  - Süper Lig: 58.8 % / 61.1 % / -8.5 % (68; -0.4)
+  - Schottland Premiership: 71.7 % / 63.0 % / +9.1 % (159; +2.3)
+- beide Teams je mindestens 52 % Ballbesitz: I 57.4 % / 55.6 % / -2.8 % (1403; +1.4) | II 62.5 % / 58.5 % / +3.4 % (550; +2.0)
+- beide je mindestens 54 %: I 58.9 % / 56.9 % / -2.6 % (669; +1.1) | II 62.3 % / 58.8 % / +3.8 % (292; +1.3)
+- Einbahnstraße: ein Team ab 58 %, das andere höchstens 45 %: I 58.4 % / 59.7 % / -7.5 % (683; -0.7) | II 58.4 % / 59.4 % / -6.3 % (226; -0.3)
+- Sauberer Test: „Quote + Ballbesitz“ nur auf Zeitraum I eingestellt, dann als Spielregel „Über 2,5, wenn mindestens 2 % Vorteil“:
+  - Zeitraum I (eingestellt): +2.8 % je Einsatz (287 Wetten, Treffer 62 %; ±9.8)
+  - Zeitraum II (ungesehen): +6.6 % je Einsatz (165 Wetten, Treffer 62 %; ±13.6)

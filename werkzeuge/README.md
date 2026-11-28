@@ -45,7 +45,11 @@ Sports-Mole-Check (seit 20.11.2026):
 - `b_aufstellung.py laden|auswerten --cache <Ordner> [--saisons …]` (28.11.2026) – lädt Aufstellungen alter Spiele (ein FS-Abruf
   `match` je Spiel, beachtet das Stundenlimit) und prüft Regel 7c/7b: neue Ausfälle von Stammspielern, nach Position, Torjäger,
   Rückkehrer.
-  Ergebnis aller vier Werkzeuge: `tipps/sportsmole/verbesserungssuche-2026-11-28.md`. Keine Regel geändert.
+- `b_fein.py --cache <Ordner>` (29.11.2026, Wunsch des Nutzers: das Nicht-Standardmäßige) – Feinsuche über alle Zusatzfelder
+  von FS (Torminuten, Schüsse, Ecken, Fouls, Karten, Ballbesitz, Schiedsrichter, Anstoßzeit, Direktvergleich): je Signal „allein“
+  und „neben der Quote“ auf zwei Zeiträumen; Ansporn rechnerisch (gerettet / abgestiegen / muss gewinnen), letztes Spiel, Glück
+  und Pech; Nachprüfung des einzigen Fundes (Ballbesitz-Duell).
+  Ergebnis aller fünf Werkzeuge: `tipps/sportsmole/verbesserungssuche-2026-11-28.md`. Keine Regel geändert.
 - `rueckblick.py --cache <Ordner> [--min 8]` (seit 28.11.2026, Wunsch des Nutzers „Ok teste es“) – Rückblick-Test an alten
   Spielen (12 Ligen × 4 abgeschlossene Spielzeiten aus FS `league-matches`): wie oft „der Tabellenhöhere“, ein „klarer Favorit“
   nach Schritt 4b (drei feste Strengen als Annäherung) und die Tor-Muster der letzten 6 eintrafen, dazu eine einfache
