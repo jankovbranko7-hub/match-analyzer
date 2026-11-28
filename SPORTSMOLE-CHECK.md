@@ -162,11 +162,17 @@ in allen Quellen gleich; die deutsche Liste führte einen Spieler „seit gester
 Sammelseite führte einen Spieler als gesperrt, den Sports Mole in der möglichen Startelf nennt.
 
 - **Länderquellen** (frei zugänglich, ohne Schlüssel; Stand 28.11.2026 von hier erreichbar) – **sie entscheiden mit:**
-  - Deutschland (Bundesliga): **LigaInsider** – Spieler, Art, Grund, „fehlt seit“.
-  - Spanien (La Liga), dazu Champions League und Europa League: **FútbolFantasy** – Verletzte mit „desde“ (seit) und Einsatzchance
-    (die Sperrenliste dieser Seite ist nicht lesbar – Sperren stehen dort nicht; eine Sperre, die nur Sports Mole nennt, ist in
-    diesen Wettbewerben darum **nicht** „unbestätigt“, sondern zählt wie bisher).
-  - Italien (Serie A): **Fantacalcio** – Infortunati (verletzt), Squalificati (gesperrt), Diffidati (Sperre droht, kein Ausfall).
+  - Deutschland (Bundesliga): **LigaInsider** – Liste: Spieler, Art, Grund, „fehlt seit“. **Teamseite (seit 1.6):** „Gegen <Gegner>
+    fehlen“, voraussichtliche Aufstellung mit „Letzte Aktualisierung“, Meldungen der letzten 7 Tage je Spieler.
+  - Spanien (La Liga), dazu Champions League und Europa League: **FútbolFantasy** – Liste: Verletzte mit „desde“ (seit) und
+    Einsatzchance. **Teamseite (seit 1.6):** „Sancionados“ (Sperren), „Estado físico“ (Verletzte mit Stufe der Rückkehr),
+    „Apercibidos“ (Sperre droht, kein Ausfall), letzte Ereignisse mit Uhrzeit. Damit sind die **Sperren dort lesbar**: Eine Sperre
+    zählt seit 1.6 wie jeder andere Ausfall nur, wenn Sports Mole und die Länderquelle sie beide führen (bis 1.5 zählte sie in
+    diesen Wettbewerben mit Sports Mole allein). Meldet das Werkzeug den Abschnitt „Sancionados“ als nicht erkannt oder die
+    Teamseite als nicht erreichbar, zählt eine Sperre aus Sports Mole wie bis 1.5.
+  - Italien (Serie A): **Fantacalcio** – Liste: Infortunati (verletzt), Squalificati (gesperrt), Diffidati (Sperre droht, kein
+    Ausfall). **Seite der wahrscheinlichen Aufstellungen (seit 1.6):** je Spiel Squalificati, Infortunati, „In dubbio“ (fraglich),
+    „Ballottaggi“ (offene Plätze), wahrscheinliche Startelf, „Ultimo aggiornamento“.
   - England (Premier League): **offizielle Fantasy-Liste der Premier League** – Status, Position, Einsatzchance, Zeitpunkt der Meldung.
 - **Sammelseite Sportsgambler** (englische Seite mit Listen für viele Ligen; im Test weniger verlässlich): wird mit angezeigt,
   ist aber **kein Beleg** – was nur sie zeigt, bestätigt nichts und widerlegt nichts. Für Frankreich, Niederlande, Portugal, Türkei,
@@ -179,6 +185,27 @@ Sammelseite führte einen Spieler als gesperrt, den Sports Mole in der mögliche
   nennt, kommen mit in den Aufruf von `datenblatt.py` (Position, Einsatz im letzten Pflichtspiel). Findet das Werkzeug ein Team
   nicht eindeutig, nennt es die Teamnamen der Quelle – dann mit diesem Namen erneut aufrufen. Claude (Stufe 1) und der Prüfer
   (Stufe 3) rufen die Zweitquelle selbst neu ab.
+- **Teamseiten (seit Version 1.6; Anlass: Probe vom 29.11.2026, Teil F der Verbesserungssuche – Kölns Torwart war am 28.11.
+  „nur Sports Mole“, stand aber auf der LigaInsider-Teamseite als fraglich):** `teamnews2.py` zeigt je Team unter der Liste einen
+  Block „Teamseite <Quelle>“ mit dem **Stand der Seite** (Datum, Uhrzeit; sonst Abrufzeit). Es gilt:
+  - **Liste und Teamseite derselben Länderquelle zählen gleich.** Ein Spieler ist von der Länderquelle „geführt“, wenn er in ihrer
+    Liste **oder** in einem Status-Abschnitt ihrer Teamseite steht („Gegen … fehlen“, „Sancionados“, „Estado físico“,
+    „Squalificati“, „Infortunati“, „In dubbio“). Die Fundstelle („Liste“, „Teamseite“) und der Originalwortlaut stehen im Datenblatt.
+  - **Meldungen sind Text, kein Status.** Das Werkzeug führt Spieler, die nur in einer Schlagzeile oder einem Ereignis vorkommen,
+    in der eigenen Zeile „nur über Meldung der Teamseite“. Der Bearbeiter liest die **jüngste** Meldung zum Spieler aus den letzten
+    7 Tagen: Sagt ihr Wortlaut eindeutig „fehlt“, „fällt aus“, „gesperrt“ oder „fraglich/Einsatz offen“ **für dieses Spiel**, gilt
+    der Spieler als geführt („bestätigt (Teamseite, Meldung: „…“, Alter)“); sonst „Meldung ohne Status – nicht bestätigt“. Eine
+    Meldung zu einem früheren Spiel oder zu Training/Vertrag/Transfer ist kein Status. Im Zweifel: nicht bestätigt.
+  - **Voraussichtliche Aufstellung, „Ballottaggi“, Einsatzchancen in Prozent:** nur zur Kenntnis – wie die mögliche Startelf von
+    Sports Mole **nie** Grund oder Gegenangabe (Fehlerprotokoll, Lehre 17b). „Apercibidos“/„Diffidati“ sind kein Ausfall.
+  - Zeigt die Teamseite schon das **gespielte** Spiel oder ein anderes Spiel, sagt das Werkzeug das – dann zählen nur Liste und
+    Meldungen. Meldet es einen Abschnitt als „nicht erkannt“ oder die Seite als „nicht erreichbar“, wird das im Abschnitt
+    vermerkt; es gilt dann die Liste allein (nichts umgehen).
+  - **Letzter Blick:** Claude ruft die Zweitquelle in Stufe 1 ohnehin neu ab; steht dort eine **neuere** Meldung oder ein neuerer
+    Stand als in der Analyse, wird die Teamnews-Seite (Schritt 8) neu gelesen – eine neue bestätigte Änderung gegen den Tipp macht
+    ihn „geteilt“.
+  - Offizielle Vereinsseiten werden nicht automatisch gelesen (jede anders, viele leer oder gesperrt); sie sind kein Teil der
+    Regel 7e.
 - **Einstufung je Spieler im Datenblatt (Feld 5):**
   - „**bestätigt**“ – Sports Mole und die Länderquelle führen den Spieler beide als nicht sicher verfügbar (fehlt, fraglich,
     gesperrt). Nennen sie einen verschiedenen Status, gilt der **schwächere** (fraglich vor fehlt/gesperrt); der Unterschied und
@@ -483,7 +510,7 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
       „Position nicht in der Quelle“. **Neu oder nicht** (seit 26.11.2026, Regel 7c): je Ausfall/Rückkehrer der Einsatz im
       letzten Pflichtspiel laut FS-Aufstellung (Startelf / eingewechselt / Bank / nicht im Kader) und „neu“ oder „nicht neu –
       keine Richtung“. **Zweitquelle** (seit Version 1.5, Regel 7e): je Spieler „bestätigt (<Länderquelle>: Statuswort im Original,
-      seit wann)“ oder „nicht bestätigt – nur Sports Mole“; Spieler, die nur die Länderquelle nennt, stehen in einer eigenen Liste
+      seit wann; seit 1.6 mit Fundstelle Liste / Teamseite / Meldung)“ oder „nicht bestätigt – nur Sports Mole“; Spieler, die nur die Länderquelle nennt, stehen in einer eigenen Liste
       „nur <Länderquelle>“ mit Statuswort, „seit wann“, Position und Einsatz im letzten Pflichtspiel. Gibt es für die Liga keine
       Länderquelle oder fiel sie aus: „Zweitquelle nicht verfügbar – nur Sports Mole“.
    6. **Abweichungen** aus dem Abgleich (Schritt 2).

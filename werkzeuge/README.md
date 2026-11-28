@@ -36,7 +36,14 @@ Sports-Mole-Check (seit 20.11.2026):
   Spielernamen aus den Sports-Mole-Teamnews: bestätigt / nur Sports Mole / nur Zweitquelle. Seit Version 1.5 Teil der
   Entscheidung: Nur was Sports Mole und die Länderquelle beide führen, gibt eine Richtung; der Bearbeiter ruft es je Paarung auf,
   Claude und der Prüfer rufen es selbst neu ab. Die Sammelseite ist kein Beleg. Findet es ein Team nicht eindeutig, nennt es die
-  Teamnamen der Quelle – dann mit diesem Namen erneut aufrufen.
+  Teamnamen der Quelle – dann mit diesem Namen erneut aufrufen. Seit 29.11.2026 liest es zusätzlich die **Teamseiten** der drei
+  Länderquellen (eigener Block „Teamseite <Quelle>“ je Team, mit Stand der Seite): LigaInsider – „Gegen <Gegner> fehlen“,
+  voraussichtliche Aufstellung (nur Namen), „Aktuelle Themen des Vereins“, Schlagzeilen der News-Seite der letzten 7 Tage;
+  FútbolFantasy – Sancionados (die Sperren in Spanien), Estado físico, Apercibidos, Últimos eventos (auch Champions League/Europa
+  League, dort ohne Últimos eventos); Fantacalcio – Seite „Probabili formazioni“ (Squalificati, Diffidati, Infortunati, In dubbio,
+  Ballottaggi, wahrscheinliche Startelf mit %). Ausfälle/Sperren/Fragliche der Teamseite zählen im Abgleich mit (Fundstelle
+  „Liste“ / „Teamseite“); Schlagzeilen und Ereignisse sind Text, kein Status – Zeile „nur über Meldung der Teamseite“, Status
+  aus dem Wortlaut lesen. Nicht erkannte Abschnitte und gesperrte Seiten werden gemeldet, nie umgangen; England: keine Teamseite.
 - `tippanalyse.py` – Auswertung aller Tipps aller Monate (Wettart, Kennzeichnung, Grenzfall, zweitbester Markt, geänderte Tipps,
   Liga, verfehlte Tor-Tipps), getrennt vor/seit 1.4; seit 1.4: „Spielen: ja/nein“ mit Zählerstand der gespielten Tipps (Bericht an
   den Nutzer ab 50), Kräfteverhältnis, Schattentipp, Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13), Zweitquelle Teamnews (Merkmal 14), Tipp und „Spielen“ ohne Zweitquelle (Merkmal 15); seit 1.6 (29.11.2026) eigener Block mit eigenem Zählerstand, Sieg- und Tor-Märkte getrennt, Ballbesitz-Duell (16), Kennzeichnung nach 1.5 (17), alte Gründe (18).

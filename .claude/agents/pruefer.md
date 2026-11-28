@@ -100,8 +100,9 @@ sicherste Markt ist – Quellen dafür selbst neu abrufen; Formfehler nur nennen
   Tipp spräche – ist der Tipp dann „geteilt“ und „Spielen: nein – Teamnews nicht bestätigt“? Wurde die Sammelseite als Beleg
   benutzt (Fehler)? Hat sich die Länderquelle seit der Analyse geändert (neue Rang-1-Angabe → Neuabwägung melden)? Stimmen die
   Merkmale 14 und 15? Seit 1.6 zeigt das Werkzeug auch die **Teamseite** der Länderquelle mit Stand: Zählt ein Spieler als
-  „bestätigt“, weil er dort steht – stimmen Fundstelle und Wortlaut, und trägt der Wortlaut den Status (eine Schlagzeile allein
-  ist kein „fehlt“)? Steht auf der Teamseite eine neuere Meldung als in der Analyse?
+  „bestätigt“, weil er dort steht – stimmen Fundstelle und Wortlaut, und trägt der Wortlaut den Status (die Zeile „nur über Meldung der
+  Teamseite“ ist Text – es zählt nur die jüngste Meldung der letzten 7 Tage mit eindeutigem Wortlaut für dieses Spiel)? Dient eine
+  voraussichtliche Aufstellung oder eine Einsatzchance in Prozent als Grund (Fehler)? Steht auf der Teamseite eine neuere Meldung als in der Analyse?
 - Verboten im System: Quoten, Rechenmodelle (SM-Datenanalyse, FS-Vorab-Werte), Direktvergleiche (H2H) als Grund
   oder Gegenangabe, „We say“, Schwellen/Punkte, Vermutungen ohne Quelle.
 

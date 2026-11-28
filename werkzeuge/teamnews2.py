@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Zweitquelle Teamnews (Sports-Mole-Check 1.5, Regel 7e – Wunsch des Nutzers vom 28.11.2026).
 
-Holt für eine Paarung die frei zugänglichen Ausfall- und Sperrenlisten des Landes (ohne Schlüssel, ohne Bezahlung)
-und stellt sie neben die Spielernamen aus den Sports-Mole-Teamnews: bestätigt / nur Sports Mole / nur Zweitquelle.
+Holt für eine Paarung die frei zugänglichen Ausfall- und Sperrenlisten des Landes (ohne Schlüssel, ohne Bezahlung), seit
+29.11.2026 auch die Teamseiten derselben Länderquellen, und stellt sie neben die Spielernamen aus den Sports-Mole-Teamnews:
+bestätigt / nur Sports Mole / nur Zweitquelle.
 Seit Version 1.5 Teil der Entscheidung: Nur was Sports Mole und die Länderquelle beide führen, gibt eine Richtung (Regel 7e).
 Das Werkzeug bewertet nichts – „bestätigt / nicht bestätigt“ je Spieler und die Folgen trägt der Bearbeiter nach den Regeln ein.
 
@@ -10,7 +11,7 @@ Aufruf (aus dem Repo-Wurzelordner):
   python3 -I werkzeuge/teamnews2.py "<Liga>" "<Heim>" "<Gast>" [--spieler-heim "A,B"] [--spieler-gast "C,D"]
 <Liga>: SM-Liga-Slug oder Name, z. B. bundesliga, 2-bundesliga, la-liga, serie-a, premier-league, ligue-1,
         champions-league, europa-league, championship, eredivisie, primeira-liga, super-lig, scottish-premiership.
---spieler-…: die Namen aus den Sports-Mole-Teamnews (wie bei datenblatt.py) – ohne sie gibt es nur die Listen.
+--spieler-…: die Namen aus den Sports-Mole-Teamnews (wie bei datenblatt.py) – ohne sie gibt es nur die Listen und Teamseiten.
 
 Quellen (Stand 29.11.2026, alle von hier erreichbar getestet):
   Deutschland  LigaInsider (ligainsider.de) – Liste: Spieler, Art, Grund, „fehlt seit“. Teamseite (/<verein>/<nr>/): Tabelle
@@ -110,7 +111,7 @@ def li_zeilen(teil):
         c3 = re.search(r'small_table_column3[^>]*>(.*?)</div>', row, re.S)
         c4 = re.search(r'small_table_column4[^>]*>(.*?)</div>', row, re.S)
         eintr.append(dict(spieler=sauber(name.group(1)), status=LI_ART.get(a, f"unklar ({a})" if a else "unklar (keine Angabe)"),
-                          wortlaut=" · ".join(x for x in (sauber(c2.group(1)) if c2 else "", sauber(c3.group(1)) if c3 else "")
+                          wortlaut=" · ".join(x for x in (sauber(c2.group(1)) if c2 else "", sauber(c3.group(1)).strip('"') if c3 else "")
                                               if x and x != "Letzte News zu diesem Status"),
                           seit=("fehlt seit " + sauber(c4.group(1))) if c4 and sauber(c4.group(1)) else "", pos="", mehr=""))
     return eintr
@@ -333,6 +334,412 @@ def zeile(e):
             + (f" · {e['mehr']}" if e["mehr"] else ""))
 
 
+# ---------- Teamseiten je Quelle: liefern (Stand, Zeilen, Status-Einträge, Meldungen) ----------
+# Status-Eintrag wie oben, zusätzlich fund="Teamseite"; Meldung = dict(spieler, text, alter) – Text, kein Status.
+# Jeder Abschnitt, der nicht gefunden wird, gibt eine Zeile „Aufbau der Teamseite nicht erkannt (…)“ – nichts fällt still weg.
+
+VERBOTEN = re.compile(r"\b(quoten?|wettquoten?|tipps?|wett\w*|prognosen?|vorhersagen?|marktwert\w*|noten?|einzelkritik\w*)\b", re.I)
+FF_ICON = {"lesionado": ("fehlt", "Baja por lesión"), "duda": ("fraglich", "Duda por lesión"),
+           "disponible": ("angeschlagen/zurück – laut Seite verfügbar", "Tocado o sale de lesión, pero disponible")}
+IT_MONAT = {m: k + 1 for k, m in enumerate(("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
+                                             "settembre", "ottobre", "novembre", "dicembre"))}
+
+
+def unerkannt(abschnitt):
+    return f"  - Aufbau der Teamseite nicht erkannt ({abschnitt}) – nicht verwendet"
+
+
+def eintrag(spieler, status, wortlaut="", seit=""):
+    return dict(spieler=spieler, status=status, wortlaut=wortlaut, seit=seit, pos="", mehr="", fund="Teamseite")
+
+
+def gleich_team(a, b):
+    return db.norm(a).split() == db.norm(b).split() or team_wert(a, b)[0] > 0
+
+
+def li_alter(s, jetzt):
+    """Alter einer LigaInsider-Meldung in Tagen aus dem Wort der Seite („Gestern“, „Vor 3 Tagen“ …); None = nicht lesbar."""
+    s = s.lower().strip()
+    if s.startswith(("heute", "gerade", "soeben")) or re.search(r"vor (\d+|einer|einem) (sekunde|minute|stunde)", s):
+        return 0
+    if s.startswith("vorgestern"):
+        return 2
+    if s.startswith("gestern"):
+        return 1
+    m = re.search(r"vor (\d+|einem|einer) (tag|woche|monat|jahr)", s)
+    if m:
+        return (int(m.group(1)) if m.group(1).isdigit() else 1) * {"tag": 1, "woche": 7, "monat": 30, "jahr": 365}[m.group(2)]
+    m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s)
+    if m:
+        try:
+            return (jetzt.date() - datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))).days
+        except ValueError:
+            return None
+    return None
+
+
+def ts_ligainsider(_, team, gegner, jetzt):
+    url = LINKS.get(("ligainsider", team))
+    if not url:
+        return "", [unerkannt("Link zur Teamseite im Team-Menü der Listen-Seite")], [], []
+    h, fehler = hole_ts(url)
+    if fehler:
+        return "", [f"  - {url}: {fehler}"], [], []
+    z, eintr = [f"  - Adresse: {url}"], []
+    akt = re.search(r"Letzte Aktualisierung:\s*([^<]+?)\s*<", h)
+    stand = f"Stand der Seite: Letzte Aktualisierung {sauber(akt.group(1))}" if akt else "kein Stand auf der Seite"
+    # Spielkopf: schon gespieltes Spiel (Ergebnis in der Überschrift) oder nächstes Spiel („Heimspiel Heute 19:30 gegen …“)
+    gespielt = re.search(r'<h1[^>]*>\s*<span[^>]*>([^<]+)</span>\s*<span[^>]*class="score"[^>]*>(.*?)</span>\s*<span[^>]*>([^<]+)</span>', h, re.S)
+    kommt = re.search(r'<div class="team_box_right">\s*<p>(.*?)</p>', h, re.S)
+    if gespielt:
+        wann = re.search(r'stadium_right_text[^>]*>\s*<p>(.*?)</p>', h, re.S)
+        z.append(f"  - **Die Teamseite zeigt das schon gespielte Spiel:** {sauber(gespielt.group(1))} {sauber(gespielt.group(2)).replace(' : ', ':')} "
+                 f"{sauber(gespielt.group(3))}" + (f" ({sauber(wann.group(1))})" if wann else "")
+                 + " – keine voraussichtliche Aufstellung und keine Tabelle „Gegen … fehlen“ für ein kommendes Spiel.")
+    elif kommt:
+        z.append(f"  - Spiel laut Seite: {sauber(kommt.group(1))}")
+        geg = re.search(r"<strong>([^<]+)</strong>", kommt.group(1))
+        if geg and not gleich_team(sauber(geg.group(1)), gegner):
+            z.append(f"  - **Achtung: Die Teamseite zeigt ein anderes Spiel als das gegen „{gegner}“.**")
+    else:
+        z.append(unerkannt("Spielkopf – weder Ergebnis noch nächstes Spiel"))
+    # Tabelle „Gegen <Gegner> fehlen“
+    m = re.search(r"<h3[^>]*>\s*(Gegen [^<]+? fehlen)\s*</h3>", h)
+    if m:
+        teil = h[m.end():m.end() + 80000]
+        ende = teil.find("process_inner_title")
+        teil = teil[:ende] if ende > 0 else teil
+        neu = li_zeilen(teil)
+        if not neu and "small_table_holder" not in teil:
+            z.append(unerkannt(f"Tabelle „{sauber(m.group(1))}“"))
+        else:
+            z.append(f"  - {sauber(m.group(1))} ({len(neu)}):" + ("" if neu else " niemand gemeldet"))
+        for e in neu:
+            e["fund"] = "Teamseite"
+            z.append(f"    - {zeile(e)}")
+        eintr += neu
+    elif not gespielt:
+        z.append(unerkannt("Tabelle „Gegen … fehlen“"))
+    # voraussichtliche Aufstellung: nur Namen (erste je Position; weitere = Alternative der Seite), keine Noten, keine Prozentwerte
+    if not gespielt:
+        a, b = h.find("stadium_container_bg"), h.find("league_name_holder")
+        reihen, anzahl = [], 0
+        for reihe in (h[a:b].split('class="player_position_row')[1:] if 0 <= a < b else []):
+            namen = []
+            for spalte in reihe.split('class="player_position_column')[1:]:
+                n = [sauber(x) for x in re.findall(r'class="player_name">\s*<a[^>]*>([^<]+)</a>', spalte)]
+                if n:
+                    namen.append(n[0] + (f" (Alternative laut Seite: {', '.join(n[1:])})" if n[1:] else ""))
+            anzahl += len(namen)
+            if namen:
+                reihen.append(", ".join(namen))
+        if anzahl == 11:
+            z.append("  - Voraussichtliche Aufstellung (nur Namen" + (f"; Letzte Aktualisierung: {sauber(akt.group(1))}" if akt else "; ohne Stand") + "): "
+                     + " – ".join(reihen))
+        else:
+            z.append(unerkannt(f"voraussichtliche Aufstellung – {anzahl} statt 11 Spieler gelesen"))
+    # „Aktuelle Themen des Vereins“ (Schlagzeilen ohne Altersangabe)
+    themen, gesperrt = [], 0
+    i = h.find("AKTUELLE THEMEN DES VEREINS")
+    if i < 0:
+        z.append(unerkannt("Aktuelle Themen des Vereins"))
+    else:
+        teil = h[i:i + 40000]
+        ende = teil.find("carousel_slider_area")
+        for blk in (teil[:ende] if ende > 0 else teil).split('class="feature float-start')[1:]:
+            t = re.search(r'<strong>\s*<a href="[^"]*">(.*?)</a>\s*</strong>', blk, re.S)
+            wer = re.search(r'<img[^>]*\balt="([^"]+)"', blk)
+            if not t:
+                continue
+            if VERBOTEN.search(sauber(t.group(1))):
+                gesperrt += 1
+                continue
+            themen.append(dict(spieler=sauber(wer.group(1)) if wer else "", text=sauber(t.group(1)), alter="Aktuelle Themen, ohne Altersangabe"))
+        if themen or gesperrt:
+            z.append(f"  - Aktuelle Themen des Vereins ({len(themen)}, ohne Altersangabe): "
+                     + "; ".join(f"„{t['text']}“" + (f" ({t['spieler']})" if t["spieler"] else "") for t in themen))
+        else:
+            z.append(unerkannt("Aktuelle Themen des Vereins – keine Schlagzeile gelesen"))
+    # News-Seite des Vereins: Schlagzeilen der letzten 7 Tage mit Spieler und Alter
+    news, aelter = [], 0
+    hn, fehler = hole_ts(url + "verein/news/")
+    if fehler:
+        z.append(f"  - News-Seite {url}verein/news/: {fehler}")
+    else:
+        gelesen = 0
+        for col in hn.split('class="feature_column float-start')[1:]:
+            t = re.search(r"<h3>(.*?)</h3>", col, re.S)
+            alter = re.search(r'<small class="float-start">([^<]*)</small>', col)
+            if not t or not alter:
+                continue  # Werbung, Aufstellungs-Kacheln
+            gelesen += 1
+            wer = re.search(r'profile_link_box"[^>]*>\s*<span>([^<]*)</span>', col)
+            rubrik = re.search(r'social_left_icon[^>]*>\s*<img[^>]*\balt="([^"]*)"', col)
+            tage = li_alter(alter.group(1), jetzt)
+            if VERBOTEN.search(sauber(t.group(1))):
+                gesperrt += 1
+            elif tage is not None and tage > 7:
+                aelter += 1
+            else:
+                r = sauber(rubrik.group(1)) if rubrik else ""
+                news.append(dict(spieler=sauber(wer.group(1)) if wer else "", text=sauber(t.group(1)),
+                                 alter=sauber(alter.group(1)) + ("" if tage is not None else " – Alter nicht lesbar"),
+                                 rubrik="" if r.startswith("Sonstiges") else r))
+        if not gelesen:
+            z.append(unerkannt("News-Seite des Vereins – keine Meldung gelesen"))
+        else:
+            z.append(f"  - Meldungen der letzten 7 Tage (News-Seite des Vereins, {len(news)}" + (f"; {aelter} ältere nicht ausgegeben" if aelter else "") + "):"
+                     + ("" if news else " keine"))
+            for n in news:
+                z.append(f"    - {n['alter']} · {n['spieler'] or '–'} · „{n['text']}“" + (f" · Rubrik der Seite: „{n['rubrik']}“" if n["rubrik"] else ""))
+    if gesperrt:
+        z.append(f"  - {gesperrt} Schlagzeile(n) zu Quoten/Tipps/Noten/Marktwerten nicht ausgegeben.")
+    texte = {n["text"] for n in news}
+    return stand, z, eintr, news + [t for t in themen if t["text"] not in texte]
+
+
+def ff_ereignisse(teil):
+    """Zeilen des Blocks „Últimos eventos“ → ([(Zeitstempel, Text)], Zahl der übergangenen Prozent-Zeilen)."""
+    out, prozent = [], 0
+    marken = [m.start() for m in re.finditer(r'<div class="[^"]*\bevent-row\b[^"]*">', teil)]
+    for k, p in enumerate(marken):
+        row = teil[p:marken[k + 1] if k + 1 < len(marken) else len(teil)]
+        if "team-percentage" in row:
+            prozent += 1  # Aufstellungs-Prozente der Seite – nicht ausgegeben
+            continue
+        text = re.search(r'event-content">(.*?)</div>', row, re.S) or re.search(r'event-title">(.*?)</span>', row, re.S)
+        if not text:
+            continue
+        iso = re.search(r'datetime="\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d)', row)
+        d, t = re.search(r"event-time-date[^>]*>([^<]*)<", row), re.search(r"event-time-time[^>]*>([^<]*)<", row)
+        wann = f"{iso.group(2)}/{iso.group(1)} {iso.group(3)}" if iso else " ".join(sauber(x.group(1)) for x in (d, t) if x)
+        out.append((wann or "ohne Zeit", sauber(text.group(1))))
+    return out, prozent
+
+
+def ts_futbolfantasy(_, team, gegner, jetzt):
+    url = LINKS.get(("futbolfantasy", team))
+    if not url:
+        return "", [unerkannt("Link zur Teamseite auf der Listen-Seite")], [], []
+    h, fehler = hole_ts(url)
+    if fehler:
+        return "", [f"  - {url}: {fehler}"], [], []
+    z, eintr, meld = [f"  - Adresse: {url}"], [], []
+    rival = re.findall(r'data-rival="([A-Za-z0-9]{2,5})"', h)
+    if rival:
+        z.append(f"  - Nächster Gegner laut Seite (Kürzel): {max(set(rival), key=rival.count)}")
+    secs = {}
+    for m in re.finditer(r'<section class="mod (?:sancionados|lesionados)[^"]*"[^>]*>(.*?)</section>', h, re.S):
+        lab = re.search(r'v3-widget-header__label">([^<]*)<', m.group(1))
+        if lab and sauber(lab.group(1)):
+            secs.setdefault(sauber(lab.group(1)), m.group(1))
+    # Sancionados (Sperren)
+    s = secs.get("Sancionados")
+    neu = []
+    for el in (re.split(r'<div class="elemento ', s)[1:] if s else []):
+        name, w = re.search(r'class="jugador">([^<]+)</a>', el), re.search(r'<span class="sancion">(.*?)</span>', el, re.S)
+        if name:
+            neu.append(eintrag(sauber(name.group(1)), "gesperrt (Original: „Sancionados“)", sauber(w.group(1)) if w else ""))
+    leer = re.search(r'ff-widget-empty">([^<]*)<', s or "")
+    if s is None or (not neu and not leer):
+        z.append(unerkannt("Sancionados"))
+    else:
+        z.append(f"  - Sancionados ({len(neu)}):" + ("" if neu else f" keine (Original: „{sauber(leer.group(1))}“)"))
+        z += [f"    - {zeile(e)}" for e in neu]
+        eintr += neu
+    # Estado físico de la plantilla (Verletzte, Fragliche, Angeschlagene)
+    s = secs.get("Estado físico de la plantilla")
+    neu = []
+    for el in (re.split(r'<div class="elemento ', s)[1:] if s else []):
+        name = re.search(r'class="jugador">([^<]+)</a>', el)
+        if not name:
+            continue
+        icon = re.search(r'<div class="icono[^"]*">\s*<img[^>]*?/(\w+?)_box_min\.png"(?:[^>]*\balt="([^"]*)")?', el)
+        wort, legende = FF_ICON.get(icon.group(1) if icon else "", ("unklar", ""))
+        original = sauber(icon.group(2) or "") if icon else ""
+        les, st = re.search(r'<span class="lesion">([^<]*)</span>', el), re.search(r"rounded-card__status[^>]*>([^<]*)<", el)
+        seit, fase = re.search(r'rounded-card__date">(.*?)</span>', el, re.S), re.search(r"is-current[^>]*>\s*<span>([^<]*)</span>", el)
+        neu.append(eintrag(sauber(name.group(1)), f"{wort} (Original: „{original or legende or 'ohne Symbol'}“)",
+                           " · ".join(x for x in (sauber(les.group(1)) if les else "", sauber(st.group(1)) if st else "",
+                                                  ("Fase: " + sauber(fase.group(1))) if fase else "") if x),
+                           sauber(seit.group(1)) if seit else ""))
+    leer = re.search(r'ff-widget-empty">([^<]*)<', s or "")
+    if s is None or (not neu and not leer):
+        z.append(unerkannt("Estado físico de la plantilla"))
+    else:
+        z.append(f"  - Estado físico de la plantilla ({len(neu)}):" + ("" if neu else f" keine (Original: „{sauber(leer.group(1))}“)"))
+        z += [f"    - {zeile(e)}" for e in neu]
+        eintr += neu
+    # Apercibidos: Merkmal data-apercibido="1" am Spieler (Legende der Seite: „Se perderá la siguiente si ve otra tarjeta“)
+    alle, vorbelastet = set(), []
+    for m in re.finditer(r'<(?:a|div)\s[^>]*data-apercibido="(\d)"[^>]*>', h):
+        slug = re.search(r'jugadores/([a-z0-9-]+)', m.group(0)) or re.search(r'data-nombre="([a-z0-9-]+)"', m.group(0))
+        if not slug:
+            continue
+        alle.add(slug.group(1))
+        if m.group(1) == "1" and slug.group(1) not in vorbelastet:
+            vorbelastet.append(slug.group(1))
+    if not alle:
+        z.append(unerkannt("Apercibidos – Merkmal an den Spielern fehlt"))
+    else:
+        neu = []
+        for slug in vorbelastet:
+            voll = re.search(r'jugadores/%s[^"]*"\s*>\s*<div[^>]*>\s*<img alt="([^"]+)"' % re.escape(slug), h)
+            neu.append(eintrag(sauber(voll.group(1)) if voll else " ".join(w.capitalize() for w in slug.split("-")),
+                               "Sperre droht (Original: „Se perderá la siguiente si ve otra tarjeta“) – kein Ausfall"))
+        z.append(f"  - Apercibidos – Sperre droht bei der nächsten Karte, kein Ausfall ({len(neu)} von {len(alle)} Spielern der Seite markiert): "
+                 + (", ".join(e["spieler"] for e in neu) or "keiner"))
+        eintr += neu
+    # Últimos eventos: Ereignisse mit Zeitstempel (Text, kein Status); zeigt die Teamseite weniger als 10, die Seite „Ver todos“
+    i = h.find("ltimos eventos del")
+    if i < 0:
+        z.append(unerkannt("Últimos eventos – Abschnitt fehlt auf dieser Teamseite"))
+    else:
+        teil = h[i:i + 250000]
+        ende = teil.find("<script")
+        teil = teil[:ende] if ende > 0 else teil
+        ev, prozent = ff_ereignisse(teil)
+        woher = "Teamseite"
+        mehr = re.search(r'href="(https://www\.futbolfantasy\.com/[a-z0-9-]+/equipos/[a-z0-9-]+/ultimos-cambios)"', teil)
+        if len(ev) < 10 and mehr:
+            hm, fehler = hole_ts(mehr.group(1))
+            if fehler:
+                z.append(f"  - Seite „Ver todos“ der Ereignisse: {fehler} – es bleiben die {len(ev)} Ereignisse der Teamseite.")
+            else:
+                ev2, prozent2 = ff_ereignisse(hm)
+                if len(ev2) >= len(ev):
+                    ev, prozent, woher = ev2, prozent2, "Seite „Ver todos“"
+        if not ev:
+            z.append(unerkannt("Últimos eventos – kein Ereignis gelesen"))
+        else:
+            z.append(f"  - Últimos eventos (letzte {min(len(ev), 10)} von {len(ev)}, {woher}"
+                     + (f"; {prozent} Zeilen mit Aufstellungs-Prozenten nicht ausgegeben" if prozent else "") + "):")
+            z += [f"    - {wann} · „{text}“" for wann, text in ev[:10]]
+            meld = [dict(spieler="", text=text, alter=wann) for wann, text in ev[:10]]
+    stand = "kein Stand auf der Seite" + (f" (jüngstes Ereignis {meld[0]['alter']})" if meld else "")
+    return stand, z, eintr, meld
+
+
+def fc_spieler(teil):
+    """Spieler eines Fantacalcio-Abschnitts → [(Name, Beschreibung)]."""
+    out = []
+    for li in teil.split("<li")[1:]:
+        name = re.search(r'class="player-name[^"]*"[^>]*>\s*(?:<img[^>]*>\s*)?<span>([^<]+)</span>', li, re.S)
+        if name:
+            b = re.search(r'<p class="description">(.*?)</p>', li, re.S)
+            out.append((sauber(name.group(1)), sauber(b.group(1)) if b else ""))
+    return out
+
+
+def ts_fantacalcio(_, team, gegner, jetzt):
+    url = "https://www.fantacalcio.it/probabili-formazioni-serie-a"
+    h, fehler = hole_ts(url)
+    if fehler:
+        return "", [f"  - {url}: {fehler}"], [], []
+    spiele = [(m, [sauber(x) for x in re.findall(r'<h3 class="h6 team-name">([^<]*)</h3>', m)]) for m in h.split('<li class="match match-item')[1:]]
+    spiele = [(m, n) for m, n in spiele if len(n) == 2]
+    if not spiele:
+        return "", [unerkannt("Probabili formazioni – kein Spiel mit zwei Teams gelesen")], [], []
+    name = finde_team({n: 1 for _, namen in spiele for n in namen}, team)
+    treffer = [(m, n) for m, n in spiele if name in n]
+    if not name or len(treffer) != 1:
+        return "", [f"  - Team „{team}“ auf der Seite „Probabili formazioni“ nicht eindeutig gefunden – nicht verwendet. Spiele dort: "
+                    + "; ".join(f"{n[0]} – {n[1]}" for _, n in spiele)], [], []
+    m, namen = treffer[0]
+    k = namen.index(name)
+    z, eintr = [f"  - Adresse: {url} (Seite „Probabili formazioni“, alle Spiele des Spieltags)"], []
+    wann = re.search(r'<div class="match-info">\s*<div class="match-date">([^<]*)</div>', m)
+    tag = re.search(r'class="matchweek">\s*(\d+)', m)
+    z.append(f"  - Spiel laut Seite: {namen[0]} – {namen[1]}" + (f", {sauber(wann.group(1))}" if wann else "") + (f", {tag.group(1)}. Spieltag" if tag else ""))
+    if not gleich_team(namen[1 - k], gegner):
+        z.append(f"  - **Achtung: Die Seite zeigt für {name} ein anderes Spiel als das gegen „{gegner}“.**")
+    t = re.search(r"(\d{1,2}) ([a-zà-ù]+),? (\d{1,2}):(\d\d)", sauber(wann.group(1)).lower()) if wann else None
+    if t and t.group(2) in IT_MONAT:
+        try:
+            anstoss = datetime.datetime(jetzt.year, IT_MONAT[t.group(2)], int(t.group(1)), int(t.group(3)), int(t.group(4)), tzinfo=BER)
+            if anstoss < jetzt and (jetzt - anstoss).days < 200:
+                z.append("  - **Der Anstoß laut Seite ist schon vorbei – die Seite zeigt den Stand vor diesem Spiel, nicht den nächsten Spieltag.**")
+        except ValueError:
+            pass
+    akt = re.search(r'Ultimo aggiornamento\s*<span class="date">([^<]*)</span>', m)
+    stand = f"Stand der Seite: Ultimo aggiornamento {sauber(akt.group(1))}" if akt else "kein Stand auf der Seite"
+    # wahrscheinliche Startelf mit Einsatzchance der Seite
+    karten = [c for c in m.split('class="card team-card')[1:] if '<h3 class="h6 team-name">' in c]
+    karte = next((c for c in karten if sauber(re.search(r'<h3 class="h6 team-name">([^<]*)</h3>', c).group(1)) == name), None)
+    elf = []
+    if karte and 'player-list starters' in karte:
+        teil = karte[karte.find('player-list starters'):]
+        ende = teil.find('player-list reserves')
+        for li in (teil[:ende] if ende > 0 else teil).split('class="player-item')[1:]:
+            n, p = re.search(r'<span>([^<]+)</span>', li), re.search(r'progress-value">\s*(\d+)\s*%', li)
+            if n:
+                elf.append(sauber(n.group(1)) + (f" {p.group(1)} %" if p else " (ohne Prozentangabe)"))
+    form = re.search(r'team-formation">([^<]*)<', karte or "")
+    if len(elf) == 11:
+        z.append("  - Wahrscheinliche Startelf mit Einsatzchance laut Seite" + (f" ({sauber(form.group(1))})" if form else "") + ": " + ", ".join(elf))
+    else:
+        z.append(unerkannt(f"wahrscheinliche Startelf – {len(elf)} statt 11 Spieler gelesen"))
+    # Abschnitte je Spiel: jeweils zwei Blöcke „content“ (Heim, Gast)
+    for klasse, titel, status in (("ballots", "Ballottaggi", None), ("suspendeds", "Squalificati", "gesperrt (Squalificati)"),
+                                  ("cautioneds", "Diffidati", "Sperre droht (Diffidati) – kein Ausfall"),
+                                  ("injureds", "Infortunati", "fehlt/fraglich (Infortunati – Wortlaut lesen)"), ("dubts", "In dubbio", "fraglich (In dubbio)")):
+        sec = re.search(r'<section class="%s">(.*?)</section>' % klasse, m, re.S)
+        teile = sec.group(1).split('<div class="content">')[1:] if sec else []
+        if len(teile) != 2:
+            z.append(unerkannt(titel))
+            continue
+        teil = teile[k]
+        leer = re.search(r'empty-list-message">([^<]*)<', teil)
+        if klasse == "ballots":
+            duelle = []
+            for b in teil.split('class="ballot-list"')[1:]:
+                paar = [f"{sauber(n)} {p} %" for n, p in re.findall(r'<span>([^<]+)</span>\s*</a>\s*<strong class="percentage">\s*(\d+)\s*%', b)]
+                kom = re.search(r'<li class="comment">(.*?)</li>', b, re.S)
+                if paar:
+                    duelle.append(" / ".join(paar) + (f" („{sauber(kom.group(1))}“)" if kom and sauber(kom.group(1)) else ""))
+            if duelle or leer:
+                z.append(f"  - Ballottaggi ({len(duelle)}): " + ("; ".join(duelle) or f"keine (Original: „{sauber(leer.group(1))}“)"))
+            else:
+                z.append(unerkannt(titel))
+            continue
+        neu = [eintrag(n, status, b[:260]) for n, b in fc_spieler(teil)]
+        if not neu and not leer:
+            z.append(unerkannt(titel))
+            continue
+        z.append(f"  - {titel} ({len(neu)}): " + ("; ".join(e["spieler"] + (f" – „{e['wortlaut']}“" if e["wortlaut"] else "") for e in neu)
+                                                 or f"keine (Original: „{sauber(leer.group(1))}“)"))
+        eintr += neu
+    return stand, z, eintr, []
+
+
+# Parser der Liste → Lesefunktion der Teamseite (England und die Sammelseite haben keine)
+TEAMSEITEN = {ligainsider: ts_ligainsider, futbolfantasy: ts_futbolfantasy, fantacalcio: ts_fantacalcio}
+
+
+def teamseite(qname, parser, par, team, gegner, jetzt):
+    """Block „Teamseite <Quelle>“ → (Zeilen, Status-Einträge, Meldungen); scheitert nie mit einem Absturz."""
+    try:
+        stand, z, eintr, meld = TEAMSEITEN[parser](par, team, gegner, jetzt)
+    except Exception as e:  # Aufbau der Seite geändert o. Ä.: melden, nichts verwenden
+        return [f"- **Teamseite {qname}:** Aufbau der Teamseite nicht erkannt (Fehler beim Lesen: {type(e).__name__}) – nicht verwendet"], [], []
+    kopf = f"- **Teamseite {qname}** – Team dort „{team}“, {stand or 'kein Stand'}, abgerufen {jetzt:%d.%m.%Y %H:%M}:"
+    return [kopf] + z, eintr, meld
+
+
+def in_text(sm_name, text):
+    """Kommt der Sports-Mole-Name in einer Schlagzeile vor? Nachname (ab 4 Buchstaben) oder alle Namensteile, auch mit Genitiv-s."""
+    w = set(n_liste(text))
+    w |= {x[:-1] for x in w if x.endswith("s") and len(x) > 4}
+    n = n_liste(sm_name)
+    return bool(n) and ((len(n[-1]) >= 4 and n[-1] in w) or all(t in w for t in n))
+
+
+def kurz(q, e):
+    """Ein Eintrag im Abgleich: Quelle, Fundstelle, Status, bei der Teamseite der Originalwortlaut, „seit“."""
+    return (f"{q}, {e.get('fund', 'Liste')}: {e['status']}"
+            + (f" · „{e['wortlaut'][:160]}“" if e.get("fund") == "Teamseite" and e["wortlaut"] else "") + (f", {e['seit']}" if e["seit"] else ""))
+
+
 def bericht(liga, heim, gast, sp_heim, sp_gast):
     out = []
     jetzt = datetime.datetime.now(BER)
@@ -349,58 +756,85 @@ def bericht(liga, heim, gast, sp_heim, sp_gast):
             if not daten:
                 out.append(f"- **{qname}: Aufbau der Seite nicht erkannt (0 Teams gelesen) – Quelle prüfen, hier nicht verwendet.**")
                 continue
-            geladen.append((qname, daten, stand, land))
+            geladen.append((qname, daten, stand, land, parser, par))
         except urllib.error.HTTPError as e:
             out.append(f"- **{qname}: nicht erreichbar (HTTP {e.code}) – hier nicht verwendet.**")
         except (OSError, ValueError, KeyError) as e:
             out.append(f"- **{qname}: Abruf fehlgeschlagen ({type(e).__name__}) – hier nicht verwendet.**")
-    if not any(land for *_, land in geladen):
+    if not any(g[3] for g in geladen):
         out.append("- **Keine Länderquelle für diese Liga (oder ausgefallen): Es gilt nur Sports Mole wie bisher; die Sammelseite ist "
                    "kein Beleg. Merkmal 14: „nicht verfügbar“.**")
-    for label, team, sm_namen in (("Heim", heim, sp_heim), ("Gast", gast, sp_gast)):
+    for label, team, gegner, sm_namen in (("Heim", heim, gast, sp_heim), ("Gast", gast, heim, sp_gast)):
         out.append(f"\n### {team} ({label})")
-        alle = []  # (Quelle, Länderquelle?, Eintrag)
-        gefunden = 0
-        for qname, daten, stand, land in geladen:
+        alle = []      # (Quelle, Länderquelle?, Eintrag) – Liste und Teamseite
+        meldungen = []  # (Quelle, Meldung) – Schlagzeilen/Ereignisse der Teamseite: Text, kein Status
+        gefunden, hat_ts = 0, False
+        for qname, daten, stand, land, parser, par in geladen:
             t = finde_team(daten, team)
             gefunden += bool(t)
             if not t:
                 out.append(f"- {qname}: Team „{team}“ dort nicht eindeutig gefunden – mit dem Namen der Quelle erneut aufrufen. "
                            f"Teams dort: {', '.join(sorted(daten))}")
+                if parser in TEAMSEITEN:
+                    out.append(f"- Teamseite {qname}: nicht abgerufen (Team nicht eindeutig gefunden).")
                 continue
             eintr = daten[t]
             out.append(f"- **{qname}**{'' if land else ' (weniger verlässlich)'} – Team dort „{t}“, {stand}: "
                        + ("keine Ausfälle gemeldet" if not eintr else ""))
             for e in eintr:
+                e.setdefault("fund", "Liste")
                 out.append(f"  - {zeile(e)}")
                 alle.append((qname, land, e))
+            if parser in TEAMSEITEN:
+                z, neu, meld = teamseite(qname, parser, par, t, finde_team(daten, gegner) or gegner, jetzt)
+                out += z
+                hat_ts = True
+                for e in neu:
+                    # gleicher Spieler mit gleicher Art (fehlt/fraglich/gesperrt …) schon in der Liste dieser Quelle → eine Zeile „Liste + Teamseite“
+                    doppelt = next((x for q, _, x in alle if q == qname and x.get("fund") == "Liste" and passt(e["spieler"], x)
+                                    and x["status"].split(" (")[0] == e["status"].split(" (")[0]), None)
+                    if doppelt:
+                        doppelt["fund"] = "Liste + Teamseite"
+                    else:
+                        alle.append((qname, land, e))
+                meldungen += [(qname, m) for m in meld]
+            elif land:
+                out.append(f"- Teamseite: Für die Quelle „{qname}“ ist keine Teamseite eingerichtet – nur die Liste oben.")
         if not gefunden:
             out.append("- **Abgleich nicht möglich: Keine Zweitquelle hat dieses Team geliefert – Merkmal 14: „nicht verfügbar“.**")
             continue
         if not sm_namen:
-            out.append("- Abgleich: keine Sports-Mole-Namen übergeben (--spieler-…) – nur Listen.")
+            out.append("- Abgleich: keine Sports-Mole-Namen übergeben (--spieler-…) – nur Listen" + (" und Teamseiten." if hat_ts else "."))
             continue
-        best, nur_sm, benutzt = [], [], set()
+        best, nur_meld, nur_sm, benutzt = [], [], [], set()
         for n in sm_namen:
             tr = [(q, land, e) for q, land, e in alle if passt(n, e)]
             for x in tr:
                 benutzt.add(id(x[2]))
+            ml = [(q, m) for q, m in meldungen if (m["spieler"] and gleich_spieler(n, m["spieler"])) or in_text(n, m["text"])]
+            mtext = "; ".join(f"{q}, Teamseite, Meldung: „{m['text']}“ ({m['alter']})" for q, m in ml[:3]) \
+                    + (f"; +{len(ml) - 3} weitere Meldung(en), siehe Block Teamseite" if len(ml) > 3 else "") + " – Status aus dem Wortlaut lesen"
             if tr:
-                best.append(f"{n} ({'; '.join(q + ': ' + e['status'] + (', ' + e['seit'] if e['seit'] else '') for q, _, e in tr)})")
+                best.append(f"{n} ({'; '.join(kurz(q, e) for q, _, e in tr)}" + (f"; {mtext}" if ml else "") + ")")
+            elif ml:
+                nur_meld.append(f"{n} ({mtext})")
             else:
                 nur_sm.append(n)
         nur_zq = {}
         for q, land, e in alle:
             if id(e) not in benutzt and "kein Ausfall" not in e["status"]:
                 schluessel = next((k for k in nur_zq if passt(k, e)), e["spieler"])
-                nur_zq.setdefault(schluessel, []).append(f"{q}: {e['status']}" + (f", {e['seit']}" if e["seit"] else ""))
+                nur_zq.setdefault(schluessel, []).append(kurz(q, e))
         out.append(f"- **Abgleich mit den Sports-Mole-Teamnews ({len(sm_namen)} Namen):**")
         out.append("  - bestätigt: " + ("; ".join(best) or "–"))
+        if meldungen:
+            out.append("  - nur über Meldung der Teamseite (Text, kein Status): " + ("; ".join(nur_meld) or "–"))
         out.append("  - nur Sports Mole: " + (", ".join(nur_sm) or "–"))
         out.append("  - nur Zweitquelle: " + ("; ".join(f"{k} ({' | '.join(v)})" for k, v in nur_zq.items()) or "–"))
-    out.append("\n_„bestätigt“ heißt hier nur: Der Name steht in beiden Listen. Als bestätigt nach Regel 7e gilt ein Spieler nur, wenn ihn "
-               "Sports Mole und die **Länderquelle** führen (Sammelseite allein ist kein Beleg); Status (bei Unterschied der schwächere) "
-               "und „seit wann“ trägt der Bearbeiter ein._")
+    out.append("\n_„bestätigt“ heißt hier nur: Der Name steht bei Sports Mole und in einer Liste oder auf einer Teamseite (Fundstelle steht dabei). "
+               "Als bestätigt nach Regel 7e gilt ein Spieler nur, wenn ihn Sports Mole und die **Länderquelle** führen (Sammelseite allein ist "
+               "kein Beleg); Status (bei Unterschied der schwächere) und „seit wann“ trägt der Bearbeiter ein. Eine Meldung (Schlagzeile, "
+               "Ereignis) ist Text und kein Status – der Wortlaut entscheidet; das Werkzeug bewertet nichts._")
     return out
 
 

@@ -65,8 +65,11 @@ Antworte auf Deutsch. Du bearbeitest **genau eine Paarung** – die im Auftrag g
   den Aufruf von `datenblatt.py` nehmen. Im Datenblatt (Feld 5) je Spieler „bestätigt (<Quelle>: Statuswort im Original, seit wann)“
   oder „nicht bestätigt – nur Sports Mole“ / „nur <Länderquelle>“. Seit 1.6 zeigt das Werkzeug je Team auch die **Teamseite** der
   Länderquelle mit Stand (Datum, Uhrzeit): Ein Spieler gilt als von der Länderquelle geführt, wenn er in ihrer Liste **oder** auf
-  ihrer Teamseite als Ausfall, gesperrt oder fraglich steht (Fundstelle und Originalwortlaut dazuschreiben; eine Schlagzeile ist
-  Text – den Status aus dem Wortlaut lesen, im Zweifel „unklar“). **Als Rang-1-Grund oder -Gegenangabe zählt nur, was bestätigt
+  ihrer Teamseite als Ausfall, gesperrt oder fraglich steht (Fundstelle und Originalwortlaut dazuschreiben; die Zeile „nur über
+  Meldung der Teamseite“ ist Text, kein Status – nur die **jüngste** Meldung der letzten 7 Tage zählt, und nur, wenn ihr Wortlaut
+  für **dieses** Spiel eindeutig „fehlt/fällt aus/gesperrt/fraglich“ sagt; sonst „Meldung ohne Status – nicht bestätigt“).
+  Voraussichtliche Aufstellungen, Ballottaggi und Einsatzchancen in Prozent sind **nie** Grund oder Gegenangabe. Stand der
+  Teamseite (Datum, Uhrzeit) in den Abschnitt schreiben. **Als Rang-1-Grund oder -Gegenangabe zählt nur, was bestätigt
   ist** (bei verschiedenem Status der schwächere); sonst „nicht bestätigt – keine Richtung“. Die Sammelseite (Sportsgambler) ist
   kein Beleg. Gibt es eine nicht bestätigte Angabe, die – wäre sie richtig – nach 7b/7c gegen den Tipp spräche, lautet der Satz der
   Teamnews-Seite in Schritt 8 „nicht eindeutig“ → „geteilt“ → „Spielen: nein – Teamnews nicht bestätigt“. Keine Länderquelle für die
