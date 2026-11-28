@@ -1,5 +1,14 @@
 # Werkzeuge
 
+System C („Zahlen-Check“, eigenes System von Claude seit 28.11.2026, Regeln `SYSTEM-C.md` – getrennt vom Sports-Mole-Check, nur
+hier werden Quoten verwendet):
+- `c_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--eintragen]` – Tagesliste der zwölf Ligen: Markt-Wahrscheinlichkeit, Quote,
+  Preis, Stufe A/B/C, eigene Rechnung als zweite Meinung; `--eintragen` schreibt ins Tippbuch `system-c/tipps.jsonl`.
+- `c_tag.py auswertung --cache <Ordner>` – trägt Ergebnisse nach; je Stufe Treffer gegen erwartete Treffer, Gewinn/Verlust in Einsätzen.
+- `c_test.py --cache <Ordner> [--suche]` – Prüfung an alten Spielen (Rechnung gegen Markt, Spielregeln, Stufen); Ergebnis in
+  `system-c/pruefung-2026-11-28.md`.
+- `c_modell.py` – Rechenkern (wird von den drei Werkzeugen benutzt).
+
 Sports-Mole-Check (seit 20.11.2026):
 - `datenblatt.py <saison> "<FS-Heim>" "<FS-Gast>" [--sm "<sm-heim>" "<sm-gast>" | --sm-seite <URL>] [--spieler-heim "A,B"]
   [--spieler-gast "C,D"] [--ep <saison>] [--liga-heim <saison>] [--liga-gast <saison>]` (seit 27.11.2026, Pflicht) – ein Aufruf

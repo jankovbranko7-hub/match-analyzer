@@ -20,7 +20,8 @@
    Quellen (Stufe 1), dann prüft **ein** Prüfer alle 5 (Punkt 3); erst danach gehen die Tipps an den Nutzer. Für die
    Bearbeitung ersetzt das „erst eine Paarung, dann die nächste“: Jeder Agent bearbeitet genau eine Paarung einzeln.
 
-Dieser Branch enthält **nur den Sports-Mole-Check (System B)** des Nutzers (bis 20.11.2026
+Dieser Branch enthält den **Sports-Mole-Check (System B)** des Nutzers und – seit 28.11.2026, daneben und getrennt – Claudes
+eigenes System C (Abschnitt „System C“ unten; für den Sports-Mole-Check ändert sich dadurch nichts) (bis 20.11.2026
 „Forebet-Check“, eingerichtet am 07.11.2026, abgezweigt von `tipps-system-a-b`). Regeln:
 `SPORTSMOLE-CHECK.md`. Alle früheren Versionen (Forebet-Check 1 bis 3.1) liegen in `archiv/` und
 werden **nicht mehr verwendet**. Das OddAlerts-System v1.3-OA, der Spielcheck (System A) und alle
@@ -165,5 +166,24 @@ Hilfsskripte: `werkzeuge/` (README dort). Bei HTTP 429 oder ähnlichem warten.
 Skill **`watch`** (`.claude/skills/watch`, Videos ansehen; Herkunft und Stand in `QUELLE.md` dort; Wunsch des
 Nutzers vom 24.11.2026): **nur lokal** – immer `--engine local --no-whisper`, nie Videos oder Ton an Gemini,
 Groq oder OpenAI; keine API-Schlüssel im Chat oder in einer Projekt-`.env`. Nicht Teil des Sports-Mole-Checks.
+
+## System C („Zahlen-Check“) – eigenes System von Claude, neben dem Sports-Mole-Check (seit 28.11.2026)
+
+Am 28.11.2026 hat der Nutzer Claude ausdrücklich erlaubt, ein eigenes vollständiges System aufzubauen („mit allem, was du brauchst
+und was du hinzufügen möchtest“). Es heißt **System C / Zahlen-Check**, Regeln: `SYSTEM-C.md`. Es steht **neben** dem
+Sports-Mole-Check und ändert dort nichts:
+
+- **Welches System gilt, bestimmt der Auftrag des Nutzers:** „Analyse …“, „Vorprüfung …“, „Kontrolle“ = Sports-Mole-Check wie oben,
+  unverändert und verbindlich. „System C …“ / „Zahlen-Check …“ = System C. Ohne klares Wort nachfragen.
+- **Quoten nur in System C** (aus FootyStats, Felder `odds_*`); im Sports-Mole-Check bleiben Quoten ausgeschlossen – auch nicht
+  nebenbei aus System C übernehmen.
+- **Kern von System C:** Die Wahrscheinlichkeit kommt aus dem Markt (Quote ohne Marge), nicht aus Form, Tabelle oder Teamnews.
+  Stufe A (Sieg-Markt, Markt ≥ 75 %, Preis nicht schlechter als −2 %) ist die einzige Zone mit annähernd fairem Preis; alles
+  andere „nicht spielen“. **Kein Gewinnversprechen** – das bei jeder Liste dazusagen.
+- **Ablauf:** `werkzeuge/c_tag.py liste --cache <Ordner> --tag <JJJJ-MM-TT> --eintragen`, Gegenprobe (zweiter Lauf), Liste im Chat
+  (Stufe A, Stufe B, Zahl der übrigen), Ablage `system-c/JJJJ-MM-TT.md`, Tippbuch `system-c/tipps.jsonl`; Auswertung mit
+  `werkzeuge/c_tag.py auswertung`. Keine Agenten nötig. Grundlage und Zahlen: `system-c/pruefung-2026-11-28.md`.
+- Version 1.0 bleibt unverändert, bis 300 Stufe-A-Tipps ausgewertet sind; Änderungen nur nach Prüfung an alten Spielen mit
+  getrenntem Nachprüf-Teil (`werkzeuge/c_test.py`).
 
 Antworten auf Deutsch.
