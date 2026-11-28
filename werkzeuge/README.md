@@ -20,9 +20,15 @@ Sports-Mole-Check (seit 20.11.2026):
   Spielort, ganzen Gegnernamen und Ergebnis; „Hinweise zur Zuordnung“ bei anders geschriebenen Namen); bei „3+ eigene Tore“ sind
   nationale Pokalspiele einzeln genannt (unterklassige Gegner zählen nach 1.4.1 nicht). Seit 28.11.2026 (nach Schritt 1): Trifft ein
   Suchname aus nur einem Wort nicht den Nachnamen des FS-Eintrags, steht „ZUORDNUNG PRÜFEN“ dabei – Spieler mit vollem Namen übergeben.
+  Seit 29.11.2026 (Version 1.6): Block **„Saisonstärke und Chancen“** (Rang 2) – Punkte, Tordifferenz, xG-Differenz, xG und Schüsse
+  aufs Tor je Spiel, gesamt und am Spielort, je mit dem Platz unter den Teams der Liga, Liga-Schnitt und die „Paarung für die
+  Tor-Märkte“ (Heim-Angriff gegen Gast-Abwehr, umgekehrt, schwächerer Angriff); im Europapokal Ligaphase und Heimliga je Team.
+- `ballbesitz.py <saison> "<FS-Heim>" "<FS-Gast>"` (seit 29.11.2026, Version 1.6) – Merkmal 16 „Ballbesitz-Duell“: mittlerer
+  Saison-Ballbesitz beider Teams, Summe, „ja“ ab 112 %. Reines Beobachtungsmerkmal; **nur Claude** ruft es auf, erst nach der
+  Kontrolle (Bearbeiter und Prüfer sehen es nicht).
 - `vorpruefung.py "<Liga wie in der SM-Übersicht>" [Wochentag] [--saison <FS-Saison>]` (seit 28.11.2026) – Vorprüfung vor der
-  Spielauswahl: für alle Spiele der Liga mit SM-Vorschau nur die Zahlenseite (vier Bausteine aus Schritt 4b, Spielort, Tor-Zahlen
-  der letzten 6), ohne Agenten, ohne Teamnews – kein Tipp. Den Satz „Zahlen zeigen zu: …“ schreibt Claude, die 5 Spiele wählt der
+  Spielauswahl: für alle Spiele der Liga mit SM-Vorschau nur die Zahlenseite (vier Bausteine aus Schritt 4b – seit 1.6 in nationalen Ligen Tabelle,
+  xG-Differenz, Tordifferenz, Gegnerstärke –, Spielort, Paarung für die Tor-Märkte, Form und Tor-Zahlen der letzten 6), ohne Agenten, ohne Teamnews – kein Tipp. Den Satz „Zahlen zeigen zu: …“ schreibt Claude, die 5 Spiele wählt der
   Nutzer (Abschnitt „Vorprüfung“ in `SPORTSMOLE-CHECK.md`).
 - `teamnews2.py "<Liga>" "<Heim>" "<Gast>" [--spieler-heim "A,B"] [--spieler-gast "C,D"]` (seit 28.11.2026, Version 1.5, Regel 7e) –
   Zweitquelle Teamnews: holt die frei zugänglichen Ausfall- und Sperrenlisten des Landes (LigaInsider, FútbolFantasy, Fantacalcio,
@@ -33,7 +39,7 @@ Sports-Mole-Check (seit 20.11.2026):
   Teamnamen der Quelle – dann mit diesem Namen erneut aufrufen.
 - `tippanalyse.py` – Auswertung aller Tipps aller Monate (Wettart, Kennzeichnung, Grenzfall, zweitbester Markt, geänderte Tipps,
   Liga, verfehlte Tor-Tipps), getrennt vor/seit 1.4; seit 1.4: „Spielen: ja/nein“ mit Zählerstand der gespielten Tipps (Bericht an
-  den Nutzer ab 50), Kräfteverhältnis, Schattentipp, Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13), Zweitquelle Teamnews (Merkmal 14), Tipp und „Spielen“ ohne Zweitquelle (Merkmal 15).
+  den Nutzer ab 50), Kräfteverhältnis, Schattentipp, Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13), Zweitquelle Teamnews (Merkmal 14), Tipp und „Spielen“ ohne Zweitquelle (Merkmal 15); seit 1.6 (29.11.2026) eigener Block mit eigenem Zählerstand, Sieg- und Tor-Märkte getrennt, Ballbesitz-Duell (16), Kennzeichnung nach 1.5 (17), alte Gründe (18).
 - `tipps_preis.py --cache <Ordner>` (seit 28.11.2026, Wunsch des Nutzers) – rechnet alle ausgewerteten Tipps der Tageslisten mit
   den FootyStats-Quoten nach: Treffer gegen die laut Markt erwarteten Treffer, Gewinn/Verlust je Einsatz, nach Kennzeichnung,
   Wettart, Grenzfall. Nur Auswertung – die Quoten fließen in keinen Tipp ein.
