@@ -139,6 +139,10 @@ die Gast-Abwehr festmachen, „Beide treffen“ am schwächeren Angriff, und Bal
 
 ## Vorschläge für 1.5 (keiner ist umgesetzt)
 
+**Nachtrag 29.11.2026:** Die Vorschläge 1, 2, 3, 4, 12 und 13 sind mit „Weg B“ (Teamnews als Einwand) und den Teamseiten der
+Zweitquelle (Teil F) als **Version 1.6** umgesetzt – der Nutzer wählte sie aus und übertrug die Entscheidung über den Bau an Claude
+(„Du entscheidest“). Die Vorschläge 5–11 sind nicht umgesetzt. Im Europapokal bleibt die Zahlenseite wie in 1.5.
+
 **Stark belegt** (Tausende Fälle, beide Zeiträume, alle Ligen):
 
 | Nr. | Vorschlag | Beleg |
