@@ -1,24 +1,27 @@
-# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.5)
+# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.6)
 
-Eingerichtet am 28.11.2026. Jeder Bearbeiter schreibt seinen Abschnitt **genau in diesem Aufbau** (Reihenfolge = Entscheidungsweg
-1–8 in `SPORTSMOLE-CHECK.md`). Die Ausführlichkeit richtet sich nach den Abschnitten der letzten Tagesliste; die Punkte 4b, 8 und
-die Merkmale 10–12 stehen so da wie hier. In `<…>` steht, was einzutragen ist. Musterfälle für die festen Sätze: `MUSTERFAELLE.md`.
+Eingerichtet am 28.11.2026, an Version 1.6 angepasst am 29.11.2026. Jeder Bearbeiter schreibt seinen Abschnitt **genau in diesem Aufbau** (Reihenfolge = Entscheidungsweg
+1–8 in `SPORTSMOLE-CHECK.md`). Die Ausführlichkeit richtet sich nach den Abschnitten der letzten Tagesliste; die Punkte 4, 4b, 5 (Sätze T1–T3), 8 und
+die Merkmale 10–18 stehen so da wie hier. **Europapokal:** 4b mit (b) letzte 6 alle Wb. und (c) letzte 6 Liga wie bis 1.5, ohne die
+Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). In `<…>` steht, was einzutragen ist. Musterfälle für die festen Sätze: `MUSTERFAELLE.md`.
 
 ```
 ## <Nr.> · <Anstoß> · <Heim> – <Gast>            (bei Grenzfall: „(Grenzfall)“ auch in der Überschrift)
 
 - **Schritt 1 – Abrufen:** <SM-Vorschau mit Stand, gehört zu diesem Termin; vier SM-Teile vorhanden; Anstoß SM = FS, match_id;
   welche Werkzeuge mit Uhrzeit (`TZ=Europe/Berlin date`); was nicht verwendet wurde (H2H-Sätze, Datenanalyse, Quoten, „We say“)>
-- **Zweitquelle Teamnews (`teamnews2.py`, Uhrzeit):** <welche Länderquelle, Team dort gefunden; je Team: bestätigt / nur Sports Mole /
-  nur Länderquelle; oder „nicht verfügbar“ mit Grund>
+- **Zweitquelle Teamnews (`teamnews2.py`, Uhrzeit):** <welche Länderquelle, Team dort gefunden; Stand der Liste und der Teamseite
+  (Datum, Uhrzeit laut Quelle); je Team: bestätigt (Liste oder Teamseite) / nur Sports Mole / nur Länderquelle; oder „nicht
+  verfügbar“ mit Grund>
 - **Schritt 2 – Abgleich:** <Ergebnis `abgleich.py`; aus `datenblatt.py` jede Zeile „Abweichungen SM ↔ FS“ und „Hinweise zur
   Zuordnung“ – geklärt oder „nicht klärbar“>
 - **Schritt 3 – Datenblatt <Heim>**
   1. Tabelle: <aus dem Werkzeug wörtlich; mit SM-Tabelle abgeglichen; Abstände>
   2. Letzte Spiele: <SM-Formdaten mit Wettbewerb; FS letzte 6 Liga mit Datum>
   3. Letzter Sieg, letztes Tor, Serien: <aus dem Werkzeug, mit Bezug Liga / alle Wb.>
-  4. Zahlen mit Bezug: <Blöcke aus dem Werkzeug wörtlich: letzte 6 alle Wb., letzte 6 Liga, daheim/auswärts Saison; Europapokal:
-     alle drei Rang-2-Blöcke>
+  4. Zahlen mit Bezug: <Blöcke aus dem Werkzeug wörtlich: **Saisonstärke und Chancen** (Zeile „gesamt“ und Zeile am Spielort –
+     Rang 2 seit 1.6), dann letzte 6 alle Wb., letzte 6 Liga, daheim/auswärts Saison (Rang 3); Europapokal: alle drei Blöcke nach 1.5
+     und die Werkzeug-Zeilen Ligaphase/Heimliga>
   5. Teamnews nach Originalwort: <fehlt / fraglich / gesperrt / zurück, je Spieler mit englischem Wortlaut, Position mit Quelle
      oder „Position nicht in der Quelle“, Einsatz im letzten Pflichtspiel und „neu“ / „nicht neu – keine Richtung“ (Regel 7c),
      Zweitquelle: „bestätigt (<Länderquelle>: Statuswort im Original, seit wann)“ / „nicht bestätigt – nur Sports Mole“ (Regel 7e);
@@ -27,20 +30,28 @@ die Merkmale 10–12 stehen so da wie hier. In `<…>` steht, was einzutragen is
   6. Abweichungen: <aus Schritt 2>
   7. Weitere Fakten: <Trainer, Spiele davor/danach mit Datum, Besonderheit – je mit Quelle oder „nicht in der Quelle“>
 - **Schritt 3 – Datenblatt <Gast>** <wie oben>
-- **Schritt 4 – Lage <Heim>:** (1) <worum es geht> (2) <Dringlichkeit> (3) <Serien> (4) <Schwächung> (5) <Besonderheit>
+- **Schritt 4 – Lage <Heim>:** (1) <worum es geht> (2) <Dringlichkeit – keine Richtung (1.6)> (3) <Serien – keine Richtung (1.6)>
+  (4) <Schwächung: bestätigte neue Änderungen (7b/7c/7e) mit Richtung; Trainerwechsel, Belastung – keine Richtung (1.6)>
+  (5) <Besonderheit – keine Richtung (1.6)>
 - **Schritt 4 – Lage <Gast>:** (1) … (5)
 - **Schritt 4b – Kräfteverhältnis:**
   - (a) Tabelle zeigt zu: <Heim / Gast / keinem> – weil <Platz, Punkte je Spiel, Abstand>
-  - (b) Letzte 6 alle Wb. zeigt zu: <Heim / Gast / keinem> – weil <S-U-N, Tore beider>
-  - (c) Letzte 6 Liga zeigt zu: <Heim / Gast / keinem> – weil <S-U-N, Tore beider>
+  - (b) xG-Differenz der Saison zeigt zu: <Heim / Gast / keinem> – weil <Wert je Spiel und Platz in der Liga, beide Teams>
+  - (c) Tordifferenz der Saison zeigt zu: <Heim / Gast / keinem> – weil <Wert je Spiel und Platz in der Liga, beide Teams>
   - (d) Gegnerstärke zeigt zu: <Heim / Gast / keinem> – weil <Ergebnisse gegen obere/untere Hälfte beider>
   - Spielort zeigt zu: <Heim / Gast / keinem> – weil <Heim daheim, Gast auswärts>
   - **Einstufung: <klarer Favorit: Team / ausgeglichen / nicht eindeutig>** <bei klarem Favoriten: 3+ eigene Tore des Favoriten
     mit Spielständen; Spiele gegen unterklassige Pokalgegner: „zählt hier nicht“>
 - **Schritt 5 – Spielbild <Heim>:** trifft es? <…> · kassiert es? <…> · gewinnt es? <…>
 - **Schritt 5 – Spielbild <Gast>:** trifft es? <…> · kassiert es? <…> · gewinnt es? <…>
+- **Tor-Märkte aus Chancen (Schritt 5, Zahlen wörtlich aus „Paarung für die Tor-Märkte“):**
+  - T1 Heim-Angriff gegen Gast-Abwehr zeigt zu: <vielen Chancen / wenigen Chancen / keinem> – weil <xG und Schüsse aufs Tor des
+    Heimteams daheim mit Platz; xG gegen und Schüsse aufs Tor gegen des Gastteams auswärts mit Platz; Liga-Schnitt>
+  - T2 Gast-Angriff gegen Heim-Abwehr zeigt zu: <vielen Chancen / wenigen Chancen / keinem> – weil <…>
+  - T3 Schwächerer Angriff (<Team>) zeigt zu: <trifft / trifft nicht / keinem> – weil <…>
 - **Spielbild gesamt:** <…>
-- **Schritt 6 – Die sechs Märkte** (je Rang 1–2 dafür/dagegen, dann Rang 3; bei klarem Favoriten „nicht erlaubt (4b)“ dazuschreiben):
+- **Schritt 6 – Die sechs Märkte** (je Rang 1–2 dafür/dagegen – bestätigte neue Änderungen; Saisonstärke und Chancen –, dann Rang 3
+  mit „Rang 3 – kein Grund (1.6)“ bei Tor-Serien und Tor-Profilen; bei klarem Favoriten „nicht erlaubt (4b)“ dazuschreiben):
   - Heimsieg: <…>
   - Auswärtssieg: <…>
   - Beide treffen – Ja: <…>
@@ -51,9 +62,11 @@ die Merkmale 10–12 stehen so da wie hier. In `<…>` steht, was einzutragen is
   Gegenangaben (Rang 1–2) mit Gegenangaben-Prüfung:
   - <Gegenangabe> → **dreht den Tipp: ja/nein**, weil <…>
 - **Schritt 8 – Kennzeichnung: <beide einig / geteilt>.**
-  - Teamnews-Seite (Rang 1 – Lage, Teamnews aus Sports Mole + Länderquelle) zeigt: <zum Tipp / woandershin (wohin) / nicht
-    eindeutig> – weil <… nur bestätigte Angaben; nicht bestätigte Angabe gegen den Tipp → „nicht eindeutig“>
-  - FS-Seite (Rang 2–3 – Form, Spielort, Saison) zeigt: <zum Tipp / woandershin (wohin) / nicht eindeutig> – weil <…>
+  - Teamnews-Seite (Rang 1 – Sports Mole + Länderquelle) zeigt: <zum Tipp / woandershin (wohin) / nicht eindeutig> – weil
+    <„zum Tipp“: keine bestätigte neue Änderung gegen den Tipp, keine nicht bestätigte Angabe dagegen · „woandershin“: bestätigte
+    neue Änderung gegen den Tipp, auch wenn sie ihn nicht dreht · „nicht eindeutig“: nicht bestätigte Angabe gegen den Tipp>
+  - Zahlen-Seite (Rang 2 – Saisonstärke und Chancen) zeigt: <zum Tipp / woandershin (wohin) / nicht eindeutig> – weil
+    <Sieg-Markt: Bausteine (a)–(c) alle zu diesem Team, (d) und Spielort nicht zum anderen · Tor-Markt: was T1–T3 tragen>
   - **Spielen: <ja / nein – nur Beobachtung / nein – Teamnews nicht bestätigt>**
 - **Merkmale:** (1) <Wettart> · (2) <beide einig / geteilt>, <geändert / nicht geändert> · (3) Grenzfall: <ja (welcher Markt
   fast gleich stark) / nein> · (4) Tipp geändert: <ja (ursprünglicher Markt) / nein> · (5) neue Rang-1-Gegenangabe: <ja (wer) / nein> ·
@@ -61,7 +74,10 @@ die Merkmale 10–12 stehen so da wie hier. In `<…>` steht, was einzutragen is
   <ja / nein (was fehlt)> · (9) zweitbester Markt: <Markt> · (10) Kräfteverhältnis: <klarer Favorit (Team) / ausgeglichen / nicht
   eindeutig>; Tabellenhöher: <Heim / Gast> · (11) Spielen: <ja / nein> · (12) Schattentipp: <Markt> – <gleich / anders wegen
   4b-Ausschluss / anders wegen Vorrang Sieg-Markt> · (14) Zweitquelle: <bestätigt / weicht ab (wer, was) – Rang 1 betroffen:
-  ja/nein / nicht verfügbar> · (15) Ohne Zweitquelle: Tipp <Markt>, Spielen <ja/nein> – <gleich / anders>
+  ja/nein / nicht verfügbar> · (15) Ohne Zweitquelle: Tipp <Markt>, Spielen <ja/nein> – <gleich / anders> ·
+  (17) Kennzeichnung nach 1.5: <beide einig / geteilt> – weil <eigener Rang-1-Grund nach alter Lesart vorhanden oder nicht; Blöcke
+  der letzten 6> · (18) Alte Gründe: zeigten zu: <Markt / zum Tipp / keinem> – weil <Serie, Dringlichkeit, Trainerwechsel,
+  Belastung, Tor-Flaute, Tor-Profil – was davon wohin gezeigt hätte>
 - Kontrolldurchgang (Bearbeiter, <Uhrzeit> `date`): <was gegen welche Quelle geprüft wurde, Fehlerarten A–N, korrigierte Fehler>
 ```
 
@@ -75,6 +91,9 @@ Tabellenzeile im Kopf der Tagesliste (Spalten seit 1.4.1):
 
 Merkmal **(13) Vorprüfung** trägt nicht der Bearbeiter ein, sondern Claude nach der Kontrolle (vor Merkmal 14 einfügen):
 „· (13) Vorprüfung: ja – Zahlen zeigten zu: <Heimsieg / Auswärtssieg / Tor-Markt / keinem>“ oder „· (13) Vorprüfung: nein“.
+Ebenso Merkmal **(16) Ballbesitz-Duell** (vor Merkmal 17 einfügen, Ausgabe von `werkzeuge/ballbesitz.py`):
+„· (16) Ballbesitz-Duell: <ja / nein> (Summe <…> %)“ oder „· (16) Ballbesitz-Duell: nicht erhoben“. Der Bearbeiter ruft
+`ballbesitz.py` **nicht** auf und nennt den Ballbesitz nicht als Grund.
 
 Märkte immer mit ihren festen Namen: Heimsieg, Auswärtssieg, Beide treffen – Ja, Beide treffen – Nein, Über 2,5, Unter 2,5
 (`werkzeuge/tippanalyse.py` liest genau diese Wörter).

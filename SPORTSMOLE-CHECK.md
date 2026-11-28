@@ -1,4 +1,4 @@
-# Sports-Mole-Check (System B) · Version 1.5
+# Sports-Mole-Check (System B) · Version 1.6
 
 ## ‼️ OBERSTE PRIORITÄT (Wunsch des Nutzers vom 26.11.2026)
 
@@ -70,6 +70,17 @@ sonst „nicht bestätigt – keine Richtung“; (3) eine nicht bestätigte Anga
 → „Spielen: nein“ (Schritt 8); (4) „Spielen: ja/nein“ entscheidet Claude nach diesen Regeln – die Entscheidung geht nicht an den
 Nutzer zurück; (5) Merkmal 14 (Zweitquelle) und Merkmal 15 (Tipp und „Spielen“ ohne Zweitquelle) zum Messen. Version 1.4.1 liegt
 in `archiv/SPORTSMOLE-CHECK-1.4.1.md` (Abschnitt „Zweitquelle Teamnews“).
+**Version 1.6** (29.11.2026; der Nutzer hat nach seiner Wahl der Vorschläge 1–4, 12, 13 und von „Weg B“ die Entscheidung über den
+Bau an Claude übertragen: „Du entscheidest“). Grundlage: die Verbesserungssuche an rund 15.000 alten Spielen
+(`tipps/sportsmole/verbesserungssuche-2026-11-28.md`). (1) **Serien, Dringlichkeit, Trainerwechsel, Belastung und Besonderheit
+geben allein keine Richtung** (Schritt 4); (2) **Tor-Serien und Tor-Profile sind kein Grund für einen Tor-Markt** (Schritt 6) –
+die feste Unter-2,5-Gegenangabe und die Favoriten-Bedingung für Über 2,5 bleiben; (3) **Saison vor Form:** die Rangfolge ist
+gedreht – Rang 2 = Saisonstärke und Chancen, Rang 3 = Form; in Schritt 4b ersetzen xG-Differenz und Tordifferenz der Saison die
+beiden „letzte 6“-Bausteine; (4) **Spielbild der Tor-Märkte aus Chancen** mit drei festen Sätzen (Schritt 5); (5) **Kennzeichnung
+nach Weg B:** Teamnews sind Einwand, nicht mehr nötiger Grund (Schritt 8) – jede bestätigte neue Änderung gegen den Tipp macht ihn
+„geteilt“; (6) die Zweitquelle liest auch die **Teamseiten** der Länderquellen (Abschnitt „Zweitquelle Teamnews“); (7) Merkmale
+16–18 zum Messen (Ballbesitz-Duell, Kennzeichnung nach 1.5, alte Gründe). **Im Europapokal bleibt die Zahlenseite wie in 1.5**
+(Abschnitt „Europapokal“). Version 1.5 liegt in `archiv/SPORTSMOLE-CHECK-1.5.md`.
 Je Paarung gibt es **immer genau einen Tipp**
 aus sechs Märkten, den Claude **selbst** aus dem Gesamtbild bestimmt – ohne Rechenmodell, ohne
 Schwellen, ohne Punkte (Wunsch des Nutzers vom 20.11.2026). Eigener Branch (`forebet-system`); getrennt von allen anderen Systemen.
@@ -122,15 +133,18 @@ der Auswahl, bei welchen Spielen wenigstens die Zahlenseite klar in eine Richtun
 
 - **Auslöser:** Der Nutzer schreibt „Vorprüfung <Liga oder Ligen> [Tag]“. Ohne diesen Wunsch gibt es keine Vorprüfung.
 - **Ablauf:** Claude lässt `werkzeuge/vorpruefung.py "<Liga>" [Wochentag]` laufen – **ohne Agenten** – für alle Spiele der Liga mit
-  Sports-Mole-Vorschau. Das Werkzeug zählt nur: die vier Bausteine aus Schritt 4b (Tabelle, letzte 6 alle Wb., letzte 6 Liga,
-  Gegnerstärke), den Spielort und die Tor-Zahlen der letzten 6 beider Teams.
+  Sports-Mole-Vorschau. Das Werkzeug zählt nur: die vier Bausteine aus Schritt 4b (seit 1.6 in nationalen Ligen Tabelle,
+  xG-Differenz der Saison, Tordifferenz der Saison, Gegnerstärke; im Europapokal wie bisher Tabelle, letzte 6 alle Wb., letzte 6
+  Liga, Gegnerstärke), den Spielort, die Paarung für die Tor-Märkte (Chancen am Spielort) und die Tor-Zahlen der letzten 6.
 - **Im Chat je Spiel** (Liste, erst die Spiele mit Richtung): Anstoß, Paarung und **ein fester Satz „Zahlen zeigen zu: Heimsieg /
   Auswärtssieg / <Tor-Markt> / keinem – weil …“**. „Heimsieg/Auswärtssieg“ nur, wenn alle vier Bausteine zum selben Team zeigen
-  und der Spielort nicht zum anderen (wie Schritt 4b). Ein Tor-Markt nur, wenn **alle** Rang-2-Blöcke **beider** Teams (letzte 6
-  Liga und letzte 6 alle Wb.) deutlich zu diesem Markt zeigen. **Im Zweifel „keinem“.** Keine Schwellen, keine Punkte – der
+  und der Spielort nicht zum anderen (wie Schritt 4b). Ein Tor-Markt (seit 1.6) nur, wenn die festen Sätze aus Schritt 5 ihn tragen – Über 2,5:
+  Heim-Angriff gegen Gast-Abwehr „viele Chancen“ und Gast-Angriff gegen Heim-Abwehr nicht „wenige“; Unter 2,5 umgekehrt; Beide
+  treffen – Ja / Nein: schwächerer Angriff „trifft“ / „trifft nicht“. Im Europapokal wie bisher: nur, wenn alle Blöcke der letzten
+  6 beider Teams deutlich zu diesem Markt zeigen. **Im Zweifel „keinem“.** Keine Schwellen, keine Punkte – der
   Halbsatz nennt die Zahlen. Jede Abweichung und jeder Hinweis des Werkzeugs wird mitgenannt.
 - **Was die Vorprüfung nicht ist:** kein Tipp und keine Empfehlung zu spielen. Sie sieht **nur die Zahlenseite** – keine Teamnews,
-  keine Lage, keine Regel 7c, keine Gegenangaben-Prüfung, keine Kontrolle. Ob auch die Sports-Mole-Seite passt („beide einig“),
+  keine Lage, keine Regel 7c, keine Gegenangaben-Prüfung, keine Kontrolle. Ob auch die Teamnews-Seite passt („beide einig“),
   zeigt erst die volle Analyse; der Tipp dort kann ein anderer Markt sein als die Richtung der Vorprüfung. Claude sagt das bei
   jeder Vorprüfung dazu.
 - **Auswahl:** Die 5 Spiele wählt der Nutzer – auch Spiele mit „keinem“ oder Spiele außerhalb der Vorprüfung. Danach läuft der
@@ -208,6 +222,8 @@ League One. Schickt er mehr als 5 Spiele auf einmal, fragt Claude, welche 5 zuer
    bei **einer** von Claude benannten Paarung zählt er die Zahlen von Hand nach (Stichprobe, seit 1.4.1);
    Korrekturen werden eingearbeitet; bei einem Grenzfall mit „Spielen: ja“ folgt danach die kurze Grenzfall-Runde (ein neuer
    Prüfer); Grenzfälle mit „Spielen: nein“ bekommen keine zweite Runde (seit 27.11.2026).
+   Erst **nach** der Kontrolle trägt Claude Merkmal 13 (Vorprüfung) und – seit 1.6 – Merkmal 16 (Ballbesitz-Duell,
+   `werkzeuge/ballbesitz.py <season_id> "<FS-Heim>" "<FS-Gast>"`) ein; Bearbeiter und Prüfer bekommen beides nicht.
 5. Alle Tipps kommen mit dem vollständigen Antwortaufbau in die Tagesliste; im Chat steht je Paarung,
    was unter „Alles im Chat“ festgelegt ist (Variante 1), mit dem Kontrollergebnis, handytauglich als Liste statt
    breiter Tabellen.
@@ -243,7 +259,9 @@ der Tagesliste eine Zeile „Prüfliste erledigt“ mit den gefundenen und korri
 7. Jeder Ausfall, jede Sperre, jeder Rückkehrer dem **richtigen Team** zugeordnet – mit Status nach
    dem **Originalwort** der Vorschau (fehlt / fraglich / gesperrt / zurück, siehe Schritt 3).
    - **7a:** Lage-Check für **beide** Teams mit allen fünf Fragen gemacht (worum es geht,
-     Dringlichkeit, Serien mit Datum des letzten Siegs und Tors, Schwächung, Besonderheit).
+     Dringlichkeit, Serien mit Datum des letzten Siegs und Tors, Schwächung, Besonderheit). **Seit 1.6:** Serien,
+     Dringlichkeit, Trainerwechsel, Belastung und Besonderheit sind nirgends als Grund oder Gegenangabe verwendet – sie stehen
+     mit dem Zusatz „keine Richtung (1.6)“ da (Schritt 4).
    - **7b (seit 22.11.2026):** Kein Ausfall ohne belegte Position ist als Grund oder Gegenangabe für
      mehr/weniger Tore oder Sieg/Niederlage verwendet; sonst steht „Position nicht in der Quelle –
      keine Richtung“.
@@ -257,17 +275,23 @@ der Tagesliste eine Zeile „Prüfliste erledigt“ mit den gefundenen und korri
      Einstufung mit Begründung; die Ausschlussregeln bei „klarer Favorit“ beachtet. **Seit 1.4.1:** die vier Bausteine und der
      Spielort je mit dem festen Satz „zeigt zu: Heim / Gast / keinem – weil …“; „klarer Favorit“ nur, wenn alle vier Bausteine zum
      selben Team zeigen und der Spielort nicht zum anderen; Spiele gegen unterklassige Pokalgegner bei den 3+-Tore-Regeln nicht
-     mitgezählt (Schritt 4b).
+     mitgezählt (Schritt 4b). **Seit 1.6:** in nationalen Ligen die Bausteine (a) Tabelle, (b) xG-Differenz der Saison,
+     (c) Tordifferenz der Saison, (d) Gegnerstärke; im Europapokal wie in 1.5.
+   - **7f (seit 1.6, nationale Ligen):** Die drei festen Sätze für die Tor-Märkte stehen da (Schritt 5), ihre Zahlen wörtlich aus
+     dem Block „Saisonstärke und Chancen“ des Werkzeugs; kein Tor-Tipp ruht auf einer Tor-Serie oder einem Tor-Profil (Schritt 6);
+     feste Unter-2,5-Gegenangabe und Favoriten-Bedingung für Über 2,5 sind geprüft.
 8. Gegenseitiger Abgleich gemacht (letzte Ergebnisse, Tabellenplatz);
    Abweichungen vermerkt, nur übereinstimmende Angaben als Grund verwendet.
    - **8a:** Kennzeichnung „beide einig“ oder „geteilt“ gesetzt und bei „geteilt“ begründet – seit 1.4.1 mit den zwei festen
-     Sätzen (SM-Seite / FS-Seite „zeigt: zum Tipp / woandershin / nicht eindeutig – weil …“); „beide einig“ nur, wenn beide „zum
-     Tipp“ lauten (Schritt 8).
+     Sätzen (Teamnews-Seite / Zahlen-Seite „zeigt: zum Tipp / woandershin / nicht eindeutig – weil …“); „beide einig“ nur, wenn
+     beide „zum Tipp“ lauten (Schritt 8). **Seit 1.6:** Teamnews-Seite „zum Tipp“, wenn keine bestätigte neue Änderung und keine
+     nicht bestätigte Angabe gegen den Tipp spricht (ein eigener Rang-1-Grund ist nicht nötig); Zahlen-Seite nach Rang 2.
    - **8b (seit 1.4):** „Spielen: ja“ nur bei „beide einig“, sonst „Spielen: nein – nur Beobachtung“ (Tagesliste und Chat).
 9. Tipp ist der sicherste der sechs Märkte (seit 1.4: unter den nach Schritt 4b erlaubten Märkten; Vorrang Sieg-Markt nach Schritt 7 geht vor) (gegen ihn spricht am wenigsten; bei den anderen
    Märkten kurz gesagt, warum mehr dagegen spricht). Tipp passt zur Begründung: Die genannten Gründe tragen genau diesen Markt; **alle**
-   Angaben aus Rang 1–2, die gegen den Tipp sprechen, sind genannt (auch Ausfälle beim Gegner und
-   Ergebnisse unter einem neuen Trainer, Lage beider Teams); Richtung aus Rang 1–2, Rang 3 dreht sie
+   Angaben aus Rang 1–2, die gegen den Tipp sprechen, sind genannt (bestätigte neue Änderungen bei beiden Teams,
+   Saison- und Chancen-Werte; seit 1.6 sind Serien, Trainerwechsel, Belastung und Dringlichkeit keine Gegenangaben mehr – sie
+   stehen im Lage-Check); Richtung aus Rang 1–2, Rang 3 dreht sie
    nicht um. **Bei jeder Rang-1–2-Gegenangabe steht „dreht den Tipp: ja/nein, weil …“; bei „ja“
    ist der Markt neu gewählt** (seit 21.11.2026). **Seit 1.4:** Vorrang Sieg-Markt geprüft (Schritt 7), bei „klarer Favorit“
    kein Beide treffen – Ja und Über 2,5 nur mit der Favoriten-Bedingung (Schritt 4b).
@@ -364,7 +388,9 @@ vermerkt).
    aller Wettbewerbe und letzte 6 Ligaspiele; Bilanz des Heimteams daheim und des Gastteams
    auswärts; Tore, Punkte pro Spiel, xG der bisherigen Spiele; Anteile über 2,5, beide treffen,
    zu null, ohne Tor; Trends (Serien). **Nicht verwendet** werden die Vorab-Werte
-   (Vorab-xG, Torpotenzial) – das sind Modellwerte. Außerdem: Spielplan (Vollständigkeit),
+   (Vorab-xG, Torpotenzial) – das sind Modellwerte. **Seit 1.6** stehen vorn: Punkte, Tordifferenz, xG-Differenz, xG und
+   Schüsse aufs Tor je Spiel der Saison – gesamt und am Spielort –, je mit dem Platz unter den Teams der Liga (gezählte Werte
+   ausgetragener Spiele aus `datenblatt.py`, keine Vorab-Werte, kein Rechenmodell). Außerdem: Spielplan (Vollständigkeit),
    Anstoß, match_id und nach Abpfiff die Ergebnisse für die Auswertung.
 4. **Gegenseitige Kontrolle:** Wo beide dieselben Daten haben (Ergebnisse, Tabelle), müssen sie
    übereinstimmen – seit 1.3 automatisch geprüft mit `werkzeuge/abgleich.py` (Tabellenplatz,
@@ -380,12 +406,17 @@ vermerkt).
 
 | Rang | Information | Quelle |
 |---|---|---|
-| 1 | **Lage** (Lage-Check, Schritt 4): worum es geht, Dringlichkeit der Punkte, Serien (letzter Sieg, letztes Tor), Schwächung (Ausfälle, Sperren, Trainerwechsel, Belastung), Besonderheiten – dazu Teamnews und Aufstellungen | Sports Mole (Artikel, Tabelle) + Länderquelle für Teamnews (seit 1.5) + Ergebnislisten beider Quellen |
-| 2 | Form: letzte 6 aller Wettbewerbe und letzte 6 Ligaspiele mit Ergebnissen, Serien (trifft seit …, ohne Tor seit …, zu null) | FootyStats + Sports Mole (Formleisten, Spielseite) |
-| 3 | Saison: Tabelle, Bilanz daheim bzw. auswärts, Tore, xG, Anteile über 2,5 / beide treffen / zu null / ohne Tor; Torschützen | FootyStats + Sports Mole (Tabelle, Torschützen) |
+| 1 | **Teamnews:** bestätigte neue Änderungen – Ausfälle, Sperren, fragliche Spieler, sichere Rückkehrer (Regeln 7b, 7c, 7e). Seit 1.6 wirkt Rang 1 als **Einwand** (Gegenangabe), ein eigener Rang-1-Grund für den Tipp ist nicht nötig. Der **Lage-Check** (Schritt 4: worum es geht, Dringlichkeit, Serien, Trainerwechsel, Belastung, Besonderheit) wird weiter erhoben und genannt, gibt aber **allein keine Richtung** | Sports Mole (Artikel, Tabelle) + Länderquelle für Teamnews (seit 1.5) + Ergebnislisten beider Quellen |
+| 2 | **Saisonstärke und Chancen** (Liga, Saison; seit 1.6): Punkte, Tordifferenz und xG-Differenz je Spiel; xG und Schüsse aufs Tor für und gegen – gesamt und am Spielort; Bilanz daheim bzw. auswärts; dazu die Gegnerstärke der letzten 6 (Schritt 4b) | FootyStats (`datenblatt.py`) + Sports Mole (Tabelle) |
+| 3 | **Form und Tor-Profile** (bis 1.5 Rang 2): letzte 6 aller Wettbewerbe und letzte 6 Ligaspiele mit Ergebnissen, Serien (trifft seit …, ohne Tor seit …, zu null), Anteile über 2,5 / beide treffen / zu null / ohne Tor; Torschützen | FootyStats + Sports Mole (Formleisten, Spielseite, Torschützen) |
 | – | „We say“ | **nicht verwendet** (seit Version 1.3, Wunsch des Nutzers vom 21.11.2026) – weder als Grund noch zum Vergleich |
 | – | Sports-Mole-Datenanalyse, FootyStats-Vorab-Werte | nicht verwendet (Rechenmodelle) |
 | – | **Direktvergleiche (H2H)** – Bilanz, Ergebnisse, Ø Tore, Serien gegen diesen Gegner | **nicht verwendet** (Wunsch des Nutzers vom 20.11.2026) – weder als Grund noch als Gegenangabe |
+
+**Seit 1.6 (nationale Ligen):** Was sich über viele Spiele zeigt, geht vor dem, was sich über wenige zeigt. An rund 15.000 Spielen
+sagten die letzten 3 weniger als die letzten 6, diese weniger als 10, 15 und die ganze Saison; Serien, Dringlichkeit,
+Trainerwechsel und Belastung sagten über die Saisonzahlen hinaus nichts. **Im Europapokal** gilt die Zahlenseite wie in 1.5
+(Abschnitt unten).
 
 Hinweis: Im Artikel stehen die Formleisten vom ältesten zum neuesten Spiel, auf der Spielseite
 vom neuesten zum ältesten (letztes Spiel zuerst).
@@ -394,6 +425,15 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
 
 - **„Liga“** meint den Wettbewerb des Spiels (Ligaphase des Europapokals); daneben stehen die **Heimliga**
   (eigene FS-Saison) und die **letzten 6 aller Wettbewerbe**.
+- **Zahlenseite wie in Version 1.5 – auch seit 1.6:** Die neue Rangfolge, die neuen 4b-Bausteine (xG-Differenz, Tordifferenz), die
+  drei Tor-Sätze aus Schritt 5 und die Regel „Tor-Serien und Tor-Profile sind kein Grund“ (Schritt 6) gelten im Europapokal
+  **nicht** – ihre Belege stammen aus zwölf nationalen Ligen, die Ligaphase hat zu wenige Spiele, und Saisonwerte verschiedener
+  Ligen lassen sich nicht vergleichen. Dort bleibt es bei den zwei folgenden Punkten, bei den 4b-Bausteinen (b) letzte 6 alle Wb.
+  und (c) letzte 6 Liga und bei der Zahlen-Seite nach 1.5 (kein Rang-2-Block gegen den Tipp). Der Werkzeug-Block „Saisonstärke und
+  Chancen“ (Ligaphase, Heimliga je Team) steht im Datenblatt und zählt dort als Rang 3.
+  **Aus 1.6 gelten auch im Europapokal:** Schritt 4 (Serien, Dringlichkeit, Trainerwechsel, Belastung, Besonderheit geben allein
+  keine Richtung), die Teamnews-Seite nach Weg B (Schritt 8), der Vorrang Sieg-Markt in der neuen Fassung (Schritt 7), die
+  Teamseiten der Zweitquelle und die Merkmale 17–18 (Merkmal 16 dort „nicht erhoben“).
 - **Rang 2** = letzte 6 aller Wettbewerbe **+** alle Europapokal-Spiele der Ligaphase (auch Heim- und
   Auswärtswerte darin) **+** letzte 6 der Heimliga – im Datenblatt (Feld 4) **immer alle drei Blöcke** je Team.
 - **Rang 3** = Saisonwerte der Heimliga am Spielort (daheim/auswärts).
@@ -424,6 +464,9 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    4. **Zahlen mit Bezug:** jede Zahl mit (a) Liga oder alle Wettbewerbe, (b) gesamt, daheim oder
       auswärts, (c) **Team oder Spiel** – z. B. „Rayo trifft daheim in 80 % seiner Spiele (Team)“
       ist etwas anderes als „in Rayo-Heimspielen treffen beide in 60 % (Spiel)“.
+      **Seit 1.6 (nationale Ligen)** steht hier zuerst der Block **„Saisonstärke und Chancen“** des Werkzeugs (Rang 2): Punkte,
+      Tordifferenz, xG-Differenz, xG und Schüsse aufs Tor je Spiel – gesamt und am Spielort –, je mit dem Platz unter den Teams
+      der Liga, dazu der Liga-Schnitt und die „Paarung für die Tor-Märkte“; danach die Blöcke der letzten 6 (Rang 3).
       **Europapokal:** je Team immer alle drei Rang-2-Blöcke – letzte 6 aller Wb., alle Europapokal-Spiele,
       letzte 6 der Heimliga (Abschnitt „Europapokal“ unter „Rangfolge“).
    5. **Teamnews nach dem Originalwort** der Vorschau, getrennt in vier Listen, je Spieler mit dem
@@ -448,7 +491,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
       Spiele – steht die Zahl nicht in der Quelle: „nicht in der Quelle“), **Spiele kurz davor und
       danach** mit Datum und Wettbewerb (Belastung – nur mit Datum, sonst keine Belastung),
       **Besonderheit** (Derby, Kellerduell, Spitzenspiel, letztes Spiel vor einer Pause) – je mit Quelle.
-   **Datenblatt-Werkzeug** (Pflicht seit 27.11.2026): Die Zahlen der Felder 1–4, die Gegnerstärke für Schritt 4b, die Startelf des
+   **Datenblatt-Werkzeug** (Pflicht seit 27.11.2026): Die Zahlen der Felder 1–4 (seit 1.6 mit dem Block „Saisonstärke und
+   Chancen“), die Gegnerstärke für Schritt 4b, die Startelf des
    letzten Ligaspiels und die Regel-7c-Prüfung der Teamnews-Spieler kommen aus `werkzeuge/datenblatt.py` und werden **wörtlich
    übernommen** (nicht neu gezählt). Der Agent ergänzt den Teamnews-Status nach Originalwort (Feld 5), was das Werkzeug nicht
    kann (Aufstellungen nationaler Pokalspiele, Spieler ohne FS-Eintrag), und klärt jede gemeldete Abweichung. **Seit 1.4.1:** Das
@@ -473,25 +517,34 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
       Trainerwechsel (neuer Trainer – wie viele Spiele?), Belastung (Europapokal/Pokal unter der
       Woche, Reise).
    5. **Besonderheit:** Derby, Kellerduell, Spitzenspiel, letztes Spiel vor einer Pause u. Ä.
-   **Wirkung:** Die Lage steht **über den Saisonzahlen** (Rang 3) und kann die Richtung aus den
-   Zahlen drehen – aber nur mit konkreten Fakten aus Artikel, Tabelle oder Ergebnislisten (z. B.:
-   Favorit mit vielen Ausfällen und zwei Remis in Folge gegen ein Team im Abstiegskampf, das tief
-   stehen wird → Sieg-Tipp wird zur Gegenangabe, ein Tormarkt kann der sicherere Tipp sein).
+   **Wirkung (seit 1.6):** Der Lage-Check bleibt Pflicht – er beschreibt das Spiel und steht in der Tagesliste. Eine **Richtung**
+   gibt aus Rang 1 aber nur noch eine **bestätigte neue Änderung** bei den Spielern (Frage 4: Ausfall, Sperre, fraglicher
+   Spieler, sichere Rückkehr – Regeln 7b, 7c, 7e, Schritt 5). **Keine Richtung – weder als Grund noch als Gegenangabe – geben
+   allein:** Serien (sieglos, ungeschlagen, Siege oder Niederlagen in Folge, ohne Tor, ohne Gegentor), die Dringlichkeit der
+   Punkte, ein Trainerwechsel, die Belastung (Spiel unter der Woche, Reise) und die Besonderheit (Derby, Kellerduell,
+   Spitzenspiel). Sie werden genannt mit dem festen Zusatz „**keine Richtung (1.6)**“. (Anlass: Verbesserungssuche vom
+   28.11.2026 – sieglos seit 4+ Spielen: Team gewinnt 30,1 %, nach Saisonstärke erwartet 30,0 %; ungeschlagen seit 5+: 50,4 %
+   gegen 50,4 %; Abstiegskampf im letzten Saisondrittel: 28,1 % gegen 27,7 %; erstes Spiel unter neuem Trainer: 34,0 % gegen
+   33,1 %; höchstens 3 Tage Pause: 41,6 % gegen 40,9 % – je mehrere Hundert bis Tausende Spiele, zwei Zeiträume.)
+   Bis Version 1.5 stand die Lage über den Saisonzahlen und konnte die Richtung drehen; das gilt nur noch für bestätigte neue
+   Änderungen, die als Gegenangabe geprüft werden („dreht den Tipp: ja/nein, weil …“, Schritt 7).
 4b. **Kräfteverhältnis** (Pflicht seit Version 1.4, Wunsch des Nutzers vom 27.11.2026; feste Sätze seit 1.4.1) – nach dem
    Lage-Check, vor dem Spielbild, nur Fakten aus dem Datenblatt (fehlt eine Angabe, wird sie zuerst mit Quelle eingetragen):
    1. **Vier Bausteine, je mit dem festen Satz „zeigt zu: Heim / Gast / keinem – weil …“** (die Fakten in einem Halbsatz):
       - **(a) Tabelle:** Platz, Punkte und Punkte je Spiel beider Teams und der Abstand zwischen ihnen (Liga; im Europapokal
         Ligaphase **und** Heimliga).
-      - **(b) Letzte 6 aller Wettbewerbe** beider Teams (S-U-N, Tore).
-      - **(c) Letzte 6 Liga** beider Teams (S-U-N, Tore; im Europapokal alle Spiele der Ligaphase **und** die letzten 6 der
-        Heimliga – zeigt einer der beiden Blöcke woandershin, lautet der Satz „keinem“).
+      - **(b) xG-Differenz je Spiel der Saison** beider Teams (Liga, mit dem Platz unter den Teams der Liga – aus dem Block
+        „Saisonstärke und Chancen“ des Werkzeugs; seit 1.6). **Im Europapokal** wie bis 1.5: letzte 6 aller Wettbewerbe (S-U-N, Tore).
+      - **(c) Tordifferenz je Spiel der Saison** beider Teams (Liga, mit Platz; seit 1.6). **Im Europapokal** wie bis 1.5: alle
+        Spiele der Ligaphase **und** die letzten 6 der Heimliga (S-U-N, Tore) – zeigt einer der beiden Blöcke woandershin, lautet
+        der Satz „keinem“.
       - **(d) Gegnerstärke der letzten 6** (alle Wettbewerbe) je Team: zu jedem Formspiel der aktuelle Tabellenplatz des Gegners
         (Pokalgegner aus anderen Ligen: Spielklasse laut Quelle, sonst „nicht in der Quelle“); daraus Ergebnisse, eigene Tore und
         Gegentore gegen Gegner aus der oberen und aus der unteren Tabellenhälfte.
       Ein Baustein zeigt zu dem Team, das darin **deutlich** besser dasteht. Liegen beide nah beieinander oder lässt sich der
       Baustein in beide Richtungen lesen, lautet der Satz „zeigt zu: keinem“ – **im Zweifel „keinem“**. Keine Schwellen, keine
       Punkte: Der Halbsatz nennt die Fakten, der Prüfer liest sie nach (Musterfälle: `MUSTERFAELLE.md`).
-   2. **Spielort als Gegenprobe (seit 1.4.1):** Liga-Bilanz des Heimteams daheim und des Gastteams auswärts (Saison, Rang 3, aus
+   2. **Spielort als Gegenprobe (seit 1.4.1):** Liga-Bilanz des Heimteams daheim und des Gastteams auswärts (Saison, aus
       dem Werkzeug) mit dem Satz „Spielort zeigt zu: Heim / Gast / keinem – weil …“.
    3. **Einstufung:** „**klarer Favorit: <Team>**“ nur, wenn **alle vier Bausteine (a–d) zum selben Team zeigen** und der
       **Spielort nicht zum anderen Team** zeigt; „**ausgeglichen**“, wenn kein Baustein zu einem Team zeigt; sonst „**nicht
@@ -500,7 +553,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    Über 2,5 und Unter 2,5 blieb ein Team ohne Tor bzw. gewann ein Team deutlich):
    - **Beide treffen – Ja ist nicht erlaubt.**
    - **Über 2,5 nur**, wenn der Favorit in seinen letzten 6 (Bezug nennen) mehrfach **allein** 3 oder mehr Tore schoss (mit
-     Spielständen) – der Tipp darf nicht davon abhängen, dass der Außenseiter trifft.
+     Spielständen) – der Tipp darf nicht davon abhängen, dass der Außenseiter trifft. (Diese Bedingung und die feste
+     Unter-2,5-Gegenangabe bleiben in 1.6 unverändert, obwohl sie sich auf die letzten 6 stützen – sie haben sich bewährt.)
    - Bei **Unter 2,5** ist die feste Gegenangabe (3+ eigene Tore) für den Favoriten immer ausdrücklich zu nennen.
    **Unterklassige Pokalgegner (seit 1.4.1, Wunsch des Nutzers vom 28.11.2026):** Ein Spiel gegen einen Gegner, der laut Quelle
    (SM-Artikel, SM-Spielseite, FS) in einer **tieferen Spielklasse** spielt als das Team, zählt **nicht** für „Favorit schoss
@@ -512,6 +566,28 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
 5. **Spielbild je Team** – drei Fragen: **Trifft es? Kassiert es? Gewinnt es?** Die Zahlen dazu
    kommen aus FootyStats (Rang 2–3), Sports Mole korrigiert mit den Teamnews (Rang 1): fehlt z. B.
    der Torjäger, zählt sein bisheriger Torschnitt weniger; fehlen Innenverteidiger, zählen die Gegentore mehr.
+   **Tor-Märkte aus Chancen (seit 1.6, nationale Ligen):** „Trifft es?“ und „Kassiert es?“ werden aus den **Chancen der Saison am
+   Spielort** beantwortet – xG und Schüsse aufs Tor je Spiel, für und gegen, mit dem Platz unter den Teams der Liga und dem
+   Liga-Schnitt (Block „Saisonstärke und Chancen“ des Werkzeugs, Zeilen „Paarung für die Tor-Märkte“) – nicht mehr aus den Toren
+   der letzten Spiele oder aus Über-/Beide-treffen-Anteilen. Dazu stehen **drei feste Sätze** (die Zahlen in einem Halbsatz):
+   - **T1:** „Heim-Angriff gegen Gast-Abwehr zeigt zu: **vielen Chancen / wenigen Chancen / keinem** – weil …“ (Heimteam daheim:
+     xG und Schüsse aufs Tor; Gastteam auswärts: xG gegen und Schüsse aufs Tor gegen).
+   - **T2:** „Gast-Angriff gegen Heim-Abwehr zeigt zu: **vielen Chancen / wenigen Chancen / keinem** – weil …“ (umgekehrt).
+   - **T3:** „Schwächerer Angriff (<Team>) zeigt zu: **trifft / trifft nicht / keinem** – weil …“ (das Team mit dem kleineren xG
+     je Spiel am Spielort – nennt das Werkzeug – gegen die Abwehr gegenüber).
+   **Wann welcher Satz:** „viele Chancen“ nur, wenn der Angriff **klar über** und die Abwehr gegenüber **klar schlechter als** der
+   Liga-Schnitt liegt (sie lässt mehr zu) und xG und Schüsse aufs Tor dasselbe zeigen; „wenige Chancen“ nur im umgekehrten Fall
+   (Angriff klar unter, Abwehr gegenüber klar besser als der Schnitt). „trifft“ nur, wenn der schwächere Angriff am Spielort
+   nicht unter dem Liga-Schnitt liegt und die Abwehr gegenüber nicht klar besser als der Schnitt ist; „trifft nicht“ nur, wenn er
+   klar unter dem Schnitt liegt und die Abwehr gegenüber klar besser als der Schnitt ist. Zeigen Angriff und Abwehr in
+   verschiedene Richtungen, liegen die Werte nahe am Schnitt, widersprechen sich xG und Schüsse aufs Tor oder hat ein Team am
+   Spielort weniger als 5 Spiele: „**keinem**“ – **im Zweifel „keinem“**. Keine Schwellen, keine Punkte: Der Halbsatz nennt die
+   Werte mit Platz, der Prüfer liest sie nach.
+   **Was die Sätze tragen** (für die Zahlen-Seite in Schritt 8): **Über 2,5** – T1 „viele Chancen“ und T2 nicht „wenige“;
+   **Unter 2,5** – T1 „wenige Chancen“ und T2 nicht „viele“; **Beide treffen – Ja** – T3 „trifft“ und weder T1 noch T2 „wenige“;
+   **Beide treffen – Nein** – T3 „trifft nicht“. (Anlass: Verbesserungssuche, Feinsuche – „Über 2,5“ hängt am Heim-Angriff gegen
+   die Gast-Abwehr, kaum am Gast-Angriff; „Beide treffen“ am schwächeren der beiden Angriffe; Schüsse aufs Tor und xG sagen mehr
+   als die Zahl der Spiele über 2,5.) **Im Europapokal** entfallen die drei Sätze; dort gilt das Spielbild nach 1.5.
    **Ausfälle geben nur mit belegter Position eine Richtung** (seit 22.11.2026, Wunsch des Nutzers):
    Ein Ausfall darf nur dann als Grund für mehr oder weniger Tore (oder für Sieg/Niederlage) dienen,
    wenn seine Position in der Quelle steht. Steht sie nicht dort, gilt: **„Position nicht in der
@@ -537,17 +613,26 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    vor (ein gesperrter Kapitän wiegt mehr als ein Saisonwert).
 6. **Die sechs Märkte prüfen:** Heimsieg, Auswärtssieg, Beide treffen – Ja, Beide treffen – Nein,
    Über 2,5, Unter 2,5 – je kurz: was spricht dafür, was dagegen (nach Rangfolge gewichtet).
-   **Je Markt zuerst Rang 1–2** (Lage, Teamnews, aktuelle Form), **erst danach Rang 3**
-   (Saisonwerte); die Gegenangaben-Prüfung aus Schritt 7 gilt schon hier: Ein Markt, gegen den
-   Rang 1–2 sprechen, wird nicht durch Saisonwerte zum stärksten (seit 21.11.2026).
+   **Je Markt zuerst Rang 1–2** (seit 1.6: bestätigte neue Änderungen; Saisonstärke und Chancen), **erst danach Rang 3**
+   (Form der letzten 6, Serien, Tor-Profile); die Gegenangaben-Prüfung aus Schritt 7 gilt schon hier: Ein Markt, gegen den
+   Rang 1–2 sprechen, wird nicht durch Rang 3 zum stärksten (seit 21.11.2026; im Europapokal Rangfolge nach 1.5).
+   **Tor-Serien und Tor-Profile sind kein Grund für einen Tor-Markt (seit 1.6, nationale Ligen):** „ohne Tor seit …“, „kassiert
+   seit …“, „x der letzten 6 über 2,5“, „beide treffen in x von 6“ und die Saison-Anteile über 2,5 / beide treffen / zu null /
+   ohne Tor bleiben im Datenblatt und dürfen genannt werden („Rang 3 – kein Grund (1.6)“), tragen aber **keinen** Tipp auf Beide
+   treffen – Ja/Nein, Über 2,5 oder Unter 2,5 und sind keine Gegenangabe. Die Richtung der Tor-Märkte kommt aus den drei Sätzen
+   in Schritt 5. **Zwei Ausnahmen bleiben unverändert:** die feste Unter-2,5-Gegenangabe (nächster Absatz) und die
+   Favoriten-Bedingung für Über 2,5 (Schritt 4b). (Anlass: Verbesserungssuche – ist ein Team seit 2+ Spielen ohne Tor, trifft
+   „Beide treffen – Nein“ in 45,1 % / 43,5 %, erwartet waren 48,4 % / 47,4 %, in 10 von 12 Ligen im Minus; kassieren beide seit 6+
+   Spielen immer, trifft „Über 2,5“ in 52 % statt 55 %; zwei der drei Fehltipps von Schritt 2 am 28.11. ruhten auf Tor-Flauten.)
    **Unter 2,5 – feste Gegenangabe** (Wunsch des Nutzers vom 24.11.2026): Bei jedem Unter-Markt wird
    ausdrücklich geprüft, ob eines der Teams in seinen letzten 6 Spielen (Bezug nennen) schon mehrfach
-   allein 3 oder mehr Tore geschossen hat – mit Spielständen. Trifft das zu, ist es eine Rang-2-Gegenangabe
-   mit „dreht den Tipp: ja/nein, weil …“. (Anlass: Auswertung 24.11. – alle 5 Unter-Fehltipps hatten ein
+   allein 3 oder mehr Tore geschossen hat – mit Spielständen. Trifft das zu, ist es eine feste Gegenangabe
+   (zu behandeln wie Rang 2 – auch seit 1.6) mit „dreht den Tipp: ja/nein, weil …“. (Anlass: Auswertung 24.11. – alle 5 Unter-Fehltipps hatten ein
    Team mit 3+ eigenen Toren.) Spiele gegen laut Quelle unterklassige Pokalgegner zählen dabei nicht mit (seit 1.4.1, Schritt 4b).
 7. **Tipp:** Claude bestimmt **selbst** den **sichersten der sechs Märkte** (Kriterium siehe unten; seit 1.4 nur unter
    den nach Schritt 4b erlaubten Märkten, und der **Vorrang Sieg-Markt** unten geht vor)
-   – ohne Rechenmodell, Schwellen oder Punkte. Rang 1–2 geben die Richtung, Rang 3 hilft
+   – ohne Rechenmodell, Schwellen oder Punkte. Seit 1.6 gibt **Rang 2** (Saisonstärke und Chancen) die Richtung, **Rang 1**
+   (bestätigte neue Änderung) kann sie als Gegenangabe stoppen oder drehen, Rang 3 hilft
    bei der Wahl und dreht eine klare Richtung aus Rang 1–2 nicht um. Was dagegen spricht, wird
    genannt. **Es gibt immer genau einen Tipp.**
    **Immer der sicherste der sechs Märkte** (Wunsch des Nutzers vom 20.11.2026): Claude wählt in
@@ -556,35 +641,44 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    Begründung steht kurz, warum gegen die anderen Märkte mehr spricht. Es wird nie auf andere,
    „sicherere“ Wettarten ausgewichen (keine Doppelte Chance, kein Über 1,5, kein Unter 3,5 o. Ä.).
    **Gegenangaben-Prüfung** (Pflicht seit 21.11.2026, Wunsch des Nutzers): Erst die Richtung aus
-   Rang 1–2 (Lage, Teamnews, aktuelle Form), dann Rang 3 (Saisonwerte). Für **jede** Gegenangabe
+   Rang 1–2 (seit 1.6: bestätigte neue Änderungen; Saisonstärke und Chancen), dann Rang 3 (Form, Serien, Tor-Profile). Für **jede** Gegenangabe
    aus Rang 1–2 steht ausdrücklich: **„dreht den Tipp: ja/nein, weil …“**. Bei „ja“ wird der Markt
    neu gewählt. Ein Tipp, der nur auf Rang 3 ruht, während Rang 1–2 dagegen sprechen, ist nicht
    erlaubt. (Anlass: Villa – Sunderland, Frankfurt – Hoffenheim, Elversberg – Freiburg am 21.11.)
-   **Vorrang Sieg-Markt** (seit Version 1.4, Wunsch des Nutzers vom 27.11.2026): Zeigen der Lage-Check (Rang 1) und das
-   Kräfteverhältnis („klarer Favorit“, Schritt 4b) zum **selben Team** und dreht keine Rang-1–2-Gegenangabe dessen Sieg
-   („dreht den Tipp: ja/nein, weil …“), ist **der Sieg dieses Teams der Tipp** – vor jedem Tor-Markt. Dreht eine Gegenangabe den
-   Sieg, gilt wieder „sicherster Markt“ unter Beachtung der Ausschlüsse aus Schritt 4b.
-   **Wann der Lage-Check zu einem Team zeigt** (festgelegt vom Nutzer am 27.11.2026): Die Lage zeigt zu Team X, wenn die
-   Lage-Fakten von X (Serien, keine neue Schwächung) für X sprechen und die des Gegners (Serien, neue Schwächung) gegen den
-   Gegner. Die Dringlichkeit der Punkte allein reicht nicht.
-8. **Kennzeichnung** (genau festgelegt am 21.11.2026): Die **Sports-Mole-Seite** ist Rang 1 –
-   Lage-Check und Teamnews (Artikel, Tabelle); die **FootyStats-Seite** sind die Zahlen aus Rang 2–3
-   (Form, Heim/Auswärts, Saisonanteile). „**beide einig**“ – beide Seiten zeigen zum Tipp;
-   „**geteilt**“ – eine Seite zeigt woandershin oder nicht eindeutig (welche und warum, in einem
-   Satz). Die
-   Kennzeichnung ist keine Schwelle, sondern dient der Auswertung.
-   **Feste Sätze (seit 1.4.1):** In der Tagesliste steht immer: „**SM-Seite** (Rang 1 – Lage, Teamnews) zeigt: zum Tipp /
-   woandershin (wohin) / nicht eindeutig – weil …“ und „**FS-Seite** (Rang 2–3 – Form, Spielort, Saison) zeigt: zum Tipp /
-   woandershin (wohin) / nicht eindeutig – weil …“. „beide einig“ nur, wenn **beide Sätze „zum Tipp“** lauten. Gibt Rang 1 für den
-   gewählten Markt keine Richtung (keine neue Änderung nach Regel 7c, Lage ohne Bezug zum Markt), lautet der SM-Satz „nicht
-   eindeutig“ – das ist „geteilt“. Zeigt ein Rang-2-Block gegen den Tipp, lautet der FS-Satz nicht „zum Tipp“ (Musterfälle:
-   `MUSTERFAELLE.md`).
-   **Nicht bestätigte Teamnews (seit Version 1.5):** Die SM-Seite heißt seitdem „Teamnews-Seite“ (Sports Mole + Länderquelle, Rang 1).
-   Ihr Satz lautet nur dann „zum Tipp“, wenn die Rang-1-Fakten, auf die er sich stützt, nach Regel 7e **bestätigt** sind (oder es
-   für die Liga keine Länderquelle gibt). Er lautet „**nicht eindeutig**“, wenn es eine **nicht bestätigte** Angabe gibt, die – wäre
-   sie richtig – nach Regel 7b/7c eine Rang-1-Gegenangabe gegen den Tipp wäre (neuer Ausfall oder fraglicher Spieler mit belegter
-   Position bei dem Team, das der Tipp braucht; sichere Rückkehr beim Gegner). Dann ist der Tipp „geteilt“ → „**Spielen: nein –
-   Teamnews nicht bestätigt**“. Nicht bestätigte Angaben ohne Bezug zum Tipp ändern nichts.
+   **Vorrang Sieg-Markt** (seit Version 1.4, Wunsch des Nutzers vom 27.11.2026; Fassung 1.6): Ist ein Team nach Schritt 4b
+   „**klarer Favorit**“ und dreht keine Rang-1–2-Gegenangabe dessen Sieg („dreht den Tipp: ja/nein, weil …“), ist **der Sieg
+   dieses Teams der Tipp** – vor jedem Tor-Markt. Dreht eine Gegenangabe den Sieg, gilt wieder „sicherster Markt“ unter Beachtung
+   der Ausschlüsse aus Schritt 4b.
+   (Bis 1.5 musste zusätzlich der Lage-Check zum selben Team zeigen – Serien und keine neue Schwächung; seit 1.6 geben Serien
+   keine Richtung mehr, und eine bestätigte neue Schwächung des Favoriten wird als Rang-1-Gegenangabe geprüft. Ob der Tipp gespielt
+   wird, entscheidet Schritt 8.)
+8. **Kennzeichnung** (genau festgelegt am 21.11.2026; Fassung 1.6 – „Weg B“, Wahl des Nutzers in der Nacht zum 29.11.2026): Zwei Seiten, je
+   ein fester Satz in der Tagesliste. „**beide einig**“ nur, wenn **beide Sätze „zum Tipp“** lauten; sonst „**geteilt**“ (welche
+   Seite und warum, in einem Satz). Die Kennzeichnung ist keine Schwelle; sie entscheidet aber, ob gespielt wird.
+   - „**Teamnews-Seite** (Rang 1 – Sports Mole + Länderquelle) zeigt: zum Tipp / woandershin (wohin) / nicht eindeutig – weil …“
+     - „**zum Tipp**“, wenn **keine bestätigte neue Änderung** (Regeln 7b, 7c, 7e) **gegen den Tipp** spricht und es keine nicht
+       bestätigte Angabe gibt, die dagegen spräche. Ein eigener Rang-1-Grund **für** den Tipp ist seit 1.6 **nicht mehr nötig**
+       (Teamnews sind Einwand, nicht Grund); gibt es einen (z. B. neuer bestätigter Ausfall beim Gegner), wird er genannt.
+     - „**woandershin**“, wenn eine **bestätigte neue Änderung gegen den Tipp** spricht – neuer Ausfall, neue Sperre oder neuer
+       fraglicher Spieler mit belegter Position bei dem Team, das der Tipp braucht, oder eine sichere Rückkehr beim Gegner. Das
+       gilt **auch dann, wenn sie den Tipp nicht dreht** („dreht den Tipp: nein“): Der Tipp bleibt, ist aber „geteilt“.
+     - „**nicht eindeutig**“, wenn es eine **nicht bestätigte** Angabe gibt, die – wäre sie richtig – nach Regel 7b/7c eine
+       Rang-1-Gegenangabe gegen den Tipp wäre (seit 1.5) → „**Spielen: nein – Teamnews nicht bestätigt**“. Nicht bestätigte
+       Angaben ohne Bezug zum Tipp ändern nichts. In Ligen ohne Länderquelle zählt Sports Mole allein.
+     - Serien, Dringlichkeit, Trainerwechsel, Belastung und Besonderheit ändern den Satz nicht (Schritt 4).
+   - „**Zahlen-Seite** (Rang 2 – Saisonstärke und Chancen) zeigt: zum Tipp / woandershin (wohin) / nicht eindeutig – weil …“
+     - **Sieg-Markt:** „zum Tipp“, wenn die drei Saison-Bausteine aus Schritt 4b – (a) Tabelle, (b) xG-Differenz, (c)
+       Tordifferenz – **alle zu diesem Team** zeigen und weder (d) Gegnerstärke noch der Spielort zum anderen Team zeigt. Zeigt
+       ein Baustein zum anderen Team: „woandershin“; sonst „nicht eindeutig“.
+     - **Tor-Markt:** „zum Tipp“, wenn die festen Sätze T1–T3 aus Schritt 5 den Markt tragen (dort „Was die Sätze tragen“);
+       tragen sie den Gegenmarkt: „woandershin“; sonst „nicht eindeutig“.
+     - Rang 3 (Form der letzten 6, Serien, Tor-Profile) ändert den Satz nicht; was davon gegen den Tipp spricht, wird als
+       „Rang 3 – dreht nicht“ genannt. Die feste Unter-2,5-Gegenangabe wird in Schritt 6/7 geprüft.
+     - **Im Europapokal** wie in 1.5: „zum Tipp“, wenn kein Rang-2-Block (letzte 6 alle Wb., Ligaphase, letzte 6 Heimliga) gegen
+       den Tipp zeigt.
+   (Bis 1.5 hießen die Seiten „SM-Seite“ und „FS-Seite“, und die Teamnews-Seite brauchte einen eigenen Rang-1-Grund für den Tipp –
+   eine neue Änderung, eine Serie oder eine Lage mit Bezug zum Markt. Wie der Tipp danach gekennzeichnet worden wäre, hält
+   Merkmal 17 fest. Musterfälle: `MUSTERFAELLE.md`.)
    **Die Entscheidung „Spielen: ja/nein“ trifft Claude nach diesen Regeln** (Wunsch des Nutzers vom 28.11.2026); sie steht fest im
    Chat und wird nicht an den Nutzer zurückgegeben.
    **Spielen nur bei „beide einig“** (seit Version 1.4, Wunsch des Nutzers vom 27.11.2026): Jede Paarung bekommt weiter genau
@@ -602,7 +696,7 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    Beide treffen – Nein, Über 2,5 Tore, Unter 2,5 Tore. Keine anderen Wettarten (kein Remis,
    keine Doppelte Chance, keine Ecken, keine anderen Torlinien).
 3. Rang 3 dreht eine klare Angabe aus Rang 1–2 nicht um. (Die Ausschlüsse aus Schritt 4b widersprechen dem nicht: „klarer
-   Favorit“ setzt voraus, dass auch beide Rang-2-Blöcke zum Favoriten zeigen; die Tabelle allein schließt nichts aus.)
+   Favorit“ setzt voraus, dass alle vier Bausteine zum Favoriten zeigen; die Tabelle allein schließt nichts aus.)
 4. Jede Aussage im Spielbild nennt ihre Quelle (Sports Mole: Artikel, Spielseite, Tabelle;
    FootyStats) und steht im Datenblatt (seit 1.3).
 5. Kein Rechenmodell, keine Direktvergleiche (H2H), keine Schwellen, keine Punkte. Verboten ist das
@@ -619,16 +713,18 @@ Version 1.3); **im Chat** nur Punkt 7 mit Anstoß und Paarung, dazu seit 1.4 der
 1. Abgleich Sports Mole ↔ FootyStats (Ergebnis von `abgleich.py`, Abweichungen)
 2. **Datenblatt je Team** (Tabelle, letzte Spiele, letzter Sieg/Tor, Zahlen mit Bezug, Teamnews
    nach Originalwort)
-3. **Lage-Check je Team** (fünf Fragen)
+3. **Lage-Check je Team** (fünf Fragen; seit 1.6 Serien, Dringlichkeit, Trainerwechsel, Belastung, Besonderheit mit „keine
+   Richtung (1.6)“)
 3b. **Kräfteverhältnis** (vier Bausteine und Spielort je mit dem festen Satz „zeigt zu: …“, Einstufung – seit 1.4, feste Sätze
-    seit 1.4.1)
-4. Spielbild je Team: trifft es? kassiert es? gewinnt es? (mit Quelle, Teamnews eingearbeitet)
+    seit 1.4.1; Bausteine seit 1.6: Tabelle, xG-Differenz, Tordifferenz, Gegnerstärke)
+4. Spielbild je Team: trifft es? kassiert es? gewinnt es? (mit Quelle, Teamnews eingearbeitet) – seit 1.6 in nationalen Ligen mit
+   den drei festen Sätzen T1–T3 für die Tor-Märkte
 5. Spielbild gesamt
 6. Die sechs Märkte, je kurz dafür/dagegen
 7. ✅ **Tipp** mit Gründen, Gegenangaben (jede aus Rang 1–2 mit „dreht den Tipp: ja/nein, weil …“)
    und „beide einig“ / „geteilt“ (mit den zwei festen Sätzen, seit 1.4.1) sowie „Spielen: ja“ / „Spielen: nein – nur
    Beobachtung“ (seit 1.4)
-8. **Merkmale-Zeile** (Punkte 1–12)
+8. **Merkmale-Zeile** (Punkte 1–18; 13 und 16 trägt Claude nach der Kontrolle ein)
 Vorlage für den ganzen Abschnitt: `VORLAGE-ABSCHNITT.md` (seit 1.4.1).
 (Kein „We say“ – seit Version 1.3 nicht mehr verwendet.)
 
@@ -651,7 +747,7 @@ Schwellen):
 4. Tipp vor Anpfiff geändert: ja (ursprünglicher Tipp nennen) / nein.
 5. Neue Rang-1-Gegenangabe gegen den Tipp (Spieler, der im letzten Spiel noch spielte und jetzt fehlt/fraglich ist,
    oder neue Lage): ja (wer) / nein.
-6. Rang-2-Blöcke einig: zeigen alle Blöcke (letzte 6 alle Wb., letzte 6 Liga; im Europapokal zusätzlich alle CL-Spiele
+6. Form-Blöcke einig (bis 1.5 „Rang-2-Blöcke einig“; die Schreibweise „Rang-2-Blöcke einig“ bleibt für das Werkzeug): zeigen alle Blöcke (letzte 6 alle Wb., letzte 6 Liga; im Europapokal zusätzlich alle CL-Spiele
    und letzte 6 Heimliga) zum Tipp – ja / nein (welcher nicht).
 7. Gegensätzliche Profile (ein Team fast immer über, das andere fast immer unter 2,5 bzw. beide treffen): ja / nein.
 8. Datenlage vollständig: ja / nein (z. B. Heimliga nicht in FS, ungeklärte Abweichung SM ↔ FS).
@@ -674,10 +770,24 @@ Schwellen):
 15. **Ohne Zweitquelle** (seit Version 1.5): welcher Markt und welches „Spielen“ es nach den Regeln **ohne** Regel 7e gewesen wäre
     (nur Sports Mole, wie in 1.4.1) – „Tipp <Markt>, Spielen <ja/nein> – gleich“ oder „– anders“. So lässt sich an denselben
     Spielen messen, was die Zweitquelle verändert.
+16. **Ballbesitz-Duell** (seit Version 1.6; reines Beobachtungsmerkmal): „ja / nein (Summe … %)“ – ob beide Teams ballbesitzstark
+    sind (Summe der Saison-Ballbesitzwerte ab 112 %). **Dieses Merkmal trägt Claude ein, nicht der Bearbeiter** – erst nach der
+    Kontrolle, mit `werkzeuge/ballbesitz.py`; Bearbeiter und Prüfer sehen es nicht (kein Anker Richtung „Über 2,5“). Im
+    Europapokal „nicht erhoben“. (Der eine Fund der Feinsuche; in der laufenden Saison bisher nicht bestätigt.)
+17. **Kennzeichnung nach 1.5** (seit Version 1.6, Schatten): „beide einig / geteilt – weil …“ – wie **derselbe Tipp** nach den
+    Regeln von Version 1.5 gekennzeichnet worden wäre: Die SM-Seite brauchte dort einen eigenen Rang-1-Grund für den Tipp (eine
+    bestätigte neue Änderung, eine Serie oder eine Lage mit Bezug zum Markt), und kein Block der letzten 6 durfte gegen den Tipp
+    zeigen. So lässt sich „Weg B“ an denselben Spielen mit der alten Lesart vergleichen.
+18. **Alte Gründe** (seit Version 1.6, Schatten): „zeigten zu: <Markt> / zum Tipp / keinem – weil …“ – wohin die Gründe gezeigt
+    hätten, die seit 1.6 keine Richtung mehr geben (Serien, Dringlichkeit, Trainerwechsel, Belastung, Tor-Flauten, Gegentor-Serien,
+    Tor-Profile). So lässt sich messen, was ihr Wegfall verändert – getrennt nach Sieg-Märkten (Vorschläge 1, 3, 4) und
+    Tor-Märkten (Vorschläge 2, 12).
 Schreibweise (fest, damit `werkzeuge/tippanalyse.py` sie liest): „(10) Kräfteverhältnis: … ; Tabellenhöher: Heim · (11) Spielen: ja ·
 (12) Schattentipp: Über 2,5 – anders wegen Vorrang Sieg-Markt · (13) Vorprüfung: ja – Zahlen zeigten zu: Heimsieg ·
 (14) Zweitquelle: weicht ab (Mwene nur in LigaInsider, angeschlagen seit gestern) – Rang 1 betroffen: nein ·
-(15) Ohne Zweitquelle: Tipp Heimsieg, Spielen ja – gleich“; die Märkte immer mit ihren festen Namen (Heimsieg, Auswärtssieg,
+(15) Ohne Zweitquelle: Tipp Heimsieg, Spielen ja – gleich · (16) Ballbesitz-Duell: nein (Summe 104.2 %) ·
+(17) Kennzeichnung nach 1.5: geteilt – weil kein eigener Rang-1-Grund · (18) Alte Gründe: zeigten zu: Beide treffen – Nein – weil
+Gast seit 3 Spielen ohne Tor“; die Märkte immer mit ihren festen Namen (Heimsieg, Auswärtssieg,
 Beide treffen – Ja, Beide treffen – Nein, Über 2,5, Unter 2,5).
 Bei der Auswertung wird je Merkmal mitgezählt (Treffer mit/ohne Merkmal; seit 1.4 immer getrennt nach „Spielen: ja“ und „nein“); bei geänderten Tipps auch, ob der
 ursprüngliche Tipp getroffen hätte; immer auch, ob der zweitbeste Markt und der Schattentipp getroffen hätten. **Ausgewertet und dem
@@ -692,5 +802,9 @@ Merkmal zum Aussortieren oder Kennzeichnen verwendet wird, entscheidet nur der N
   jeder Zahl dazu, wie viele Fälle dahinterstehen.
 - **Messbar von Anfang an:** Jede neue Regel bekommt, wo es geht, eine Merkmale-Zeile, mit der sich an denselben Spielen
   vergleichen lässt, was mit und ohne die Regel getippt worden wäre (wie der Schattentipp).
+- **Version 1.6 (29.11.2026)** kam als ein Paket, weil die Teile voneinander abhängen (Rangfolge, Kräfteverhältnis und
+  Kennzeichnung müssen zusammenpassen); der Nutzer hat die Entscheidung dazu an Claude übertragen. Jede Regel darin ruht auf
+  mehreren Hundert bis Tausenden alten Spielen; messbar bleibt sie über zwei getrennte Pakete (Sieg-Märkte: Vorschläge 1, 3, 4 ·
+  Tor-Märkte: 2, 12) und die Merkmale 17–18. Danach gilt wieder: eine Änderung nach der anderen.
 - Über jede Änderung entscheidet allein der Nutzer; Reparaturen an Werkzeugen (Zählfehler, Abruffehler) werden sofort gemeldet,
   ins Fehlerprotokoll eingetragen und behoben.

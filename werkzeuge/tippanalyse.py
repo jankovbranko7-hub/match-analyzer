@@ -7,7 +7,8 @@ Liest alle Tageslisten `tipps/sportsmole/JJJJ-MM-TT*.md` (alle Monate), je Tipp 
 Ergebnis) und die Merkmale-Zeile des Abschnitts. Gibt aus:
   1. alle Tipps (Trefferquote, zweitbester Markt, Kennzeichnung × Grenzfall, geänderte Tipps, Wettart, Liga, verfehlte Tor-Tipps),
   2. getrennt „vor 1.4“ und „seit 1.4“,
-  3. seit 1.4: „Spielen: ja/nein“, Zahl der gespielten Tipps (Auswertung an den Nutzer ab 50 gespielten),
+  3. seit 1.4: „Spielen: ja/nein“, Zahl der gespielten Tipps (Auswertung an den Nutzer ab 50 gespielten);
+     seit 1.6 (29.11.2026) eigener Zähler und eigener Block: Sieg- und Tor-Märkte getrennt, Merkmale 16–18,
      Kräfteverhältnis, Schattentipp (was ohne 4b-Ausschluss und ohne Vorrang Sieg-Markt getippt worden wäre),
      Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13: aus Vorprüfung gewählt ja/nein),
      Zweitquelle Teamnews (Merkmal 14: bestätigt / weicht ab / nicht verfügbar; Rang 1 betroffen ja/nein),
@@ -23,6 +24,7 @@ MK = [("Heimsieg", "H"), ("Auswärtssieg", "A"), ("Beide treffen – Ja", "BJ"),
       ("Über 2,5", "O"), ("Unter 2,5", "U")]
 MK_NAME = {k: n for n, k in MK}
 START_14 = "2026-11-28"
+START_16 = "2026-11-29"  # Version 1.6 (Weg B, Saison vor Form, Tor-Sätze T1–T3)
 
 
 def mk(s):
@@ -132,6 +134,14 @@ def lies():
         r["ohne_tip"] = mk(s15)
         o = re.search(r"Spielen\s*(ja|nein)", s15)
         r["ohne_spielen"] = o.group(1) if o else None
+        # seit 1.6: Ballbesitz-Duell (16), Kennzeichnung nach 1.5 (17), alte Gründe (18)
+        s16, s17, s18 = seg(mm, 16) or "", seg(mm, 17) or "", seg(mm, 18) or ""
+        bb = re.search(r"Ballbesitz-Duell:\s*(ja|nein)", s16)
+        r["bb"] = bb.group(1) if bb else None
+        r["kz15"] = "einig" if "beide einig" in s17 else "geteilt" if "geteilt" in s17 else None
+        r["alt"] = ("zum Tipp" if "zum Tipp" in s18 else "keinem" if "keinem" in s18 else "anderer Markt" if mk(s18) else None) if s18 else None
+        r["alt_markt"] = mk(s18) if r["alt"] == "anderer Markt" else None
+        r["v16"] = bool(s17) or r["f"][:10] >= START_16
         r["hit"] = out(r["h"], r["a"])[r["tip"]]
         del r["txt"]
     return rows
@@ -271,6 +281,44 @@ def auswertung_14(rows):
                   f"ohne Zweitquelle: {MK_NAME[r['ohne_tip']]}, Spielen {r['ohne_spielen']} {'✅' if r['o_hit'] else '❌'}")
 
 
+def auswertung_16(rows):
+    """Version 1.6: Zählerstand, Sieg- und Tor-Märkte getrennt, Schatten-Merkmale 17/18, Ballbesitz-Duell (16)."""
+    print(f"\n===== Version 1.6 (seit {START_16}) =====")
+    if not rows:
+        print("noch keine ausgewerteten Tipps nach Version 1.6")
+        return
+    ja = [r for r in rows if r["spielen"] == "ja"]
+    print(f"Tipps mit Ergebnis: {len(rows)} · Treffer {q(rows)} · gespielt („Spielen: ja“): {q(ja)} · nur Beobachtung: "
+          f"{q([r for r in rows if r['spielen'] == 'nein'])}")
+    print(f"→ gespielte Tipps nach 1.6 mit Ergebnis: {len(ja)} von 50 (Bericht an den Nutzer ab 50 gespielten Tipps nach 1.6)")
+    sieg = [r for r in rows if r["tip"] in ("H", "A")]
+    tor = [r for r in rows if r["tip"] not in ("H", "A")]
+    print(f"Paket Sieg-Märkte (Vorschläge 1, 3, 4): {q(sieg)} · gespielt {q([r for r in sieg if r['spielen'] == 'ja'])}")
+    print(f"Paket Tor-Märkte (Vorschläge 2, 12):    {q(tor)} · gespielt {q([r for r in tor if r['spielen'] == 'ja'])}")
+    k = [r for r in rows if r["kz15"]]
+    print(f"\nKennzeichnung nach 1.5 (Merkmal 17 – derselbe Tipp nach alter Lesart): {len(k)} Tipps mit Angabe")
+    for neu in ("einig", "geteilt"):
+        for alt in ("einig", "geteilt"):
+            sub = [r for r in k if r["kz"] == neu and r["kz15"] == alt]
+            print(f"  1.6 {'beide einig' if neu == 'einig' else 'geteilt':<11} · 1.5 {'beide einig' if alt == 'einig' else 'geteilt':<11}: {q(sub)}")
+    a = [r for r in rows if r["alt"]]
+    print(f"\nAlte Gründe (Merkmal 18 – Serien, Dringlichkeit, Trainerwechsel, Belastung, Tor-Flauten, Tor-Profile): {len(a)} Tipps mit Angabe")
+    for lab in ("zum Tipp", "keinem", "anderer Markt"):
+        sub = [r for r in a if r["alt"] == lab]
+        print(f"  zeigten zu – {lab}: {q(sub)}")
+    an = [r for r in a if r["alt_markt"]]
+    if an:
+        for r in an:
+            r["a_hit"] = out(r["h"], r["a"])[r["alt_markt"]]
+        print(f"  wo die alten Gründe zu einem anderen Markt zeigten: Tipp nach 1.6 {q(an)} · Markt der alten Gründe {q(an, 'a_hit')}")
+    b = [r for r in rows if r["bb"]]
+    print(f"\nBallbesitz-Duell (Merkmal 16, nur Beobachtung): {len(b)} Tipps mit Angabe")
+    for lab in ("ja", "nein"):
+        sub = [r for r in b if r["bb"] == lab]
+        ue = sum(1 for r in sub if r["h"] + r["a"] > 2)
+        print(f"  {lab}: {len(sub)} Spiele · über 2,5 fiel in {ue} · Tipps {q(sub)}")
+
+
 def main():
     rows = lies()
     grundauswertung(rows, "Alle Tipps")
@@ -280,6 +328,7 @@ def main():
     if seit:
         grundauswertung(seit, "Seit 1.4")
     auswertung_14(seit)
+    auswertung_16([r for r in rows if r["v16"]])
 
 
 if __name__ == "__main__":

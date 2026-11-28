@@ -26,6 +26,12 @@ Seit 28.11.2026 (Version 1.4.1):
   - „3+ eigene Tore“: Spiele außerhalb der Liga sind einzeln genannt (unterklassige Pokalgegner zählen nach 1.4.1 nicht).
   - Kräfteverhältnis: Spielort-Vergleich (Heimteam daheim / Gastteam auswärts) und „Tabellenhöher“.
 
+Seit 29.11.2026 (Version 1.6):
+  - Block „Saisonstärke und Chancen“ (Rang 2): Punkte, Tordifferenz, xG-Differenz, xG und Schüsse aufs Tor je Spiel – gesamt
+    und am Spielort –, je Wert der Platz unter den Teams der Liga; dazu die Paarung für die Tor-Märkte (Heim-Angriff daheim
+    gegen Gast-Abwehr auswärts, umgekehrt, schwächerer Angriff). Im Europapokal: Ligaphase und mit --liga-heim/--liga-gast die
+    Heimliga je Team. Ballbesitz steht bewusst nicht hier (Merkmal 16 trägt Claude nach der Kontrolle ein: `ballbesitz.py`).
+
 Grenzen (immer selbst prüfen): Teamnews-Status nach Originalwort liest weiter der Agent aus dem SM-Artikel; nationale
 Pokalspiele und ihre Aufstellungen führt FS nicht (nur SM-Formdaten, ohne Datum); SM zeigt nicht ausgetragene Spiele
 teils als 0:0 (das Werkzeug meldet Abweichungen SM ↔ FS).
@@ -515,6 +521,111 @@ def sm_zu_zeilen(spiele, liga_slug, sid, tid, ms, weitere, nm_t, pos, abw, hinw)
     return [z_ for z_, _ in zeilen]
 
 
+def nm_heimliga(ms, tid):
+    for m in ms:
+        if m["homeID"] == tid:
+            return m["home_name"]
+        if m["awayID"] == tid:
+            return m["away_name"]
+    return None
+
+
+def _zahl(v):
+    return v if isinstance(v, (int, float)) and v >= 0 else None
+
+
+def chancen_werte(ms, ort=None):
+    """Saisonwerte je Team aus den ausgetragenen FS-Spielen (seit 1.6): ort=None gesamt, True nur Heimspiele, False nur
+    Auswärtsspiele. Liefert {Team-ID: dict(n, ppg, td, gf, ga, xg, xga, xgd, sot, sota, poss, nx)} – je Spiel; nx = Spiele mit
+    xG-Angabe (xG/Schüsse/Ballbesitz nur aus Spielen, in denen FS sie führt)."""
+    roh = {}
+    for m in ms:
+        if m["status"] != "complete":
+            continue
+        for heim, tid, a, b in ((True, m["homeID"], "a", "b"), (False, m["awayID"], "b", "a")):
+            if ort is not None and heim != ort:
+                continue
+            f, g = (m["homeGoalCount"], m["awayGoalCount"]) if heim else (m["awayGoalCount"], m["homeGoalCount"])
+            r = roh.setdefault(tid, dict(n=0, p=0, gf=0, ga=0, nx=0, xg=0.0, xga=0.0, ns=0, sot=0, sota=0, np=0, poss=0))
+            r["n"] += 1; r["p"] += 3 if f > g else 1 if f == g else 0; r["gf"] += f; r["ga"] += g
+            x, xa = _zahl(m.get(f"team_{a}_xg")), _zahl(m.get(f"team_{b}_xg"))
+            if x is not None and xa is not None and (x or xa):
+                r["nx"] += 1; r["xg"] += x; r["xga"] += xa
+            st, sta = _zahl(m.get(f"team_{a}_shotsOnTarget")), _zahl(m.get(f"team_{b}_shotsOnTarget"))
+            if st is not None and sta is not None:
+                r["ns"] += 1; r["sot"] += st; r["sota"] += sta
+            po = _zahl(m.get(f"team_{a}_possession"))
+            if po:
+                r["np"] += 1; r["poss"] += po
+    out = {}
+    for tid, r in roh.items():
+        n = r["n"]
+        out[tid] = dict(n=n, ppg=r["p"] / n, td=(r["gf"] - r["ga"]) / n, gf=r["gf"] / n, ga=r["ga"] / n, nx=r["nx"],
+                        xg=r["xg"] / r["nx"] if r["nx"] else None, xga=r["xga"] / r["nx"] if r["nx"] else None,
+                        xgd=(r["xg"] - r["xga"]) / r["nx"] if r["nx"] else None,
+                        sot=r["sot"] / r["ns"] if r["ns"] else None, sota=r["sota"] / r["ns"] if r["ns"] else None,
+                        poss=r["poss"] / r["np"] if r["np"] else None)
+    return out
+
+
+def _rang(w, tid, feld, hoch_gut=True):
+    """Platz des Teams unter allen Teams der Liga in diesem Wert (1 = bester Wert); None, wenn der Wert fehlt."""
+    vals = sorted((v[feld] for v in w.values() if v[feld] is not None), reverse=hoch_gut)
+    if tid not in w or w[tid][feld] is None:
+        return None
+    return vals.index(w[tid][feld]) + 1, len(vals)
+
+
+def _wr(w, tid, feld, hoch_gut=True, fmt="{:.2f}"):
+    if tid not in w or w[tid][feld] is None:
+        return "nicht in der Quelle"
+    r = _rang(w, tid, feld, hoch_gut)
+    return f"{fmt.format(w[tid][feld])} (Rang {r[0]}/{r[1]})"
+
+
+def chancen_block(ms, th, tg, nh, ng, titel="Liga, Saison"):
+    """Block „Saisonstärke und Chancen“ (Rang 2 seit Version 1.6) für Schritt 4b und das Spielbild der Tor-Märkte (Schritt 5).
+    Das Werkzeug zählt und ordnet nur ein (Rang unter den Teams der Liga) – es bewertet nichts."""
+    ges, hm, aw = chancen_werte(ms), chancen_werte(ms, True), chancen_werte(ms, False)
+    n_t = len(ges)
+    out = [f"### Saisonstärke und Chancen (Rang 2 seit Version 1.6 · {titel} · je Spiel · „Rang x/n“ = Platz unter den {n_t} Teams, "
+           f"1 = bester Wert; bei „gegen“ ist der kleinste Wert Rang 1)"]
+    def gesamt(tid, name):
+        if tid not in ges:
+            return f"- {name}: keine ausgetragenen Spiele"
+        v = ges[tid]
+        return (f"- {name} gesamt ({v['n']} Sp, xG in {v['nx']}): Punkte {_wr(ges, tid, 'ppg')} · Tordifferenz {_wr(ges, tid, 'td', fmt='{:+.2f}')} · "
+                f"xG-Differenz {_wr(ges, tid, 'xgd', fmt='{:+.2f}')} · xG {_wr(ges, tid, 'xg')} / xG gegen {_wr(ges, tid, 'xga', False)} · "
+                f"Schüsse aufs Tor {_wr(ges, tid, 'sot', fmt='{:.1f}')} / gegen {_wr(ges, tid, 'sota', False, '{:.1f}')}")
+    def ort(w, tid, name, wo):
+        if tid not in w:
+            return f"- {name} {wo}: keine Spiele"
+        v = w[tid]
+        return (f"- {name} {wo} ({v['n']} Sp{' – wenige Spiele, vorsichtig lesen' if v['n'] < 5 else ''}): Tore {_wr(w, tid, 'gf')} / "
+                f"Gegentore {_wr(w, tid, 'ga', False)} · xG {_wr(w, tid, 'xg')} / xG gegen {_wr(w, tid, 'xga', False)} · "
+                f"Schüsse aufs Tor {_wr(w, tid, 'sot', fmt='{:.1f}')} / gegen {_wr(w, tid, 'sota', False, '{:.1f}')}")
+    out += [gesamt(th, nh), gesamt(tg, ng), ort(hm, th, nh, "daheim"), ort(aw, tg, ng, "auswärts")]
+    def schnitt(w, feld):
+        vals = [v[feld] for v in w.values() if v[feld] is not None]
+        return sum(vals) / len(vals) if vals else float("nan")
+    out.append(f"- Liga-Schnitt je Team und Spiel: daheim Tore {schnitt(hm, 'gf'):.2f}, xG {schnitt(hm, 'xg'):.2f}, Schüsse aufs Tor "
+               f"{schnitt(hm, 'sot'):.1f} · auswärts Tore {schnitt(aw, 'gf'):.2f}, xG {schnitt(aw, 'xg'):.2f}, Schüsse aufs Tor {schnitt(aw, 'sot'):.1f}")
+    if th in hm and tg in aw:
+        out.append("- **Paarung für die Tor-Märkte (Schritt 5 – die Sätze schreibt der Agent):**")
+        out.append(f"  - Heim-Angriff daheim gegen Gast-Abwehr auswärts: {nh} xG {_wr(hm, th, 'xg')}, Schüsse aufs Tor "
+                   f"{_wr(hm, th, 'sot', fmt='{:.1f}')} · trifft auf {ng} xG gegen {_wr(aw, tg, 'xga', False)}, Schüsse aufs Tor gegen "
+                   f"{_wr(aw, tg, 'sota', False, '{:.1f}')}")
+        out.append(f"  - Gast-Angriff auswärts gegen Heim-Abwehr daheim: {ng} xG {_wr(aw, tg, 'xg')}, Schüsse aufs Tor "
+                   f"{_wr(aw, tg, 'sot', fmt='{:.1f}')} · trifft auf {nh} xG gegen {_wr(hm, th, 'xga', False)}, Schüsse aufs Tor gegen "
+                   f"{_wr(hm, th, 'sota', False, '{:.1f}')}")
+        xh, xa = hm[th]["xg"], aw[tg]["xg"]
+        if xh is not None and xa is not None:
+            schw = (nh, "daheim", xh) if xh < xa else (ng, "auswärts", xa)
+            out.append(f"  - Schwächerer Angriff am Spielort (nach xG je Spiel): {schw[0]} {schw[1]} {schw[2]:.2f}"
+                       + (" – beide fast gleich" if abs(xh - xa) < 0.1 else ""))
+    return out
+
+
 def spielort_zeile(name, zs, wo):
     if not zs:
         return f"{name} {wo}: keine Ligaspiele"
@@ -593,7 +704,24 @@ def main():
         return [(None, None, None) + sp_sicht(m, tid)[1:3] + (None,) for m in done if (m["homeID"] if heim else m["awayID"]) == tid]
     print(f"- Spielort (Rang 3): {spielort_zeile(nh, ort(th, True), 'daheim')} · {spielort_zeile(ng, ort(tg, False), 'auswärts')}.")
     print("- Einstufung (klarer Favorit / ausgeglichen / nicht eindeutig) trifft der Agent: je Baustein „zeigt zu: Heim / Gast / "
-          "keinem“ (Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke) und der Spielort als Gegenprobe (Schritt 4b).")
+          "keinem“ – seit 1.6 in nationalen Ligen: Tabelle, xG-Differenz der Saison, Tordifferenz der Saison, Gegnerstärke; im "
+          "Europapokal wie bisher: Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke – und der Spielort als Gegenprobe (Schritt 4b).")
+    print()
+    print("\n".join(chancen_block(ms, th, tg, nh, ng, "Ligaphase – wenige Spiele" if sid in EUROPAPOKAL else "Liga, Saison")))
+    for o, tid_, nmx in (("--liga-heim", th, nh), ("--liga-gast", tg, ng)):
+        if opt[o] and int(opt[o]) in weitere:
+            hl = weitere[int(opt[o])][1]
+            w_ = chancen_werte(hl)
+            t2 = next((t for t in w_ if nm_heimliga(hl, t) and name_wert(nmx, nm_heimliga(hl, t))[0] >= 1), None)
+            if t2 is None:
+                print(f"- Heimliga {nmx}: Team in Saison {opt[o]} nicht gefunden – Heimliga-Werte von Hand")
+                continue
+            wo_heim = tid_ == th
+            wo = chancen_werte(hl, wo_heim)
+            print(f"- **Heimliga {nmx}** (Saison {opt[o]}; nicht zwischen Ligen vergleichbar – nur gegen die eigene Liga lesen): "
+                  f"Punkte {_wr(w_, t2, 'ppg')} · Tordifferenz {_wr(w_, t2, 'td', fmt='{:+.2f}')} · xG-Differenz {_wr(w_, t2, 'xgd', fmt='{:+.2f}')} · "
+                  f"{'daheim' if wo_heim else 'auswärts'}: xG {_wr(wo, t2, 'xg')} / xG gegen {_wr(wo, t2, 'xga', False)} · Schüsse aufs Tor "
+                  f"{_wr(wo, t2, 'sot', fmt='{:.1f}')} / gegen {_wr(wo, t2, 'sota', False, '{:.1f}')}")
     if opt["--ep"]:
         eu = get("league-matches", season_id=int(opt["--ep"]), max_per_page=1000)["data"]
         eu = [m for m in eu if dt(m) >= start]

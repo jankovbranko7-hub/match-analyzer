@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Vorprüfung (Ergänzung zu Sports-Mole-Check 1.4.1, Wunsch des Nutzers vom 28.11.2026).
+"""Vorprüfung (Ergänzung zu Sports-Mole-Check 1.4.1, Wunsch des Nutzers vom 28.11.2026; an Version 1.6 angepasst am 29.11.2026).
 
 Zählt für alle Spiele einer Liga an einem Tag, die eine Sports-Mole-Vorschau haben, nur die **Zahlenseite**
-(FootyStats + SM-Formdaten): die vier Bausteine des Kräfteverhältnisses (Schritt 4b), den Spielort und die
-Tor-Zahlen der letzten 6. Ohne Agenten, ohne Teamnews, ohne Lage – **kein Tipp**. Das Werkzeug bewertet nichts;
+(FootyStats + SM-Formdaten): die vier Bausteine des Kräfteverhältnisses (Schritt 4b – seit 1.6 in nationalen Ligen Tabelle,
+xG-Differenz und Tordifferenz der Saison, Gegnerstärke; im Europapokal wie bisher mit „letzte 6“), den Spielort, die Paarung
+für die Tor-Märkte (Chancen am Spielort) und die Tor-Zahlen der letzten 6. Ohne Agenten, ohne Teamnews, ohne Lage – **kein Tipp**. Das Werkzeug bewertet nichts;
 den Satz „Zahlen zeigen zu: …“ schreibt Claude, die 5 Spiele wählt der Nutzer.
 
 Aufruf (aus dem Repo-Wurzelordner):
@@ -159,12 +160,23 @@ def main():
         ag = kennz(smz[tg][:6]) if smz[tg] else None
         print(f"- (a) Tabelle: Heim Platz {pos[th]}, {pts[th] / pl[th]:.2f} Pkt je Spiel ({pts[th]} aus {pl[th]}) · Gast Platz {pos[tg]}, "
               f"{pts[tg] / pl[tg]:.2f} ({pts[tg]} aus {pl[tg]}) · Abstand {abs(pos[th] - pos[tg])} Plätze, {abs(pts[th] - pts[tg])} Punkte")
-        print(f"- (b) Letzte 6 alle Wb.: Heim {form(ah) if ah else 'fehlt'} · Gast {form(ag) if ag else 'fehlt'}")
-        print(f"- (c) Letzte 6 Liga: Heim {form(kh)} · Gast {form(kg)}")
+        ep = sid in db.EUROPAPOKAL
+        if ep:  # Europapokal: Bausteine wie bis 1.5 (Saisonwerte verschiedener Ligen sind nicht vergleichbar)
+            print(f"- (b) Letzte 6 alle Wb.: Heim {form(ah) if ah else 'fehlt'} · Gast {form(ag) if ag else 'fehlt'}")
+            print(f"- (c) Letzte 6 Liga: Heim {form(kh)} · Gast {form(kg)}")
+        else:   # seit 1.6: Saisonstärke statt „letzte 6“
+            ges = db.chancen_werte(ms)
+            print(f"- (b) xG-Differenz je Spiel (Saison): Heim {db._wr(ges, th, 'xgd', fmt='{:+.2f}')} · Gast {db._wr(ges, tg, 'xgd', fmt='{:+.2f}')}")
+            print(f"- (c) Tordifferenz je Spiel (Saison): Heim {db._wr(ges, th, 'td', fmt='{:+.2f}')} · Gast {db._wr(ges, tg, 'td', fmt='{:+.2f}')}")
         print(f"- (d) Gegnerstärke der letzten 6 ({'alle Wb.' if smz[th] and smz[tg] else 'Liga'}; obere Hälfte = Platz 1–{n_teams // 2}): "
               f"Heim {staerke((smz[th] or lh)[:6], n_teams)} · Gast {staerke((smz[tg] or lg)[:6], n_teams)}")
         print(f"- Spielort (Liga, Saison): Heim daheim {form(kennz(liga_zeilen(th, True)))} · Gast auswärts {form(kennz(liga_zeilen(tg, False)))}")
-        print(f"- Tore letzte 6 – {tore('Heim', kh, ah)}")
+        if not ep:
+            print("\n".join("- " + z.strip().lstrip("- ") if z.startswith("  - ") else z
+                            for z in db.chancen_block(ms, th, tg, nh, ng)[-3:]))
+            print(f"- Form (Rang 3 seit 1.6, nur ergänzend) – letzte 6 alle Wb.: Heim {form(ah) if ah else 'fehlt'} · Gast "
+                  f"{form(ag) if ag else 'fehlt'} · letzte 6 Liga: Heim {form(kh)} · Gast {form(kg)}")
+        print(f"- Tore letzte 6 (Rang 3; seit 1.6 kein Grund für einen Tor-Markt, nur 3+-Tore-Regeln) – {tore('Heim', kh, ah)}")
         print(f"- Tore letzte 6 – {tore('Gast', kg, ag)}")
         if abw:
             print("- Abweichungen SM ↔ FS: " + "; ".join(abw))

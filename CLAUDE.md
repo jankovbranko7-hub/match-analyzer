@@ -63,7 +63,8 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   (eine Änderung nach der anderen, nicht aus weniger als etwa 50 Fällen). Version 1.4 liegt in `archiv/SPORTSMOLE-CHECK-1.4.md`.
 - **Vorprüfung** (Ergänzung zu 1.4.1, Wunsch des Nutzers vom 28.11.2026): Schreibt der Nutzer „Vorprüfung <Liga> [Tag]“, lässt
   Claude `werkzeuge/vorpruefung.py` laufen (ohne Agenten, nur Zahlenseite) und nennt im Chat je Spiel den festen Satz „Zahlen zeigen
-  zu: Heimsieg / Auswärtssieg / <Tor-Markt> / keinem – weil …“ (im Zweifel „keinem“). **Kein Tipp**, keine Teamnews, keine Lage –
+  zu: Heimsieg / Auswärtssieg / <Tor-Markt> / keinem – weil …“ (im Zweifel „keinem“; seit 1.6 nach den neuen Bausteinen und den
+  Tor-Sätzen). **Kein Tipp**, keine Teamnews, keine Lage –
   das immer dazusagen. Der Nutzer wählt seine 5; dann volles System unverändert. Bearbeiter und Prüfer bekommen das Ergebnis der
   Vorprüfung **nicht** (kein Anker); Claude trägt nach der Kontrolle Merkmal 13 ein (Abschnitt „Vorprüfung“ in `SPORTSMOLE-CHECK.md`).
 - **Sports-Mole-Check Version 1.5** (seit 28.11.2026, Wunsch des Nutzers: „ich möchte, dass es im System eingebaut wird, und die
@@ -77,6 +78,20 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   Claude nach den Regeln und gibt die Entscheidung nicht an den Nutzer zurück.** Im Chat je Paarung „Zweitquelle: bestätigt / weicht
   ab / nicht verfügbar“; Merkmale 14 und 15; Claude (Stufe 1) und der Prüfer rufen die Zweitquelle selbst neu ab. Version 1.4.1
   liegt in `archiv/SPORTSMOLE-CHECK-1.4.1.md` (Abschnitt „Zweitquelle Teamnews“ in `SPORTSMOLE-CHECK.md`).
+- **Sports-Mole-Check Version 1.6** (seit 29.11.2026; der Nutzer wählte die Vorschläge 1–4, 12, 13 und „Weg B“ und übertrug die
+  Entscheidung über den Bau an Claude: „Du entscheidest“; Grundlage `tipps/sportsmole/verbesserungssuche-2026-11-28.md`):
+  (1) **Serien, Dringlichkeit, Trainerwechsel, Belastung, Besonderheit geben allein keine Richtung** – im Lage-Check nennen mit
+  „keine Richtung (1.6)“; (2) **Tor-Serien und Tor-Profile sind kein Grund für einen Tor-Markt** (feste Unter-2,5-Gegenangabe und
+  Favoriten-Bedingung für Über 2,5 bleiben); (3) **Saison vor Form:** Rang 2 = Saisonstärke und Chancen (Punkte, Tordifferenz,
+  xG-Differenz, xG, Schüsse aufs Tor – gesamt und am Spielort, aus `datenblatt.py`), Rang 3 = letzte 6; Schritt 4b mit
+  xG-Differenz und Tordifferenz der Saison statt der „letzte 6“-Bausteine; (4) **Tor-Märkte aus Chancen** mit den festen Sätzen
+  T1–T3 (Heim-Angriff gegen Gast-Abwehr, Gast-Angriff gegen Heim-Abwehr, schwächerer Angriff); (5) **Kennzeichnung nach Weg B:**
+  Teamnews sind Einwand, nicht nötiger Grund – „Teamnews-Seite zum Tipp“, wenn keine bestätigte neue Änderung und keine nicht
+  bestätigte Angabe gegen den Tipp spricht; eine bestätigte neue Änderung gegen den Tipp macht ihn „geteilt“, auch wenn sie ihn
+  nicht dreht; „Zahlen-Seite“ nach Rang 2; (6) `teamnews2.py` liest auch die **Teamseiten** der Länderquellen (Liste und Teamseite
+  zählen gleich); (7) Merkmale 16 (Ballbesitz-Duell – trägt Claude nach der Kontrolle mit `werkzeuge/ballbesitz.py` ein), 17
+  (Kennzeichnung nach 1.5), 18 (alte Gründe); eigener Zähler „50 gespielte Tipps nach 1.6“. **Im Europapokal bleibt die
+  Zahlenseite wie in 1.5.** Version 1.5 liegt in `archiv/SPORTSMOLE-CHECK-1.5.md`.
 - **Sparplan** (27.11.2026, Wunsch des Nutzers: mehr Spiele bei höchster Qualität): (1) `werkzeuge/datenblatt.py` liefert die
   Zahlen (Pflicht, wörtlich übernehmen); (2) Bearbeiter lesen `FEHLERPROTOKOLL-KURZ.md` (Claude und Prüfer die Vollfassung; neue
   Lehren dort nachtragen); (3) Grenzfall-Runde nur bei „Spielen: ja“; (4) Prüfer gleicht Zahlen mit dem Werkzeug ab und prüft vor
@@ -88,7 +103,7 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   FootyStats-Vorab-Werte), **keine Direktvergleiche (H2H)** – weder als Grund noch als
   Gegenangabe (Wunsch des Nutzers vom 20.11.2026), **keine Schwellen, keine Punkte**, **kein „We say“**
   (seit 1.3). Forebet und Odd Alerts werden nicht verwendet.
-- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.5) und alle seine Punkte gelten
+- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.6) und alle seine Punkte gelten
   **immer**, für jede Paarung, und dürfen **nicht umgangen** werden – kein Schritt ausgelassen,
   abgekürzt oder ersetzt, auch nicht unter Zeitdruck; was nicht erledigt werden kann, offen sagen
   (Abschnitt „Verbindlichkeit“ in `SPORTSMOLE-CHECK.md`).

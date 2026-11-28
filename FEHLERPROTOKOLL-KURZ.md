@@ -1,17 +1,22 @@
-# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.5, Wunsch des Nutzers vom 27.11.2026)
+# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.6, Wunsch des Nutzers vom 27.11.2026)
 
 Die Bearbeiter-Agenten lesen statt des vollständigen `FEHLERPROTOKOLL.md` diese Kurzfassung (spart Limit). Claude und die
 Prüfer lesen weiter die Vollfassung. Neue Fehler werden immer zuerst in `FEHLERPROTOKOLL.md` eingetragen; ergibt sich daraus eine
-neue Lehre, kommt sie hier dazu (Stand: 28.11.2026, nach Schritt 1).
+neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.6).
+
+**Zuerst Lehre 18 lesen (Version 1.6):** Sie ändert, was als Grund zählt. Wo eine ältere Lehre von „Rang-2-Block“, „SM-Seite“,
+„FS-Seite“ oder Serien als Rang 1 spricht, gilt die Fassung von Lehre 18.
 
 ## Fehlerarten (A–N) – beim Schreiben jede gezielt vermeiden
 
 - **A · Liga und alle Wettbewerbe verwechselt** (häufigste): jede Zahl mit Bezug Liga/alle Wb. · gesamt/daheim/auswärts ·
   Team/Spiel. FS-Trends („seit X Spielen“) zählen nur die Liga. Zahlen aus `werkzeuge/datenblatt.py` übernehmen, nicht selbst zählen.
-- **B · Gegenangaben unvollständig:** jede Teamnews-Liste und jeden Rang-2-Block gegen den Tipp lesen; fehlende/fragliche Angreifer
+- **B · Gegenangaben unvollständig:** jede Teamnews-Liste (Sports Mole, Länderquelle – Liste und Teamseite) und jeden Rang-2-Wert
+  (seit 1.6: Saisonstärke und Chancen; im Europapokal die Blöcke der letzten 6) gegen den Tipp lesen; fehlende/fragliche Angreifer
   beim Team, das treffen soll, immer nennen.
 - **C · Sicherster Markt falsch abgewogen:** Rang 3 dreht Rang 1–2 nicht; jede Rang-1–2-Gegenangabe mit „dreht den Tipp: ja/nein,
-  weil …“; **erst den ganzen Rang-2-Block gegen den Tipp lesen** – Spielort-Teilmengen der letzten 6 (2–3 Spiele) ersetzen ihn nicht.
+  weil …“; **erst alle Rang-2-Werte gegen den Tipp lesen** – Teilmengen aus 2–3 Spielen ersetzen sie nicht (seit 1.6 gilt umso mehr:
+  viele Spiele vor wenigen).
 - **D · „We say“** wird nicht verwendet.
 - **E · Vermutung ohne Quelle:** keine Belastung ohne Spieldatum, kein „Derby“ ohne Quellenwort, keine Spielorte/Städte, die nicht
   in der Quelle stehen, kein „Torproblem“, „formstärkstes Team“, „Trainer stellt um“.
@@ -42,21 +47,21 @@ neue Lehre, kommt sie hier dazu (Stand: 28.11.2026, nach Schritt 1).
    immer für den Favoriten nennen (Schritt 4b).
 5. **Widerlegung mit Spielort-Werten:** Bezug „daheim“/„auswärts“ immer nennen; Heim-Zu-null-Spiele widerlegen keine
    Auswärts-Gegenangabe (Levante 23.11., Marítimo 27.11.).
-6. **Tabellenplätze der Gegner sind Rang 3**, nicht Rang 2.
-7. **Kennzeichnung:** Die Sports-Mole-Seite ist Rang 1 (Lage-Check, Teamnews) – nie mit Form oder Saisonwerten begründen;
-   „beide einig“ nur, wenn auch die FS-Seite (Rang 2–3) zum Tipp zeigt.
+6. **Tabellenplätze der Gegner** gehören zum Baustein (d) Gegnerstärke – nicht mit der Form der letzten 6 vermischen.
+7. **Kennzeichnung:** Die Teamnews-Seite ist Rang 1 – nie mit Form oder Saisonwerten begründen;
+   „beide einig“ nur, wenn auch die Zahlen-Seite (Rang 2) zum Tipp zeigt (Fassung 1.6: Lehre 18).
 8. **Europapokal:** Datenblatt-Feld 4 immer mit allen drei Rang-2-Blöcken (letzte 6 alle Wb., alle Spiele der Ligaphase, letzte 6
    der Heimliga); Spielertore ohne Qualifikation.
 9. **Abweichung SM ↔ FS:** genau sagen, was welche Quelle belegt; als Grund nur, was beide gleich zeigen.
 10. **Korrekturen immer im ganzen Abschnitt suchen und ersetzen**, nicht nur an der genannten Stelle (dreimal passiert).
 11. **Version 1.4:** Kräfteverhältnis (4b) vor dem Spielbild; bei „klarer Favorit“ kein Beide treffen – Ja, Über 2,5 nur, wenn der
     Favorit allein mehrfach 3+ Tore schoss; Vorrang Sieg-Markt; „Spielen: ja“ nur bei „beide einig“.
-    „Lage zeigt zu Team X“ = Lage-Fakten von X (Serien, keine neue Schwächung) sprechen für X und die des Gegners
-    (Serien, neue Schwächung) gegen ihn; Dringlichkeit allein reicht nicht.
-12. **Version 1.4.1 – feste Sätze:** In 4b je Baustein (Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke) und für den
+    (Bis 1.5 musste dafür auch die Lage zum Favoriten zeigen; seit 1.6 reicht „klarer Favorit“ ohne drehende Gegenangabe.)
+12. **Version 1.4.1 – feste Sätze:** In 4b je Baustein (seit 1.6: Tabelle, xG-Differenz der Saison, Tordifferenz der Saison,
+    Gegnerstärke; im Europapokal Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke) und für den
     Spielort „zeigt zu: Heim / Gast / keinem – weil …“; im Zweifel „keinem“; „klarer Favorit“ nur, wenn alle vier zum selben Team
     zeigen und der Spielort nicht zum anderen. In Schritt 8 „SM-Seite zeigt: … / FS-Seite zeigt: …“; „beide einig“ nur, wenn beide
-    „zum Tipp“ lauten – eine SM-Seite ohne Rang-1-Fakt zum Markt ist „nicht eindeutig“. Muster: `MUSTERFAELLE.md`.
+    „zum Tipp“ lauten (seit 1.6 braucht die Teamnews-Seite keinen eigenen Rang-1-Fakt mehr – Lehre 18). Muster: `MUSTERFAELLE.md`.
 13. **Pokalspiele gegen Unterklassige** (z. B. 6:1 gegen einen Viertligisten) zählen nicht für „mehrfach 3+ eigene Tore“ – weder
     für die Über-2,5-Bedingung des Favoriten noch für die feste Unter-2,5-Gegenangabe; Spielklasse mit Quelle belegen.
 14. **Werkzeug-Meldungen nie übergehen:** Jede Zeile „Abweichungen SM ↔ FS“, „Hinweise zur Zuordnung“ und „ACHTUNG Regel 7c“ aus
@@ -71,8 +76,27 @@ neue Lehre, kommt sie hier dazu (Stand: 28.11.2026, nach Schritt 1).
 17. **Lehren vom 28.11.:** (a) Spieler bei `datenblatt.py` und `teamnews2.py` immer mit **vollem Namen** übergeben – ein einzelner
     Name kann einen Vornamen treffen („Joseph“ → Joe Rodon); jede Zeile „ZUORDNUNG PRÜFEN“ klären. (b) Eine **mögliche oder
     unveränderte Startelf ist nie ein Rang-1-Grund** – auch nicht nebenbei im Spielbild, in Schritt 6, 7 oder 8 (zweimal passiert).
-    (c) **Serien beider Teams mit demselben Rang führen:** Zählt die Heimserie des einen als Rang 1, ist die Auswärtsserie des
-    anderen („letzte 3 Siege alle auswärts“) eine Rang-1-Gegenangabe mit „dreht den Tipp: ja/nein“. (d) „in the treatment room“
+    (c) **Serien beider Teams gleich behandeln** – seit 1.6 heißt das: beide mit „keine Richtung (1.6)“, keine als Grund oder
+    Gegenangabe. (d) „in the treatment room“
     ist kein Listenwort → „unklar (Wortlaut: …)“. (e) Nicht neue Spieler stehen nicht unter „Rang 1“, sondern unter „nicht als
     Gegenangabe gewertet“. (f) Spiele mit Platzverweis, die als Beleg für Über/Unter 2,5 dienen, mit Minute und Spielstand nennen.
     (g) Zwischendateien nur in den im Auftrag genannten Ordner (voller Pfad).
+18. **Version 1.6 (seit 29.11.2026) – was als Grund zählt:**
+    (a) **Keine Richtung** aus Serien (sieglos, ungeschlagen, Siege/Niederlagen in Folge, ohne Tor, ohne Gegentor), Dringlichkeit,
+    Trainerwechsel, Belastung, Besonderheit – immer nennen, immer mit „keine Richtung (1.6)“, nie als Grund oder Gegenangabe.
+    (b) **Rang 2 = Saisonstärke und Chancen** (Werkzeug-Block: Punkte, Tordifferenz, xG-Differenz, xG und Schüsse aufs Tor je Spiel,
+    gesamt und am Spielort, mit Platz in der Liga); **Rang 3 = letzte 6, Serien, Tor-Profile.** Werte wörtlich übernehmen.
+    (c) **Tor-Märkte nur aus den drei Sätzen T1–T3** (Schritt 5): „viele/wenige Chancen“ bzw. „trifft/trifft nicht“ nur, wenn
+    Angriff **und** Abwehr gegenüber klar vom Liga-Schnitt abweichen und xG und Schüsse aufs Tor dasselbe zeigen; sonst „keinem“.
+    „Ohne Tor seit 3 Spielen“, „5 von 6 über 2,5“, „zu null in 4 von 6“ sind **kein Grund** („Rang 3 – kein Grund (1.6)“). Es
+    bleiben: feste Unter-2,5-Gegenangabe und Favoriten-Bedingung für Über 2,5.
+    (d) **Kennzeichnung (Weg B):** Teamnews-Seite „zum Tipp“, wenn nichts Bestätigtes und nichts Unbestätigtes gegen den Tipp
+    spricht – ein eigener Grund ist nicht nötig. Bestätigte neue Änderung gegen den Tipp → „woandershin“ → „geteilt“, **auch wenn
+    sie den Tipp nicht dreht**. Zahlen-Seite: Sieg-Markt – (a), (b), (c) alle zu diesem Team, (d) und Spielort nicht zum anderen;
+    Tor-Markt – was T1–T3 tragen.
+    (e) **Europapokal:** Zahlenseite wie in 1.5 (Bausteine (b)/(c) = letzte 6, keine T-Sätze); (a) und die Teamnews-Seite nach
+    Weg B gelten auch dort.
+    (f) **Ballbesitz** ist kein Grund; Merkmal 16 und 13 trägt Claude ein. Merkmale 17 und 18 trägt der Bearbeiter ein.
+    (g) **Zweitquelle:** Liste und Teamseite derselben Länderquelle zählen gleich; Fundstelle, Stand und Wortlaut dazuschreiben;
+    eine Schlagzeile ist Text – Status aus dem Wortlaut, im Zweifel „unklar“.
+    (h) Aus alten Tageslisten (bis 28.11.) keine Begründungsmuster übernehmen.
