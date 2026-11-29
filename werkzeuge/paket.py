@@ -75,7 +75,9 @@ def lauf(name, args, datei, kopf):
 
 def warnungen(titel, text):
     zs = [z.strip() for z in text.split("\n") if WARN.search(z) and not OHNE.search(z)]
-    return [f"- [{titel}] {z[:600]}" for z in zs]
+    hinweis = (" → Der FS-Wert hier ist ein Sammelwert ohne Spielliste; maßgeblich ist der Abgleich Spiel für Spiel in "
+               "datenblatt.md (Stufe 2, Zeile „Abweichungen SM ↔ FS“).")
+    return [f"- [{titel}] {z[:600]}" + (hinweis if titel == "abgleich.py" and "Letzte 6 alle Wb." in z else "") for z in zs]
 
 
 def groesse(datei):

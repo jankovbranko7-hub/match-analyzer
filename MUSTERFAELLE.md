@@ -154,6 +154,11 @@ Heim L (Platz 10) – Gast M (Platz 12). M ist seit 3 Ligaspielen ohne Tor; L ha
 - **„klarer Favorit“:** alle vier Bausteine zum selben Team **und** Spielort nicht zum anderen. Die Tabelle allein reicht nie.
 - **Lage (Schritt 4):** Serien, Dringlichkeit, Trainerwechsel, Belastung, Besonderheit – immer genannt, immer „keine Richtung
   (1.6)“. Richtung gibt nur eine bestätigte neue Änderung (7b, 7c, 7e).
+- **„Am Schnitt“:** xG auf eine Nachkommastelle, Schüsse aufs Tor auf ganze Zahlen lesen – 1.83 gegen einen Schnitt von 1.84 und
+  6.2 gegen 6.1 liegen am Schnitt. Für T3 „trifft“ genügt „am Schnitt“, wenn die Abwehr gegenüber nicht klar besser ist; für
+  „viele Chancen“ genügt es nicht (Angriff klar über **und** Abwehr klar schlechter).
+- **„ausgeglichen“ und Spielort:** Der Spielort ist kein Baustein. Zeigt nur er zu einem Team, bleibt die Einstufung
+  „ausgeglichen“.
 - **Tor-Sätze T1–T3:** „viele“/„wenige“/„trifft“/„trifft nicht“ nur, wenn Angriff **und** Abwehr gegenüber klar vom Liga-Schnitt
   abweichen und xG und Schüsse aufs Tor dasselbe zeigen; sonst „keinem“. Tor-Serien und Tor-Profile tragen keinen Tor-Markt.
 - **Teamnews-Seite „zum Tipp“:** wenn keine bestätigte neue Änderung und keine nicht bestätigte Angabe gegen den Tipp spricht – ein

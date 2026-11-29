@@ -202,11 +202,15 @@ Sammelseite führte einen Spieler als gesperrt, den Sports Mole in der mögliche
     Den **Status** gibt das Statuswort der Zeile (Abschnitt „Statuswörter“ unten), nicht die Überschrift: Auch in der Tabelle
     „Gegen … fehlen“ heißt „Aufbautraining“ unklar und „angeschlagen“ fehlt oder fraglich (Wortlaut lesen). Das Werkzeug-Etikett
     „bestätigt“ heißt nur „Name in beiden Quellen“ – eine Rückkehr-Meldung oder die Sammelseite bestätigt keinen Ausfall.
+  - **Nur die Sammelseite:** Eine Angabe, die außer Sports Mole nur die Sammelseite führt – oder die nur die Sammelseite führt –,
+    gilt als nicht bestätigt und löst für sich nichts aus (kein Grund, keine Gegenangabe; „nicht eindeutig“ nur, wenn Sports Mole
+    sie nennt und sie nach 7b/7c gegen den Tipp spräche – wie jede Angabe „nur Sports Mole“).
   - **Meldungen sind Text, kein Status.** Das Werkzeug führt Spieler, die nur in einer Schlagzeile oder einem Ereignis vorkommen,
     in der eigenen Zeile „nur über Meldung der Teamseite“. Der Bearbeiter liest die **jüngste** Meldung zum Spieler aus den letzten
     7 Tagen: Sagt ihr Wortlaut eindeutig „fehlt“, „fällt aus“, „gesperrt“ oder „fraglich/Einsatz offen“ **für dieses Spiel**, gilt
     der Spieler als geführt („bestätigt (Teamseite, Meldung: „…“, Alter)“); sonst „Meldung ohne Status – nicht bestätigt“. Eine
-    Meldung zu einem früheren Spiel oder zu Training/Vertrag/Transfer ist kein Status. Im Zweifel: nicht bestätigt.
+    Meldung zu einem früheren Spiel oder zu Training/Vertrag/Transfer ist kein Status. Im Zweifel: nicht bestätigt. („Vor 1
+    Woche“ zählt noch zu den letzten 7 Tagen. Eine Meldung ohne Status ist für Merkmal 14 keine Abweichung.)
   - **Voraussichtliche Aufstellung, „Ballottaggi“, Einsatzchancen in Prozent:** nur zur Kenntnis – wie die mögliche Startelf von
     Sports Mole **nie** Grund oder Gegenangabe (Fehlerprotokoll, Lehre 17b). „Apercibidos“/„Diffidati“ sind kein Ausfall.
   - Zeigt die Teamseite schon das **gespielte** Spiel oder ein anderes Spiel, sagt das Werkzeug das – dann zählen nur Liste und
@@ -543,7 +547,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
       letzte 6 der Heimliga (Abschnitt „Europapokal“ unter „Rangfolge“).
    5. **Teamnews nach dem Originalwort** der Vorschau, getrennt in vier Listen, je Spieler mit dem
       englischen Wortlaut in Klammern:
-      - **fehlt:** „ruled out“, „out“, „sidelined“, „will miss“, „injured“ (ohne Einschränkung)
+      - **fehlt:** „ruled out“, „out“, „sidelined“ (auch „on the sidelines“ – ergänzt am 29.11.2026 als Schreibvariante),
+        „will miss“, „injured“ (ohne Einschränkung; mit „expected to“, „likely“ davor: unklar)
       - **fraglich:** „doubt“, „doubtful“, „fitness test“, „touch and go“, „concern“, „assessed“,
         „could miss“, „uncertain“
       - **gesperrt:** „suspended“, „banned“, „serving a ban“
@@ -623,7 +628,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
       dem Werkzeug) mit dem Satz „Spielort zeigt zu: Heim / Gast / keinem – weil …“ (hat ein Team
       am Spielort weniger als 5 Spiele: im Zweifel „keinem“).
    3. **Einstufung:** „**klarer Favorit: <Team>**“ nur, wenn **alle vier Bausteine (a–d) zum selben Team zeigen** und der
-      **Spielort nicht zum anderen Team** zeigt; „**ausgeglichen**“, wenn kein Baustein zu einem Team zeigt; sonst „**nicht
+      **Spielort nicht zum anderen Team** zeigt; „**ausgeglichen**“, wenn kein Baustein zu einem Team zeigt (der Spielort ist kein
+      Baustein – zeigt nur er zu einem Team, bleibt es bei „ausgeglichen“, sein Satz steht daneben); sonst „**nicht
       eindeutig**“. In der Tagesliste stehen die fünf Sätze und die Einstufung, im Chat ein Satz.
    **Wirkung bei „klarer Favorit“** (Anlass: Auswertung 20.–26.11. – in 19 von 21 verfehlten Tipps auf Beide treffen – Ja,
    Über 2,5 und Unter 2,5 blieb ein Team ohne Tor bzw. gewann ein Team deutlich):
@@ -657,10 +663,13 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    **Wann welcher Satz:** „viele Chancen“ nur, wenn der Angriff **klar über** und die Abwehr gegenüber **klar schlechter als** der
    Liga-Schnitt liegt (sie lässt mehr zu) und xG und Schüsse aufs Tor dasselbe zeigen; „wenige Chancen“ nur im umgekehrten Fall
    (Angriff klar unter, Abwehr gegenüber klar besser als der Schnitt). „trifft“ nur, wenn der schwächere Angriff am Spielort
-   nicht unter dem Liga-Schnitt liegt und die Abwehr gegenüber nicht klar besser als der Schnitt ist; „trifft nicht“ nur, wenn er
+   nicht unter dem Liga-Schnitt liegt (am Schnitt genügt) und die Abwehr gegenüber nicht klar besser als der Schnitt ist; „trifft nicht“ nur, wenn er
    klar unter dem Schnitt liegt und die Abwehr gegenüber klar besser als der Schnitt ist. Zeigen Angriff und Abwehr in
    verschiedene Richtungen, liegen die Werte nahe am Schnitt oder widersprechen sich xG und Schüsse aufs Tor: „**keinem**“ –
-   **im Zweifel „keinem“**. **Wenige Spiele am Spielort:** Hat ein Team dort weniger als 5 Spiele (das Werkzeug warnt), zählt sein
+   **im Zweifel „keinem“**. **„Am Schnitt“:** Für den Vergleich werden xG-Werte auf eine Nachkommastelle und Schüsse aufs Tor auf
+   ganze Zahlen gelesen; was danach gleich ist (1.83 gegen 1.84; 6.2 gegen 6.1), liegt „am Schnitt“ – weder darüber noch darunter.
+   „Klar über/unter“ ist ein Wert erst, wenn auch sein Platz in der Liga das zeigt (oberes bzw. unteres Drittel). **Wenige Spiele
+   am Spielort:** Hat ein Team dort weniger als 5 Spiele (das Werkzeug warnt), zählt sein
    Spielort-Wert nur, wenn sein **Gesamtwert der Saison** (in Klammern in der Werkzeug-Zeile, gegen den Schnitt „gesamt“) dasselbe
    zeigt; sonst „keinem“. Das ist eine Mindestanforderung an die Datenlage, keine Tipp-Schwelle. Keine Schwellen, keine Punkte: Der Halbsatz nennt die
    Werte mit Platz, der Prüfer liest sie nach.

@@ -581,3 +581,23 @@ Probelauf zeigte Stellen, an denen die neuen Regeln und Werkzeuge nicht eindeuti
 - **Lehre:** Jede neue Regelfassung vor dem ersten echten Schritt an einer Paarung mit einem frischen Bearbeiter erproben und
   ihn ausdrücklich nach unklaren Stellen fragen (Kurzfassung, Lehre 19).
 
+
+## 29.11.2026 · Sparplan 2 – Probelauf zum Nachmessen
+
+Kein Tipp betroffen (Regeltest an Freiburg – Leipzig mit einem frischen Bearbeiter, Abschnitt und Anlage nur im Zwischenordner).
+
+- **Messwerte:** 153.485 Token laut Rückmeldung (6 Läufe davor: 177.000–213.000), 26 Werkzeugaufrufe (davor 22–31), 8,7 Minuten
+  (davor 8–11); Abschnitt 24.955 Zeichen (davor 34.000–47.000). Die Schätzung „etwa doppelt so viele Spiele“ ist damit **nicht**
+  bestätigt – gemessen ist rund ein Fünftel bis ein Viertel weniger je Bearbeiter und gut ein Drittel weniger Text für Stufe 1 und
+  Prüfer. In dieser Sitzung startete der Bearbeiter noch mit dem alten Startauftrag (Agenten-Aufträge werden beim Sitzungsstart
+  geladen) und folgte der neuen Datei.
+- **M (Werkzeug):** `teamnews2.py` führte einen Namen, den außer Sports Mole nur die Sammelseite nennt, unter „bestätigt“. Jetzt
+  eigene Zeile „nur Sports Mole und Sammelseite (kein Beleg)“.
+- **Regel unscharf:** T3 „nicht unter dem Schnitt“ bei 1.83 gegen 1.84 – jetzt geregelt („am Schnitt“: xG auf eine
+  Nachkommastelle, Schüsse auf ganze Zahlen lesen; für „trifft“ genügt „am Schnitt“). „Ausgeglichen“, wenn nur der Spielort zu
+  einem Team zeigt – klargestellt. Sammelseite allein löst nichts aus – ausdrücklich geregelt.
+- **Kurzregeln unvollständig:** Die Merkmale 6, 7 und 9 waren dort nicht erklärt (der Bearbeiter musste in der Regeldatei
+  nachschlagen) – ergänzt. Lehre: Nach jeder Änderung der Kurzregeln die Merkmale-Zeile und jede Begriffserklärung gegen die
+  Regeldatei lesen, nicht nur die Schritte 1–8.
+- **Wortliste Feld 5:** „on the sidelines“ als Schreibvariante von „sidelined“ ergänzt; „on the injury list“ und „has not played
+  since …“ stehen nicht in der Liste und bleiben „unklar“ – offen für den Nutzer.

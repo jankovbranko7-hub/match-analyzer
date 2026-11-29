@@ -57,7 +57,8 @@ zeigen. Bekannt: Die SM-Spielseite zeigt nicht ausgetragene Spiele als 0:0; nati
   steht der Verweis auf die Anlage; jede Zahl, auf die sich ein Satz stützt, wird **wörtlich aus der Anlage** in diesen Satz
   übernommen (nicht neu gezählt, nicht gerundet, mit Bezug).
 - **Feld 5 – Teamnews nach dem Originalwort** (schreibt der Bearbeiter), je Team vier Listen, je Spieler mit englischem Wortlaut:
-  - **fehlt:** „ruled out“, „out“, „sidelined“, „will miss“, „injured“ (ohne Einschränkung)
+  - **fehlt:** „ruled out“, „out“, „sidelined“ (auch „on the sidelines“), „will miss“, „injured“ (ohne Einschränkung; mit
+    „expected to“, „likely“ davor: unklar)
   - **fraglich:** „doubt“, „doubtful“, „fitness test“, „touch and go“, „concern“, „assessed“, „could miss“, „uncertain“
   - **gesperrt:** „suspended“, „banned“, „serving a ban“
   - **zurück:** „back“, „returns“, „available again“, „back in training“
@@ -96,7 +97,8 @@ Vier Bausteine, je mit dem festen Satz „**zeigt zu: Heim / Gast / keinem – w
 
 Ein Baustein zeigt nur bei **deutlichem** Unterschied zu einem Team – **im Zweifel „keinem“**. Keine Schwellen.
 **Einstufung:** „**klarer Favorit: <Team>**“ nur, wenn **alle vier Bausteine** zum selben Team zeigen **und** der Spielort nicht
-zum anderen; „**ausgeglichen**“, wenn kein Baustein zu einem Team zeigt; sonst „**nicht eindeutig**“.
+zum anderen; „**ausgeglichen**“, wenn kein Baustein zu einem Team zeigt (der Spielort ist kein Baustein – zeigt
+nur er zu einem Team, bleibt es bei „ausgeglichen“); sonst „**nicht eindeutig**“.
 **Wirkung bei „klarer Favorit“:**
 - **Beide treffen – Ja ist nicht erlaubt.**
 - **Über 2,5 nur**, wenn der Favorit in seinen letzten 6 (Bezug nennen) mehrfach **allein** 3 oder mehr Tore schoss – mit
@@ -120,10 +122,13 @@ sind nicht unterklassig.
 Auswärtsteam-Werte gegen den der Auswärtsteams (je „xG“, „Schüsse aufs Tor“, „xG gegen“, „Schüsse aufs Tor gegen“).
 - „**viele Chancen**“ nur, wenn der Angriff **klar über** und die Abwehr gegenüber **klar schlechter als** der Schnitt liegt und
   xG und Schüsse aufs Tor dasselbe zeigen; „**wenige Chancen**“ nur im umgekehrten Fall.
-- „**trifft**“ nur, wenn der schwächere Angriff am Spielort nicht unter dem Schnitt liegt und die Abwehr gegenüber nicht klar
-  besser als der Schnitt ist; „**trifft nicht**“ nur, wenn er klar unter dem Schnitt liegt und die Abwehr gegenüber klar besser ist.
+- „**trifft**“ nur, wenn der schwächere Angriff am Spielort nicht unter dem Schnitt liegt (am Schnitt genügt) und die Abwehr
+  gegenüber nicht klar besser als der Schnitt ist; „**trifft nicht**“ nur, wenn er klar unter dem Schnitt liegt und die Abwehr gegenüber klar besser ist.
 - Zeigen Angriff und Abwehr in verschiedene Richtungen, liegen die Werte nahe am Schnitt oder widersprechen sich xG und Schüsse:
   „**keinem**“ – im Zweifel „keinem“.
+- **„Am Schnitt“:** xG auf eine Nachkommastelle, Schüsse aufs Tor auf ganze Zahlen lesen; was danach gleich ist (1.83 gegen 1.84;
+  6.2 gegen 6.1), liegt am Schnitt – weder darüber noch darunter. „Klar über/unter“ erst, wenn auch der Platz in der Liga das
+  zeigt (oberes bzw. unteres Drittel).
 - **Weniger als 5 Spiele am Spielort** (das Werkzeug warnt): Der Spielort-Wert zählt nur, wenn der Gesamtwert der Saison (in
   Klammern in der Werkzeug-Zeile, gegen den Schnitt „gesamt“) dasselbe zeigt; sonst „keinem“.
 
@@ -165,8 +170,8 @@ Markt, gegen den Rang 1–2 sprechen, wird nicht durch Rang 3 zum stärksten. Be
   Markt neu gewählt. Alle Rang-1–2-Angaben gegen den Tipp nennen (auch beim Gegner). Ein Tipp nur auf Rang 3, während Rang 1–2
   dagegen sprechen, ist nicht erlaubt.
 - **Trägt Rang 2 keinen Markt** (kein Favorit, T1–T3 „keinem“): trotzdem der Markt, gegen den am wenigsten spricht. Dabei dürfen
-  helfen: die Rang-2-Werte selbst, eine bestätigte neue Änderung (darf als Grund genannt werden, nötig ist sie nie), Rang 3. Die
-  Zahlen-Seite lautet dann „nicht eindeutig“.
+  helfen: die Rang-2-Werte selbst, eine bestätigte neue Änderung (darf als Grund genannt werden, nötig ist sie nie), Rang 3
+  (gekennzeichnet als „Rang 3 – Wahlhilfe, kein Grund“). Die Zahlen-Seite lautet dann „nicht eindeutig“.
 - **Grenzfall** vermerken, wenn ein zweiter Markt fast gleich stark ist.
 
 ### Schritt 8 – Kennzeichnung und „Spielen“
@@ -194,6 +199,10 @@ Zwei feste Sätze; „**beide einig**“ nur, wenn **beide „zum Tipp“** laut
 - **Meldungen sind Text, kein Status** (Werkzeug-Zeile „nur über Meldung der Teamseite“): Es zählt nur die **jüngste** Meldung zum
   Spieler aus den letzten 7 Tagen, und nur, wenn ihr Wortlaut für **dieses** Spiel eindeutig „fehlt/fällt aus/gesperrt/fraglich“
   sagt; sonst „Meldung ohne Status – nicht bestätigt“.
+- **Nur die Sammelseite:** Eine Angabe, die außer Sports Mole nur die Sammelseite führt (Werkzeug-Zeile „nur Sports Mole und
+  Sammelseite“) oder die nur die Sammelseite führt, gilt als nicht bestätigt und löst für sich nichts aus; „nicht eindeutig“
+  nur, wenn Sports Mole sie nennt und sie nach 7b/7c gegen den Tipp spräche. „Vor 1 Woche“ zählt noch zu den letzten 7 Tagen;
+  eine Meldung ohne Status ist für Merkmal 14 keine Abweichung.
 - Das Werkzeug-Etikett „bestätigt“ heißt nur „Name in beiden Quellen“ – Rückkehr-Meldungen und die Sammelseite bestätigen keinen
   Ausfall. Anders geschriebene Namen (Tippfehler der Quelle) von Hand zusammenführen. Zuordnung lesen („Team dort …“).
 - **Statuswörter:** deutsch „Verletzung“ = fehlt, „angeschlagen“ = fehlt oder fraglich (Wortlaut lesen; im Zweifel fraglich),
@@ -227,8 +236,11 @@ schreiben; Zwischendateien nur in den genannten Arbeitsordner.
 ## G · Merkmale-Zeile (feste Schreibweise – ein Werkzeug liest sie)
 (1) Wettart · (2) beide einig / geteilt, geändert / nicht geändert · (3) Grenzfall: ja (welcher Markt) / nein · (4) Tipp geändert:
 ja (ursprünglicher Markt) / nein · (5) neue Rang-1-Gegenangabe: ja (wer) / nein · (6) Rang-2-Blöcke einig: ja / nein (welcher
-nicht) – gemeint sind die Blöcke der letzten 6 · (7) gegensätzliche Profile: ja / nein · (8) Datenlage vollständig: ja / nein (was
-fehlt) · (9) zweitbester Markt: <Markt> · (10) Kräfteverhältnis: klarer Favorit (Team) / ausgeglichen / nicht eindeutig;
+nicht) – gemeint sind die Blöcke der letzten 6 (alle Wb., Liga; Europapokal auch Ligaphase und Heimliga): zeigen sie alle zum Tipp?
+· (7) gegensätzliche Profile: ja / nein – „ja“, wenn ein Team in seinen Spielen fast immer über und das andere fast immer unter
+2,5 liegt (bzw. bei „beide treffen“ fast immer ja / fast immer nein) · (8) Datenlage vollständig: ja / nein (was fehlt – z. B.
+Heimliga nicht in FS, nicht klärbare Abweichung) · (9) zweitbester Markt: <Markt> – der Markt, gegen den nach dem Tipp am
+wenigsten spricht · (10) Kräfteverhältnis: klarer Favorit (Team) / ausgeglichen / nicht eindeutig;
 Tabellenhöher: Heim / Gast · (11) Spielen: ja / nein · (12) Schattentipp: <Markt> – gleich / anders wegen 4b-Ausschluss / anders
 wegen Vorrang Sieg-Markt (der sicherste Markt ohne 4b-Ausschlüsse und ohne Vorrang; ändert den Tipp nicht) · (14) Zweitquelle:
 bestätigt / weicht ab (wer, was) – Rang 1 betroffen: ja/nein / nicht verfügbar · (15) Ohne Zweitquelle: Tipp <Markt>, Spielen

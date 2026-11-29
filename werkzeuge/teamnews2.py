@@ -806,7 +806,7 @@ def bericht(liga, heim, gast, sp_heim, sp_gast):
         if not sm_namen:
             out.append("- Abgleich: keine Sports-Mole-Namen übergeben (--spieler-…) – nur Listen" + (" und Teamseiten." if hat_ts else "."))
             continue
-        best, nur_meld, nur_sm, benutzt = [], [], [], set()
+        best, nur_meld, nur_sm, nur_sammel, benutzt = [], [], [], [], set()
         for n in sm_namen:
             tr = [(q, land, e) for q, land, e in alle if passt(n, e)]
             for x in tr:
@@ -814,7 +814,10 @@ def bericht(liga, heim, gast, sp_heim, sp_gast):
             ml = [(q, m) for q, m in meldungen if (m["spieler"] and gleich_spieler(n, m["spieler"])) or in_text(n, m["text"])]
             mtext = "; ".join(f"{q}, Teamseite, Meldung: „{m['text']}“ ({m['alter']})" for q, m in ml[:3]) \
                     + (f"; +{len(ml) - 3} weitere Meldung(en), siehe Block Teamseite" if len(ml) > 3 else "") + " – Status aus dem Wortlaut lesen"
-            if tr:
+            if tr and not any(land for _, land, _ in tr):
+                # nur die Sammelseite führt den Namen – kein Beleg (Regel 7e), darum nicht unter „bestätigt“
+                nur_sammel.append(f"{n} ({'; '.join(kurz(q, e) for q, _, e in tr)}" + (f"; {mtext}" if ml else "") + ")")
+            elif tr:
                 best.append(f"{n} ({'; '.join(kurz(q, e) for q, _, e in tr)}" + (f"; {mtext}" if ml else "") + ")")
             elif ml:
                 nur_meld.append(f"{n} ({mtext})")
@@ -829,6 +832,8 @@ def bericht(liga, heim, gast, sp_heim, sp_gast):
         out.append("  - bestätigt: " + ("; ".join(best) or "–"))
         if meldungen:
             out.append("  - nur über Meldung der Teamseite (Text, kein Status): " + ("; ".join(nur_meld) or "–"))
+        if nur_sammel:
+            out.append("  - nur Sports Mole und Sammelseite (Sammelseite ist kein Beleg – gilt als nicht bestätigt): " + "; ".join(nur_sammel))
         out.append("  - nur Sports Mole: " + (", ".join(nur_sm) or "–"))
         out.append("  - nur Zweitquelle: " + ("; ".join(f"{k} ({' | '.join(v)})" for k, v in nur_zq.items()) or "–"))
     out.append("\n_„bestätigt“ heißt hier nur: Der Name steht bei Sports Mole und in einer Liste oder auf einer Teamseite (Fundstelle steht dabei). "

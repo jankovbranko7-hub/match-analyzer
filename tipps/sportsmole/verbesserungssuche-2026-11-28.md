@@ -948,3 +948,10 @@ Probe von Hand (ein Abruf je Seite, gleiche Kennung wie `teamnews2.py`, nichts u
 - Nicht erreichbar: FBref, Sofascore, WhoScored, Opta Analyst, API-Football-Dokumentation (403), ClubElo (503), FotMob (404).
 - Verzeichnis der Claude-Konnektoren durchsucht (Fußball, Sportdaten, Quoten): kein passender Konnektor gefunden (die Suche deckt
   nur einen Teil ab).
+
+## Nachtrag: Sparplan 2 gebaut und nachgemessen (29.11.2026)
+- Gebaut (Wunsch des Nutzers nach Prüfung gegen den Ablauf): Anlage statt Abschreiben, Kurzregeln (`REGELN-KURZ.md`), Sammelaufruf
+  (`werkzeuge/paket.py`), dazu `werkzeuge/regelcheck.py`.
+- Ein Probelauf (Freiburg – Leipzig): 153.485 Token statt 177.000–213.000; Abschnitt 24.955 statt 34.000–47.000 Zeichen;
+  Werkzeugaufrufe und Dauer etwa gleich. Die Schätzung „etwa doppelt so viele Spiele“ ist nicht bestätigt.
+

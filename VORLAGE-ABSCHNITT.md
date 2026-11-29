@@ -3,7 +3,9 @@
 Eingerichtet am 28.11.2026, an Version 1.6 angepasst am 29.11.2026. Jeder Bearbeiter schreibt seinen Abschnitt **genau in diesem Aufbau** (Reihenfolge = Entscheidungsweg
 1–8 in `SPORTSMOLE-CHECK.md`). **Seit Sparplan 2 (29.11.2026): Die Werkzeug-Ausgaben werden nicht mehr abgeschrieben** – sie liegen als Anlage neben dem
 Abschnitt (`paket.py`: `abgleich.md`, `datenblatt.md`, `teamnews.md`, `teamnews-listen.md`). Der Abschnitt enthält die Urteile und
-je Satz die Zahlen, auf die er sich stützt, wörtlich aus der Anlage. Richtwert: 10.000–18.000 Zeichen je Paarung. Die Punkte 4, 4b, 5 (Sätze T1–T3), 8 und
+je Satz die Zahlen, auf die er sich stützt, wörtlich aus der Anlage. Richtwert: 15.000–22.000 Zeichen je Paarung (Probelauf 29.11.: 25.000) – knapp
+schreiben: in Feld 5 je Spieler **eine** Zeile, in Schritt 6 je Markt höchstens zwei Zeilen, jede Warnzeile ein Satz, nichts
+doppelt sagen. Die Punkte 4, 4b, 5 (Sätze T1–T3), 8 und
 die Merkmale 10–18 stehen so da wie hier. **Europapokal:** 4b mit (b) letzte 6 alle Wb. und (c) letzte 6 Liga wie bis 1.5, ohne die
 Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). In `<…>` steht, was einzutragen ist. Musterfälle für die festen Sätze: `MUSTERFAELLE.md`.
 
