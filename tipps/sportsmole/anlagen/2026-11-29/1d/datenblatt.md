@@ -1,5 +1,5 @@
-<!-- erzeugt von paket.py holen am 29.11.2026 10:04 (deutsche Zeit) · Werkzeug: datenblatt.py '17199' 'Deportivo La Coruña' 'FC Barcelona' '--sm' 'Deportivo' 'Barcelona' '--spieler-heim' 'Bright Ede' '--spieler-gast' 'Alejandro Balde,Xavi Espart,Roony Bardghji,Marc Bernal,Hamza Abdelkarim,Fermín López' -->
-## Datenblatt-Werkzeug · Deportivo La Coruña – FC Barcelona · FS-Saison 17199 · erstellt 29.11.2026 10:05 (deutsche Zeit)
+<!-- erzeugt von paket.py daten am 29.11.2026 10:07 (deutsche Zeit) · Werkzeug: datenblatt.py '17199' 'Deportivo La Coruña' 'FC Barcelona' '--sm' 'Deportivo' 'Barcelona' '--spieler-heim' 'Bright Ede' '--spieler-gast' 'Alejandro Balde,Xavi Espart,Roony Bardghji,Marc Bernal,Hamza Abdel Karim,Fermín López' -->
+## Datenblatt-Werkzeug · Deportivo La Coruña – FC Barcelona · FS-Saison 17199 · erstellt 29.11.2026 10:07 (deutsche Zeit)
 - FS-Spiel: match_id 8570286, Anstoß 29.11.2026 16:15 (deutsche Zeit), Spieltag 14
 - SM-Formdaten gelesen (Liga-Slug la-liga); Liga- und Europapokal-Spiele in beide Richtungen mit FS abgeglichen.
 - **Abweichungen SM ↔ FS:** keine in den Formdaten (Tabellenplatz mit SM-Tabelle selbst abgleichen)
@@ -63,7 +63,7 @@
    - Xavi Espart Font: Defender, 8 Eins., 1 Tore (Liga) · 25.11. (Champions League): nicht im Kader · 22.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    - Roony Bardghji: in FS nicht gefunden (auch nicht über den Nachnamen) – Position nicht in der Quelle (FS); Einsatz im letzten Pflichtspiel von Hand prüfen
    - Marc Bernal Casas: Midfielder, 11 Eins., 0 Tore (Liga) · 25.11. (Champions League): Bank, ungenutzt · 22.11. (Liga): Startelf, ausgewechselt 90+1' [Yellow 80] → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
-   - Hamza Abdelkarim: in FS nicht gefunden (auch nicht über den Nachnamen) – Position nicht in der Quelle (FS); Einsatz im letzten Pflichtspiel von Hand prüfen
+   - Hamza Abdel Karim: Forward, 2 Eins., 0 Tore (Liga) · 25.11. (Champions League): nicht im Kader · 22.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    - Fermín López: Midfielder, 12 Eins., 8 Tore (Liga) · 25.11. (Champions League): Startelf · 22.11. (Liga): Startelf, ausgewechselt 68' [Red 75, Goal 61] → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
    Achtung: Nationale Pokalspiele und ihre Aufstellungen führt FS nicht – war das letzte Pflichtspiel ein Pokalspiel, 7c dort laut SM prüfen.
 
