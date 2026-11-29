@@ -20,7 +20,7 @@ Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). 
   2. Letzte Spiele: <SM-Formdaten mit Wettbewerb; FS letzte 6 Liga mit Datum>
   3. Letzter Sieg, letztes Tor, Serien: <aus dem Werkzeug, mit Bezug Liga / alle Wb.>
   4. Zahlen mit Bezug: <Blöcke aus dem Werkzeug wörtlich: **Saisonstärke und Chancen** (Zeile „gesamt“ und Zeile am Spielort –
-     Rang 2 seit 1.6), dann letzte 6 alle Wb., letzte 6 Liga, daheim/auswärts Saison (Rang 3); Europapokal: alle drei Blöcke nach 1.5
+     Rang 2 seit 1.6), dann letzte 6 alle Wb., letzte 6 Liga (Rang 3), daheim/auswärts Saison (Bilanz S-U-N = Rang 2, Tor-Anteile = Rang 3); Europapokal: alle drei Blöcke nach 1.5
      und die Werkzeug-Zeilen Ligaphase/Heimliga>
   5. Teamnews nach Originalwort: <fehlt / fraglich / gesperrt / zurück, je Spieler mit englischem Wortlaut, Position mit Quelle
      oder „Position nicht in der Quelle“, Einsatz im letzten Pflichtspiel und „neu“ / „nicht neu – keine Richtung“ (Regel 7c),
@@ -49,6 +49,8 @@ Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). 
     Heimteams daheim mit Platz; xG gegen und Schüsse aufs Tor gegen des Gastteams auswärts mit Platz; Liga-Schnitt>
   - T2 Gast-Angriff gegen Heim-Abwehr zeigt zu: <vielen Chancen / wenigen Chancen / keinem> – weil <…>
   - T3 Schwächerer Angriff (<Team>) zeigt zu: <trifft / trifft nicht / keinem> – weil <…>
+  (Vergleich je mit dem Liga-Schnitt derselben Lage aus dem Werkzeug; bei weniger als 5 Spielen am Spielort muss der Gesamtwert
+  dasselbe zeigen, sonst „keinem“)
 - **Spielbild gesamt:** <…>
 - **Schritt 6 – Die sechs Märkte** (je Rang 1–2 dafür/dagegen – bestätigte neue Änderungen; Saisonstärke und Chancen –, dann Rang 3
   mit „Rang 3 – kein Grund (1.6)“ bei Tor-Serien und Tor-Profilen; bei klarem Favoriten „nicht erlaubt (4b)“ dazuschreiben):

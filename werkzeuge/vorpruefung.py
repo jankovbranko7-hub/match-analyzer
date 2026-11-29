@@ -173,7 +173,7 @@ def main():
         print(f"- Spielort (Liga, Saison): Heim daheim {form(kennz(liga_zeilen(th, True)))} · Gast auswärts {form(kennz(liga_zeilen(tg, False)))}")
         if not ep:
             print("\n".join("- " + z.strip().lstrip("- ") if z.startswith("  - ") else z
-                            for z in db.chancen_block(ms, th, tg, nh, ng)[-3:]))
+                            for z in db.chancen_block(ms, th, tg, nh, ng)[-5:]))
             print(f"- Form (Rang 3 seit 1.6, nur ergänzend) – letzte 6 alle Wb.: Heim {form(ah) if ah else 'fehlt'} · Gast "
                   f"{form(ag) if ag else 'fehlt'} · letzte 6 Liga: Heim {form(kh)} · Gast {form(kg)}")
         print(f"- Tore letzte 6 (Rang 3; seit 1.6 kein Grund für einen Tor-Markt, nur 3+-Tore-Regeln) – {tore('Heim', kh, ah)}")

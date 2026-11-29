@@ -100,3 +100,11 @@ neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.6).
     (g) **Zweitquelle:** Liste und Teamseite derselben Länderquelle zählen gleich; Fundstelle, Stand und Wortlaut dazuschreiben;
     eine Schlagzeile ist Text – Status aus dem Wortlaut, im Zweifel „unklar“.
     (h) Aus alten Tageslisten (bis 28.11.) keine Begründungsmuster übernehmen.
+19. **Lehren aus dem Probelauf zu 1.6 (29.11.):** (a) Vergleichswert für T1–T3 ist der Liga-Schnitt **derselben Lage**
+    (Heimteam-Werte gegen den Schnitt der Heimteams, Auswärtsteam-Werte gegen den der Auswärtsteams). (b) Weniger als 5 Spiele am
+    Spielort: Der Spielort-Wert zählt nur, wenn der Gesamtwert der Saison dasselbe zeigt. (c) Der „schwächere Angriff“ wird nach
+    dem xG der Saison **gesamt** bestimmt (nennt das Werkzeug). (d) Trägt Rang 2 keinen Markt, gibt es trotzdem einen Tipp –
+    Zahlen-Seite „nicht eindeutig“, „geteilt“. (e) „Midfielder“ ohne Rollenwort gibt für Tor-Märkte keine Richtung. (f) Das
+    Werkzeug-Etikett „bestätigt“ bei `teamnews2.py` heißt nur „Name in beiden Quellen“ – Rückkehr-Meldungen und die Sammelseite
+    bestätigen keinen Ausfall; anders geschriebene Namen (SM-Tippfehler) von Hand zusammenführen. (g) Positionen und Rollen nur
+    im Wortlaut der Quelle – kein „defensiver Mittelfeldspieler“, wenn FS „Midfielder“ sagt.

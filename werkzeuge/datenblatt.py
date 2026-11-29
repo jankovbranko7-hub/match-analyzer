@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Datenblatt-Werkzeug (Sports-Mole-Check 1.4.1, Hebel 1 – Wunsch des Nutzers vom 27.11.2026, überarbeitet am 28.11.2026).
+"""Datenblatt-Werkzeug (Sports-Mole-Check 1.6, Hebel 1 – Wunsch des Nutzers vom 27.11.2026, überarbeitet am 28.11.2026).
 
 Ein Aufruf liefert für eine Paarung alle gezählten Fakten für Schritt 2, 3 und 4b – das Werkzeug zählt,
 der Agent bewertet. Nur Sports Mole und FootyStats; keine Quoten, keine Vorab-Werte, keine Direktvergleiche.
@@ -284,8 +284,8 @@ def team_teil(label, tid, name, ms, order, pts, gd, pl, nm_t, sid, sm_spiele, sp
         out.append("- letzte 6 alle Wb.: ohne --sm nicht erstellt (Pokalspiele nur über SM)")
     heim = [zl(m) for m in reversed(done) if m["homeID"] == tid]
     ausw = [zl(m) for m in reversed(done) if m["awayID"] == tid]
-    out += block(heim, "Liga daheim Saison (Rang 3)")
-    out += block(ausw, "Liga auswärts Saison (Rang 3)")
+    out += block(heim, "Liga daheim Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)")
+    out += block(ausw, "Liga auswärts Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)")
     out += block(heim[:5], "Liga letzte 5 daheim")
     out += block(ausw[:5], "Liga letzte 5 auswärts")
     out.append("3. **Letzter Sieg, letztes Tor, Serien:**")
@@ -311,7 +311,7 @@ def team_teil(label, tid, name, ms, order, pts, gd, pl, nm_t, sid, sm_spiele, sp
                 f"(ohne Tor {sum(e == 0 for *_, e, g, _ in zs)}, zu null {sum(g == 0 for *_, e, g, _ in zs)}) – "
                 + ", ".join(f"{z_[2]} {z_[3]}:{z_[4]}" for z_ in zs))
     out.append(f"4b. **Gegnerstärke der letzten 6** ({'alle Wb.' if sm_spiele else 'Liga'}; obere Hälfte = Platz 1–{n_teams // 2}; "
-               f"Tabellenplätze der Gegner sind Rang 3):")
+               f"Baustein (d) in Schritt 4b):")
     out.append(f"- gegen obere Hälfte: {kurz(oben)}")
     out.append(f"- gegen untere Hälfte: {kurz(unten)}")
     out.append(f"- Gegner ohne Liga-Platz (Pokal/andere Liga – Spielklasse laut Quelle ergänzen): {kurz(rest)}")
@@ -608,21 +608,33 @@ def chancen_block(ms, th, tg, nh, ng, titel="Liga, Saison"):
     def schnitt(w, feld):
         vals = [v[feld] for v in w.values() if v[feld] is not None]
         return sum(vals) / len(vals) if vals else float("nan")
-    out.append(f"- Liga-Schnitt je Team und Spiel: daheim Tore {schnitt(hm, 'gf'):.2f}, xG {schnitt(hm, 'xg'):.2f}, Schüsse aufs Tor "
-               f"{schnitt(hm, 'sot'):.1f} · auswärts Tore {schnitt(aw, 'gf'):.2f}, xG {schnitt(aw, 'xg'):.2f}, Schüsse aufs Tor {schnitt(aw, 'sot'):.1f}")
+    out.append(f"- **Liga-Schnitt je Team und Spiel** (Vergleichswert für „klar über / klar unter“): "
+               f"Heimteams – xG {schnitt(hm, 'xg'):.2f}, Schüsse aufs Tor {schnitt(hm, 'sot'):.1f}, xG gegen {schnitt(hm, 'xga'):.2f}, "
+               f"Schüsse aufs Tor gegen {schnitt(hm, 'sota'):.1f}, Tore {schnitt(hm, 'gf'):.2f} · "
+               f"Auswärtsteams – xG {schnitt(aw, 'xg'):.2f}, Schüsse aufs Tor {schnitt(aw, 'sot'):.1f}, xG gegen {schnitt(aw, 'xga'):.2f}, "
+               f"Schüsse aufs Tor gegen {schnitt(aw, 'sota'):.1f}, Tore {schnitt(aw, 'gf'):.2f} · "
+               f"gesamt – xG {schnitt(ges, 'xg'):.2f}, Schüsse aufs Tor {schnitt(ges, 'sot'):.1f} (für und gegen gleich)")
     if th in hm and tg in aw:
-        out.append("- **Paarung für die Tor-Märkte (Schritt 5 – die Sätze schreibt der Agent):**")
+        wenig = [f"{n_} {wo_} nur {w_[t_]['n']} Sp" for n_, wo_, w_, t_ in ((nh, "daheim", hm, th), (ng, "auswärts", aw, tg)) if w_[t_]["n"] < 5]
+        out.append("- **Paarung für die Tor-Märkte (Schritt 5 – die Sätze schreibt der Agent; Werte am Spielort, in Klammern „gesamt“ "
+                   "als Gegenprobe):**" + (f" **Achtung, weniger als 5 Spiele am Spielort: {'; '.join(wenig)} – dort muss der Gesamtwert "
+                                           f"dasselbe zeigen, sonst „keinem“ (Schritt 5).**" if wenig else ""))
+        def g2(tid, f1, f2, hoch):
+            return f"(gesamt {_wr(ges, tid, f1, hoch)}, {_wr(ges, tid, f2, hoch, '{:.1f}')})"
         out.append(f"  - Heim-Angriff daheim gegen Gast-Abwehr auswärts: {nh} xG {_wr(hm, th, 'xg')}, Schüsse aufs Tor "
-                   f"{_wr(hm, th, 'sot', fmt='{:.1f}')} · trifft auf {ng} xG gegen {_wr(aw, tg, 'xga', False)}, Schüsse aufs Tor gegen "
-                   f"{_wr(aw, tg, 'sota', False, '{:.1f}')}")
+                   f"{_wr(hm, th, 'sot', fmt='{:.1f}')} {g2(th, 'xg', 'sot', True)} · trifft auf {ng} xG gegen {_wr(aw, tg, 'xga', False)}, "
+                   f"Schüsse aufs Tor gegen {_wr(aw, tg, 'sota', False, '{:.1f}')} {g2(tg, 'xga', 'sota', False)}")
         out.append(f"  - Gast-Angriff auswärts gegen Heim-Abwehr daheim: {ng} xG {_wr(aw, tg, 'xg')}, Schüsse aufs Tor "
-                   f"{_wr(aw, tg, 'sot', fmt='{:.1f}')} · trifft auf {nh} xG gegen {_wr(hm, th, 'xga', False)}, Schüsse aufs Tor gegen "
-                   f"{_wr(hm, th, 'sota', False, '{:.1f}')}")
-        xh, xa = hm[th]["xg"], aw[tg]["xg"]
+                   f"{_wr(aw, tg, 'sot', fmt='{:.1f}')} {g2(tg, 'xg', 'sot', True)} · trifft auf {nh} xG gegen {_wr(hm, th, 'xga', False)}, "
+                   f"Schüsse aufs Tor gegen {_wr(hm, th, 'sota', False, '{:.1f}')} {g2(th, 'xga', 'sota', False)}")
+        xh, xa = ges[th]["xg"], ges[tg]["xg"]
         if xh is not None and xa is not None:
-            schw = (nh, "daheim", xh) if xh < xa else (ng, "auswärts", xa)
-            out.append(f"  - Schwächerer Angriff am Spielort (nach xG je Spiel): {schw[0]} {schw[1]} {schw[2]:.2f}"
-                       + (" – beide fast gleich" if abs(xh - xa) < 0.1 else ""))
+            # nach dem Gesamtwert der Saison – Heim- und Auswärtswerte sind nicht direkt vergleichbar (Heimteams haben mehr xG)
+            schw = (nh, th, "daheim", hm) if xh < xa else (ng, tg, "auswärts", aw)
+            out.append(f"  - Schwächerer Angriff (nach xG je Spiel der Saison gesamt: {nh} {xh:.2f}, {ng} {xa:.2f}"
+                       + (" – beide fast gleich, T3 für beide lesen" if abs(xh - xa) < 0.1 else "")
+                       + f"): {schw[0]} – am Spielort ({schw[2]}) xG {_wr(schw[3], schw[1], 'xg')}, Schüsse aufs Tor "
+                       f"{_wr(schw[3], schw[1], 'sot', fmt='{:.1f}')}")
     return out
 
 
@@ -694,7 +706,7 @@ def main():
         pfl = pflichtspiele(t, ms, weitere, liga_label)
         print("\n".join(team_teil(label, t, n, ms, order, pts, gd, pl, nm_t, sid, sm_, sp, idx, pfl, liga_label)))
     # 4b Tabellenvergleich und Spielort
-    print("\n### Kräfteverhältnis – Tabelle und Spielort (Schritt 4b; die Bausteine „letzte 6“ und Gegnerstärke stehen oben je Team)")
+    print("\n### Kräfteverhältnis – Tabelle und Spielort (Schritt 4b; Gegnerstärke steht oben je Team, xG- und Tordifferenz im Block „Saisonstärke und Chancen“ unten; im Europapokal die Blöcke „letzte 6“ oben)")
     print(f"- Tabelle: {nh}: Platz {pos[th]}, {pts[th]} Pkt ({pts[th] / pl[th]:.2f} je Spiel) · {ng}: Platz {pos[tg]}, {pts[tg]} Pkt "
           f"({pts[tg] / pl[tg]:.2f} je Spiel) · Abstand {abs(pos[th] - pos[tg])} Plätze, {abs(pts[th] - pts[tg])} Punkte.")
     hoch = "Heim" if pos[th] < pos[tg] else "Gast"
@@ -702,7 +714,7 @@ def main():
     done = [m for m in ms if m["status"] == "complete"]
     def ort(tid, heim):
         return [(None, None, None) + sp_sicht(m, tid)[1:3] + (None,) for m in done if (m["homeID"] if heim else m["awayID"]) == tid]
-    print(f"- Spielort (Rang 3): {spielort_zeile(nh, ort(th, True), 'daheim')} · {spielort_zeile(ng, ort(tg, False), 'auswärts')}.")
+    print(f"- Spielort (Gegenprobe in 4b; Bilanz der Saison): {spielort_zeile(nh, ort(th, True), 'daheim')} · {spielort_zeile(ng, ort(tg, False), 'auswärts')}.")
     print("- Einstufung (klarer Favorit / ausgeglichen / nicht eindeutig) trifft der Agent: je Baustein „zeigt zu: Heim / Gast / "
           "keinem“ – seit 1.6 in nationalen Ligen: Tabelle, xG-Differenz der Saison, Tordifferenz der Saison, Gegnerstärke; im "
           "Europapokal wie bisher: Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke – und der Spielort als Gegenprobe (Schritt 4b).")

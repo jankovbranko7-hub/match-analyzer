@@ -191,6 +191,9 @@ Sammelseite führte einen Spieler als gesperrt, den Sports Mole in der mögliche
   - **Liste und Teamseite derselben Länderquelle zählen gleich.** Ein Spieler ist von der Länderquelle „geführt“, wenn er in ihrer
     Liste **oder** in einem Status-Abschnitt ihrer Teamseite steht („Gegen … fehlen“, „Sancionados“, „Estado físico“,
     „Squalificati“, „Infortunati“, „In dubbio“). Die Fundstelle („Liste“, „Teamseite“) und der Originalwortlaut stehen im Datenblatt.
+    Den **Status** gibt das Statuswort der Zeile (Abschnitt „Statuswörter“ unten), nicht die Überschrift: Auch in der Tabelle
+    „Gegen … fehlen“ heißt „Aufbautraining“ unklar und „angeschlagen“ fehlt oder fraglich (Wortlaut lesen). Das Werkzeug-Etikett
+    „bestätigt“ heißt nur „Name in beiden Quellen“ – eine Rückkehr-Meldung oder die Sammelseite bestätigt keinen Ausfall.
   - **Meldungen sind Text, kein Status.** Das Werkzeug führt Spieler, die nur in einer Schlagzeile oder einem Ereignis vorkommen,
     in der eigenen Zeile „nur über Meldung der Teamseite“. Der Bearbeiter liest die **jüngste** Meldung zum Spieler aus den letzten
     7 Tagen: Sagt ihr Wortlaut eindeutig „fehlt“, „fällt aus“, „gesperrt“ oder „fraglich/Einsatz offen“ **für dieses Spiel**, gilt
@@ -549,7 +552,7 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    Spieler, sichere Rückkehr – Regeln 7b, 7c, 7e, Schritt 5). **Keine Richtung – weder als Grund noch als Gegenangabe – geben
    allein:** Serien (sieglos, ungeschlagen, Siege oder Niederlagen in Folge, ohne Tor, ohne Gegentor), die Dringlichkeit der
    Punkte, ein Trainerwechsel, die Belastung (Spiel unter der Woche, Reise) und die Besonderheit (Derby, Kellerduell,
-   Spitzenspiel). Sie werden genannt mit dem festen Zusatz „**keine Richtung (1.6)**“. (Anlass: Verbesserungssuche vom
+   Spitzenspiel; auch ein gesperrter oder fehlender Trainer – die Regeln 7b/7c/7e meinen nur Spieler). Sie werden genannt mit dem festen Zusatz „**keine Richtung (1.6)**“. (Anlass: Verbesserungssuche vom
    28.11.2026 – sieglos seit 4+ Spielen: Team gewinnt 30,1 %, nach Saisonstärke erwartet 30,0 %; ungeschlagen seit 5+: 50,4 %
    gegen 50,4 %; Abstiegskampf im letzten Saisondrittel: 28,1 % gegen 27,7 %; erstes Spiel unter neuem Trainer: 34,0 % gegen
    33,1 %; höchstens 3 Tage Pause: 41,6 % gegen 40,9 % – je mehrere Hundert bis Tausende Spiele, zwei Zeiträume.)
@@ -572,7 +575,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
       Baustein in beide Richtungen lesen, lautet der Satz „zeigt zu: keinem“ – **im Zweifel „keinem“**. Keine Schwellen, keine
       Punkte: Der Halbsatz nennt die Fakten, der Prüfer liest sie nach (Musterfälle: `MUSTERFAELLE.md`).
    2. **Spielort als Gegenprobe (seit 1.4.1):** Liga-Bilanz des Heimteams daheim und des Gastteams auswärts (Saison, aus
-      dem Werkzeug) mit dem Satz „Spielort zeigt zu: Heim / Gast / keinem – weil …“.
+      dem Werkzeug) mit dem Satz „Spielort zeigt zu: Heim / Gast / keinem – weil …“ (hat ein Team
+      am Spielort weniger als 5 Spiele: im Zweifel „keinem“).
    3. **Einstufung:** „**klarer Favorit: <Team>**“ nur, wenn **alle vier Bausteine (a–d) zum selben Team zeigen** und der
       **Spielort nicht zum anderen Team** zeigt; „**ausgeglichen**“, wenn kein Baustein zu einem Team zeigt; sonst „**nicht
       eindeutig**“. In der Tagesliste stehen die fünf Sätze und die Einstufung, im Chat ein Satz.
@@ -601,14 +605,19 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
      xG und Schüsse aufs Tor; Gastteam auswärts: xG gegen und Schüsse aufs Tor gegen).
    - **T2:** „Gast-Angriff gegen Heim-Abwehr zeigt zu: **vielen Chancen / wenigen Chancen / keinem** – weil …“ (umgekehrt).
    - **T3:** „Schwächerer Angriff (<Team>) zeigt zu: **trifft / trifft nicht / keinem** – weil …“ (das Team mit dem kleineren xG
-     je Spiel am Spielort – nennt das Werkzeug – gegen die Abwehr gegenüber).
+     je Spiel der Saison gesamt – nennt das Werkzeug; gelesen werden dann seine Werte am Spielort gegen die Abwehr gegenüber.
+     Nennt das Werkzeug „beide fast gleich“, muss der Satz für **beide** Angriffe gelten, sonst „keinem“).
+   **Vergleichswert** ist der Liga-Schnitt derselben Lage aus dem Werkzeug: Heimteam-Werte gegen den Schnitt der Heimteams,
+   Auswärtsteam-Werte gegen den Schnitt der Auswärtsteams (je für „xG“, „Schüsse aufs Tor“, „xG gegen“, „Schüsse aufs Tor gegen“).
    **Wann welcher Satz:** „viele Chancen“ nur, wenn der Angriff **klar über** und die Abwehr gegenüber **klar schlechter als** der
    Liga-Schnitt liegt (sie lässt mehr zu) und xG und Schüsse aufs Tor dasselbe zeigen; „wenige Chancen“ nur im umgekehrten Fall
    (Angriff klar unter, Abwehr gegenüber klar besser als der Schnitt). „trifft“ nur, wenn der schwächere Angriff am Spielort
    nicht unter dem Liga-Schnitt liegt und die Abwehr gegenüber nicht klar besser als der Schnitt ist; „trifft nicht“ nur, wenn er
    klar unter dem Schnitt liegt und die Abwehr gegenüber klar besser als der Schnitt ist. Zeigen Angriff und Abwehr in
-   verschiedene Richtungen, liegen die Werte nahe am Schnitt, widersprechen sich xG und Schüsse aufs Tor oder hat ein Team am
-   Spielort weniger als 5 Spiele: „**keinem**“ – **im Zweifel „keinem“**. Keine Schwellen, keine Punkte: Der Halbsatz nennt die
+   verschiedene Richtungen, liegen die Werte nahe am Schnitt oder widersprechen sich xG und Schüsse aufs Tor: „**keinem**“ –
+   **im Zweifel „keinem“**. **Wenige Spiele am Spielort:** Hat ein Team dort weniger als 5 Spiele (das Werkzeug warnt), zählt sein
+   Spielort-Wert nur, wenn sein **Gesamtwert der Saison** (in Klammern in der Werkzeug-Zeile, gegen den Schnitt „gesamt“) dasselbe
+   zeigt; sonst „keinem“. Das ist eine Mindestanforderung an die Datenlage, keine Tipp-Schwelle. Keine Schwellen, keine Punkte: Der Halbsatz nennt die
    Werte mit Platz, der Prüfer liest sie nach.
    **Was die Sätze tragen** (für die Zahlen-Seite in Schritt 8): **Über 2,5** – T1 „viele Chancen“ und T2 nicht „wenige“;
    **Unter 2,5** – T1 „wenige Chancen“ und T2 nicht „viele“; **Beide treffen – Ja** – T3 „trifft“ und weder T1 noch T2 „wenige“;
@@ -620,6 +629,10 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    wenn seine Position in der Quelle steht. Steht sie nicht dort, gilt: **„Position nicht in der
    Quelle – keine Richtung“**; der Ausfall wird genannt, aber weder als Grund noch als Gegenangabe
    gewichtet. (Anlass: Hull – Brighton, Osasuna – Málaga, Getafe – Atlético am 22.11.)
+   **Mittelfeldspieler (Klarstellung 1.6):** Für einen **Sieg-Markt** zählt jeder bestätigte neue Ausfall mit belegter Position
+   gegen sein Team. Für einen **Tor-Markt** gibt ein Mittelfeldspieler nur dann eine Richtung, wenn die Quelle seine Rolle nennt
+   (Wortlaut wie „defensive midfielder“, „holding“, „playmaker“, „attacking midfielder“ oder die Aufzählung unter „defensive
+   players“ / „attackers“ im Artikel); steht nur „Midfielder“ da: „Mittelfeld – für Tor-Märkte keine Richtung“.
    **Nur neue Änderungen sind Rang-1-Gründe** (seit 26.11.2026, Wunsch des Nutzers – Regel 7c): Ein Spieler zählt nur dann
    als Grund oder Gegenangabe aus Rang 1, wenn er (a) im **letzten Pflichtspiel noch spielte** (Startelf oder eingewechselt)
    und jetzt fehlt, gesperrt oder fraglich ist, oder (b) im **letzten Pflichtspiel fehlte** und jetzt **sicher zurück** ist
@@ -662,6 +675,10 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    (bestätigte neue Änderung) kann sie als Gegenangabe stoppen oder drehen, Rang 3 hilft
    bei der Wahl und dreht eine klare Richtung aus Rang 1–2 nicht um. Was dagegen spricht, wird
    genannt. **Es gibt immer genau einen Tipp.**
+   **Trägt Rang 2 keinen Markt** (kein klarer Favorit, die Sieg-Bausteine zeigen zu keinem Team, T1–T3 lauten „keinem“), wird
+   trotzdem der Markt gewählt, gegen den am wenigsten spricht. Bei dieser Wahl dürfen helfen: die Rang-2-Werte selbst (auch wenn
+   ihr Satz „keinem“ lautet), eine bestätigte neue Änderung (Rang 1 – sie darf als Grund **genannt** werden, nötig ist sie nie)
+   und Rang 3. Die Zahlen-Seite lautet dann „nicht eindeutig“ – der Tipp ist „geteilt“ (Musterfall 6).
    **Immer der sicherste der sechs Märkte** (Wunsch des Nutzers vom 20.11.2026): Claude wählt in
    jedem Spiel – ob „beide einig“ oder „geteilt“ – unter den sechs erlaubten Märkten den
    **sichersten, also den, gegen den am wenigsten spricht** (nach Rangfolge gewichtet). In der
@@ -691,7 +708,9 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
        gilt **auch dann, wenn sie den Tipp nicht dreht** („dreht den Tipp: nein“): Der Tipp bleibt, ist aber „geteilt“.
      - „**nicht eindeutig**“, wenn es eine **nicht bestätigte** Angabe gibt, die – wäre sie richtig – nach Regel 7b/7c eine
        Rang-1-Gegenangabe gegen den Tipp wäre (seit 1.5) → „**Spielen: nein – Teamnews nicht bestätigt**“. Nicht bestätigte
-       Angaben ohne Bezug zum Tipp ändern nichts. In Ligen ohne Länderquelle zählt Sports Mole allein.
+       Angaben ohne Bezug zum Tipp ändern nichts. In Ligen ohne Länderquelle zählt Sports Mole allein. Ein Rückkehrer, der
+       nach Regel 7c **nicht sicher** zurück ist („could“, „in contention“, nur wieder im Kader), gibt keine Richtung und ändert
+       den Satz nicht.
      - Serien, Dringlichkeit, Trainerwechsel, Belastung und Besonderheit ändern den Satz nicht (Schritt 4).
    - „**Zahlen-Seite** (Rang 2 – Saisonstärke und Chancen) zeigt: zum Tipp / woandershin (wohin) / nicht eindeutig – weil …“
      - **Sieg-Markt:** „zum Tipp“, wenn die drei Saison-Bausteine aus Schritt 4b – (a) Tabelle, (b) xG-Differenz, (c)
@@ -804,7 +823,8 @@ Schwellen):
 17. **Kennzeichnung nach 1.5** (seit Version 1.6, Schatten): „beide einig / geteilt – weil …“ – wie **derselbe Tipp** nach den
     Regeln von Version 1.5 gekennzeichnet worden wäre: Die SM-Seite brauchte dort einen eigenen Rang-1-Grund für den Tipp (eine
     bestätigte neue Änderung, eine Serie oder eine Lage mit Bezug zum Markt), und kein Block der letzten 6 durfte gegen den Tipp
-    zeigen. So lässt sich „Weg B“ an denselben Spielen mit der alten Lesart vergleichen.
+    zeigen (ein Block zeigt „gegen“ den Tipp nur, wenn er deutlich zum Gegenmarkt zeigt – ein ausgeglichener Block wie 3 von 6
+    zählt nicht dagegen). So lässt sich „Weg B“ an denselben Spielen mit der alten Lesart vergleichen.
 18. **Alte Gründe** (seit Version 1.6, Schatten): „zeigten zu: <Markt> / zum Tipp / keinem – weil …“ – wohin die Gründe gezeigt
     hätten, die seit 1.6 keine Richtung mehr geben (Serien, Dringlichkeit, Trainerwechsel, Belastung, Tor-Flauten, Gegentor-Serien,
     Tor-Profile). So lässt sich messen, was ihr Wegfall verändert – getrennt nach Sieg-Märkten (Vorschläge 1, 3, 4) und

@@ -563,3 +563,21 @@ Abkürzungen: SK = Kontrolldurchgang Stufe 1 · UK = unabhängige Kontrolle · N
   was aus der Definition des Marktes folgt, ist gar kein Muster.
 - **Alle Tippänderungen** kamen aus **B, C, E, F**: Gegenangaben und Abwägung sind die Stellen, an
   denen Fehler den Tipp kosten.
+
+## 29.11.2026 · Version 1.6 – Probelauf vor dem ersten echten Schritt
+
+Kein Tipp betroffen (Regeltest an Hoffenheim – Augsburg mit einem frischen Bearbeiter, Abschnitt nur im Zwischenordner). Der
+Probelauf zeigte Stellen, an denen die neuen Regeln und Werkzeuge nicht eindeutig waren; alle am selben Tag nachgebessert:
+
+- **M (Werkzeug):** `datenblatt.py` nannte den Liga-Schnitt nur für Angriffe – der Vergleichswert für „xG gegen“ fehlte. Jetzt je
+  Lage (Heimteams, Auswärtsteams, gesamt) für und gegen. Rang-Etiketten („Rang 3“ für Spielort-Bilanz und Gegnerstärke) passten
+  nicht zur neuen Rangfolge – korrigiert.
+- **M (Werkzeug):** Der „schwächere Angriff“ wurde nach den Spielort-Werten bestimmt (Heim-xG gegen Auswärts-xG – nicht
+  vergleichbar, das Auswärtsteam wäre fast immer das schwächere). Jetzt nach dem xG der Saison gesamt.
+- **Regel zu eng:** „weniger als 5 Spiele am Spielort → keinem“ hätte am 11. Spieltag fast jedes Team mit 4 Auswärtsspielen
+  getroffen. Jetzt: Der Spielort-Wert zählt, wenn der Gesamtwert der Saison dasselbe zeigt.
+- **Regel offen:** was gilt, wenn Rang 2 keinen Markt trägt (Schritt 7); wohin ein Mittelfeldspieler bei Tor-Märkten zeigt (7b);
+  nicht sichere Rückkehrer, gesperrter Trainer, Statuswort in der Tabelle „Gegen … fehlen“ – je ein klarstellender Satz.
+- **Lehre:** Jede neue Regelfassung vor dem ersten echten Schritt an einer Paarung mit einem frischen Bearbeiter erproben und
+  ihn ausdrücklich nach unklaren Stellen fragen (Kurzfassung, Lehre 19).
+
