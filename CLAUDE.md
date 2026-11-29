@@ -226,8 +226,9 @@ Sports-Mole-Check und ändert dort nichts:
 
 Am 29.11.2026 schickte der Nutzer fünf PDFs der FootyStats-Seite (Wettsysteme: Über/Unter 2,5 · Europa-League-Kater · Tore
 1. Halbzeit · 0:0 zur Pause · Heim-xG-Vorteil). Sein Wunsch: **ein passendes System aus diesen Dateien** („Ich wollte, dass du ein
-passendes System mit diesen Dateien bildest“). **System D wendet die fünf PDF-Regeln selbst an**, Regeln: `SYSTEM-D.md`
-(Version 2.0). Version 1.0 („Mindestquoten-Check“, ersetzte die PDF-Regeln durch eine eigene Rechnung) war nicht gewünscht und
+passendes System mit diesen Dateien bildest“). **System D wendet die PDF-Regeln selbst an**, Regeln: `SYSTEM-D.md`
+(Version 2.1 – seit 30.11.2026 **ohne Regel 4 „0:0 zur Pause“**, Wunsch des Nutzers: „ich spiele keine Live-Wetten“; nur Wetten,
+die vor dem Spiel gesetzt werden; Version 2.0 in `archiv/SYSTEM-D-2.0.md`). Version 1.0 („Mindestquoten-Check“, ersetzte die PDF-Regeln durch eine eigene Rechnung) war nicht gewünscht und
 liegt in `archiv/SYSTEM-D-1.0.md` – **nicht wieder einführen**, die PDF-Regeln nicht durch Eigenes ersetzen. Es steht **neben**
 den anderen Systemen und ändert dort nichts:
 
@@ -238,10 +239,9 @@ den anderen Systemen und ändert dort nichts:
 - **Auslöser:** „System D …“ / „Fünf-Regeln-System …“ (mit Tag und Liga nach Wunsch); „Auswertung System D“. Alles andere wie
   bisher („Analyse …“ = Sports-Mole-Check, „System C …“ = Zahlen-Check).
 - **Quoten nur in System C und D** (FootyStats, Felder `odds_*`); im Sports-Mole-Check bleiben sie ausgeschlossen.
-- **Die fünf Regeln:** (1) Über/Unter 2,5 – Combined % (Heimteam daheim, Gast auswärts) gegen 100/Quote; (2) Kater – nach EL/ECL
+- **Die Regeln (Nummern wie in den PDFs):** (1) Über/Unter 2,5 – Combined % (Heimteam daheim, Gast auswärts) gegen 100/Quote; (2) Kater – nach EL/ECL
   im nächsten Ligaspiel (≤ 5 Tage) auf den Sieg des Gegners, nicht wenn beide spielten; (3) Tor in der 1. Halbzeit – Combined %
-  gegen 100/Quote; (4) 0:0 zur Pause – Kandidat bei AVG Goals ≥ 2,50, je Team ≥ 11 Spiele → bei 0:0 zur Halbzeit Über 1,5 Tore
-  oder asiatisch Über 1; (5) Heim-xG-Vorteil – 1X mit der Quoten-Bedingung des PDFs. Festlegungen (Mindestspiele) in `SYSTEM-D.md`.
+  gegen 100/Quote; (4) 0:0 zur Pause – **entfällt** (Live-Wette), nicht listen und nicht anbieten; (5) Heim-xG-Vorteil – 1X mit der Quoten-Bedingung des PDFs. Festlegungen (Mindestspiele) in `SYSTEM-D.md`.
 - **Ehrlichkeit bleibt Pflicht:** Die Prüfung (`system-d/pruefung-2026-11-29.md`, 94.077 Ligaspiele aus 46 Ligen) hat keinen der
   PDF-Gewinne bestätigt – alle Regeln lagen zur üblichen Quote im Minus (−3,6 % bis −19,1 %). **Kein Gewinnversprechen** – das
   bei jeder Liste in einem Satz dazusagen, ohne die Regeln deshalb zu ändern oder dem Nutzer auszureden.
@@ -249,6 +249,6 @@ den anderen Systemen und ändert dort nichts:
   Liste im Chat (je Regel die Wetten mit Quote und der Zahl der Regel), Ablage `system-d/JJJJ-MM-TT.md`, Tippbuch
   `system-d/tipps.jsonl`; gemeldete Wetten mit `d_tag.py gespielt <Spiel-ID> <Regel> <Quote>`; Auswertung mit
   `d_tag.py auswertung`. Keine Agenten nötig. Der Cache liegt außerhalb des Repos (bei Bedarf `werkzeuge/d_daten.py holen`).
-- Version 2.0 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
+- Version 2.1 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
 
 Antworten auf Deutsch.
