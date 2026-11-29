@@ -624,3 +624,33 @@ Kein Tipp betroffen (Regeltest an Dortmund – Leverkusen mit einem frischen Bea
 - **Lehre:** Ein neuer Weg braucht die Vorlage und die Kurzregeln **im Rumpf**, nicht nur einen vorangestellten Absatz; und das
   Werkzeug muss alles liefern, was die Regel verlangt – sonst frisst die Handarbeit die Ersparnis auf.
 
+
+## 29.11.2026 · Schritt 1 (Serie A, Premier League, Bundesliga, La Liga) – erster echter Schritt mit Version 1.7
+
+Kein Tipp, keine Kennzeichnung, kein „Spielen“ betroffen; keine neue Rang-1–2-Gegenangabe; Stichprobe von Hand (Hoffenheim –
+Augsburg): keine Abweichung vom Werkzeug. Alle Hinweise vor dem Senden der Tipps eingearbeitet.
+
+- Sassuolo/Napoli, Brighton/Newcastle, Deportivo/Barcelona: Merkmal 17 („Kennzeichnung nach 1.5“) „beide einig“, obwohl der Favorit
+  eine neue, von der Länderquelle geführte Schwächung hat (De Bruyne; Costinha/O'Riley; Balde/Fermín López) – nach der Praxis von
+  1.5 (28.11., Birmingham – Bolton) „geteilt“ – C/K (Hinweis) – UK. Auf „geteilt“ berichtigt. **Offen an den Nutzer:** Die
+  Beschreibung von Merkmal 17 nennt diesen Fall nicht ausdrücklich.
+- Deportivo/Barcelona: Widerlegung der Sperre Fermín López nannte Raphinha und Lamine Yamal als verfügbar, ohne ihren letzten
+  Einsatz zu prüfen (laut FS Yamal am 25.11. nicht im Champions-League-Kader, Raphinha eingewechselt 76'; beide 22.11. Liga
+  Startelf; die Länderquelle führt keinen von beiden) – B/E (Hinweis; Wiederholung der Lehre vom 24.11.: auch Spieler in
+  Widerlegungen prüfen) – UK. Einsätze nachgetragen; dreht den Tipp weiter nicht.
+- Sassuolo/Napoli: Widerlegung De Bruyne „Napoli … ohne ihn“ – die Saisonwerte entstanden mit ihm (12 Liga-Einsätze) – E (Hinweis)
+  – UK; Spielbild „kassiert es?“ auf Gegentore statt auf die Chancen gestützt – C/K (Hinweis) – UK. Beides neu gefasst.
+- Brighton/Newcastle: Merkmal 8 „Datenlage vollständig: ja“ trotz undatierter Pokalspiele und dreier Spieler ohne FS-Eintrag,
+  uneinheitlich zu 1c, 1d, 1e – H (Hinweis) – UK. Auf „nein“ berichtigt.
+- Hoffenheim/Augsburg: Der Bearbeiter „berichtigte“ im eigenen Kontrolldurchgang „3:4 in Elversberg“ zu „auswärts bei Elversberg“
+  mit der Begründung, der Spielort stehe nicht in der Quelle – `datenblatt.md` führt das Spiel als „A Elversberg“; beide Fassungen
+  richtig – E (Hinweis, unnötige Korrektur) – SK (Claude, Stufe 1). Ohne Folge.
+- Werkzeug (M, Hinweis): `datenblatt.py` setzt Sassuolo bei Punktgleichheit mit Parma auf Platz 17, `abgleich.py` und die
+  SM-Tabelle auf 18 – vom Bearbeiter geklärt (SM 18), ohne Folge. `vorpruefung.py` fand das FS-Spiel „Deportivo La Coruña – FC
+  Barcelona“ nicht (SM-Name „Deportivo“ gilt als allgemeines Wort) – von Hand mit `datenblatt.py` ersetzt; Werkzeug nicht geändert.
+- Ablauf (M/N, selbst): Die Sitzung startete mit einem veralteten lokalen Stand des Branches (Version 1.3, ohne Vorprüfung);
+  vor der Arbeit auf den aktuellen Stand von `forebet-system` (1.7) gewechselt, `regelcheck.py` OK. Lehre: zu Beginn jeder Sitzung
+  den Stand des Branches mit dem Remote vergleichen.
+- **Regellücken (an den Nutzer, keine Fehlerart):** (1) Regel 7c zählt einen Spieler, der im letzten Pflichtspiel ungenutzt auf
+  der Bank saß und erst danach ausfiel (Bernal), als „nicht neu“; (2) Favoriten-Bedingung Über 2,5 / feste Unter-Gegenangabe:
+  „letzte 6 (Bezug nennen)“ legt nicht fest, ob Liga oder alle Wettbewerbe entscheiden (Napoli: Liga 2-mal, alle Wb. 1-mal).
