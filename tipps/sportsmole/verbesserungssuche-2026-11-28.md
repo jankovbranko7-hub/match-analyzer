@@ -914,3 +914,37 @@ Probe von Hand (ein Abruf je Seite, gleiche Kennung wie `teamnews2.py`, nichts u
 - Offizielle Vereinsseite nur als dritte Stimme von Hand, wenn Sports Mole und Länderquelle sich widersprechen.
 - Passt zu Weg B (Teamnews als Einwand): ein „letzter Blick“ kurz vor dem Senden; und die einzige Teamnews-Angabe, die an alten
   Spielen etwas zeigte (3+ neue Ausfälle bei Stammspielern, Teil D), wird damit vor dem Anstoß zählbar.
+
+# Teil G · Limit, Nutzen der Vorschau, „nur FootyStats?“, weitere Bausteine (29.11.2026, Fragen des Nutzers)
+
+**Nichts am System geändert** – nur Messung und Vorschläge; der Nutzer entscheidet.
+
+## Wohin das Limit geht (gemessen am 28./29.11.)
+- Je Bearbeiter: Endstand 177.000–213.000 Token Kontext, 22–31 Werkzeugaufrufe, 8–11 Minuten (6 Läufe).
+- Ein Bearbeiter liest vor dem ersten Schritt rund 134.000 Zeichen Regeln (Regeldatei 88.000, Kurz-Fehlerprotokoll 12.000, Vorlage
+  9.000, Musterfälle 15.000, Auftrag 10.000) und dazu einen alten Abschnitt (rund 40.000).
+- Ein fertiger Abschnitt je Spiel hat 34.000–47.000 Zeichen; die Tagesliste vom 28.11. (10 Spiele) 415.000 Zeichen. Davon sind je
+  Spiel rund 25.000 Zeichen Werkzeug-Ausgaben, die „wörtlich übernommen“, also abgeschrieben werden (`datenblatt.py` 15.000,
+  `teamnews2.py` 10.000) – Claude (Stufe 1) und der Prüfer lesen alles noch einmal.
+- Von 10 Analysen am 28.11. wurde 1 gespielt („Spielen: ja“), 9 waren nur Beobachtung.
+
+## Nutzen der Sports-Mole-Vorschau – was sich belegen lässt
+- An denselben 100 Spielen: Tipps des Systems 55 Treffer (Markt erwartete 59,0; −10,6 % je Einsatz). Der Markt, den die Quote aus
+  FootyStats selbst am wahrscheinlichsten nannte – ohne jede Analyse: 62 Treffer (erwartet 66,4; −9,2 %). Kein Vorteil der Analyse
+  mit Vorschau gegenüber der reinen Zahl, bei ±15 bis ±17 Punkten Schwankung.
+- Einziger Hinweis für die Vorschau-Seite: „beide einig“ (brauchte bis 1.5 einen eigenen Teamnews-/Lage-Grund) 20 von 31 (erwartet
+  18,2), „geteilt“ 34 von 67 (erwartet 39,6) – nicht gesichert (±30).
+- Die Bausteine der Vorschau einzeln an rund 15.000 Spielen (Teile C–E): Lage, Serien, Dringlichkeit, Trainer, Belastung – nichts
+  über die Saisonzahlen hinaus; einzelne neue Ausfälle – nichts; drei oder mehr neue Ausfälle – deutlich (35,5 % statt 41,4 %).
+- Sports Mole „We say“ in den alten Listen: 4 von 11 (Sieger/Remis).
+- Kosten der Vorschau: Fehlerarten F (Status falsch gelesen), G (Fehler der Quelle übernommen), E (Vermutung) – 10 der 25 im
+  Fehlerprotokoll benannten Fehlerart-Nennungen; dazu der Lese- und Schreibaufwand.
+- Andere Vorschau-Seiten: kein Archiv, nicht prüfbar; sie schöpfen aus denselben öffentlichen Angaben.
+
+## Erreichbarkeit weiterer Datenquellen (ein Abruf je Seite, nichts umgangen)
+- Erreichbar: football-data.co.uk (kostenlose CSV je Liga mit Eröffnungs- und Schlussquoten mehrerer Anbieter, xG, Schüssen),
+  OpenLigaDB (Bundesliga-Spielplan und Ergebnisse), Open-Meteo (Wetter), The Odds API und Sportmonks (Startseiten; Daten nur mit
+  Schlüssel).
+- Nicht erreichbar: FBref, Sofascore, WhoScored, Opta Analyst, API-Football-Dokumentation (403), ClubElo (503), FotMob (404).
+- Verzeichnis der Claude-Konnektoren durchsucht (Fußball, Sportdaten, Quoten): kein passender Konnektor gefunden (die Suche deckt
+  nur einen Teil ab).
