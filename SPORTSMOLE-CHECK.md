@@ -50,6 +50,14 @@ Team zeigen (Schritt 7). Anlass und Zahlen: `tipps/sportsmole/analyse-2026-11-27
 `werkzeuge/datenblatt.py` ist Pflicht für die Zahlen (Schritt 2–4b); (2) Bearbeiter lesen `FEHLERPROTOKOLL-KURZ.md` statt der
 Vollfassung; (3) **Grenzfall-Runde nur für Paarungen mit „Spielen: ja“**; (4) der Prüfer gleicht die Zahlen mit dem Werkzeug ab
 und prüft vor allem Teamnews-Wortlaut, Regel 7c, Gegenangaben, Kräfteverhältnis und Abwägung.
+**Sparplan 2 (29.11.2026, Wunsch des Nutzers: „prüfe vorher, ob sich das mit dem System einig ist im Ablauf, dann kannst du alle 3
+einbauen“):** Drei Hebel, die keinen Tipp und keine Tippregel ändern. (1) **Anlage statt Abschreiben:** Die Werkzeuge schreiben
+ihre Ausgaben selbst in Dateien neben der Tagesliste (`tipps/sportsmole/anlagen/JJJJ-MM-TT/<Nr>/`); der Abschnitt verweist darauf
+und enthält die Urteile mit den Zahlen, auf die sie sich stützen. Anlage und Abschnitt zusammen sind der Eintrag der Tagesliste.
+(2) **Kurzregeln** `REGELN-KURZ.md` für die Bearbeiter – alle Schritte 1–8 ohne Geschichte und Anlässe; maßgeblich bleibt diese
+Datei, Claude und der Prüfer arbeiten weiter mit ihr; `werkzeuge/regelcheck.py` prüft, dass beide zusammenpassen. (3)
+**Sammelaufruf** `werkzeuge/paket.py` in zwei Stufen – dieselben Werkzeuge in derselben Reihenfolge, mit Abbruch bei falscher
+Zuordnung und allen Warnzeilen gesammelt am Anfang. Abschnitt „Sparplan 2“ unten.
 **Version 1.4.1** (28.11.2026, Wunsch des Nutzers nach der Systemprüfung – „1–3 umsetzen“): Die Tippregeln von 1.4 bleiben; sie
 werden eindeutiger und messbar. (1) **Feste Sätze** im Kräfteverhältnis (Schritt 4b: je Baustein „zeigt zu: Heim / Gast / keinem“)
 und bei der Kennzeichnung (Schritt 8: je Seite „zeigt: zum Tipp / woandershin / nicht eindeutig“); (2) **Spielort** als Gegenprobe
@@ -229,6 +237,38 @@ Sammelseite führte einen Spieler als gesperrt, den Sports Mole in der mögliche
 - **Messen:** Merkmal 14 (Ergebnis des Abgleichs) und Merkmal 15 (welcher Tipp und welches „Spielen“ es **ohne** Zweitquelle
   gewesen wäre); `werkzeuge/tippanalyse.py` zählt beides. Bericht an den Nutzer nach etwa 50 Tipps mit Länderquelle.
 
+## Sparplan 2 – Anlage, Kurzregeln, Sammelaufruf (seit 29.11.2026)
+
+Vor dem Einbau geprüft gegen den Ablauf dieses Systems (Wunsch des Nutzers). Ergebnis: Kein Schritt des Entscheidungswegs, keine
+Kontrollstufe und keine Tippregel ändert sich; angepasst wurden nur drei Formulierungen („wörtlich übernehmen“, „Zuerst lesen“ der
+Bearbeiter, Antwortaufbau Punkt 1–2).
+
+- **Anlage statt Abschreiben.** Je Paarung gibt es einen Anlagen-Ordner `tipps/sportsmole/anlagen/JJJJ-MM-TT/<Nr>/` mit
+  `abgleich.md`, `teamnews-listen.md`, `datenblatt.md`, `teamnews.md` – erzeugt vom Sammelaufruf, mit Uhrzeit und Aufruf im Kopf,
+  nie von Hand geändert. Der Abschnitt in der Tagesliste nennt den Ordner und enthält: Schritt 1–2 kurz, Datenblatt Felder 5–7
+  (Teamnews nach Originalwort, Abweichungen, weitere Fakten), Lage, feste Sätze mit ihren Zahlen, Spielbild, Märkte, Tipp,
+  Kennzeichnung, Merkmale, Kontrolldurchgang. **Anlage und Abschnitt zusammen sind der Eintrag der Tagesliste**; beide werden
+  committet und gepusht. Der Sports-Mole-Text (`sm.txt`) liegt nur im Arbeitsordner und kommt nicht ins Repo.
+- **Was gleich bleibt:** „Lage-Check, Spielbild, Märkte und Tipp verwenden nur Angaben aus dem Datenblatt“ – das Datenblatt ist
+  jetzt Anlage plus Felder 5–7. Claude (Stufe 1) liest jeden Satz des Abschnitts gegen Anlage und Quelle; der Prüfer ruft die
+  Werkzeuge selbst neu auf und vergleicht mit der Anlage (eine abweichende Anlage ist ein Befund), die Stichprobe von Hand bleibt.
+- **Kurzregeln.** Die Bearbeiter lesen `REGELN-KURZ.md`, `FEHLERPROTOKOLL-KURZ.md`, `VORLAGE-ABSCHNITT.md`, `MUSTERFAELLE.md` –
+  keine alten Tageslisten mehr. **Maßgeblich bleibt diese Datei.** Jede Änderung hier wird **im selben Zug** in den Kurzregeln
+  nachgezogen; danach läuft `python3 -I werkzeuge/regelcheck.py` (gleiche Version in allen Begleitdateien, alle festen Begriffe in
+  beiden Dateien, Kurzregeln nicht älter als die Regeldatei) – vor jedem Commit einer Regeländerung und vor dem ersten Schritt
+  jeder Sitzung. Meldet ein Bearbeiter eine unklare oder abweichende Stelle, wird sie sofort behoben und ins Fehlerprotokoll
+  eingetragen.
+- **Sammelaufruf.** `werkzeuge/paket.py holen …` (Stufe 1: Sports Mole, Abgleich, Listen und Teamseiten der Länderquelle) und
+  `werkzeuge/paket.py daten … --spieler-heim … --spieler-gast …` (Stufe 2: Datenblatt und Zweitquelle mit Namensabgleich).
+  Dazwischen liest der Bearbeiter die Teamnews und übergibt die Spielernamen selbst – das Werkzeug liest keine Namen aus dem
+  Text. Stufe 1 **bricht ab**, wenn das offene FootyStats-Spiel fehlt, die Vorschau nicht in der Übersicht steht oder Tag und
+  Anstoß nicht übereinstimmen; Stufe 2 läuft nur nach Stufe 1 derselben Paarung. Alle Warnzeilen der Werkzeuge stehen gesammelt
+  am Anfang der Ausgabe; **jede** wird im Abschnitt geklärt. Die Einzelwerkzeuge bleiben für Rückfragen und für den Prüfer.
+- **Im Auftrag an den Bearbeiter** nennt Claude: Paarung, Anstoß, FS-Saison, FS-Namen, SM-Teilnamen, Liga-Slug, Nummer, Datei des
+  Abschnitts, Anlagen-Ordner und Arbeitsordner (im Europapokal dazu die drei Saisons).
+- **Messen:** Claude vermerkt je Schritt in der Tagesliste die Länge der Abschnitte und den Verbrauch der Bearbeiter (Token laut
+  Rückmeldung), damit sichtbar bleibt, was der Sparplan bringt.
+
 ## Ablauf eines Auftrags
 
 Der Nutzer schickt die Spiele **in Schritten zu je 5** (Oberste Priorität, Punkt 2), z. B. fünf Paarungen der
@@ -240,14 +280,16 @@ League One. Schickt er mehr als 5 Spiele auf einmal, fragt Claude, welche 5 zuer
    (`werkzeuge/sm_spiel.py tag "<Liga>" [Wochentag]`, Anstoß in deutscher Zeit).
 2. Claude gleicht mit dem FootyStats-Spielplan ab (Anstoß, match_id); Spiele ohne Sports-Mole-Vorschau werden
    als „nicht bewertet (keine Vorschau)“ aufgeführt. Claude sagt mit Uhrzeit, ob die 5 bis zum ersten Anstoß fertig werden.
-3. Claude startet je Paarung **einen frischen Agenten** (`bearbeiter`, ohne Kopie des Chats). Er holt die vier
-   Sports-Mole-Teile (`werkzeuge/sm_spiel.py "<Heim>" "<Gast>"`), die **Zweitquelle Teamnews** (`werkzeuge/teamnews2.py`, seit
-   Version 1.5), das **Datenblatt-Werkzeug**
-   (`werkzeuge/datenblatt.py <season_id> "<FS-Heim>" "<FS-Gast>" --sm … --spieler-heim … --spieler-gast …`, seit 27.11.2026
-   Pflicht; im Europapokal zusätzlich `--liga-heim`/`--liga-gast` mit den Heimliga-Saisons) und bei Bedarf weitere FootyStats-Zahlen (`werkzeuge/fs_spiel.py <season_id> "<Heim>" "<Gast>"`), lässt den automatischen Abgleich laufen
-   (`werkzeuge/abgleich.py <season_id> "<Heim>" "<Gast>"`), legt das Datenblatt je Team an und geht den
-   Entscheidungsweg unten durch – je Paarung genau ein Tipp. Aufbau des Abschnitts: `VORLAGE-ABSCHNITT.md`; Einstufungen
-   (Kräfteverhältnis, Kennzeichnung) nach den festen Sätzen und den Musterfällen in `MUSTERFAELLE.md` (seit 1.4.1).
+3. Claude startet je Paarung **einen frischen Agenten** (`bearbeiter`, ohne Kopie des Chats) und nennt ihm im Auftrag Paarung,
+   Anstoß, Saison, Namen, Liga-Slug, Nummer, Datei des Abschnitts, Anlagen-Ordner und Arbeitsordner. Der Agent liest die
+   Kurzregeln (seit Sparplan 2), holt mit dem **Sammelaufruf** `werkzeuge/paket.py holen …` die vier Sports-Mole-Teile, den
+   automatischen Abgleich und die Listen und Teamseiten der **Zweitquelle Teamnews**, liest die Teamnews nach dem Originalwort und
+   holt mit `werkzeuge/paket.py daten … --spieler-heim … --spieler-gast …` das **Datenblatt** (`datenblatt.py`, seit 27.11.2026
+   Pflicht; im Europapokal zusätzlich `--ep`, `--liga-heim`, `--liga-gast`) und die Zweitquelle mit Namensabgleich
+   (`teamnews2.py`, seit Version 1.5). Die Einzelwerkzeuge (`sm_spiel.py`, `abgleich.py`, `datenblatt.py`, `teamnews2.py`,
+   `fs_spiel.py`) bleiben für Rückfragen. Dann geht er den Entscheidungsweg unten durch – je Paarung genau ein Tipp. Aufbau des
+   Abschnitts: `VORLAGE-ABSCHNITT.md`; Einstufungen (Kräfteverhältnis, Tor-Sätze, Kennzeichnung) nach den festen Sätzen und den
+   Musterfällen in `MUSTERFAELLE.md` (seit 1.4.1).
 4. Claude fügt die 5 Abschnitte der Agenten in die Tagesliste ein und liest jeden selbst gegen die Quellen (Stufe 1), danach prüft **ein** Prüfer alle 5 (Stufe 3) –
    bei **einer** von Claude benannten Paarung zählt er die Zahlen von Hand nach (Stichprobe, seit 1.4.1);
    Korrekturen werden eingearbeitet; bei einem Grenzfall mit „Spielen: ja“ folgt danach die kurze Grenzfall-Runde (ein neuer
@@ -524,7 +566,10 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    **Datenblatt-Werkzeug** (Pflicht seit 27.11.2026): Die Zahlen der Felder 1–4 (seit 1.6 mit dem Block „Saisonstärke und
    Chancen“), die Gegnerstärke für Schritt 4b, die Startelf des
    letzten Ligaspiels und die Regel-7c-Prüfung der Teamnews-Spieler kommen aus `werkzeuge/datenblatt.py` und werden **wörtlich
-   übernommen** (nicht neu gezählt). Der Agent ergänzt den Teamnews-Status nach Originalwort (Feld 5), was das Werkzeug nicht
+   übernommen** (nicht neu gezählt). **Seit Sparplan 2 (29.11.2026):** Die Ausgabe des Werkzeugs wird nicht mehr in den Abschnitt
+   abgeschrieben – sie liegt als **Anlage** `datenblatt.md` neben der Tagesliste und ist dort das Datenblatt (Felder 1–4, 4b,
+   Saisonstärke und Chancen, 7c-Hinweise). „Wörtlich übernommen“ heißt seitdem: Jede Zahl, auf die sich ein Satz des Abschnitts
+   stützt, steht in diesem Satz genau so wie in der Anlage. Der Agent ergänzt den Teamnews-Status nach Originalwort (Feld 5), was das Werkzeug nicht
    kann (Aufstellungen nationaler Pokalspiele, Spieler ohne FS-Eintrag), und klärt jede gemeldete Abweichung. **Seit 1.4.1:** Das
    Werkzeug prüft Regel 7c am **letzten Pflichtspiel, das FS führt** (Liga und Europapokal; im Europapokal mit `--liga-heim`/
    `--liga-gast` auch die Heimliga) und warnt, wenn das neueste Spiel der SM-Formdaten ein nationales Pokalspiel war (dann 7c laut
@@ -756,8 +801,9 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
 Version 1.3); **im Chat** nur Punkt 7 mit Anstoß und Paarung, dazu seit 1.4 der Satz aus 3b und „Spielen: ja/nein“ (Variante 1, siehe
 „Alles im Chat“):
 
-1. Abgleich Sports Mole ↔ FootyStats (Ergebnis von `abgleich.py`, Abweichungen)
-2. **Datenblatt je Team** (Tabelle, letzte Spiele, letzter Sieg/Tor, Zahlen mit Bezug, Teamnews
+0. Verweis auf die **Anlage** (seit Sparplan 2: Werkzeug-Ausgaben stehen dort, nicht im Abschnitt)
+1. Abgleich Sports Mole ↔ FootyStats (Ergebnis von `abgleich.py` laut Anlage, jede Warnzeile geklärt)
+2. **Datenblatt je Team** (Felder 1–4 in der Anlage: Tabelle, letzte Spiele, letzter Sieg/Tor, Zahlen mit Bezug; im Abschnitt: Teamnews
    nach Originalwort)
 3. **Lage-Check je Team** (fünf Fragen; seit 1.6 Serien, Dringlichkeit, Trainerwechsel, Belastung, Besonderheit mit „keine
    Richtung (1.6)“)

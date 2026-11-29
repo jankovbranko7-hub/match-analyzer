@@ -1,27 +1,29 @@
 # Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.6)
 
 Eingerichtet am 28.11.2026, an Version 1.6 angepasst am 29.11.2026. Jeder Bearbeiter schreibt seinen Abschnitt **genau in diesem Aufbau** (Reihenfolge = Entscheidungsweg
-1–8 in `SPORTSMOLE-CHECK.md`). Die Ausführlichkeit richtet sich nach den Abschnitten der letzten Tagesliste; die Punkte 4, 4b, 5 (Sätze T1–T3), 8 und
+1–8 in `SPORTSMOLE-CHECK.md`). **Seit Sparplan 2 (29.11.2026): Die Werkzeug-Ausgaben werden nicht mehr abgeschrieben** – sie liegen als Anlage neben dem
+Abschnitt (`paket.py`: `abgleich.md`, `datenblatt.md`, `teamnews.md`, `teamnews-listen.md`). Der Abschnitt enthält die Urteile und
+je Satz die Zahlen, auf die er sich stützt, wörtlich aus der Anlage. Richtwert: 10.000–18.000 Zeichen je Paarung. Die Punkte 4, 4b, 5 (Sätze T1–T3), 8 und
 die Merkmale 10–18 stehen so da wie hier. **Europapokal:** 4b mit (b) letzte 6 alle Wb. und (c) letzte 6 Liga wie bis 1.5, ohne die
 Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). In `<…>` steht, was einzutragen ist. Musterfälle für die festen Sätze: `MUSTERFAELLE.md`.
 
 ```
 ## <Nr.> · <Anstoß> · <Heim> – <Gast>            (bei Grenzfall: „(Grenzfall)“ auch in der Überschrift)
 
-- **Schritt 1 – Abrufen:** <SM-Vorschau mit Stand, gehört zu diesem Termin; vier SM-Teile vorhanden; Anstoß SM = FS, match_id;
-  welche Werkzeuge mit Uhrzeit (`TZ=Europe/Berlin date`); was nicht verwendet wurde (H2H-Sätze, Datenanalyse, Quoten, „We say“)>
+- **Anlage:** <Ordner der Anlage; Dateien `abgleich.md`, `teamnews-listen.md`, `datenblatt.md`, `teamnews.md` mit Uhrzeit laut
+  Werkzeug – nicht abgeschrieben>
+- **Schritt 1 – Abrufen:** <SM-Vorschau mit Stand, gehört zu diesem Termin (Tag und Anstoß SM = FS laut Sammelaufruf); vier
+  SM-Teile vorhanden; match_id; was nicht verwendet wurde (H2H-Sätze, Datenanalyse, Quoten, „We say“)>
 - **Zweitquelle Teamnews (`teamnews2.py`, Uhrzeit):** <welche Länderquelle, Team dort gefunden; Stand der Liste und der Teamseite
   (Datum, Uhrzeit laut Quelle); je Team: bestätigt (Liste oder Teamseite) / nur Sports Mole / nur Länderquelle; oder „nicht
   verfügbar“ mit Grund>
-- **Schritt 2 – Abgleich:** <Ergebnis `abgleich.py`; aus `datenblatt.py` jede Zeile „Abweichungen SM ↔ FS“ und „Hinweise zur
-  Zuordnung“ – geklärt oder „nicht klärbar“>
+- **Schritt 2 – Abgleich:** <Ergebnis laut Anlage `abgleich.md` in einem Satz; **jede Warnzeile** beider Stufen des Sammelaufrufs
+  („ABWEICHUNG“, „ZUORDNUNG PRÜFEN“, „Hinweise zur Zuordnung“, „ACHTUNG“ …) einzeln – geklärt oder „nicht klärbar“>
 - **Schritt 3 – Datenblatt <Heim>**
-  1. Tabelle: <aus dem Werkzeug wörtlich; mit SM-Tabelle abgeglichen; Abstände>
-  2. Letzte Spiele: <SM-Formdaten mit Wettbewerb; FS letzte 6 Liga mit Datum>
-  3. Letzter Sieg, letztes Tor, Serien: <aus dem Werkzeug, mit Bezug Liga / alle Wb.>
-  4. Zahlen mit Bezug: <Blöcke aus dem Werkzeug wörtlich: **Saisonstärke und Chancen** (Zeile „gesamt“ und Zeile am Spielort –
-     Rang 2 seit 1.6), dann letzte 6 alle Wb., letzte 6 Liga (Rang 3), daheim/auswärts Saison (Bilanz S-U-N = Rang 2, Tor-Anteile = Rang 3); Europapokal: alle drei Blöcke nach 1.5
-     und die Werkzeug-Zeilen Ligaphase/Heimliga>
+  1.–4. Tabelle, letzte Spiele, letzter Sieg/letztes Tor/Serien, Zahlen mit Bezug, Saisonstärke und Chancen: **siehe Anlage
+     `datenblatt.md`, Block „Datenblatt <Team>“** – nicht abschreiben. Hier nur: <was die Anlage nicht enthält oder was von Hand
+     ergänzt/berichtigt wurde – z. B. Pokalspiele ohne Datum, Spielklasse eines Pokalgegners, SM-Tabellenplatz bei Abweichung;
+     Europapokal: Heimliga-Block aus `kontext.py`>
   5. Teamnews nach Originalwort: <fehlt / fraglich / gesperrt / zurück, je Spieler mit englischem Wortlaut, Position mit Quelle
      oder „Position nicht in der Quelle“, Einsatz im letzten Pflichtspiel und „neu“ / „nicht neu – keine Richtung“ (Regel 7c),
      Zweitquelle: „bestätigt (<Länderquelle>: Statuswort im Original, seit wann)“ / „nicht bestätigt – nur Sports Mole“ (Regel 7e);

@@ -23,6 +23,14 @@ Sports-Mole-Check (seit 20.11.2026):
   Seit 29.11.2026 (Version 1.6): Block **„Saisonstärke und Chancen“** (Rang 2) – Punkte, Tordifferenz, xG-Differenz, xG und Schüsse
   aufs Tor je Spiel, gesamt und am Spielort, je mit dem Platz unter den Teams der Liga, Liga-Schnitt und die „Paarung für die
   Tor-Märkte“ (Heim-Angriff gegen Gast-Abwehr, umgekehrt, schwächerer Angriff); im Europapokal Ligaphase und Heimliga je Team.
+- `paket.py holen|daten <saison> "<FS-Heim>" "<FS-Gast>" --sm "<sm-heim>" "<sm-gast>" --liga <Slug> --ordner <Anlagen-Ordner>
+  [--arbeit <Arbeitsordner>] [--spieler-heim "A,B" --spieler-gast "C,D"] [--ep …] [--liga-heim …] [--liga-gast …]` (seit
+  29.11.2026, Sparplan 2) – **Sammelaufruf** in zwei Stufen: „holen“ ruft `sm_spiel.py`, `abgleich.py` und `teamnews2.py` (ohne
+  Namen) auf, „daten“ `datenblatt.py` und `teamnews2.py` mit den Spielernamen. Schreibt die Ausgaben selbst in Dateien (Anlage
+  neben der Tagesliste; der Sports-Mole-Text nur in den Arbeitsordner), bricht bei falscher Zuordnung ab (kein offenes FS-Spiel,
+  keine Vorschau, Tag oder Anstoß verschieden) und stellt alle Warnzeilen der Werkzeuge gesammelt an den Anfang.
+- `regelcheck.py` (seit 29.11.2026, Sparplan 2) – prüft, dass `REGELN-KURZ.md` und die Begleitdateien zur Regeldatei passen
+  (Version, feste Begriffe, Alter); vor jedem Commit einer Regeländerung und vor dem ersten Schritt jeder Sitzung.
 - `ballbesitz.py <saison> "<FS-Heim>" "<FS-Gast>"` (seit 29.11.2026, Version 1.6) – Merkmal 16 „Ballbesitz-Duell“: mittlerer
   Saison-Ballbesitz beider Teams, Summe, „ja“ ab 112 %. Reines Beobachtungsmerkmal; **nur Claude** ruft es auf, erst nach der
   Kontrolle (Bearbeiter und Prüfer sehen es nicht).

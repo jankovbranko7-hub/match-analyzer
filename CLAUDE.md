@@ -99,6 +99,15 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   Zahlen (Pflicht, wörtlich übernehmen); (2) Bearbeiter lesen `FEHLERPROTOKOLL-KURZ.md` (Claude und Prüfer die Vollfassung; neue
   Lehren dort nachtragen); (3) Grenzfall-Runde nur bei „Spielen: ja“; (4) Prüfer gleicht Zahlen mit dem Werkzeug ab und prüft vor
   allem Teamnews, 7c, Gegenangaben, Kräfteverhältnis, Abwägung.
+- **Sparplan 2** (29.11.2026, Wunsch des Nutzers: „prüfe vorher, ob sich das mit dem System einig ist im Ablauf, dann kannst du
+  alle 3 einbauen“ – geprüft, kein Schritt, keine Kontrolle und keine Tippregel ändert sich): (1) **Anlage statt Abschreiben** –
+  die Werkzeuge schreiben ihre Ausgaben in `tipps/sportsmole/anlagen/JJJJ-MM-TT/<Nr>/`; der Abschnitt verweist darauf und enthält
+  die Urteile mit ihren Zahlen wörtlich aus der Anlage; Anlage und Abschnitt zusammen sind der Eintrag der Tagesliste und werden
+  beide committet; (2) **Kurzregeln** `REGELN-KURZ.md` für die Bearbeiter (maßgeblich bleibt `SPORTSMOLE-CHECK.md`; jede
+  Regeländerung im selben Zug in den Kurzregeln nachziehen, dann `python3 -I werkzeuge/regelcheck.py` – auch vor dem ersten
+  Schritt jeder Sitzung); Bearbeiter lesen keine alten Tageslisten mehr; (3) **Sammelaufruf** `werkzeuge/paket.py holen …` und
+  `… daten …` in zwei Stufen – bricht bei falscher Zuordnung ab, alle Warnzeilen gesammelt, jede wird geklärt. Im Auftrag an den
+  Bearbeiter nennt Claude Anlagen-Ordner und Arbeitsordner; je Schritt Länge der Abschnitte und Verbrauch vermerken.
 - Je Paarung **immer genau ein Tipp** aus sechs Märkten (Heimsieg, Auswärtssieg, beide treffen
   Ja/Nein, über/unter 2,5) nach dem Entscheidungsweg in `SPORTSMOLE-CHECK.md` – Claude bestimmt
   ihn selbst aus dem Gesamtbild – **immer den sichersten der sechs Märkte, also den, gegen den am

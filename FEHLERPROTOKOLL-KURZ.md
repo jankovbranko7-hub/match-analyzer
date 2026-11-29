@@ -108,3 +108,9 @@ neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.6).
     Werkzeug-Etikett „bestätigt“ bei `teamnews2.py` heißt nur „Name in beiden Quellen“ – Rückkehr-Meldungen und die Sammelseite
     bestätigen keinen Ausfall; anders geschriebene Namen (SM-Tippfehler) von Hand zusammenführen. (g) Positionen und Rollen nur
     im Wortlaut der Quelle – kein „defensiver Mittelfeldspieler“, wenn FS „Midfielder“ sagt.
+20. **Sparplan 2 (seit 29.11.):** (a) Werkzeug-Ausgaben nicht abschreiben – sie sind die Anlage; im Abschnitt steht jede Zahl, auf
+    die sich ein Satz stützt, genau so wie in der Anlage (Wert, Platz, Bezug). (b) Jede Warnzeile des Sammelaufrufs klären; bei
+    „ABBRUCH“ nicht mit `--trotzdem` weiterarbeiten, bevor die Paarung geklärt ist. (c) Spielernamen übergibst du selbst, mit
+    vollen Namen – auch die, die nur die Länderquelle nennt. (d) Unklare Stelle in den Kurzregeln: den Schritt in
+    `SPORTSMOLE-CHECK.md` nachschlagen und in der Antwort melden.
+

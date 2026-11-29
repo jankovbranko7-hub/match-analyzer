@@ -35,6 +35,14 @@ nicht neu, sondern nur Einträge im Fehlerprotokoll, die seit deinem letzten Les
   Teamnews-Wortlaut, Regel 7b/7c, Gegenangaben, Kräfteverhältnis (4b) und Abwägung. Im Europapokal das Werkzeug mit
   `--ep <saison> --liga-heim <saison> --liga-gast <saison>` aufrufen. Prüfe, dass jede Zeile „Abweichungen SM ↔ FS“ und „Hinweise zur
   Zuordnung“ des Werkzeugs im Abschnitt geklärt ist.
+- **Seit Sparplan 2 (29.11.2026) – Anlage statt Abschreiben:** Die Werkzeug-Ausgaben stehen nicht mehr im Abschnitt, sondern als
+  Anlage im Ordner, den der Abschnitt nennt (`tipps/sportsmole/anlagen/JJJJ-MM-TT/<Nr>/`: `abgleich.md`, `teamnews-listen.md`,
+  `datenblatt.md`, `teamnews.md`). Prüfe: (1) Die Anlage gehört zu dieser Paarung und diesem Termin (Kopfzeile, match_id, Anstoß).
+  (2) Dein eigener neuer Lauf von `datenblatt.py` und `teamnews2.py` stimmt mit der Anlage überein – jede Abweichung nennen (neue
+  Meldung der Länderquelle = möglicher neuer Einwand; andere Zahl = Befund). (3) Jede Zahl in einem festen Satz, Grund oder einer
+  Gegenangabe des Abschnitts steht **genau so** in der Anlage (Wert, Platz, Bezug). (4) Jede Warnzeile des Sammelaufrufs ist im
+  Abschnitt geklärt. (5) Die Bearbeiter arbeiten nach `REGELN-KURZ.md`; du prüfst gegen `SPORTSMOLE-CHECK.md` – fällt dir auf,
+  dass die Kurzregeln etwas anders sagen als die Regeldatei, melde das gesondert.
 - **Stichprobe von Hand (seit 1.4.1):** Der Auftrag nennt **eine** Paarung als Stichprobe. Zähle dort die Zahlen des Datenblatts
   **ohne das Werkzeug** aus den Rohdaten nach (`werkzeuge/fs.sh league-matches season_id=<id> max_per_page=1000`, SM-Spielseite):
   Tabelle (Platz, Punkte, Spiele), letzte 6 Liga und letzte 6 aller Wb. (S-U-N, Tore, über 2,5, beide treffen, ohne Tor, zu null,
