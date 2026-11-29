@@ -9,17 +9,6 @@ hier werden Quoten verwendet):
   `system-c/pruefung-2026-11-28.md`.
 - `c_modell.py` – Rechenkern (wird von den drei Werkzeugen benutzt).
 
-System D („Fünf-Regeln-System“, Regeln `SYSTEM-D.md`):
-- `d_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga <Name>] [--zeilen 8] [--eintragen]` – Tagesliste nach den fünf
-  PDF-Regeln (Über/Unter 2,5 · Kater · Tor 1. Halbzeit · 0:0 zur Pause · Heim-xG-Vorteil); holt die laufende Spielzeit frisch.
-- `d_tag.py gespielt <Spiel-ID> <Regel 1–5> <Quote>` – vom Nutzer gemeldete Wette eintragen · `d_tag.py auswertung --cache <Ordner>`.
-- `d_test.py --cache <Ordner>` – Prüfung der fünf Regeln an alten Spielen (Nachbau der PDFs, alle Ligen, Preis-Karte, Eichung,
-  „mehrere Regeln einig“); Ergebnis in `system-d/pruefung-2026-11-29.md`. Enthält die Regeln `r1`, `r3`, `r4`, `r5` und
-  `merkmale`, die `d_tag.py` benutzt.
-- `d_daten.py holen --cache <Ordner> [--frisch-laufend]` – lädt alle Ligen des FootyStats-Abos ab 2020/21 schlank in den Cache
-  (für die Prüfung; die Tagesliste braucht nur die laufende Spielzeit und holt sie selbst); `d_daten.py stand --cache <Ordner>`.
-- `d_modell.py` – Markt ohne Marge und Eichung (Richtwert für die Pausen-Wette der Regel 4).
-
 Sports-Mole-Check (seit 20.11.2026):
 - `datenblatt.py <saison> "<FS-Heim>" "<FS-Gast>" [--sm "<sm-heim>" "<sm-gast>" | --sm-seite <URL>] [--spieler-heim "A,B"]
   [--spieler-gast "C,D"] [--ep <saison>] [--liga-heim <saison>] [--liga-gast <saison>]` (seit 27.11.2026, Pflicht) – ein Aufruf
