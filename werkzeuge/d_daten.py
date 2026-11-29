@@ -70,11 +70,13 @@ def hole(sid, cache, frisch=False):
     return True
 
 
-def alle(cache):
+def alle(cache, nur_saison=None):
     """Alle Spiele aller Ligen: Liste von dicts mit `liga`, `saison` (0 = 2020/21 … 6 = 2026/27), `art` (Liga / CL / EL / ECL)."""
     out = []
     for liga, saisons in sorted(ligaliste(cache).items()):
         for s, sid in sorted(saisons.items()):
+            if nur_saison is not None and s != nur_saison:
+                continue
             f = os.path.join(cache, f"d_{sid}.json")
             if not os.path.exists(f):
                 continue
@@ -88,19 +90,12 @@ def alle(cache):
 
 
 def laufend(cache, frisch=True):
-    """Alle Spiele der laufenden Spielzeit (2026 bzw. 2026/27) der Vereinsligen – auch die noch nicht gespielten."""
-    ids = [(liga, s[6]) for liga, s in sorted(ligaliste(cache).items()) if 6 in s and liga not in POKALE]
+    """Alle Spiele der laufenden Spielzeit (2026 bzw. 2026/27), Ligen und Europapokal – auch die noch nicht gespielten.
+    Rückgabe (Spiele, Liste der nicht abrufbaren Wettbewerbe)."""
+    ids = [(liga, s[6]) for liga, s in sorted(ligaliste(cache).items()) if 6 in s]
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
         ok = list(ex.map(lambda a: hole(a[1], cache, frisch), ids))
-    out = []
-    for (liga, sid), o in zip(ids, ok):
-        f = os.path.join(cache, f"d_{sid}.json")
-        if not os.path.exists(f):
-            continue
-        for m in json.load(open(f)):
-            m["liga"] = liga
-            out.append(m)
-    return out, [liga for (liga, _), o in zip(ids, ok) if not o]
+    return alle(cache, nur_saison=6), [liga for (liga, _), o in zip(ids, ok) if not o]
 
 
 def main():

@@ -74,6 +74,38 @@ def unix(j, m, t):
     return datetime.datetime(j, m, t, tzinfo=datetime.timezone.utc).timestamp()
 
 
+def merkmale(m, H, A):
+    """Zahlen eines Spiels aus den Saisonspielen beider Teams VOR dem Spiel (H, A = bisherige Ligaspiele der Saison)."""
+    hh, aa = [x for x in H if x["heim"]], [x for x in A if not x["heim"]]
+    fertig = m["status"] == "complete"
+    gh, ga = (m["homeGoalCount"], m["awayGoalCount"]) if fertig else (0, 0)
+    hth, hta = ((m["ht_goals_team_a"] or 0), (m["ht_goals_team_b"] or 0)) if fertig else (0, 0)
+
+    def anteil(l, f):
+        return sum(1 for x in l if f(x)) / len(l) if l else None
+
+    def mittel(l, f):
+        return sum(f(x) for x in l) / len(l) if l else None
+
+    hhx, aax = [x for x in hh if x["xf"] > 0 and x["xa"] > 0], [x for x in aa if x["xf"] > 0 and x["xa"] > 0]
+    return dict(m=m, per="A" if m["saison"] <= 4 else "B", nH=len(H), nA=len(A), nhh=len(hh), naa=len(aa),
+                o25=(anteil(hh, lambda x: x["gf"] + x["ga"] > 2), anteil(aa, lambda x: x["gf"] + x["ga"] > 2)),
+                fh=(anteil(hh, lambda x: x["hf"] + x["ha"] > 0), anteil(aa, lambda x: x["hf"] + x["ha"] > 0)),
+                avg=(mittel(hh, lambda x: x["gf"] + x["ga"]), mittel(aa, lambda x: x["gf"] + x["ga"])),
+                xgd=(mittel(hhx, lambda x: x["xf"] - x["xa"]), mittel(aax, lambda x: x["xf"] - x["xa"])), nx=(len(hhx), len(aax)),
+                torlos5=(len(H) >= 5 and all(x["gf"] == 0 for x in H[-5:])) or (len(A) >= 5 and all(x["gf"] == 0 for x in A[-5:])),
+                gh=gh, ga=ga, hth=hth, hta=hta)
+
+
+def nachtragen(m, H, A):
+    """Hängt ein beendetes Spiel an die Saisonlisten beider Teams an."""
+    gh, ga = m["homeGoalCount"], m["awayGoalCount"]
+    hth, hta = m["ht_goals_team_a"] or 0, m["ht_goals_team_b"] or 0
+    xh, xa = m.get("team_a_xg") or 0, m.get("team_b_xg") or 0
+    H.append(dict(heim=True, gf=gh, ga=ga, hf=hth, ha=hta, xf=xh, xa=xa))
+    A.append(dict(heim=False, gf=ga, ga=gh, hf=hta, ha=hth, xf=xa, xa=xh))
+
+
 def vorbereiten(cache):
     sp = [m for m in dd.alle(cache) if m["status"] == "complete"]
     liga = [m for m in sp if m["art"] == "Liga"]
@@ -83,30 +115,9 @@ def vorbereiten(cache):
     for m in liga:
         if runden[(m["liga"], m["saison"], m["roundID"])] < 10:
             continue                                         # Play-offs/Relegation
-        kh, ka = (m["liga"], m["saison"], m["homeID"]), (m["liga"], m["saison"], m["awayID"])
-        H, A = hist[kh], hist[ka]
-        hh, aa = [x for x in H if x["heim"]], [x for x in A if not x["heim"]]
-        gh, ga = m["homeGoalCount"], m["awayGoalCount"]
-        hth, hta = m["ht_goals_team_a"] or 0, m["ht_goals_team_b"] or 0
-        xh, xa = m.get("team_a_xg") or 0, m.get("team_b_xg") or 0
-
-        def anteil(l, f):
-            return sum(1 for x in l if f(x)) / len(l) if l else None
-
-        def mittel(l, f):
-            return sum(f(x) for x in l) / len(l) if l else None
-
-        hhx, aax = [x for x in hh if x["xf"] > 0 and x["xa"] > 0], [x for x in aa if x["xf"] > 0 and x["xa"] > 0]
-        z = dict(m=m, per="A" if m["saison"] <= 4 else "B", nH=len(H), nA=len(A), nhh=len(hh), naa=len(aa),
-                 o25=(anteil(hh, lambda x: x["gf"] + x["ga"] > 2), anteil(aa, lambda x: x["gf"] + x["ga"] > 2)),
-                 fh=(anteil(hh, lambda x: x["hf"] + x["ha"] > 0), anteil(aa, lambda x: x["hf"] + x["ha"] > 0)),
-                 avg=(mittel(hh, lambda x: x["gf"] + x["ga"]), mittel(aa, lambda x: x["gf"] + x["ga"])),
-                 xgd=(mittel(hhx, lambda x: x["xf"] - x["xa"]), mittel(aax, lambda x: x["xf"] - x["xa"])), nx=(len(hhx), len(aax)),
-                 torlos5=(len(H) >= 5 and all(x["gf"] == 0 for x in H[-5:])) or (len(A) >= 5 and all(x["gf"] == 0 for x in A[-5:])),
-                 gh=gh, ga=ga, hth=hth, hta=hta)
-        zeilen.append(z)
-        H.append(dict(heim=True, gf=gh, ga=ga, hf=hth, ha=hta, xf=xh, xa=xa))
-        A.append(dict(heim=False, gf=ga, ga=gh, hf=hta, ha=hth, xf=xa, xa=xh))
+        H, A = hist[(m["liga"], m["saison"], m["homeID"])], hist[(m["liga"], m["saison"], m["awayID"])]
+        zeilen.append(merkmale(m, H, A))
+        nachtragen(m, H, A)
     return sp, liga, zeilen
 
 
@@ -171,6 +182,15 @@ def r5(z, zweig=None):
     if d > qx2 - q1x:                               # 1X Favorit → nur, wenn xG-Abstand > Quoten-Abstand
         return (y, p, q1x, "favorit", d) if zweig in (None, "favorit") else None
     return None
+
+
+def r4(z):
+    """Vorab-Bedingung der Pausen-Regel: je Team ≥ 11 Saisonspiele, „AVG Goals“ ≥ 2,50, kein Team 5 Spiele ohne eigenes Tor.
+    Rückgabe: AVG Goals oder None."""
+    if z["nH"] < 11 or z["nA"] < 11 or not z["nhh"] or not z["naa"] or z["torlos5"]:
+        return None
+    avg = (z["avg"][0] + z["avg"][1]) / 2
+    return avg if avg >= 2.5 else None
 
 
 def main():
@@ -358,6 +378,17 @@ def main():
     P("Je Markt p' = sigmoid(a + b · logit(Markt)); a und b auf Zeitraum A bestimmt, auf B nachgeprüft. „Ertrag zur fairen Quote“ = "
       "was ein Einsatz bringt, wenn genau 1/p' gezahlt wird (soll etwa 0 sein); „zur Mindestquote“ = mit 2 % Aufschlag (soll etwa +2 sein).")
     eichen(Z)
+
+    # ============================================================ 9
+    P("\n### 9 · Sind mehrere Regeln im selben Spiel einig besser als eine allein?")
+    P("Über-2,5-Wetten nach Regel 1, getrennt danach, wie viele der beiden anderen Tor-Regeln dasselbe Spiel auch anzeigen "
+      "(Regel 3 qualifiziert; Vorab-Bedingung der Regel 4 erfüllt). Ebenso die Halbzeit-Wetten nach Regel 3.")
+    for n in (0, 1, 2):
+        beide(f"Regel 1 sagt Über 2,5 · weitere Tor-Regeln einig: {n}", Z, lambda z: r1(z, nur="über"),
+              lambda z, n=n: (r3(z) is not None) + (r4(z) is not None) == n)
+    for n in (0, 1, 2):
+        beide(f"Regel 3 (Tor in der 1. Halbzeit) · weitere Tor-Regeln einig: {n}", Z, r3,
+              lambda z, n=n: (r1(z, nur="über") is not None) + (r4(z) is not None) == n)
 
 
 def ligen_test(titel, Z, regel):
