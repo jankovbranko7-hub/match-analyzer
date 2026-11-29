@@ -1,6 +1,6 @@
-# Musterfälle · Kräfteverhältnis, Tor-Sätze, Kennzeichnung und Zweitquelle (Sports-Mole-Check 1.6)
+# Musterfälle · Kräfteverhältnis, Tor-Sätze, Kennzeichnung und Zweitquelle (Sports-Mole-Check 1.7)
 
-Eingerichtet am 28.11.2026 (Wunsch des Nutzers nach der Systemprüfung), neu gefasst für Version 1.6 am 29.11.2026. Die Wörter
+Eingerichtet am 28.11.2026 (Wunsch des Nutzers nach der Systemprüfung), Stand Version 1.7 (neu gefasst für 1.6, um Fall 7 ergänzt für 1.7 am 29.11.2026). Die Wörter
 „klarer Favorit“ und „beide einig“ entscheiden über erlaubte Märkte und über „Spielen: ja/nein“. Damit alle Bearbeiter, Claude und
 der Prüfer gleich einstufen, stehen hier sechs ausgearbeitete Fälle. **Die Teams und Zahlen sind erfunden** – sie zeigen nur, wie
 die festen Sätze aus `SPORTSMOLE-CHECK.md` (Schritt 4, 4b, 5 und 8) geschrieben und gelesen werden. Es gibt keine Schwellen: Die
@@ -146,6 +146,29 @@ Heim L (Platz 10) – Gast M (Platz 12). M ist seit 3 Ligaspielen ohne Tor; L ha
   lautet. **geteilt → Spielen: nein – nur Beobachtung.**
 - **Merkmale (Auszug):** (11) Spielen: nein · (17) Kennzeichnung nach 1.5: beide einig – weil die Tor-Serie von M als Rang-1-Grund
   galt und beide Blöcke der letzten 6 zum Tipp zeigen · (18) Alte Gründe: zeigten zu: zum Tipp – weil M seit 3 Spielen ohne Tor.
+
+## Fall 7 · Weg ohne Vorschau-Text (Version 1.7): die Länderquelle entscheidet allein
+
+Heim N – Gast O, Bundesliga. Der Vorschau-Artikel wird nicht gelesen. Tipp nach den Zahlen: **Heimsieg N** (klarer Favorit).
+
+- **Feld 5 – Heim N (LigaInsider, Liste Stand …, Teamseite Stand 27.11. 15:44):**
+  - Innenverteidiger S · „Rote Karte“ = gesperrt · Liste + Teamseite · Abwehr (FS) · letztes Pflichtspiel: Startelf → **neu**.
+  - Stürmer T · „Verletzung“ = fehlt · Liste · Angriff (FS) · letztes Pflichtspiel: nicht im Kader → nicht neu – keine Richtung.
+  - Mittelfeldspieler U · „Aufbautraining“ = unklar · Teamseite · „Midfielder“ (FS) · letztes Pflichtspiel: eingewechselt → neu,
+    Status unklar.
+- **Variante a – nur S und T:** S ist eine neue Änderung beim Team, das der Tipp braucht → Rang-1-Gegenangabe gegen den Heimsieg:
+  „dreht den Tipp: nein, weil …“ → Teamnews-Seite zeigt: **woandershin** → **geteilt → Spielen: nein – nur Beobachtung.**
+- **Variante b – nur T:** keine neue Änderung gegen den Tipp → Teamnews-Seite zeigt: **zum Tipp** → mit Zahlen-Seite „zum Tipp“:
+  **beide einig → Spielen: ja.**
+- **Variante c – T und U:** U ist neu, hat eine belegte Position bei dem Team, das der Tipp braucht, und sein Status ist unklar →
+  Teamnews-Seite zeigt: **nicht eindeutig** → **geteilt → Spielen: nein – Teamnews unklar.** (Bei einem Tor-Markt gäbe „Midfielder“
+  ohne Rollenwort keine Richtung – dann bliebe die Seite „zum Tipp“.)
+- **Rückkehrer** (ein Spieler steht nicht mehr in der Liste, „zurück im Training“): keine Richtung.
+- **Lage:** Trainerwechsel und Besonderheit „nicht erhoben – kein Vorschau-Text (1.7)“.
+- **Merkmale (Auszug):** (14) Zweitquelle: Länderquelle allein · (15) Ohne Zweitquelle: entfällt (1.7) · (19) Vorschau-Text
+  gelesen: nein.
+- **Länderquelle ausgefallen** („UNVOLLSTÄNDIG“): Weg mit Vorschau-Text wie Fall 5, Variante d; (19) „ja – Länderquelle
+  ausgefallen“.
 
 ## Kurzregeln zum Lesen der Sätze
 

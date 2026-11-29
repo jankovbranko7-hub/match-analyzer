@@ -92,6 +92,15 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   zählen gleich); (7) Merkmale 16 (Ballbesitz-Duell – trägt Claude nach der Kontrolle mit `werkzeuge/ballbesitz.py` ein), 17
   (Kennzeichnung nach 1.5), 18 (alte Gründe); eigener Zähler „50 gespielte Tipps nach 1.6“. **Im Europapokal bleibt die
   Zahlenseite wie in 1.5.** Version 1.5 liegt in `archiv/SPORTSMOLE-CHECK-1.5.md`.
+- **Sports-Mole-Check Version 1.7** (seit 29.11.2026, Wunsch des Nutzers: „beide ja“): **In Ligen mit Länderquelle wird der
+  Vorschau-Text von Sports Mole nicht mehr gelesen** – Bundesliga, La Liga, Serie A, Premier League, Champions League, Europa
+  League. Dort entscheidet über Ausfälle und Sperren die **Länderquelle allein** (Liste, Teamseite, eindeutige jüngste Meldung;
+  7b und 7c gelten, Rückkehrer geben keine Richtung, kein „nicht bestätigt“); von Sports Mole bleiben Spielseite, Tabelle und
+  Torschützen als Daten; Trainer und Besonderheit „nicht erhoben“. Der Sammelaufruf läuft dort in **einer** Stufe und übergibt die
+  Spieler der Länderquelle selbst an das Datenblatt. Fällt die Länderquelle aus („UNVOLLSTÄNDIG“): Rückfall auf den Weg mit
+  Vorschau-Text (`--mit-vorschau`). **Alle anderen Ligen bleiben wie in 1.6.** Im Chat je Paarung „Teamnews: Länderquelle allein
+  (<Quelle>, Stand …)“. Merkmal 19 (Vorschau-Text gelesen), Merkmal 14 „Länderquelle allein“, 15 „entfällt“. Wortliste: „on the
+  injury list“ und „has not played since …“ = fehlt. Version 1.6 liegt in `archiv/SPORTSMOLE-CHECK-1.6.md`.
 - **Stärkste Agenten** (Wunsch des Nutzers vom 29.11.2026: „Du sollst deine stärksten Prüfer oder Agenten einsetzen“): Bearbeiter
   und Prüfer laufen immer auf dem stärksten verfügbaren Modell – mindestens dem, auf dem Claude selbst läuft; nie auf einem
   kleineren Modell, auch nicht zum Limit-Sparen. Gespart wird an Lese- und Schreibmenge, nicht an der Stärke.
@@ -115,7 +124,7 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   FootyStats-Vorab-Werte), **keine Direktvergleiche (H2H)** – weder als Grund noch als
   Gegenangabe (Wunsch des Nutzers vom 20.11.2026), **keine Schwellen, keine Punkte**, **kein „We say“**
   (seit 1.3). Forebet und Odd Alerts werden nicht verwendet.
-- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.6) und alle seine Punkte gelten
+- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.7) und alle seine Punkte gelten
   **immer**, für jede Paarung, und dürfen **nicht umgangen** werden – kein Schritt ausgelassen,
   abgekürzt oder ersetzt, auch nicht unter Zeitdruck; was nicht erledigt werden kann, offen sagen
   (Abschnitt „Verbindlichkeit“ in `SPORTSMOLE-CHECK.md`).

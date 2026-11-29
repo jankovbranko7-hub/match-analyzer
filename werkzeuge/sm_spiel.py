@@ -6,6 +6,9 @@ Aufruf:
   sm_spiel.py tag "<Liga>" [Wochentag]    – Vorschauen einer Liga (Teilname, z. B. "League One");
                                             ohne Wochentag: der erste Tag der Übersicht (heute)
   sm_spiel.py "<Heim-Teil>" "<Gast-Teil>" – Artikel und Spielseite der Paarung als Text
+  sm_spiel.py "<Heim-Teil>" "<Gast-Teil>" --ohne-artikel
+                                          – nur Spielseite (Formdaten, letzte Ergebnisse), Tabelle und Torschützen; der
+                                            Vorschau-Artikel wird nicht ausgegeben (seit Version 1.7 in Ligen mit Länderquelle)
 
 Anstoß: Sports Mole zeigt britische Zeit; ausgegeben wird deutsche Zeit (+1 Stunde).
 
@@ -190,6 +193,9 @@ def main():
             if tag.lower() in t[0].lower() and sys.argv[2].lower() in t[1].lower():
                 print(" | ".join(t[:4]), "|", BASIS + t[4])
         return
+    ohne_artikel = "--ohne-artikel" in sys.argv
+    if ohne_artikel:
+        sys.argv.remove("--ohne-artikel")
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     heim, gast = (s.lower().replace(" ", "-") for s in sys.argv[1:3])
@@ -203,7 +209,10 @@ def main():
     kopf, art = artikel(z)
     for k in kopf:
         print("Stand:", k)
-    print("\n".join(art))
+    if ohne_artikel:
+        print("(Vorschau-Artikel nicht ausgegeben – Version 1.7: In Ligen mit Länderquelle wird der Vorschau-Text nicht gelesen.)")
+    else:
+        print("\n".join(art))
     # Link „For data analysis … please click here“ – nicht der erste _game_-Link der Seite
     m = re.search(r'For data analysis[^<]*<a href="(/football/[^"]*_game_\d+\.html)"', h)
     if m:

@@ -1,4 +1,4 @@
-# Sports-Mole-Check (System B) · Version 1.6
+# Sports-Mole-Check (System B) · Version 1.7
 
 ## ‼️ OBERSTE PRIORITÄT (Wunsch des Nutzers vom 26.11.2026)
 
@@ -89,6 +89,13 @@ nach Weg B:** Teamnews sind Einwand, nicht mehr nötiger Grund (Schritt 8) – j
 „geteilt“; (6) die Zweitquelle liest auch die **Teamseiten** der Länderquellen (Abschnitt „Zweitquelle Teamnews“); (7) Merkmale
 16–18 zum Messen (Ballbesitz-Duell, Kennzeichnung nach 1.5, alte Gründe). **Im Europapokal bleibt die Zahlenseite wie in 1.5**
 (Abschnitt „Europapokal“). Version 1.5 liegt in `archiv/SPORTSMOLE-CHECK-1.5.md`.
+**Version 1.7** (29.11.2026, Wunsch des Nutzers: auf die Frage „Soll der Vorschau-Text in Ligen mit Länderquelle wegfallen, sodass
+dort FootyStats und die Länderquelle allein entscheiden?“ – „ja“): **In Ligen mit Länderquelle wird der Vorschau-Text von Sports
+Mole nicht mehr gelesen** (Bundesliga, La Liga, Serie A, Premier League, Champions League, Europa League). Über Ausfälle und
+Sperren entscheidet dort die Länderquelle allein; Zahlen kommen weiter aus FootyStats, Formdaten aller Wettbewerbe und Tabelle
+weiter von der Sports-Mole-Spielseite. In allen anderen Ligen bleibt alles wie in 1.6. Dazu (ebenfalls „ja“): „on the injury
+list“ und „has not played since …“ gelten als „fehlt“. Abschnitt „Ohne Vorschau-Text“ unten; Grundlage Teil G der
+Verbesserungssuche. Version 1.6 liegt in `archiv/SPORTSMOLE-CHECK-1.6.md`.
 Je Paarung gibt es **immer genau einen Tipp**
 aus sechs Märkten, den Claude **selbst** aus dem Gesamtbild bestimmt – ohne Rechenmodell, ohne
 Schwellen, ohne Punkte (Wunsch des Nutzers vom 20.11.2026). Eigener Branch (`forebet-system`); getrennt von allen anderen Systemen.
@@ -240,6 +247,51 @@ Sammelseite führte einen Spieler als gesperrt, den Sports Mole in der mögliche
   Paarung wie bei Ligen ohne Länderquelle nur Sports Mole (Merkmal 14 „nicht verfügbar“); Claude sagt das im Chat dazu.
 - **Messen:** Merkmal 14 (Ergebnis des Abgleichs) und Merkmal 15 (welcher Tipp und welches „Spielen“ es **ohne** Zweitquelle
   gewesen wäre); `werkzeuge/tippanalyse.py` zählt beides. Bericht an den Nutzer nach etwa 50 Tipps mit Länderquelle.
+
+## Ohne Vorschau-Text – Ligen mit Länderquelle (seit Version 1.7, Wunsch des Nutzers vom 29.11.2026)
+
+Zweck: weniger Fehler und weniger Limit. An 100 eigenen Tipps zeigte die Analyse mit Vorschau keinen Vorteil gegenüber der reinen
+Zahl; an rund 15.000 alten Spielen trugen Lage, Serien, Dringlichkeit, Trainer und Belastung nichts über die Saisonzahlen hinaus;
+10 der 25 gezählten Fehlerart-Nennungen entstanden beim Lesen der Vorschau. Was aus ihr trägt – Ausfälle und Sperren –, liefern
+die Länderquellen genauer und aktueller.
+
+- **Wo es gilt:** Bundesliga (LigaInsider), La Liga, Champions League und Europa League (FútbolFantasy), Serie A (Fantacalcio),
+  Premier League (offizielle Fantasy-Liste). **Überall sonst** (auch Conference League, 2. Bundesliga, Championship, Frankreich,
+  Niederlande, Portugal, Türkei, Schottland) bleibt der Weg **mit** Vorschau-Text unverändert wie in 1.6.
+- **Was von Sports Mole bleibt:** die Übersicht (Paarung, Termin), die **Spielseite** (Formdaten aller Wettbewerbe mit
+  Pokalspielen, letzte Ergebnisse), **Tabelle und Torschützen** – als Daten für den Abgleich und die Blöcke der letzten 6
+  (`sm_spiel.py … --ohne-artikel`). Grundsatz 5 gilt weiter: nur Spiele mit Sports-Mole-Vorschau zu diesem Termin.
+- **Was wegfällt:** der Vorschau-Artikel – Ausgangslage in Worten, Teamnews, mögliche Startelf. Er wird weder abgerufen noch
+  gelesen noch als Grund verwendet.
+- **Teamnews (Regel 7e in diesen Ligen): Die Länderquelle entscheidet allein.** Ein Spieler ist „geführt“, wenn er in ihrer Liste
+  oder in einem Status-Abschnitt ihrer Teamseite steht oder die jüngste Meldung der letzten 7 Tage für dieses Spiel eindeutig
+  „fehlt/fällt aus/gesperrt/fraglich“ sagt (Abschnitt „Zweitquelle Teamnews“, Teamseiten). Ein „nicht bestätigt“ gibt es hier
+  nicht. Es gelten weiter: **7b** – Position belegt (FootyStats-Spielerdaten aus dem Datenblatt oder die Länderquelle selbst;
+  sonst „Position nicht in der Quelle – keine Richtung“; „Midfielder“ ohne Rollenwort gibt für Tor-Märkte keine Richtung) und
+  **7c** – neu (Einsatz im letzten Pflichtspiel laut FootyStats-Aufstellung). **Rückkehrer** geben in diesen Ligen keine
+  Richtung (ohne Vorschau gibt es keine Aussage „startet sicher“). Die Sammelseite bleibt kein Beleg.
+- **Unklarer Status:** Führt die Länderquelle einen **neuen** Spieler mit belegter Position bei dem Team, das der Tipp braucht,
+  mit einem Status, der weder „fehlt“ noch „fraglich“ noch „gesperrt“ ist („Aufbautraining“, Meldung ohne eindeutigen Wortlaut),
+  lautet die Teamnews-Seite „**nicht eindeutig**“ → „Spielen: nein – Teamnews unklar“.
+- **Lage-Check (Schritt 4):** Fragen 1–3 aus Tabelle und Werkzeug; Frage 4 – Ausfälle laut Länderquelle, Belastung aus den
+  Spieldaten; Trainerwechsel und Frage 5 (Besonderheit): „nicht erhoben – kein Vorschau-Text (1.7)“. Alles außer bestätigten
+  neuen Änderungen gibt ohnehin keine Richtung (1.6). Datenblatt Feld 7: Trainer und Besonderheit „nicht erhoben“.
+- **Schritt 8, Teamnews-Seite:** „zum Tipp“, wenn die Länderquelle keine neue Änderung (7b, 7c) gegen den Tipp führt;
+  „woandershin“, wenn sie eine führt (auch wenn sie den Tipp nicht dreht); „nicht eindeutig“ nur beim unklaren Status oben. Die
+  Zahlen-Seite ist unverändert.
+- **Ablauf:** eine Stufe – `werkzeuge/paket.py holen …` holt Spielseite und Tabelle, den Abgleich, Liste und Teamseite der
+  Länderquelle und übergibt die dort mit Status geführten Spieler selbst an `datenblatt.py` (strukturierte Liste, kein Lesen aus
+  Fließtext). Die übergebenen Namen stehen in der Ausgabe; der Bearbeiter liest sie gegen `teamnews.md`. 
+- **Fällt die Länderquelle aus** oder liefert sie ein Team nicht (das Werkzeug meldet „UNVOLLSTÄNDIG“): erst den Teamnamen der
+  Quelle versuchen (`--tn-heim`/`--tn-gast`); bleibt sie aus, gilt für diese Paarung der Weg **mit** Vorschau-Text
+  (`--mit-vorschau`, zwei Stufen, Regeln wie in Ligen ohne Länderquelle) – im Abschnitt und im Chat vermerken.
+- **Unterklassige Pokalgegner:** Spielklasse laut Sports-Mole-Spielseite oder FootyStats; sonst „nicht in der Quelle“ (vorsichtige
+  Seite, Schritt 4b).
+- **Kontrollen unverändert:** Stufe 1 (Claude) und der Prüfer rufen die Länderquelle selbst neu ab („letzter Blick“).
+- **Im Chat** je Paarung „Teamnews: Länderquelle allein (<Quelle>, Stand …)“; bei Rückfall „mit Vorschau – Länderquelle
+  ausgefallen“.
+- **Messen:** Merkmal 19 („Vorschau-Text gelesen: nein / ja – Liga ohne Länderquelle / ja – Länderquelle ausgefallen“); Merkmal
+  14 lautet hier „Länderquelle allein“, Merkmal 15 „entfällt (1.7)“. `werkzeuge/tippanalyse.py` zählt beide Wege getrennt.
 
 ## Sparplan 2 – Anlage, Kurzregeln, Sammelaufruf (seit 29.11.2026)
 
@@ -449,7 +501,8 @@ vermerkt).
 
 1. **Keine Quoten.** Quoten (auch der Quotenbereich der Sports-Mole-Spielseite), Buchmacher und
    Vorteil/fair werden weder abgerufen noch genannt noch als Begründung verwendet.
-2. **Grundbasis ist Sports Mole** – vier Teile, je Paarung von Claude selbst abgerufen
+2. **Grundbasis ist Sports Mole** (seit Version 1.7 in Ligen mit Länderquelle ohne Teil 2, den Vorschau-Artikel – Abschnitt
+   „Ohne Vorschau-Text“) – vier Teile, je Paarung von Claude selbst abgerufen
    (`werkzeuge/sm_spiel.py`):
    1. **Vorschau-Übersicht** (`sportsmole.co.uk/football/preview/`): Paarung finden.
    2. **Vorschau-Artikel:** Ausgangslage, Formleisten (Liga und alle Wettbewerbe), Teamnews
@@ -474,7 +527,8 @@ vermerkt).
    verwendet, was beide gleich zeigen.
 5. **Nur Spiele mit Sports-Mole-Vorschau** werden bewertet. Die Vorschau muss zu diesem Termin
    gehören (Datum, Spieltag); eine veraltete Vorschau (z. B. zu einem verlegten Termin) zählt nicht.
-6. **Teamnews aus zwei Quellen** (seit Version 1.5): Wo es eine Länderquelle gibt (Abschnitt „Zweitquelle Teamnews“), müssen
+6. **Teamnews aus zwei Quellen** (seit Version 1.5; seit Version 1.7 gilt das nur noch in Ligen **ohne** Länderquelle und beim
+   Rückfall – in Ligen mit Länderquelle entscheidet sie allein, Abschnitt „Ohne Vorschau-Text“): Wo es eine Länderquelle gibt (Abschnitt „Zweitquelle Teamnews“), müssen
    Sports Mole und die Länderquelle einen Ausfall, eine Sperre oder einen fraglichen Spieler beide führen, damit er als Grund
    oder Gegenangabe zählt (Regel 7e) – so wie bei den Zahlen nur zählt, was Sports Mole und FootyStats gleich zeigen.
 
@@ -524,7 +578,7 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
 
 ## Entscheidungsweg je Paarung (immer in dieser Reihenfolge)
 
-1. **Abrufen und prüfen:** Artikel, Spielseite, Tabelle und Torschützenliste holen; prüfen, dass die Vorschau zu diesem
+1. **Abrufen und prüfen:** Artikel (seit 1.7 nicht in Ligen mit Länderquelle), Spielseite, Tabelle und Torschützenliste holen; prüfen, dass die Vorschau zu diesem
    Termin gehört und wann sie zuletzt aktualisiert wurde.
 2. **FootyStats holen und gegenseitig abgleichen:** Anstoß, letzte Ergebnisse, Tabellenplatz –
    mit `werkzeuge/abgleich.py` (seit 1.3); jede „ABWEICHUNG“ von Hand klären und vermerken; als
@@ -548,7 +602,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    5. **Teamnews nach dem Originalwort** der Vorschau, getrennt in vier Listen, je Spieler mit dem
       englischen Wortlaut in Klammern:
       - **fehlt:** „ruled out“, „out“, „sidelined“ (auch „on the sidelines“ – ergänzt am 29.11.2026 als Schreibvariante),
-        „will miss“, „injured“ (ohne Einschränkung; mit „expected to“, „likely“ davor: unklar)
+        „will miss“, „injured“, „on the injury list“, „has not played since …“ (die letzten beiden ergänzt am 29.11.2026 auf
+        Wunsch des Nutzers; alle ohne Einschränkung – mit „expected to“, „likely“ davor: unklar)
       - **fraglich:** „doubt“, „doubtful“, „fitness test“, „touch and go“, „concern“, „assessed“,
         „could miss“, „uncertain“
       - **gesperrt:** „suspended“, „banned“, „serving a ban“
@@ -825,7 +880,7 @@ Version 1.3); **im Chat** nur Punkt 7 mit Anstoß und Paarung, dazu seit 1.4 der
 7. ✅ **Tipp** mit Gründen, Gegenangaben (jede aus Rang 1–2 mit „dreht den Tipp: ja/nein, weil …“)
    und „beide einig“ / „geteilt“ (mit den zwei festen Sätzen, seit 1.4.1) sowie „Spielen: ja“ / „Spielen: nein – nur
    Beobachtung“ (seit 1.4)
-8. **Merkmale-Zeile** (Punkte 1–18; 13 und 16 trägt Claude nach der Kontrolle ein)
+8. **Merkmale-Zeile** (Punkte 1–19; 13 und 16 trägt Claude nach der Kontrolle ein)
 Vorlage für den ganzen Abschnitt: `VORLAGE-ABSCHNITT.md` (seit 1.4.1).
 (Kein „We say“ – seit Version 1.3 nicht mehr verwendet.)
 
@@ -884,12 +939,14 @@ Schwellen):
     hätten, die seit 1.6 keine Richtung mehr geben (Serien, Dringlichkeit, Trainerwechsel, Belastung, Tor-Flauten, Gegentor-Serien,
     Tor-Profile). So lässt sich messen, was ihr Wegfall verändert – getrennt nach Sieg-Märkten (Vorschläge 1, 3, 4) und
     Tor-Märkten (Vorschläge 2, 12).
+19. **Vorschau-Text gelesen** (seit Version 1.7): „nein“ (Liga mit Länderquelle) / „ja – Liga ohne Länderquelle“ / „ja –
+    Länderquelle ausgefallen“. In Ligen mit Länderquelle lautet Merkmal 14 „Länderquelle allein“ und Merkmal 15 „entfällt (1.7)“.
 Schreibweise (fest, damit `werkzeuge/tippanalyse.py` sie liest): „(10) Kräfteverhältnis: … ; Tabellenhöher: Heim · (11) Spielen: ja ·
 (12) Schattentipp: Über 2,5 – anders wegen Vorrang Sieg-Markt · (13) Vorprüfung: ja – Zahlen zeigten zu: Heimsieg ·
 (14) Zweitquelle: weicht ab (Mwene nur in LigaInsider, angeschlagen seit gestern) – Rang 1 betroffen: nein ·
 (15) Ohne Zweitquelle: Tipp Heimsieg, Spielen ja – gleich · (16) Ballbesitz-Duell: nein (Summe 104.2 %) ·
 (17) Kennzeichnung nach 1.5: geteilt – weil kein eigener Rang-1-Grund · (18) Alte Gründe: zeigten zu: Beide treffen – Nein – weil
-Gast seit 3 Spielen ohne Tor“; die Märkte immer mit ihren festen Namen (Heimsieg, Auswärtssieg,
+Gast seit 3 Spielen ohne Tor · (19) Vorschau-Text gelesen: nein“; die Märkte immer mit ihren festen Namen (Heimsieg, Auswärtssieg,
 Beide treffen – Ja, Beide treffen – Nein, Über 2,5, Unter 2,5).
 Bei der Auswertung wird je Merkmal mitgezählt (Treffer mit/ohne Merkmal; seit 1.4 immer getrennt nach „Spielen: ja“ und „nein“); bei geänderten Tipps auch, ob der
 ursprüngliche Tipp getroffen hätte; immer auch, ob der zweitbeste Markt und der Schattentipp getroffen hätten. **Ausgewertet und dem

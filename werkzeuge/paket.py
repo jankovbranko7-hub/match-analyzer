@@ -21,6 +21,16 @@ Zwei Stufen – dazwischen liest der Bearbeiter die Sports-Mole-Teamnews und die
     → <Anlagen-Ordner>/datenblatt.md    Datenblatt-Werkzeug (Felder 1–4, 4b, Saisonstärke und Chancen, Regel 7c)
     → <Anlagen-Ordner>/teamnews.md      Zweitquelle mit Namensabgleich (Regel 7e)
 
+**Seit Version 1.7 – Ligen mit Länderquelle (Bundesliga, La Liga, Serie A, Premier League, Champions League, Europa League):**
+Der Vorschau-Text von Sports Mole wird nicht gelesen; über Ausfälle entscheidet die Länderquelle allein. Dort genügt **eine**
+Stufe: `paket.py holen …` holt die Sports-Mole-Daten ohne Artikel (Spielseite, Tabelle), den Abgleich, Liste und Teamseite der
+Länderquelle und übergibt die dort mit Status geführten Spieler **selbst** an `datenblatt.py` (strukturierte Liste, kein Lesen
+aus Fließtext; die übergebenen Namen stehen in der Ausgabe und werden vom Bearbeiter gegengelesen). Dateien: `sm.txt`,
+`abgleich.md`, `teamnews.md`, `datenblatt.md`. Liefert die Länderquelle ein Team nicht (Seite ausgefallen, Name nicht gefunden),
+meldet das Werkzeug „UNVOLLSTÄNDIG“: erst mit --tn-heim/--tn-gast den Namen der Quelle versuchen; ist die Quelle wirklich
+ausgefallen, mit --mit-vorschau den Weg in zwei Stufen gehen (wie in Ligen ohne Länderquelle) und das im Abschnitt vermerken.
+Zusätzliche Spieler (z. B. für eine Nachfrage) lassen sich mit Stufe 2 („daten“) nachreichen.
+
 Sicherungen gegen falsche Zuordnung:
   - Stufe 1 **bricht ab**, wenn das offene FootyStats-Spiel der Paarung fehlt, die Sports-Mole-Vorschau nicht in der Übersicht
     steht oder der Anstoß von Sports Mole und FootyStats nicht übereinstimmt (mit --trotzdem läuft es weiter und vermerkt das).
@@ -41,6 +51,7 @@ WURZEL = os.path.dirname(S)
 sys.path.insert(0, S)
 import datenblatt as db  # noqa: E402
 import sm_spiel as sm    # noqa: E402
+import teamnews2 as tn   # noqa: E402
 
 WARN = re.compile(r"ABWEICHUNG|ZUORDNUNG PRÜFEN|Hinweise zur Zuordnung|ACHTUNG|nicht eindeutig gefunden|nicht erreichbar|"
                   r"nicht erkannt|Abruf fehlgeschlagen|schon gespielte Spiel|anderes Spiel|schon vorbei|NICHT AUSGETRAGEN|"
@@ -51,11 +62,12 @@ OHNE = re.compile(r"Abweichungen SM ↔ FS:\*\* keine")
 def optionen(a, erlaubt):
     opt, i = {k: None for k in erlaubt}, 0
     opt["--trotzdem"] = False
+    opt["--mit-vorschau"] = False
     while i < len(a):
         if a[i] == "--sm":
             opt["--sm"] = (a[i + 1], a[i + 2]); i += 3
-        elif a[i] == "--trotzdem":
-            opt["--trotzdem"] = True; i += 1
+        elif a[i] in ("--trotzdem", "--mit-vorschau"):
+            opt[a[i]] = True; i += 1
         elif a[i] in opt:
             opt[a[i]] = a[i + 1]; i += 2
         else:
@@ -158,26 +170,72 @@ def main():
                     "Grund im Abschnitt vermerken.")
             sys.exit(2)
         warn += [f"- [Sammelaufruf] trotz Unstimmigkeit fortgesetzt (--trotzdem): {s}" for s in stopp]
-        t_sm, f1 = lauf("sm_spiel.py", [sh, sg], os.path.join(arbeit, "sm.txt"), kopf)
+        quellen = tn.quellen_fuer(opt["--liga"]) or []
+        ohne_text = any(q[3] for q in quellen) and not opt["--mit-vorschau"]
+        out.append("- **Weg: " + ("ohne Vorschau-Text (Version 1.7 – Liga mit Länderquelle; über Ausfälle entscheidet die Länderquelle "
+                                  "allein), eine Stufe**" if ohne_text else
+                                  "mit Vorschau-Text, zwei Stufen (keine Länderquelle für diese Liga oder --mit-vorschau)**"))
+        t_sm, f1 = lauf("sm_spiel.py", [sh, sg] + (["--ohne-artikel"] if ohne_text else []), os.path.join(arbeit, "sm.txt"), kopf)
         if not t_sm.startswith("## Vorschau:"):
-            warn.append(f"- [Sports Mole] Vorschau nicht gelesen ({f1 or 'unerwartete Ausgabe'}) – sm_spiel.py von Hand aufrufen")
+            warn.append(f"- [Sports Mole] Spielseite/Vorschau nicht gelesen ({f1 or 'unerwartete Ausgabe'}) – sm_spiel.py von Hand aufrufen")
         for z in t_sm.split("\n")[:4]:
             if z.startswith(("## Vorschau:", "Stand:")) and f"- Sports Mole {z}" not in out:
                 out.append(f"- Sports Mole {z}")
         t_ab, f2 = lauf("abgleich.py", [str(sid), sh, sg, fh, fg], os.path.join(ordner, "abgleich.md"), kopf)
-        t_tn, f3 = lauf("teamnews2.py", [opt["--liga"], tn_h, tn_g], os.path.join(ordner, "teamnews-listen.md"), kopf)
-        for titel, f_ in (("abgleich.py", f2), ("teamnews2.py", f3)):
-            if f_:
-                warn.append(f"- [{titel}] Werkzeug mit Fehler beendet: {f_}")
-        warn += warnungen("abgleich.py", t_ab) + warnungen("teamnews2.py", t_tn)
+        if f2:
+            warn.append(f"- [abgleich.py] Werkzeug mit Fehler beendet: {f2}")
+        warn += warnungen("abgleich.py", t_ab)
         with open(marke, "w") as f:
             f.write(kennung)
+        dateien = [f"  - Sports Mole (nur lesen, nicht ins Repo): {groesse(os.path.join(arbeit, 'sm.txt'))}",
+                   f"  - Abgleich: {groesse(os.path.join(ordner, 'abgleich.md'))}"]
+        if ohne_text:
+            try:
+                t_tn = "\n".join(tn.bericht(opt["--liga"], tn_h, tn_g, [], []))
+            except Exception as e:  # noqa: BLE001 – das Werkzeug meldet, es bricht nicht ab
+                t_tn = f"- **Zweitquelle: Abruf fehlgeschlagen ({type(e).__name__}) – hier nicht verwendet.**"
+            with open(os.path.join(ordner, "teamnews.md"), "w") as f:
+                f.write(f"<!-- {kopf} · Werkzeug: teamnews2.py {opt['--liga']!r} {tn_h!r} {tn_g!r} (ohne Sports-Mole-Namen) -->\n" + t_tn)
+            warn += warnungen("teamnews2.py", t_tn)
+            dateien.append(f"  - Länderquelle, Liste und Teamseite: {groesse(os.path.join(ordner, 'teamnews.md'))}")
+            fehlt = [lab for lab in ("Heim", "Gast") if not tn.SAMMLER.get(lab, {}).get("land")]
+            if fehlt:
+                out.append("- Dateien:")
+                out += dateien
+                out.append(f"- **UNVOLLSTÄNDIG – die Länderquelle hat kein Team geliefert für: {', '.join(fehlt)}.** Kein Datenblatt "
+                           f"erzeugt. (1) Steht in teamnews.md „nicht eindeutig gefunden“: mit --tn-heim/--tn-gast und dem Teamnamen der "
+                           f"Quelle erneut starten. (2) Ist die Quelle ausgefallen: mit --mit-vorschau erneut starten (Weg in zwei Stufen "
+                           f"wie in Ligen ohne Länderquelle) und das im Abschnitt vermerken.")
+                out.append(f"- **Warnzeilen der Werkzeuge ({len(warn)}):**" + ("" if warn else " keine"))
+                print("\n".join(out + warn))
+                sys.exit(3)
+            nh_, ng_ = tn.SAMMLER["Heim"]["namen"], tn.SAMMLER["Gast"]["namen"]
+            out.append(f"- **Spieler mit Status laut Länderquelle – vom Werkzeug an datenblatt.py übergeben (bitte gegen teamnews.md "
+                       f"gegenlesen):** {nh}: {', '.join(nh_) or 'keiner'} · {ng}: {', '.join(ng_) or 'keiner'}")
+            extra = []
+            for o in ("--ep", "--liga-heim", "--liga-gast"):
+                if opt[o]:
+                    extra += [o, opt[o]]
+            t_db, f4 = lauf("datenblatt.py", [str(sid), fh, fg, "--sm", sh, sg, "--spieler-heim", ",".join(nh_), "--spieler-gast",
+                                              ",".join(ng_)] + extra, os.path.join(ordner, "datenblatt.md"), kopf)
+            if f4:
+                warn.append(f"- [datenblatt.py] Werkzeug mit Fehler beendet: {f4}")
+            if "### Saisonstärke und Chancen" not in t_db:
+                warn.append("- [datenblatt.py] Block „Saisonstärke und Chancen“ fehlt in der Ausgabe – Werkzeug von Hand aufrufen")
+            warn += warnungen("datenblatt.py", t_db)
+            dateien.append(f"  - Datenblatt: {groesse(os.path.join(ordner, 'datenblatt.md'))}")
+            nach = ("Als Nächstes: abgleich.md, teamnews.md und datenblatt.md lesen (sm.txt nur bei Bedarf – es enthält keinen "
+                    "Vorschau-Text). Die Dateien sind die Anlage und werden NICHT abgeschrieben. Eine zweite Stufe ist nicht nötig.")
+        else:
+            t_tn, f3 = lauf("teamnews2.py", [opt["--liga"], tn_h, tn_g], os.path.join(ordner, "teamnews-listen.md"), kopf)
+            if f3:
+                warn.append(f"- [teamnews2.py] Werkzeug mit Fehler beendet: {f3}")
+            warn += warnungen("teamnews2.py", t_tn)
+            dateien.append(f"  - Zweitquelle, Listen und Teamseiten: {groesse(os.path.join(ordner, 'teamnews-listen.md'))}")
+            nach = ("Als Nächstes: Teamnews in sm.txt nach dem Originalwort lesen, Listen der Zweitquelle lesen, dann Stufe 2 mit den "
+                    "vollen Spielernamen beider Quellen (--spieler-heim/--spieler-gast).")
         out.append("- Dateien:")
-        out.append(f"  - Sports Mole (nur lesen, nicht ins Repo): {groesse(os.path.join(arbeit, 'sm.txt'))}")
-        out.append(f"  - Abgleich: {groesse(os.path.join(ordner, 'abgleich.md'))}")
-        out.append(f"  - Länderquelle, Listen und Teamseiten: {groesse(os.path.join(ordner, 'teamnews-listen.md'))}")
-        nach = ("Als Nächstes: Teamnews in sm.txt nach dem Originalwort lesen, Listen der Länderquelle lesen, dann Stufe 2 mit den "
-                "vollen Spielernamen beider Quellen (--spieler-heim/--spieler-gast).")
+        out += dateien
     else:
         if not os.path.exists(marke) or open(marke).read().strip() != kennung:
             sys.exit(f"ABBRUCH: Stufe 1 (holen) ist für {nh} – {ng} in {ordner} noch nicht gelaufen – erst Stufe 1.")

@@ -740,8 +740,12 @@ def kurz(q, e):
             + (f" · „{e['wortlaut'][:160]}“" if e.get("fund") == "Teamseite" and e["wortlaut"] else "") + (f", {e['seit']}" if e["seit"] else ""))
 
 
+SAMMLER = {}  # nach bericht(): je „Heim“/„Gast“ dict(land=Länderquelle hat das Team geliefert, namen=[Spieler mit Status dort])
+
+
 def bericht(liga, heim, gast, sp_heim, sp_gast):
     out = []
+    SAMMLER.clear()
     jetzt = datetime.datetime.now(BER)
     out.append(f"## Zweitquelle Teamnews (Regel 7e) · {liga} · {heim} – {gast} · "
                f"abgerufen {jetzt:%d.%m.%Y %H:%M} (deutsche Zeit)")
@@ -800,6 +804,12 @@ def bericht(liga, heim, gast, sp_heim, sp_gast):
                 meldungen += [(qname, m) for m in meld]
             elif land:
                 out.append(f"- Teamseite: Für die Quelle „{qname}“ ist keine Teamseite eingerichtet – nur die Liste oben.")
+        # seit Version 1.7: Namen, die die Länderquelle (Liste oder Status-Abschnitt der Teamseite) mit einem Status führt
+        namen = []
+        for q, land, e in alle:
+            if land and "kein Ausfall" not in e["status"] and not any(gleich_spieler(e["spieler"], n) for n in namen):
+                namen.append(e["spieler"])
+        SAMMLER[label] = dict(land=any(g[3] and finde_team(g[1], team) for g in geladen), namen=namen)
         if not gefunden:
             out.append("- **Abgleich nicht möglich: Keine Zweitquelle hat dieses Team geliefert – Merkmal 14: „nicht verfügbar“.**")
             continue

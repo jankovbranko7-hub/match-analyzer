@@ -23,7 +23,8 @@ BEGRIFFE = ["keine Richtung (1.6)", "klarer Favorit", "ausgeglichen", "nicht ein
             "Teamnews-Seite", "Zahlen-Seite", "woandershin", "den Tipp nicht dreht", "Spielen: ja", "Spielen: nein – nur Beobachtung",
             "Teamnews nicht bestätigt", "Liste und Teamseite derselben Länderquelle zählen gleich", "Meldungen sind Text",
             "Sammelseite", "Europapokal", "Schattentipp", "Kennzeichnung nach 1.5", "Alte Gründe", "Ballbesitz", "We say",
-            "Direktvergleich", "Mittelfeld", "Originalwort", "fitness test", "serving a ban", "Aufbautraining", "Apercibidos"]
+            "Direktvergleich", "Mittelfeld", "Originalwort", "Länderquelle allein", "nicht erhoben", "UNVOLLSTÄNDIG", "--mit-vorschau",
+            "Rückkehrer", "Teamnews unklar", "on the injury list", "has not played since", "Vorschau-Text gelesen", "fitness test", "serving a ban", "Aufbautraining", "Apercibidos"]
 
 
 def lies(name):

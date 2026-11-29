@@ -126,7 +126,7 @@ def lies():
         r["vp"] = vp.group(1) if vp else None
         r["vp_markt"] = (mk(s13) if s13 and "keinem" not in s13 else None) if r["vp"] == "ja" else None
         s14 = seg(mm, 14) or ""
-        r["zq"] = ("nicht verfügbar" if "nicht verfügbar" in s14 else "weicht ab" if "weicht ab" in s14
+        r["zq"] = ("Länderquelle allein" if "allein" in s14 else "nicht verfügbar" if "nicht verfügbar" in s14 else "weicht ab" if "weicht ab" in s14
                    else "bestätigt" if "bestätigt" in s14 else None)
         r1 = re.search(r"Rang 1 betroffen:\s*(ja|nein)", s14)
         r["zq_rang1"] = r1.group(1) if r1 else None
@@ -142,6 +142,9 @@ def lies():
         r["alt"] = ("zum Tipp" if "zum Tipp" in s18 else "keinem" if "keinem" in s18 else "anderer Markt" if mk(s18) else None) if s18 else None
         r["alt_markt"] = mk(s18) if r["alt"] == "anderer Markt" else None
         r["v16"] = bool(s17) or r["f"][:10] >= START_16
+        s19 = seg(mm, 19) or ""
+        r["vorschau"] = ("nein" if re.search(r"gelesen:\s*nein", s19) else "ja – ausgefallen" if "ausgefallen" in s19
+                         else "ja – ohne Länderquelle" if "ja" in s19 else None)
         r["hit"] = out(r["h"], r["a"])[r["tip"]]
         del r["txt"]
     return rows
@@ -256,7 +259,7 @@ def auswertung_14(rows):
     z = [r for r in rows if r["zq"]]
     print(f"\nZweitquelle Teamnews (Merkmal 14): {len(z)} Tipps mit Angabe – Bericht an den Nutzer ab etwa 50 Tipps mit Länderquelle")
     if z:
-        for lab in ("bestätigt", "weicht ab", "nicht verfügbar"):
+        for lab in ("Länderquelle allein", "bestätigt", "weicht ab", "nicht verfügbar"):
             sub = [r for r in z if r["zq"] == lab]
             print(f"  {lab}: {len(sub)} Tipps · Treffer {q(sub)} · gespielte {q([r for r in sub if r['spielen'] == 'ja'])}")
         ab = [r for r in z if r["zq"] == "weicht ab"]
@@ -311,6 +314,11 @@ def auswertung_16(rows):
         for r in an:
             r["a_hit"] = out(r["h"], r["a"])[r["alt_markt"]]
         print(f"  wo die alten Gründe zu einem anderen Markt zeigten: Tipp nach 1.6 {q(an)} · Markt der alten Gründe {q(an, 'a_hit')}")
+    v = [r for r in rows if r["vorschau"]]
+    print(f"\nVorschau-Text gelesen (Merkmal 19, seit Version 1.7): {len(v)} Tipps mit Angabe")
+    for lab in ("nein", "ja – ohne Länderquelle", "ja – ausgefallen"):
+        sub = [r for r in v if r["vorschau"] == lab]
+        print(f"  {lab}: {q(sub)} · gespielt {q([r for r in sub if r['spielen'] == 'ja'])}")
     b = [r for r in rows if r["bb"]]
     print(f"\nBallbesitz-Duell (Merkmal 16, nur Beobachtung): {len(b)} Tipps mit Angabe")
     for lab in ("ja", "nein"):

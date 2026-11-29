@@ -28,7 +28,10 @@ Sports-Mole-Check (seit 20.11.2026):
   29.11.2026, Sparplan 2) – **Sammelaufruf** in zwei Stufen: „holen“ ruft `sm_spiel.py`, `abgleich.py` und `teamnews2.py` (ohne
   Namen) auf, „daten“ `datenblatt.py` und `teamnews2.py` mit den Spielernamen. Schreibt die Ausgaben selbst in Dateien (Anlage
   neben der Tagesliste; der Sports-Mole-Text nur in den Arbeitsordner), bricht bei falscher Zuordnung ab (kein offenes FS-Spiel,
-  keine Vorschau, Tag oder Anstoß verschieden) und stellt alle Warnzeilen der Werkzeuge gesammelt an den Anfang.
+  keine Vorschau, Tag oder Anstoß verschieden) und stellt alle Warnzeilen der Werkzeuge gesammelt an den Anfang. **Seit Version
+  1.7** läuft „holen“ in Ligen mit Länderquelle in **einer** Stufe ohne Vorschau-Text (`sm_spiel.py --ohne-artikel`) und
+  übergibt die Spieler mit Status aus der Länderquelle selbst an `datenblatt.py`; „UNVOLLSTÄNDIG“, wenn die Länderquelle ein Team
+  nicht liefert; `--mit-vorschau` erzwingt den Weg in zwei Stufen.
 - `regelcheck.py` (seit 29.11.2026, Sparplan 2) – prüft, dass `REGELN-KURZ.md` und die Begleitdateien zur Regeldatei passen
   (Version, feste Begriffe, Alter); vor jedem Commit einer Regeländerung und vor dem ersten Schritt jeder Sitzung.
 - `ballbesitz.py <saison> "<FS-Heim>" "<FS-Gast>"` (seit 29.11.2026, Version 1.6) – Merkmal 16 „Ballbesitz-Duell“: mittlerer

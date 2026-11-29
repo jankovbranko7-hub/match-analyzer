@@ -1,4 +1,4 @@
-# Kurzregeln für Bearbeiter · Sports-Mole-Check Version 1.6
+# Kurzregeln für Bearbeiter · Sports-Mole-Check Version 1.7
 
 Eingerichtet am 29.11.2026 (Sparplan 2, Wunsch des Nutzers: Limit sparen, ohne den Ablauf zu ändern). Diese Datei enthält **alle
 Schritte des Entscheidungswegs 1–8 und alle Regeln, die ein Bearbeiter anwendet** – ohne Versionsgeschichte, Anlässe und die Teile,
@@ -18,6 +18,22 @@ Prüfer arbeiten weiter mit der Regeldatei. Jede Regeländerung wird im selben Z
 - **Kein Schritt wird ausgelassen, abgekürzt oder ersetzt.** Was nicht erledigt werden kann, steht offen im Abschnitt.
 - **Uhrzeit** nur mit `TZ=Europe/Berlin date`. FootyStats-Schlüssel nie ausgeben oder in eine Datei schreiben.
 - **Jede Aussage hat eine Quelle** und steht im Datenblatt (Anlage oder Feld 5–7), bevor sie verwendet wird.
+
+## A2 · Zwei Wege (seit Version 1.7) – der Sammelaufruf sagt dir, welcher gilt
+
+- **Weg „ohne Vorschau-Text“** – Ligen mit Länderquelle: Bundesliga, La Liga, Serie A, Premier League, Champions League, Europa
+  League. Der Vorschau-Artikel von Sports Mole wird **nicht** gelesen (keine Ausgangslage in Worten, keine Teamnews, keine
+  mögliche Startelf). Von Sports Mole bleiben Spielseite (Formdaten aller Wb.), Tabelle, Torschützen. **Über Ausfälle
+  entscheidet die Länderquelle allein:** „geführt“ = Liste oder Status-Abschnitt der Teamseite oder jüngste eindeutige Meldung
+  (Abschnitt D). Es gibt kein „nicht bestätigt“. 7b (Position aus FS-Spielerdaten oder Länderquelle) und 7c (neu laut
+  FS-Aufstellung) gelten; **Rückkehrer geben keine Richtung**. Unklarer Status („Aufbautraining“, Meldung ohne eindeutigen
+  Wortlaut) bei einem **neuen** Spieler mit belegter Position des Teams, das der Tipp braucht → Teamnews-Seite „nicht eindeutig“ →
+  „Spielen: nein – Teamnews unklar“. Lage-Check: Trainerwechsel und Besonderheit „nicht erhoben – kein Vorschau-Text (1.7)“;
+  Feld 7 ebenso. **Eine** Stufe des Sammelaufrufs. Merkmale: (14) „Länderquelle allein“, (15) „entfällt (1.7)“, (19) „nein“.
+- **Weg „mit Vorschau-Text“** – alle anderen Ligen (auch Conference League, 2. Bundesliga) und beim Rückfall, wenn die
+  Länderquelle ausfällt (`--mit-vorschau`): alles wie unten beschrieben mit Teamnews nach dem Originalwort, zwei Stufen;
+  Merkmal (19) „ja – Liga ohne Länderquelle“ bzw. „ja – Länderquelle ausgefallen“.
+- Wo unten „Sports Mole + Länderquelle“ oder „bestätigt“ steht, gilt im Weg ohne Vorschau-Text: **die Länderquelle allein**.
 
 ## B · Rangfolge
 
@@ -43,7 +59,8 @@ Prüfer arbeiten weiter mit der Regeldatei. Jede Regeländerung wird im selben Z
 
 ### Schritt 1 – Abrufen und prüfen
 `python3 -I werkzeuge/paket.py holen …` (Abschnitt E). Prüfen: Die Vorschau gehört zu diesem Termin (Tag, Anstoß – meldet das
-Werkzeug), Stand der Vorschau, alle vier Sports-Mole-Teile vorhanden (Artikel, Spielseite, Tabelle, Torschützen). Bei „ABBRUCH“
+Werkzeug), Stand der Vorschau, die Sports-Mole-Teile vorhanden (Spielseite, Tabelle, Torschützen; im Weg mit Vorschau-Text auch
+der Artikel). Bei „ABBRUCH“
 erst klären. Aus dem Artikel **nicht** verwenden: Sätze zu früheren Duellen, „We say“, Datenanalyse, Quoten.
 
 ### Schritt 2 – Abgleich Sports Mole ↔ FootyStats
@@ -56,9 +73,13 @@ zeigen. Bekannt: Die SM-Spielseite zeigt nicht ausgetragene Spiele als 0:0; nati
   „Saisonstärke und Chancen“; Gegnerstärke; Startelf des letzten Pflichtspiels; 7c-Hinweise. **Nicht abschreiben** – im Abschnitt
   steht der Verweis auf die Anlage; jede Zahl, auf die sich ein Satz stützt, wird **wörtlich aus der Anlage** in diesen Satz
   übernommen (nicht neu gezählt, nicht gerundet, mit Bezug).
-- **Feld 5 – Teamnews nach dem Originalwort** (schreibt der Bearbeiter), je Team vier Listen, je Spieler mit englischem Wortlaut:
-  - **fehlt:** „ruled out“, „out“, „sidelined“ (auch „on the sidelines“), „will miss“, „injured“ (ohne Einschränkung; mit
-    „expected to“, „likely“ davor: unklar)
+- **Feld 5 im Weg ohne Vorschau-Text:** je Team die Spieler der Länderquelle – je Spieler **eine** Zeile: Statuswort im Original
+  (Abschnitt D), Fundstelle (Liste / Teamseite / Meldung) mit Stand, Position (Anlage oder „nicht in der Quelle“), Einsatz im
+  letzten Pflichtspiel und „neu“ / „nicht neu – keine Richtung“. Die vom Werkzeug übergebenen Namen gegen `teamnews.md` lesen.
+- **Feld 5 im Weg mit Vorschau-Text – Teamnews nach dem Originalwort** (schreibt der Bearbeiter), je Team vier Listen, je Spieler
+  mit englischem Wortlaut:
+  - **fehlt:** „ruled out“, „out“, „sidelined“ (auch „on the sidelines“), „will miss“, „injured“, „on the injury list“, „has not
+    played since …“ (ohne Einschränkung; mit „expected to“, „likely“ davor: unklar)
   - **fraglich:** „doubt“, „doubtful“, „fitness test“, „touch and go“, „concern“, „assessed“, „could miss“, „uncertain“
   - **gesperrt:** „suspended“, „banned“, „serving a ban“
   - **zurück:** „back“, „returns“, „available again“, „back in training“
@@ -216,7 +237,15 @@ Zwei feste Sätze; „**beide einig**“ nur, wenn **beide „zum Tipp“** laut
   gelesen: dann zählt die Sperre aus Sports Mole allein.
 - Stand der Liste und der Teamseite (Datum, Uhrzeit) in den Abschnitt.
 
-## E · Werkzeuge – Sammelaufruf in zwei Stufen
+## E · Werkzeuge – Sammelaufruf
+**Weg ohne Vorschau-Text (eine Stufe):** `python3 -I werkzeuge/paket.py holen <saison> "<FS-Heim>" "<FS-Gast>" --sm "<sm-heim>"
+"<sm-gast>" --liga <SM-Liga-Slug> --ordner <Anlagen-Ordner> --arbeit <Arbeitsordner>` → `abgleich.md`, `teamnews.md`,
+`datenblatt.md` (Anlage) und `sm.txt` (Arbeitsordner, ohne Artikel). Das Werkzeug nennt die Spieler, die es aus der Länderquelle
+an `datenblatt.py` übergeben hat – gegen `teamnews.md` lesen. Bei „UNVOLLSTÄNDIG“: erst `--tn-heim`/`--tn-gast` mit dem Teamnamen
+der Quelle; ist die Quelle ausgefallen: `--mit-vorschau` (dann der Weg in zwei Stufen) und im Abschnitt vermerken. Europapokal
+zusätzlich `--ep … --liga-heim … --liga-gast …`. Dann weiter bei Punkt 4.
+
+**Weg mit Vorschau-Text (zwei Stufen):**
 1. `python3 -I werkzeuge/paket.py holen <saison> "<FS-Heim>" "<FS-Gast>" --sm "<sm-heim>" "<sm-gast>" --liga <SM-Liga-Slug>
    --ordner <Anlagen-Ordner> --arbeit <Arbeitsordner>` → `sm.txt` (Arbeitsordner), `abgleich.md`, `teamnews-listen.md` (Anlage).
 2. `sm.txt` lesen (Teamnews nach dem Originalwort), `teamnews-listen.md` lesen (wen führt nur die Länderquelle?).
@@ -244,10 +273,11 @@ wenigsten spricht · (10) Kräfteverhältnis: klarer Favorit (Team) / ausgeglich
 Tabellenhöher: Heim / Gast · (11) Spielen: ja / nein · (12) Schattentipp: <Markt> – gleich / anders wegen 4b-Ausschluss / anders
 wegen Vorrang Sieg-Markt (der sicherste Markt ohne 4b-Ausschlüsse und ohne Vorrang; ändert den Tipp nicht) · (14) Zweitquelle:
 bestätigt / weicht ab (wer, was) – Rang 1 betroffen: ja/nein / nicht verfügbar · (15) Ohne Zweitquelle: Tipp <Markt>, Spielen
-<ja/nein> – gleich / anders · (17) Kennzeichnung nach 1.5: beide einig / geteilt – weil … (derselbe Tipp nach alter Lesart: Die
+<ja/nein> – gleich / anders (im Weg ohne Vorschau-Text: (14) „Länderquelle allein“, (15) „entfällt (1.7)“) · (17) Kennzeichnung nach 1.5: beide einig / geteilt – weil … (derselbe Tipp nach alter Lesart: Die
 SM-Seite brauchte einen eigenen Rang-1-Grund – bestätigte neue Änderung, Serie oder Lage mit Bezug zum Markt –, und kein Block der
 letzten 6 durfte deutlich gegen den Tipp zeigen) · (18) Alte Gründe: zeigten zu: <Markt> / zum Tipp / keinem – weil … (Serien,
 Dringlichkeit, Trainerwechsel, Belastung, Tor-Flauten, Gegentor-Serien, Tor-Profile).
+· (19) Vorschau-Text gelesen: nein / ja – Liga ohne Länderquelle / ja – Länderquelle ausgefallen.
 **Merkmal 13 (Vorprüfung) und 16 (Ballbesitz-Duell) trägt Claude ein** – weglassen; Ballbesitz ist kein Grund.
 
 ## H · Kontrolldurchgang am Ende

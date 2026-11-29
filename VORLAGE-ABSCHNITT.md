@@ -1,6 +1,10 @@
-# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.6)
+# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.7)
 
-Eingerichtet am 28.11.2026, an Version 1.6 angepasst am 29.11.2026. Jeder Bearbeiter schreibt seinen Abschnitt **genau in diesem Aufbau** (Reihenfolge = Entscheidungsweg
+Eingerichtet am 28.11.2026, an Version 1.7 angepasst am 29.11.2026. **Weg ohne Vorschau-Text (Ligen mit Länderquelle):**
+Schritt 1 ohne Artikel; Zweitquelle-Zeile „Länderquelle allein“; Feld 5 je Spieler der Länderquelle eine Zeile (Statuswort im
+Original, Fundstelle mit Stand, Position, Einsatz im letzten Pflichtspiel, neu / nicht neu); Feld 7 Trainer und Besonderheit „nicht
+erhoben – kein Vorschau-Text (1.7)“; Anlage: `abgleich.md`, `teamnews.md`, `datenblatt.md`; Merkmale (14) „Länderquelle allein“,
+(15) „entfällt (1.7)“, (19) „nein“. Jeder Bearbeiter schreibt seinen Abschnitt **genau in diesem Aufbau** (Reihenfolge = Entscheidungsweg
 1–8 in `SPORTSMOLE-CHECK.md`). **Seit Sparplan 2 (29.11.2026): Die Werkzeug-Ausgaben werden nicht mehr abgeschrieben** – sie liegen als Anlage neben dem
 Abschnitt (`paket.py`: `abgleich.md`, `datenblatt.md`, `teamnews.md`, `teamnews-listen.md`). Der Abschnitt enthält die Urteile und
 je Satz die Zahlen, auf die er sich stützt, wörtlich aus der Anlage. Richtwert: 15.000–22.000 Zeichen je Paarung (Probelauf 29.11.: 25.000) – knapp
@@ -83,7 +87,8 @@ Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). 
   ja/nein / nicht verfügbar> · (15) Ohne Zweitquelle: Tipp <Markt>, Spielen <ja/nein> – <gleich / anders> ·
   (17) Kennzeichnung nach 1.5: <beide einig / geteilt> – weil <eigener Rang-1-Grund nach alter Lesart vorhanden oder nicht; Blöcke
   der letzten 6> · (18) Alte Gründe: zeigten zu: <Markt / zum Tipp / keinem> – weil <Serie, Dringlichkeit, Trainerwechsel,
-  Belastung, Tor-Flaute, Tor-Profil – was davon wohin gezeigt hätte>
+  Belastung, Tor-Flaute, Tor-Profil – was davon wohin gezeigt hätte> · (19) Vorschau-Text gelesen: <nein / ja – Liga ohne
+  Länderquelle / ja – Länderquelle ausgefallen>
 - Kontrolldurchgang (Bearbeiter, <Uhrzeit> `date`): <was gegen welche Quelle geprüft wurde, Fehlerarten A–N, korrigierte Fehler>
 ```
 

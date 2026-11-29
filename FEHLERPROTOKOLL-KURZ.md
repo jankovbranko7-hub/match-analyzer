@@ -1,8 +1,8 @@
-# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.6, Wunsch des Nutzers vom 27.11.2026)
+# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.7, Wunsch des Nutzers vom 27.11.2026)
 
 Die Bearbeiter-Agenten lesen statt des vollständigen `FEHLERPROTOKOLL.md` diese Kurzfassung (spart Limit). Claude und die
 Prüfer lesen weiter die Vollfassung. Neue Fehler werden immer zuerst in `FEHLERPROTOKOLL.md` eingetragen; ergibt sich daraus eine
-neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.6).
+neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.7).
 
 **Zuerst Lehre 18 lesen (Version 1.6):** Sie ändert, was als Grund zählt. Wo eine ältere Lehre von „Rang-2-Block“, „SM-Seite“,
 „FS-Seite“ oder Serien als Rang 1 spricht, gilt die Fassung von Lehre 18.
@@ -113,4 +113,10 @@ neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.6).
     „ABBRUCH“ nicht mit `--trotzdem` weiterarbeiten, bevor die Paarung geklärt ist. (c) Spielernamen übergibst du selbst, mit
     vollen Namen – auch die, die nur die Länderquelle nennt. (d) Unklare Stelle in den Kurzregeln: den Schritt in
     `SPORTSMOLE-CHECK.md` nachschlagen und in der Antwort melden.
+21. **Version 1.7 (seit 29.11.) – Weg ohne Vorschau-Text** (Bundesliga, La Liga, Serie A, Premier League, Champions League, Europa
+    League): (a) Den Vorschau-Artikel nicht abrufen und nicht lesen – auch nicht „zur Sicherheit“; nichts aus ihm verwenden.
+    (b) Über Ausfälle entscheidet die Länderquelle allein; kein „nicht bestätigt“. (c) Die vom Werkzeug übergebenen Spielernamen
+    gegen `teamnews.md` lesen – fehlt einer oder ist einer zu viel, melden und mit Stufe 2 nachreichen. (d) Rückkehrer geben keine
+    Richtung. (e) Trainer und Besonderheit „nicht erhoben“ – nicht aus dem Gedächtnis ergänzen (Fehlerart E). (f) „UNVOLLSTÄNDIG“
+    heißt: erst den Teamnamen der Quelle versuchen, dann `--mit-vorschau` – nie ohne Teamnews weiterarbeiten.
 
