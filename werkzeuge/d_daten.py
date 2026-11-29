@@ -89,13 +89,16 @@ def alle(cache, nur_saison=None):
     return out
 
 
-def laufend(cache, frisch=True):
-    """Alle Spiele der laufenden Spielzeit (2026 bzw. 2026/27), Ligen und Europapokal – auch die noch nicht gespielten.
-    Rückgabe (Spiele, Liste der nicht abrufbaren Wettbewerbe)."""
-    ids = [(liga, s[6]) for liga, s in sorted(ligaliste(cache).items()) if 6 in s]
+def laufend(cache, frisch=True, ligen=None):
+    """Alle Ligaspiele der laufenden Spielzeit (2026 bzw. 2026/27) – auch die noch nicht gespielten. `ligen`: Liste von
+    Namensteilen (klein geschrieben); dann werden nur diese Ligen geholt und geliefert (spart Abrufe – das Stundenlimit von
+    FootyStats teilen sich alle Systeme). Rückgabe (Spiele, Liste der nicht abrufbaren Ligen; dort gilt der letzte Stand im Cache)."""
+    def passt(liga):
+        return liga not in POKALE and (not ligen or any(x in liga.lower() for x in ligen))
+    ids = [(liga, s[6]) for liga, s in sorted(ligaliste(cache).items()) if 6 in s and passt(liga)]
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
         ok = list(ex.map(lambda a: hole(a[1], cache, frisch), ids))
-    return alle(cache, nur_saison=6), [liga for (liga, _), o in zip(ids, ok) if not o]
+    return [m for m in alle(cache, nur_saison=6) if passt(m["liga"])], [liga for (liga, _), o in zip(ids, ok) if not o]
 
 
 def main():

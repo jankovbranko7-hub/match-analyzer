@@ -222,13 +222,15 @@ Sports-Mole-Check und ändert dort nichts:
 - Version 1.0 bleibt unverändert, bis 300 Stufe-A-Tipps ausgewertet sind; Änderungen nur nach Prüfung an alten Spielen mit
   getrenntem Nachprüf-Teil (`werkzeuge/c_test.py`).
 
-## System D („Fünf-Regeln-System“) – neben Sports-Mole-Check und System C (seit 29.11.2026)
+## System D („PDF-Regeln-System“) – neben Sports-Mole-Check und System C (seit 29.11.2026)
 
 Am 29.11.2026 schickte der Nutzer fünf PDFs der FootyStats-Seite (Wettsysteme: Über/Unter 2,5 · Europa-League-Kater · Tore
 1. Halbzeit · 0:0 zur Pause · Heim-xG-Vorteil). Sein Wunsch: **ein passendes System aus diesen Dateien** („Ich wollte, dass du ein
 passendes System mit diesen Dateien bildest“). **System D wendet die PDF-Regeln selbst an**, Regeln: `SYSTEM-D.md`
-(Version 2.1 – seit 30.11.2026 **ohne Regel 4 „0:0 zur Pause“**, Wunsch des Nutzers: „ich spiele keine Live-Wetten“; nur Wetten,
-die vor dem Spiel gesetzt werden; Version 2.0 in `archiv/SYSTEM-D-2.0.md`). Version 1.0 („Mindestquoten-Check“, ersetzte die PDF-Regeln durch eine eigene Rechnung) war nicht gewünscht und
+(Version 2.2). **Gespielt werden nur drei Regeln – 1, 3 und 5.** Auf Wunsch des Nutzers vom 30.11.2026 entfallen Regel 4 „0:0 zur
+Pause“ („ich spiele keine Live-Wetten“) und Regel 2 „Europa-League-Kater“ („Regel 2 auch raus bitte“) – beide nicht listen und
+nicht wieder anbieten; nur Wetten, die vor dem Spiel gesetzt werden. Ältere Fassungen: `archiv/SYSTEM-D-2.0.md`, `-2.1.md`.
+Version 1.0 („Mindestquoten-Check“, ersetzte die PDF-Regeln durch eine eigene Rechnung) war nicht gewünscht und
 liegt in `archiv/SYSTEM-D-1.0.md` – **nicht wieder einführen**, die PDF-Regeln nicht durch Eigenes ersetzen. Es steht **neben**
 den anderen Systemen und ändert dort nichts:
 
@@ -236,19 +238,21 @@ den anderen Systemen und ändert dort nichts:
   wurde es entfernt. Tageslisten, Tippbuch und Änderungen von System D werden nur nach `system-d` gepusht – **nicht** nach
   `forebet-system` mitziehen (die Regel „Branch `forebet-system` immer automatisch mitziehen“ gilt für System D nicht).
 
-- **Auslöser:** „System D …“ / „Fünf-Regeln-System …“ (mit Tag und Liga nach Wunsch); „Auswertung System D“. Alles andere wie
+- **Auslöser:** „System D …“ (mit Tag und einer oder mehreren Ligen nach Wunsch – `--liga` mit den FootyStats-Namen, durch Komma
+  getrennt, z. B. "Germany Bundesliga,Italy Serie A"; „Bundesliga“ allein träfe auch Österreich); „Auswertung System D“. Alles andere wie
   bisher („Analyse …“ = Sports-Mole-Check, „System C …“ = Zahlen-Check).
 - **Quoten nur in System C und D** (FootyStats, Felder `odds_*`); im Sports-Mole-Check bleiben sie ausgeschlossen.
-- **Die Regeln (Nummern wie in den PDFs):** (1) Über/Unter 2,5 – Combined % (Heimteam daheim, Gast auswärts) gegen 100/Quote; (2) Kater – nach EL/ECL
-  im nächsten Ligaspiel (≤ 5 Tage) auf den Sieg des Gegners, nicht wenn beide spielten; (3) Tor in der 1. Halbzeit – Combined %
-  gegen 100/Quote; (4) 0:0 zur Pause – **entfällt** (Live-Wette), nicht listen und nicht anbieten; (5) Heim-xG-Vorteil – 1X mit der Quoten-Bedingung des PDFs. Festlegungen (Mindestspiele) in `SYSTEM-D.md`.
+- **Die Regeln (Nummern wie in den PDFs):** (1) Über/Unter 2,5 – Combined % (Heimteam daheim, Gast auswärts) gegen 100/Quote;
+  (3) Tor in der 1. Halbzeit – Combined % gegen 100/Quote; (5) Heim-xG-Vorteil – 1X mit der Quoten-Bedingung des PDFs.
+  Entfallen: (2) Kater, (4) 0:0 zur Pause. Festlegungen (Mindestspiele) in `SYSTEM-D.md`. Die Liste nennt bei Regel 1 und 3, über
+  welcher Quote des eigenen Anbieters die Wette gilt.
 - **Ehrlichkeit bleibt Pflicht:** Die Prüfung (`system-d/pruefung-2026-11-29.md`, 94.077 Ligaspiele aus 46 Ligen) hat keinen der
-  PDF-Gewinne bestätigt – alle Regeln lagen zur üblichen Quote im Minus (−3,6 % bis −19,1 %). **Kein Gewinnversprechen** – das
+  PDF-Gewinne bestätigt – die drei gespielten Regeln lagen zur üblichen Quote im Minus (−3,6 % bis −7,7 %). **Kein Gewinnversprechen** – das
   bei jeder Liste in einem Satz dazusagen, ohne die Regeln deshalb zu ändern oder dem Nutzer auszureden.
 - **Ablauf:** `werkzeuge/d_tag.py liste --cache <Ordner> --tag <JJJJ-MM-TT> [--liga …] --eintragen`, Gegenprobe (zweiter Lauf),
   Liste im Chat (je Regel die Wetten mit Quote und der Zahl der Regel), Ablage `system-d/JJJJ-MM-TT.md`, Tippbuch
   `system-d/tipps.jsonl`; gemeldete Wetten mit `d_tag.py gespielt <Spiel-ID> <Regel> <Quote>`; Auswertung mit
   `d_tag.py auswertung`. Keine Agenten nötig. Der Cache liegt außerhalb des Repos (bei Bedarf `werkzeuge/d_daten.py holen`).
-- Version 2.1 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
+- Version 2.2 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
 
 Antworten auf Deutsch.

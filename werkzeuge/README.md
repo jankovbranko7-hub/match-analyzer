@@ -9,11 +9,11 @@ hier werden Quoten verwendet):
   `system-c/pruefung-2026-11-28.md`.
 - `c_modell.py` – Rechenkern (wird von den drei Werkzeugen benutzt).
 
-System D („Fünf-Regeln-System“, Regeln `SYSTEM-D.md`):
-- `d_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga <Name>] [--zeilen 8] [--eintragen]` – Tagesliste nach den fünf
-  PDF-Regeln (Über/Unter 2,5 · Kater · Tor 1. Halbzeit · Heim-xG-Vorteil; ohne die Live-Regel „0:0 zur Pause“); holt die
-  laufende Spielzeit frisch.
-- `d_tag.py gespielt <Spiel-ID> <Regel 1, 2, 3 oder 5> <Quote>` – vom Nutzer gemeldete Wette eintragen · `d_tag.py auswertung --cache <Ordner>`.
+System D („PDF-Regeln-System“, Regeln `SYSTEM-D.md`):
+- `d_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga <Name[,Name…]>] [--zeilen 8] [--eintragen]` – Tagesliste nach den
+  PDF-Regeln 1, 3 und 5 (Über/Unter 2,5 · Tor 1. Halbzeit · Heim-xG-Vorteil; Kater und „0:0 zur Pause“ entfallen auf Wunsch des
+  Nutzers); holt die laufende Spielzeit frisch.
+- `d_tag.py gespielt <Spiel-ID> <Regel 1, 3 oder 5> <Quote>` – vom Nutzer gemeldete Wette eintragen · `d_tag.py auswertung --cache <Ordner>`.
 - `d_test.py --cache <Ordner>` – Prüfung der fünf Regeln an alten Spielen (Nachbau der PDFs, alle Ligen, Preis-Karte, Eichung,
   „mehrere Regeln einig“); Ergebnis in `system-d/pruefung-2026-11-29.md`. Enthält die Regeln `r1`, `r3`, `r4`, `r5` und
   `merkmale`, die `d_tag.py` benutzt.
