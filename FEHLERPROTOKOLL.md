@@ -654,3 +654,14 @@ Augsburg): keine Abweichung vom Werkzeug. Alle Hinweise vor dem Senden der Tipps
 - **Regellücken (an den Nutzer, keine Fehlerart):** (1) Regel 7c zählt einen Spieler, der im letzten Pflichtspiel ungenutzt auf
   der Bank saß und erst danach ausfiel (Bernal), als „nicht neu“; (2) Favoriten-Bedingung Über 2,5 / feste Unter-Gegenangabe:
   „letzte 6 (Bezug nennen)“ legt nicht fest, ob Liga oder alle Wettbewerbe entscheiden (Napoli: Liga 2-mal, alle Wb. 1-mal).
+
+## 29.11.2026 · Schritt 2 (Roma – Monza)
+
+- Keine Fehler in Stufe 1 und Stufe 3; Stichprobe von Hand ohne Abweichung vom Werkzeug; Länderquelle unverändert. Kein Tipp
+  geändert.
+- Vom Bearbeiter im eigenen Kontrolldurchgang berichtigt: Serie „in der Liga in 12 Spielen ungeschlagen“ als Begründung in einer
+  Widerlegung (C, Kurzfassung Lehre 18a) – durch Rang-2-Werte ersetzt; ohne Tippwirkung.
+- **Regellücke (an den Nutzer, keine Fehlerart; Fortsetzung von Schritt 1, Bernal):** Balerdi (Roma, Abwehr) saß im letzten
+  Pflichtspiel (25.11.) ungenutzt auf der Bank, stand am 21.11. in der Startelf und ist jetzt „in leggero dubbio“. Nach dem Wortlaut
+  von 7c („noch spielte – Startelf oder eingewechselt“) nicht neu → „beide einig“, Spielen: ja. Mit „neu“ wäre der Tipp „geteilt“,
+  Spielen: nein. Hier hängt „Spielen“ an der Frage – nach dem Wortlaut entschieden, dem Nutzer offen gesagt.
