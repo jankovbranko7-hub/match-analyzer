@@ -231,6 +231,10 @@ passendes System mit diesen Dateien bildest“). **System D wendet die fünf PDF
 liegt in `archiv/SYSTEM-D-1.0.md` – **nicht wieder einführen**, die PDF-Regeln nicht durch Eigenes ersetzen. Es steht **neben**
 den anderen Systemen und ändert dort nichts:
 
+- **Eigener Branch (Wunsch des Nutzers vom 30.11.2026):** System D liegt **nur auf dem Branch `system-d`**; von `forebet-system`
+  wurde es entfernt. Tageslisten, Tippbuch und Änderungen von System D werden nur nach `system-d` gepusht – **nicht** nach
+  `forebet-system` mitziehen (die Regel „Branch `forebet-system` immer automatisch mitziehen“ gilt für System D nicht).
+
 - **Auslöser:** „System D …“ / „Fünf-Regeln-System …“ (mit Tag und Liga nach Wunsch); „Auswertung System D“. Alles andere wie
   bisher („Analyse …“ = Sports-Mole-Check, „System C …“ = Zahlen-Check).
 - **Quoten nur in System C und D** (FootyStats, Felder `odds_*`); im Sports-Mole-Check bleiben sie ausgeschlossen.
