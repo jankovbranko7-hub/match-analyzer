@@ -62,6 +62,11 @@ def finde(rows, name):
             return r
     w = n.split()[0]
     hit = [r for r in rows if w in r[1].lower()]
+    if len(hit) == 1:
+        return hit[0]
+    # abgekürzter Vorname („B. Leverkusen“ ↔ „Bayer Leverkusen“): das letzte Namenswort, wenn es genau ein Team trifft
+    w = n.split()[-1]
+    hit = [r for r in rows if len(w) >= 4 and r[1].lower().split()[-1] == w]
     return hit[0] if len(hit) == 1 else None
 
 

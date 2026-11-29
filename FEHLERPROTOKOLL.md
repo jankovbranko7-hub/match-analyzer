@@ -601,3 +601,26 @@ Kein Tipp betroffen (Regeltest an Freiburg – Leipzig mit einem frischen Bearbe
   Regeldatei lesen, nicht nur die Schritte 1–8.
 - **Wortliste Feld 5:** „on the sidelines“ als Schreibvariante von „sidelined“ ergänzt; „on the injury list“ und „has not played
   since …“ stehen nicht in der Liste und bleiben „unklar“ – offen für den Nutzer.
+
+## 29.11.2026 · Version 1.7 – Probelauf vor dem ersten echten Schritt
+
+Kein Tipp betroffen (Regeltest an Dortmund – Leverkusen mit einem frischen Bearbeiter, nur im Zwischenordner).
+
+- **Messwerte:** 166.099 Token laut Rückmeldung, 27 Werkzeugaufrufe, 8,9 Minuten, Abschnitt 23.054 Zeichen. Gegenüber dem Lauf
+  mit Vorschau-Text nach Sparplan 2 (153.485 Token, 24.955 Zeichen) **keine Ersparnis** – der Bearbeiter musste Lücken des
+  Werkzeugs von Hand schließen (eigene Abfrage der Spielerdaten, Stufe 2 nachgeschoben).
+- **M (Werkzeug):** `paket.py` übergab nur Spieler mit Listen-Status – wer nur in einer Meldung stand (Vázquez) oder zurückkehrte,
+  fehlte im Datenblatt. Jetzt werden auch die Spieler aus den Meldungen übergeben.
+- **M (Werkzeug):** `datenblatt.py` fand „Giannis Konstantelias“ nicht, weil FootyStats „Ioannis“ schreibt. Jetzt Rückfall auf den
+  Nachnamen (nur bei genau einem Treffer, immer mit „ZUORDNUNG PRÜFEN“).
+- **M (Werkzeug):** Stufe 2 schrieb im Weg ohne Vorschau-Text `teamnews.md` mit falschen Etiketten („bestätigt“, „nur Sports
+  Mole“) neu. Jetzt bleibt die Datei dort unverändert.
+- **M (Werkzeug):** `abgleich.py` meldete „Team in der SM-Tabelle nicht gefunden“ für „B. Leverkusen“ (Fehlalarm) – behoben.
+- **Kurzregeln widersprüchlich:** Rückkehrer („sichere Rückkehr“) und „nicht bestätigt“ standen weiter in den Abschnitten B, C, D
+  und widersprachen dem neuen Abschnitt A2. Jetzt nennt A2 die Abweichungen ausdrücklich und geht vor. Die Vorlage hatte nur im
+  Kopf 1.7, im Rumpf noch 1.6 – nachgezogen.
+- **Regel fehlte:** veralteter Stand der Teamseite; 7c, wenn das letzte Pflichtspiel ein Pokalspiel war; unklarer Status bei nicht
+  neuem Spieler – ergänzt (Regeldatei, Kurzregeln, Musterfall 7).
+- **Lehre:** Ein neuer Weg braucht die Vorlage und die Kurzregeln **im Rumpf**, nicht nur einen vorangestellten Absatz; und das
+  Werkzeug muss alles liefern, was die Regel verlangt – sonst frisst die Handarbeit die Ersparnis auf.
+

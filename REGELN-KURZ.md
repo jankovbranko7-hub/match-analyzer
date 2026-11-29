@@ -34,6 +34,22 @@ Prüfer arbeiten weiter mit der Regeldatei. Jede Regeländerung wird im selben Z
   Länderquelle ausfällt (`--mit-vorschau`): alles wie unten beschrieben mit Teamnews nach dem Originalwort, zwei Stufen;
   Merkmal (19) „ja – Liga ohne Länderquelle“ bzw. „ja – Länderquelle ausgefallen“.
 - Wo unten „Sports Mole + Länderquelle“ oder „bestätigt“ steht, gilt im Weg ohne Vorschau-Text: **die Länderquelle allein**.
+- **Im Weg ohne Vorschau-Text gilt abweichend von den Abschnitten B, C und D** (diese Liste geht vor):
+  1. **Rückkehrer geben nie eine Richtung** – „sichere Rückkehr“ in Rang 1, in 7c und in Schritt 8 („woandershin … sichere
+     Rückkehr beim Gegner“) entfällt.
+  2. **„nicht eindeutig“ in Schritt 8** heißt hier: ein **neuer** Spieler mit belegter Position, dessen Ausfall gegen den Tipp
+     spräche, hat einen **unklaren Status** („Aufbautraining“, Meldung ohne eindeutigen Wortlaut oder zu einem anderen Spiel) →
+     „**Spielen: nein – Teamnews unklar**“. Nicht neu → keine Richtung. Ausfall spräche nicht gegen den Tipp → ändert nichts.
+     Statt „Meldung ohne Status – nicht bestätigt“ (Abschnitt D) heißt es hier „unklar“.
+  3. **7c:** Es entscheidet die FS-Aufstellung des letzten Pflichtspiels. War das ein nationales Pokalspiel („ACHTUNG Regel 7c“)
+     oder lässt sich der Einsatz nicht belegen: **im Zweifel „neu“**.
+  4. **Position:** aus FS; aus der Länderquelle nur, wenn ihre Ausgabe sie nennt. Sammelseite nie.
+  5. **Veralteter Stand:** Ist der Stand der Teamseite älter als das letzte Pflichtspiel des Teams, gelten Liste und Meldungen
+     danach; im Abschnitt vermerken („beim letzten Blick neu abrufen“).
+  6. Das Werkzeug übergibt die Spieler mit Status **und** die nur in Meldungen genannten selbst ans Datenblatt. Fehlt einer:
+     `paket.py daten … --spieler-heim … --spieler-gast …` (alle Namen nennen; `teamnews.md` bleibt unverändert). Zeilen
+     „ZUORDNUNG PRÜFEN: nur über den Nachnamen gefunden“ gegenlesen.
+  7. Sports-Mole-Teile sind hier drei: Spielseite, Tabelle, Torschützen. `datenblatt.md` kommt aus Stufe 1.
 
 ## B · Rangfolge
 

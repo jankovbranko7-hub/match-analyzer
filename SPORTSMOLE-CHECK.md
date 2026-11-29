@@ -270,9 +270,25 @@ die Länderquellen genauer und aktueller.
   sonst „Position nicht in der Quelle – keine Richtung“; „Midfielder“ ohne Rollenwort gibt für Tor-Märkte keine Richtung) und
   **7c** – neu (Einsatz im letzten Pflichtspiel laut FootyStats-Aufstellung). **Rückkehrer** geben in diesen Ligen keine
   Richtung (ohne Vorschau gibt es keine Aussage „startet sicher“). Die Sammelseite bleibt kein Beleg.
-- **Unklarer Status:** Führt die Länderquelle einen **neuen** Spieler mit belegter Position bei dem Team, das der Tipp braucht,
-  mit einem Status, der weder „fehlt“ noch „fraglich“ noch „gesperrt“ ist („Aufbautraining“, Meldung ohne eindeutigen Wortlaut),
-  lautet die Teamnews-Seite „**nicht eindeutig**“ → „Spielen: nein – Teamnews unklar“.
+- **Unklarer Status:** Führt die Länderquelle einen **neuen** Spieler mit belegter Position, dessen Ausfall gegen den Tipp spräche
+  (bei einem Sieg-Markt: beim Team, das gewinnen soll), mit einem Status, der weder „fehlt“ noch „fraglich“ noch „gesperrt“ ist
+  („Aufbautraining“, Meldung ohne eindeutigen Wortlaut oder zu einem anderen Spiel), lautet die Teamnews-Seite „**nicht
+  eindeutig**“ → „Spielen: nein – Teamnews unklar“. Ist der Spieler **nicht neu**, gibt er keine Richtung und ändert nichts; ein
+  unklarer Spieler, dessen Ausfall nicht gegen den Tipp spräche, ändert ebenfalls nichts. (Das „nicht bestätigt“ aus 7e und der
+  Satz „Meldung ohne Status – nicht bestätigt“ gelten nur im Weg mit Vorschau-Text; hier heißt es „unklar“.)
+- **Regel 7c ohne Vorschau:** „neu“ entscheidet allein die FootyStats-Aufstellung des letzten Pflichtspiels. War das letzte
+  Pflichtspiel ein nationales Pokalspiel (das Werkzeug warnt „ACHTUNG Regel 7c“) oder führt FootyStats den Spieler nicht und lässt
+  sich sein Einsatz auch von Hand nicht belegen: **im Zweifel „neu“** (vorsichtige Seite – die Angabe kann nur stoppen, nie
+  einen Tipp tragen).
+- **Spieler nur in Meldungen:** Der Sammelaufruf übergibt auch Spieler, die nur in Meldungen der letzten 7 Tage vorkommen, ans
+  Datenblatt (für den Einsatz im letzten Pflichtspiel). Sie sind Text, kein Status (Abschnitt „Zweitquelle Teamnews“).
+- **Veralteter Stand:** Ist der Stand der Teamseite älter als das letzte Pflichtspiel des Teams, gilt ihr Status-Abschnitt nur
+  zusammen mit der Liste und den Meldungen danach; das wird im Abschnitt vermerkt, und Claude ruft die Seite beim letzten Blick
+  neu ab.
+- **Position:** aus den FootyStats-Spielerdaten; aus der Länderquelle nur, wenn ihre Ausgabe sie nennt (die Premier-League-Liste
+  tut das, LigaInsider nicht). Die Sammelseite ist auch für Positionen kein Beleg.
+- **Nachreichen:** Fehlt dem Datenblatt ein Spieler, wird er mit `paket.py daten … --spieler-heim … --spieler-gast …` nachgereicht
+  (alle Namen nennen); `teamnews.md` bleibt dabei unverändert.
 - **Lage-Check (Schritt 4):** Fragen 1–3 aus Tabelle und Werkzeug; Frage 4 – Ausfälle laut Länderquelle, Belastung aus den
   Spieldaten; Trainerwechsel und Frage 5 (Besonderheit): „nicht erhoben – kein Vorschau-Text (1.7)“. Alles außer bestätigten
   neuen Änderungen gibt ohnehin keine Richtung (1.6). Datenblatt Feld 7: Trainer und Besonderheit „nicht erhoben“.

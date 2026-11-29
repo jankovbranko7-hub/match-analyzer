@@ -348,9 +348,18 @@ def team_teil(label, tid, name, ms, order, pts, gd, pl, nm_t, sid, sm_spiele, sp
         for sp_name in spieler:
             hits = [p_ for p_ in kand if norm(sp_name).strip() and all(
                 t in norm(p_.get("full_name", "") + " " + (p_.get("known_as") or "")) for t in norm(sp_name).split())]
+            nur_nachname = False
+            if not hits and norm(sp_name).split():
+                # seit 29.11.2026: Quellen schreiben Vornamen verschieden („Giannis“ / „Ioannis“ Konstantelias) – Rückfall auf den
+                # Nachnamen, nur wenn er im Kader genau einen Spieler trifft; immer mit Warnung
+                nach_ = norm(sp_name).split()[-1]
+                h2 = [p_ for p_ in kand if len(nach_) >= 4 and nach_ in
+                      {(norm(p_.get(k_) or "").split() or [""])[-1] for k_ in ("full_name", "known_as")}]
+                if len(h2) == 1:
+                    hits, nur_nachname = h2, True
             if not hits:
-                out.append(f"   - {sp_name}: in FS nicht gefunden (normalisiert gesucht) – Position nicht in der Quelle (FS); "
-                           f"nur SM-Artikel/mögliche Startelf verwenden")
+                out.append(f"   - {sp_name}: in FS nicht gefunden (auch nicht über den Nachnamen) – Position nicht in der Quelle (FS); "
+                           f"Einsatz im letzten Pflichtspiel von Hand prüfen")
                 continue
             for p_ in hits[:2]:
                 stat = []
@@ -367,6 +376,9 @@ def team_teil(label, tid, name, ms, order, pts, gd, pl, nm_t, sid, sm_spiele, sp
                 # Suchname „Joseph“ traf den Vornamen von „Joseph Peter Rodon“, Leeds – Coventry 28.11.)
                 nach = {(norm(p_.get(k_) or "").split() or [""])[-1] for k_ in ("full_name", "known_as")} - {""}
                 q_ = set(norm(sp_name).split())
+                if nur_nachname:
+                    stat.append(f"**ZUORDNUNG PRÜFEN:** nur über den Nachnamen gefunden – Quelle schreibt „{sp_name}“, FS "
+                                f"„{p_.get('full_name')}“")
                 warn = ("" if len(q_) >= 2 or q_ & nach else
                         f" · **ZUORDNUNG PRÜFEN:** Suchname „{sp_name}“ trifft nicht den Nachnamen dieses FS-Eintrags "
                         f"(„{p_.get('full_name')}“) – evtl. anderer Spieler; mit vollem Namen erneut suchen")

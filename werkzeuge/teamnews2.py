@@ -809,7 +809,14 @@ def bericht(liga, heim, gast, sp_heim, sp_gast):
         for q, land, e in alle:
             if land and "kein Ausfall" not in e["status"] and not any(gleich_spieler(e["spieler"], n) for n in namen):
                 namen.append(e["spieler"])
-        SAMMLER[label] = dict(land=any(g[3] and finde_team(g[1], team) for g in geladen), namen=namen)
+        # Spieler, die nur in Meldungen der Teamseite (letzte 7 Tage) genannt sind – für die 7c-Prüfung (Rückkehrer, „angeschlagen“)
+        teams = {t_ for g in geladen for t_ in g[1]}
+        nur_meld_namen = []
+        for _, m in meldungen:
+            sp_ = (m.get("spieler") or "").strip()
+            if sp_ and sp_ not in teams and not any(gleich_spieler(sp_, n) for n in namen + nur_meld_namen):
+                nur_meld_namen.append(sp_)
+        SAMMLER[label] = dict(land=any(g[3] and finde_team(g[1], team) for g in geladen), namen=namen, meldung=nur_meld_namen)
         if not gefunden:
             out.append("- **Abgleich nicht möglich: Keine Zweitquelle hat dieses Team geliefert – Merkmal 14: „nicht verfügbar“.**")
             continue
@@ -846,7 +853,9 @@ def bericht(liga, heim, gast, sp_heim, sp_gast):
             out.append("  - nur Sports Mole und Sammelseite (Sammelseite ist kein Beleg – gilt als nicht bestätigt): " + "; ".join(nur_sammel))
         out.append("  - nur Sports Mole: " + (", ".join(nur_sm) or "–"))
         out.append("  - nur Zweitquelle: " + ("; ".join(f"{k} ({' | '.join(v)})" for k, v in nur_zq.items()) or "–"))
-    out.append("\n_„bestätigt“ heißt hier nur: Der Name steht bei Sports Mole und in einer Liste oder auf einer Teamseite (Fundstelle steht dabei). "
+    out.append("\n_Seit Version 1.7 entscheidet in Ligen mit Länderquelle die Länderquelle allein (Liste, Status-Abschnitt der Teamseite, "
+               "jüngste eindeutige Meldung); der Abgleich mit Sports-Mole-Namen unten gilt nur im Weg mit Vorschau-Text._")
+    out.append("_„bestätigt“ heißt hier nur: Der Name steht bei Sports Mole und in einer Liste oder auf einer Teamseite (Fundstelle steht dabei). "
                "Als bestätigt nach Regel 7e gilt ein Spieler nur, wenn ihn Sports Mole und die **Länderquelle** führen (Sammelseite allein ist "
                "kein Beleg); Status (bei Unterschied der schwächere) und „seit wann“ trägt der Bearbeiter ein. Eine Meldung (Schlagzeile, "
                "Ereignis) ist Text und kein Status – der Wortlaut entscheidet; das Werkzeug bewertet nichts._")

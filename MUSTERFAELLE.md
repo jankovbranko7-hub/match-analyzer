@@ -164,6 +164,14 @@ Heim N – Gast O, Bundesliga. Der Vorschau-Artikel wird nicht gelesen. Tipp nac
   Teamnews-Seite zeigt: **nicht eindeutig** → **geteilt → Spielen: nein – Teamnews unklar.** (Bei einem Tor-Markt gäbe „Midfielder“
   ohne Rollenwort keine Richtung – dann bliebe die Seite „zum Tipp“.)
 - **Rückkehrer** (ein Spieler steht nicht mehr in der Liste, „zurück im Training“): keine Richtung.
+- **Spieler nur in einer Meldung zu einem anderen Spiel** (Verteidiger V: „reist nicht mit zum Europapokalspiel“, vor 4 Tagen,
+  Rubrik „angeschlagen“; nicht in Liste und Status-Abschnitt): Status **unklar**. Dann 7c: letztes Pflichtspiel „nicht im Kader“
+  → nicht neu → keine Richtung, die Seite bleibt „zum Tipp“. Hätte V im letzten Pflichtspiel gespielt (neu) und spräche sein
+  Ausfall gegen den Tipp: „nicht eindeutig“ → „Spielen: nein – Teamnews unklar“.
+- **Unklarer Status bei einem nicht neuen Spieler** (W: „Aufbautraining“, seit Wochen nicht im Kader): keine Richtung.
+- **Unklarer neuer Spieler beim Gegner, dessen Ausfall nicht gegen den Tipp spräche:** ändert nichts.
+- **Stand der Teamseite älter als das letzte Pflichtspiel** (Stand 23.11., Spiel am 26.11.): vermerken; es gelten die Liste und
+  die Meldungen seit dem Spiel.
 - **Lage:** Trainerwechsel und Besonderheit „nicht erhoben – kein Vorschau-Text (1.7)“.
 - **Merkmale (Auszug):** (14) Zweitquelle: Länderquelle allein · (15) Ohne Zweitquelle: entfällt (1.7) · (19) Vorschau-Text
   gelesen: nein.

@@ -86,7 +86,7 @@ def lauf(name, args, datei, kopf):
 
 
 def warnungen(titel, text):
-    zs = [z.strip() for z in text.split("\n") if WARN.search(z) and not OHNE.search(z)]
+    zs = [z.strip() for z in text.split("\n") if WARN.search(z) and not OHNE.search(z) and not z.strip().startswith("Ergebnis:")]
     hinweis = (" → Der FS-Wert hier ist ein Sammelwert ohne Spielliste; maßgeblich ist der Abgleich Spiel für Spiel in "
                "datenblatt.md (Stufe 2, Zeile „Abweichungen SM ↔ FS“).")
     return [f"- [{titel}] {z[:600]}" + (hinweis if titel == "abgleich.py" and "Letzte 6 alle Wb." in z else "") for z in zs]
@@ -178,15 +178,15 @@ def main():
         t_sm, f1 = lauf("sm_spiel.py", [sh, sg] + (["--ohne-artikel"] if ohne_text else []), os.path.join(arbeit, "sm.txt"), kopf)
         if not t_sm.startswith("## Vorschau:"):
             warn.append(f"- [Sports Mole] Spielseite/Vorschau nicht gelesen ({f1 or 'unerwartete Ausgabe'}) – sm_spiel.py von Hand aufrufen")
-        for z in t_sm.split("\n")[:4]:
-            if z.startswith(("## Vorschau:", "Stand:")) and f"- Sports Mole {z}" not in out:
-                out.append(f"- Sports Mole {z}")
+        staende = [z[6:].strip() for z in t_sm.split("\n")[:4] if z.startswith("Stand:")]
+        if staende:
+            out.append("- Sports Mole, Stand der Vorschau-Seite (erstellt / zuletzt geändert): " + " / ".join(dict.fromkeys(staende)))
         t_ab, f2 = lauf("abgleich.py", [str(sid), sh, sg, fh, fg], os.path.join(ordner, "abgleich.md"), kopf)
         if f2:
             warn.append(f"- [abgleich.py] Werkzeug mit Fehler beendet: {f2}")
         warn += warnungen("abgleich.py", t_ab)
         with open(marke, "w") as f:
-            f.write(kennung)
+            f.write(kennung + ("|ohne" if ohne_text else ""))
         dateien = [f"  - Sports Mole (nur lesen, nicht ins Repo): {groesse(os.path.join(arbeit, 'sm.txt'))}",
                    f"  - Abgleich: {groesse(os.path.join(ordner, 'abgleich.md'))}"]
         if ohne_text:
@@ -210,8 +210,12 @@ def main():
                 print("\n".join(out + warn))
                 sys.exit(3)
             nh_, ng_ = tn.SAMMLER["Heim"]["namen"], tn.SAMMLER["Gast"]["namen"]
+            mh_, mg_ = tn.SAMMLER["Heim"].get("meldung", []), tn.SAMMLER["Gast"].get("meldung", [])
             out.append(f"- **Spieler mit Status laut Länderquelle – vom Werkzeug an datenblatt.py übergeben (bitte gegen teamnews.md "
                        f"gegenlesen):** {nh}: {', '.join(nh_) or 'keiner'} · {ng}: {', '.join(ng_) or 'keiner'}")
+            out.append(f"- **Zusätzlich übergeben – Spieler, die nur in Meldungen der letzten 7 Tage vorkommen (Text, kein Status; für "
+                       f"den Einsatz im letzten Pflichtspiel):** {nh}: {', '.join(mh_) or 'keiner'} · {ng}: {', '.join(mg_) or 'keiner'}")
+            nh_, ng_ = nh_ + mh_, ng_ + mg_
             extra = []
             for o in ("--ep", "--liga-heim", "--liga-gast"):
                 if opt[o]:
@@ -237,8 +241,10 @@ def main():
         out.append("- Dateien:")
         out += dateien
     else:
-        if not os.path.exists(marke) or open(marke).read().strip() != kennung:
+        stand1 = open(marke).read().strip() if os.path.exists(marke) else ""
+        if stand1 not in (kennung, kennung + "|ohne"):
             sys.exit(f"ABBRUCH: Stufe 1 (holen) ist für {nh} – {ng} in {ordner} noch nicht gelaufen – erst Stufe 1.")
+        ohne_text = stand1.endswith("|ohne")
         spieler = []
         for o in ("--spieler-heim", "--spieler-gast"):
             if opt[o] is None:
@@ -253,7 +259,14 @@ def main():
             if opt[o]:
                 extra += [o, opt[o]]
         t_db, f1 = lauf("datenblatt.py", [str(sid), fh, fg, "--sm", sh, sg] + spieler + extra, os.path.join(ordner, "datenblatt.md"), kopf)
-        t_tn, f2 = lauf("teamnews2.py", [opt["--liga"], tn_h, tn_g] + spieler, os.path.join(ordner, "teamnews.md"), kopf)
+        if ohne_text:
+            # Weg ohne Vorschau-Text (1.7): Stufe 2 reicht nur Spieler ans Datenblatt nach – teamnews.md bleibt, wie Stufe 1 sie
+            # geschrieben hat (kein Abgleich mit Sports-Mole-Namen)
+            t_tn, f2 = "", ""
+            out.append("- Weg ohne Vorschau-Text: nur datenblatt.md neu geschrieben (mit den hier übergebenen Namen – alle nennen, die "
+                       "das Datenblatt führen soll); teamnews.md unverändert aus Stufe 1.")
+        else:
+            t_tn, f2 = lauf("teamnews2.py", [opt["--liga"], tn_h, tn_g] + spieler, os.path.join(ordner, "teamnews.md"), kopf)
         for titel, f_ in (("datenblatt.py", f1), ("teamnews2.py", f2)):
             if f_:
                 warn.append(f"- [{titel}] Werkzeug mit Fehler beendet: {f_}")
@@ -262,7 +275,8 @@ def main():
         warn += warnungen("datenblatt.py", t_db) + warnungen("teamnews2.py", t_tn)
         out.append("- Dateien:")
         out.append(f"  - Datenblatt: {groesse(os.path.join(ordner, 'datenblatt.md'))}")
-        out.append(f"  - Zweitquelle mit Namensabgleich: {groesse(os.path.join(ordner, 'teamnews.md'))}")
+        if not ohne_text:
+            out.append(f"  - Zweitquelle mit Namensabgleich: {groesse(os.path.join(ordner, 'teamnews.md'))}")
         nach = ("Als Nächstes: beide Dateien lesen. Sie sind die Anlage zum Abschnitt – ihre Blöcke werden NICHT abgeschrieben; im "
                 "Abschnitt stehen nur die Zahlen, auf die sich ein Satz stützt, wörtlich aus der Anlage.")
     out.append(f"- **Warnzeilen der Werkzeuge ({len(warn)}) – jede im Abschnitt klären und vermerken:**" + ("" if warn else " keine"))

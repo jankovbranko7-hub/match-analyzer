@@ -16,10 +16,12 @@ Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). 
 ```
 ## <Nr.> · <Anstoß> · <Heim> – <Gast>            (bei Grenzfall: „(Grenzfall)“ auch in der Überschrift)
 
-- **Anlage:** <Ordner der Anlage; Dateien `abgleich.md`, `teamnews-listen.md`, `datenblatt.md`, `teamnews.md` mit Uhrzeit laut
-  Werkzeug – nicht abgeschrieben>
-- **Schritt 1 – Abrufen:** <SM-Vorschau mit Stand, gehört zu diesem Termin (Tag und Anstoß SM = FS laut Sammelaufruf); vier
-  SM-Teile vorhanden; match_id; was nicht verwendet wurde (H2H-Sätze, Datenanalyse, Quoten, „We say“)>
+- **Weg:** <ohne Vorschau-Text (Liga mit Länderquelle) / mit Vorschau-Text (Liga ohne Länderquelle) / mit Vorschau-Text –
+  Länderquelle ausgefallen>
+- **Anlage:** <Ordner der Anlage; Dateien mit Uhrzeit laut Werkzeug – ohne Vorschau-Text: `abgleich.md`, `teamnews.md`,
+  `datenblatt.md`; mit Vorschau-Text zusätzlich `teamnews-listen.md` – nicht abgeschrieben>
+- **Schritt 1 – Abrufen:** <SM-Vorschau mit Stand, gehört zu diesem Termin (Tag und Anstoß SM = FS laut Sammelaufruf); die
+  SM-Teile vorhanden (ohne Vorschau-Text drei: Spielseite, Tabelle, Torschützen; sonst vier); match_id; was nicht verwendet wurde (H2H-Sätze, Datenanalyse, Quoten, „We say“)>
 - **Zweitquelle Teamnews (`teamnews2.py`, Uhrzeit):** <welche Länderquelle, Team dort gefunden; Stand der Liste und der Teamseite
   (Datum, Uhrzeit laut Quelle); je Team: bestätigt (Liste oder Teamseite) / nur Sports Mole / nur Länderquelle; oder „nicht
   verfügbar“ mit Grund>
@@ -30,7 +32,10 @@ Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). 
      `datenblatt.md`, Block „Datenblatt <Team>“** – nicht abschreiben. Hier nur: <was die Anlage nicht enthält oder was von Hand
      ergänzt/berichtigt wurde – z. B. Pokalspiele ohne Datum, Spielklasse eines Pokalgegners, SM-Tabellenplatz bei Abweichung;
      Europapokal: Heimliga-Block aus `kontext.py`>
-  5. Teamnews nach Originalwort: <fehlt / fraglich / gesperrt / zurück, je Spieler mit englischem Wortlaut, Position mit Quelle
+  5. **Ohne Vorschau-Text:** <je Spieler der Länderquelle eine Zeile: Statuswort im Original · Fundstelle (Liste / Teamseite /
+     Meldung) mit Stand · Position (FS) oder „Position nicht in der Quelle“ · Einsatz im letzten Pflichtspiel · „neu“ / „nicht neu –
+     keine Richtung“ / „Status unklar“; die vom Werkzeug übergebenen Namen gegen `teamnews.md` gelesen>
+     **Mit Vorschau-Text** – Teamnews nach Originalwort: <fehlt / fraglich / gesperrt / zurück, je Spieler mit englischem Wortlaut, Position mit Quelle
      oder „Position nicht in der Quelle“, Einsatz im letzten Pflichtspiel und „neu“ / „nicht neu – keine Richtung“ (Regel 7c),
      Zweitquelle: „bestätigt (<Länderquelle>: Statuswort im Original, seit wann)“ / „nicht bestätigt – nur Sports Mole“ (Regel 7e);
      eigene Liste „nur <Länderquelle>“ mit Statuswort, seit wann, Position, Einsatz im letzten Pflichtspiel; oder „Zweitquelle
@@ -72,19 +77,21 @@ Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). 
   Gegenangaben (Rang 1–2) mit Gegenangaben-Prüfung:
   - <Gegenangabe> → **dreht den Tipp: ja/nein**, weil <…>
 - **Schritt 8 – Kennzeichnung: <beide einig / geteilt>.**
-  - Teamnews-Seite (Rang 1 – Sports Mole + Länderquelle) zeigt: <zum Tipp / woandershin (wohin) / nicht eindeutig> – weil
+  - Teamnews-Seite (Rang 1 – ohne Vorschau-Text: Länderquelle allein; sonst Sports Mole + Länderquelle) zeigt: <zum Tipp /
+    woandershin (wohin) / nicht eindeutig> – weil
     <„zum Tipp“: keine bestätigte neue Änderung gegen den Tipp, keine nicht bestätigte Angabe dagegen · „woandershin“: bestätigte
     neue Änderung gegen den Tipp, auch wenn sie ihn nicht dreht · „nicht eindeutig“: nicht bestätigte Angabe gegen den Tipp>
   - Zahlen-Seite (Rang 2 – Saisonstärke und Chancen) zeigt: <zum Tipp / woandershin (wohin) / nicht eindeutig> – weil
     <Sieg-Markt: Bausteine (a)–(c) alle zu diesem Team, (d) und Spielort nicht zum anderen · Tor-Markt: was T1–T3 tragen>
-  - **Spielen: <ja / nein – nur Beobachtung / nein – Teamnews nicht bestätigt>**
+  - **Spielen: <ja / nein – nur Beobachtung / nein – Teamnews nicht bestätigt (Weg mit Vorschau-Text) / nein – Teamnews unklar
+    (Weg ohne Vorschau-Text)>**
 - **Merkmale:** (1) <Wettart> · (2) <beide einig / geteilt>, <geändert / nicht geändert> · (3) Grenzfall: <ja (welcher Markt
   fast gleich stark) / nein> · (4) Tipp geändert: <ja (ursprünglicher Markt) / nein> · (5) neue Rang-1-Gegenangabe: <ja (wer) / nein> ·
   (6) Rang-2-Blöcke einig: <ja / nein (welcher nicht)> · (7) gegensätzliche Profile: <ja / nein> · (8) Datenlage vollständig:
   <ja / nein (was fehlt)> · (9) zweitbester Markt: <Markt> · (10) Kräfteverhältnis: <klarer Favorit (Team) / ausgeglichen / nicht
   eindeutig>; Tabellenhöher: <Heim / Gast> · (11) Spielen: <ja / nein> · (12) Schattentipp: <Markt> – <gleich / anders wegen
-  4b-Ausschluss / anders wegen Vorrang Sieg-Markt> · (14) Zweitquelle: <bestätigt / weicht ab (wer, was) – Rang 1 betroffen:
-  ja/nein / nicht verfügbar> · (15) Ohne Zweitquelle: Tipp <Markt>, Spielen <ja/nein> – <gleich / anders> ·
+  4b-Ausschluss / anders wegen Vorrang Sieg-Markt> · (14) Zweitquelle: <Länderquelle allein (Weg ohne Vorschau-Text) / bestätigt / weicht ab (wer, was) – Rang 1 betroffen:
+  ja/nein / nicht verfügbar> · (15) Ohne Zweitquelle: <entfällt (1.7) / Tipp <Markt>, Spielen <ja/nein> – gleich / anders> ·
   (17) Kennzeichnung nach 1.5: <beide einig / geteilt> – weil <eigener Rang-1-Grund nach alter Lesart vorhanden oder nicht; Blöcke
   der letzten 6> · (18) Alte Gründe: zeigten zu: <Markt / zum Tipp / keinem> – weil <Serie, Dringlichkeit, Trainerwechsel,
   Belastung, Tor-Flaute, Tor-Profil – was davon wohin gezeigt hätte> · (19) Vorschau-Text gelesen: <nein / ja – Liga ohne
