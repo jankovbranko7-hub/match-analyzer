@@ -665,3 +665,20 @@ Augsburg): keine Abweichung vom Werkzeug. Alle Hinweise vor dem Senden der Tipps
   Pflichtspiel (25.11.) ungenutzt auf der Bank, stand am 21.11. in der Startelf und ist jetzt „in leggero dubbio“. Nach dem Wortlaut
   von 7c („noch spielte – Startelf oder eingewechselt“) nicht neu → „beide einig“, Spielen: ja. Mit „neu“ wäre der Tipp „geteilt“,
   Spielen: nein. Hier hängt „Spielen“ an der Frage – nach dem Wortlaut entschieden, dem Nutzer offen gesagt.
+
+## 29.11.2026 · Schritt 3 (Toulouse – Rennes, NEC – Twente) – Weg mit Vorschau-Text
+
+- Keine Fehler in Stufe 1 und Stufe 3; Stichprobe von Hand (Toulouse – Rennes) ohne Abweichung vom Werkzeug. Kein Tipp geändert.
+- Von den Bearbeitern im eigenen Kontrolldurchgang berichtigt (ohne Tippwirkung): 3a – „Donnum“/„Jorgensen“ in FS-Schreibweise
+  („Dønnum“/„Jørgensen“) nachgereicht (M, Lehre: Sonderzeichen); Toulouse-Abwehr daheim „am Schnitt“ → „nahe am Schnitt, nicht klar
+  besser“ (H). 3b – Serie „daheim in der Liga keinen Sieg“ in einer Widerlegung gestrichen (C, Lehre 18a); „stärkster
+  Auswärts-Angriff“ auf „nach xG“ eingegrenzt (H).
+- 3a: SM-Satz „Donnum is eligible to return from his suspension“ wohl überholt (laut FS am 06.11. nicht im Kader, am 21.11.
+  eingewechselt) – G (Hinweis) – UK; im Abschnitt als „nicht klärbar“ geführt, ohne Folge.
+- **Begleitdatei (Regeltext), vom Prüfer gefunden – offen an den Nutzer, nichts geändert:** `MUSTERFAELLE.md`, Kurzregel
+  „Tor-Sätze T1–T3“ führt „trifft“ unter „nur, wenn Angriff und Abwehr klar vom Schnitt abweichen“ – Widerspruch zu Schritt 5 der
+  Regeldatei („am Schnitt genügt“) und zur Kurzregel „Am Schnitt“ derselben Datei. Bearbeiter und Stufe 1 folgten der maßgeblichen
+  Regeldatei (betroffen 1c, 1e, 3a). Lehre: `regelcheck.py` prüft Begriffe, nicht Widersprüche innerhalb einer Begleitdatei.
+- Knappe Stellen (kein Fehler, dem Nutzer offen gesagt): 3a T3 „trifft“ (Toulouse daheim roh knapp unter dem Schnitt, nach der
+  Leseregel am Schnitt); 3b Baustein (b) (Twente +1.34 gegen NEC +0.57, NEC selbst Rang 6/18 – bei „keinem“ wäre „Spielen: nein“).
+- **Offen an den Nutzer:** Wortliste Feld 5 – „confirmed absentees“, „is unavailable“, „questionable“ stehen nicht in der Liste.
