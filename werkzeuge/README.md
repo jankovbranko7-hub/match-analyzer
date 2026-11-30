@@ -9,6 +9,17 @@ hier werden Quoten verwendet):
   `system-c/pruefung-2026-11-28.md`.
 - `c_modell.py` – Rechenkern (wird von den drei Werkzeugen benutzt).
 
+System E („Filter-System“, seit 30.11.2026, Regeln `SYSTEM-E.md` – eigenständig, aus drei FootyStats-PDFs des Nutzers; mit Quoten):
+- `e_daten.py holen|stand --cache <Ordner> [--frisch-laufend]` – lädt die 46 Vereinsligen des Abos (ab 2020/21) schlank in einen
+  Cache-Ordner außerhalb des Repos.
+- `e_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga "<Teil des Namens>,…"] [--zeilen 8] [--eintragen]` – Tagesliste der
+  fünf Regeln (Starkes Heimteam, Starkes Auswärtsteam, Beide treffen Suche/Prüfliste, Tore satt); `--eintragen` schreibt ins
+  Tippbuch `system-e/tipps.jsonl`.
+- `e_tag.py gespielt <Spiel-ID> <Regel> <Quote>` · `e_tag.py auswertung --cache <Ordner>` – gespielte Wetten vermerken, Ergebnisse
+  nachtragen, je Regel Treffer und Gewinn/Verlust in Einheiten.
+- `e_test.py --cache <Ordner>` – Prüfung der Regeln an alten Spielen; Ergebnis in `system-e/pruefung-2026-11-30.md`.
+- `e_regeln.py` – die Regeln mit allen Zahlen (wird von Tagesliste und Prüfung benutzt).
+
 Sports-Mole-Check (seit 20.11.2026):
 - `datenblatt.py <saison> "<FS-Heim>" "<FS-Gast>" [--sm "<sm-heim>" "<sm-gast>" | --sm-seite <URL>] [--spieler-heim "A,B"]
   [--spieler-gast "C,D"] [--ep <saison>] [--liga-heim <saison>] [--liga-gast <saison>]` (seit 27.11.2026, Pflicht) – ein Aufruf
