@@ -241,6 +241,10 @@ ein eigenständiges System daraus gewünscht; am selben Tag danach: „Kannst du
 Perfektion zu bauen“ → **Version 2.0**. Es heißt **System E / Filter-System**, Regeln: `SYSTEM-E.md`. Es steht **neben** den
 anderen Systemen und ändert dort nichts:
 
+- **Eigener Branch (Wunsch des Nutzers vom 30.11.2026: „Eigener Branch System E“):** System E liegt **nur auf dem Branch
+  `system-e`** – Regeln, Berichte, Werkzeuge (`werkzeuge/e_*.py`) und Tippbuch; von `forebet-system` wurde es entfernt.
+  Tageslisten, Tippbuch und Änderungen von System E werden nur nach `system-e` gepusht – **nicht** nach `forebet-system`
+  mitziehen (die Regel „Branch `forebet-system` immer automatisch mitziehen“ gilt für System E nicht).
 - **Auslöser:** „System E …“ (mit Tag und Ligen nach Wunsch) = System E. Ohne klares Wort nachfragen.
 - **Gespielt werden zwei Regeln:** **Regel A – Beide treffen (Kern):** BTTS-Rang ≥ 65 %, schwächerer Angriff xG ≥ 1,20 je Spiel,
   Quote „Beide treffen – Ja“ ≥ 1,80. **Regel B – Starkes Heimteam mit echter Stärke:** PPG daheim ≥ 2,00, xG-Differenz des
