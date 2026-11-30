@@ -67,6 +67,9 @@ Sports-Mole-Check (seit 20.11.2026):
   Wettart, Grenzfall. Nur Auswertung – die Quoten fließen in keinen Tipp ein.
 - `b_suche.py --cache <Ordner>` (seit 28.11.2026, Wunsch des Nutzers „tief graben“) – Verbesserungssuche an alten Spielen mit
   Quoten: welche Kennzahlen des Datenblatts etwas vorhersagen, 4b-Näherung und Tor-Muster am Preis, Märkte, Saisonphase, Ligen.
+- `b_torsaetze.py --cache <Ordner>` (30.11.2026, Auftrag des Nutzers: vier FootyStats-PDFs) – Prüfung der Tor-Sätze T1–T3 an
+  alten Spielen: was die vier Tor-Märkte bringen, wenn die Zahlen-Seite sie trägt; „Beide treffen – Ja“ gegen „Nein“; Sätze der
+  PDFs. Liest einen Cache im Format von `e_daten.py` (Branch `system-e`). Bericht: `tipps/sportsmole/pdf-pruefung-2026-11-30.md`.
 - `b_lage.py --cache <Ordner>` (28.11.2026) – Lage-Check an alten Spielen: Serien, Dringlichkeit, Trainerwechsel, Belastung (mit
   Europapokal-Terminen), Aufsteiger, Form-Zeiträume, Form gegen Erwartung, Tor-Serien und Tor-Profile – je Faktor gegen
   Saisonstärke und Markt, Gegenprobe auf zwei Zeiträumen und je Liga.
