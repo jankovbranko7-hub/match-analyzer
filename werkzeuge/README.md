@@ -70,6 +70,9 @@ Sports-Mole-Check (seit 20.11.2026):
 - `b_torsaetze.py --cache <Ordner>` (30.11.2026, Auftrag des Nutzers: vier FootyStats-PDFs) – Prüfung der Tor-Sätze T1–T3 an
   alten Spielen: was die vier Tor-Märkte bringen, wenn die Zahlen-Seite sie trägt; „Beide treffen – Ja“ gegen „Nein“; Sätze der
   PDFs. Liest einen Cache im Format von `e_daten.py` (Branch `system-e`). Bericht: `tipps/sportsmole/pdf-pruefung-2026-11-30.md`.
+- `c_quer.py --cache <Ordner>` und `c_quer_preis.py sammeln|auswerten --cache <Ordner> --ziel <Ordner>` (30.11.2026, Forschung,
+  Auftrag des Nutzers „das gewisse Etwas“) – Quermarkt-Test: Nebenmärkte gegen das Torbild der Hauptmärkte; Teil 2 mit dem
+  Quotenvergleich vieler Anbieter gegen die Pinnacle-Linie (Probe). Bericht: `system-c/quermarkt-2026-11-30.md`. Keine Regel.
 - `b_spielbar.py --cache <Ordner>` (30.11.2026) – die vier seit 1.7.3 gespielten Märkte (Heimsieg, Auswärtssieg, Über 2,5,
   Unter 2,5) an alten Spielen, wenn die Zahlen-Seite sie trägt; neun vorab festgelegte Vermutungen (Heim- gegen
   Auswärts-Favorit, Saisonphase, Unter-Gegenangabe, Favoriten-Bedingung, Ballbesitz-Duell). Baut auf `b_torsaetze.py` auf.
