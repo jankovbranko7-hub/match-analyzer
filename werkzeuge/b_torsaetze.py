@@ -173,12 +173,17 @@ def zeilen(cache):
             btts = (sum(1 for x in hh if x["gf"] > 0 and x["ga"] > 0) / len(hh) + sum(1 for x in aa if x["gf"] > 0 and x["ga"] > 0) / len(aa)) / 2
             out.append(dict(m=m, per=per(m["saison"]), gh=gh, ga=ga, t1=t1, t2=t2, t3=t3, fav=fav, lh=lh, la=la, btts=btts,
                             xmin=min(mittel(hh, "xf"), mittel(aa, "xf")), gegH=mittel(hh, "ga"), gegA=mittel(aa, "ga"),
-                            gross=m["liga"] in GROSS))
+                            gross=m["liga"] in GROSS,
+                            # für `b_spielbar.py`: Bausteine (a) Punkte je Spiel, (b) xG-Differenz, (c) Tordifferenz – Heim minus Gast
+                            d=d, ort=pk(hh) - pk(aa), n=min(len(gH), len(gA)),
+                            sd=(mittel(gH, "sf") - mittel(gH, "sa")) - (mittel(gA, "sf") - mittel(gA, "sa")),
+                            dreiH=sum(1 for x in gH[-6:] if x["gf"] >= 3), dreiA=sum(1 for x in gA[-6:] if x["gf"] >= 3),
+                            bes=(mittel(gH, "bp") + mittel(gA, "bp")) if all(x["bp"] > 0 for x in gH + gA) else None))
         xfh, xfa = m.get("team_a_xg") or 0, m.get("team_b_xg") or 0
         sh, sa = max(m.get("team_a_shotsOnTarget") or 0, 0), max(m.get("team_b_shotsOnTarget") or 0, 0)
         if xfh > 0 and xfa > 0 and sh + sa > 0:
-            eh = dict(gf=gh, ga=ga, xf=xfh, xa=xfa, sf=sh, sa=sa)
-            ea = dict(gf=ga, ga=gh, xf=xfa, xa=xfh, sf=sa, sa=sh)
+            eh = dict(gf=gh, ga=ga, xf=xfh, xa=xfa, sf=sh, sa=sa, bp=max(m.get("team_a_possession") or 0, 0))
+            ea = dict(gf=ga, ga=gh, xf=xfa, xa=xfh, sf=sa, sa=sh, bp=max(m.get("team_b_possession") or 0, 0))
             H[th].append(eh)
             A[ta].append(ea)
             ges[key][th].append(eh)

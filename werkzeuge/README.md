@@ -70,6 +70,10 @@ Sports-Mole-Check (seit 20.11.2026):
 - `b_torsaetze.py --cache <Ordner>` (30.11.2026, Auftrag des Nutzers: vier FootyStats-PDFs) – Prüfung der Tor-Sätze T1–T3 an
   alten Spielen: was die vier Tor-Märkte bringen, wenn die Zahlen-Seite sie trägt; „Beide treffen – Ja“ gegen „Nein“; Sätze der
   PDFs. Liest einen Cache im Format von `e_daten.py` (Branch `system-e`). Bericht: `tipps/sportsmole/pdf-pruefung-2026-11-30.md`.
+- `b_spielbar.py --cache <Ordner>` (30.11.2026) – die vier seit 1.7.3 gespielten Märkte (Heimsieg, Auswärtssieg, Über 2,5,
+  Unter 2,5) an alten Spielen, wenn die Zahlen-Seite sie trägt; neun vorab festgelegte Vermutungen (Heim- gegen
+  Auswärts-Favorit, Saisonphase, Unter-Gegenangabe, Favoriten-Bedingung, Ballbesitz-Duell). Baut auf `b_torsaetze.py` auf.
+  Bericht: `tipps/sportsmole/spielbar-2026-11-30.md`.
 - `b_lage.py --cache <Ordner>` (28.11.2026) – Lage-Check an alten Spielen: Serien, Dringlichkeit, Trainerwechsel, Belastung (mit
   Europapokal-Terminen), Aufsteiger, Form-Zeiträume, Form gegen Erwartung, Tor-Serien und Tor-Profile – je Faktor gegen
   Saisonstärke und Markt, Gegenprobe auf zwei Zeiträumen und je Liga.
