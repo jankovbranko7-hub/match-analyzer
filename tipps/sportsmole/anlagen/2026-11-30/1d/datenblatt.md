@@ -1,0 +1,87 @@
+<!-- erzeugt von paket.py daten am 30.11.2026 09:55 (deutsche Zeit) · Werkzeug: datenblatt.py '17217' 'Benfica' 'Famalicão' '--sm' 'Benfica' 'Famalicao' '--spieler-heim' 'Leandro Barreiro,Fredrik Aursnes,Gianluca Prestianni,Evangelos Pavlidis' '--spieler-gast' 'Matheus Mattara,Rodrigo Pinheiro,Georgios Koutsias' -->
+## Datenblatt-Werkzeug · Benfica – Famalicão · FS-Saison 17217 · erstellt 30.11.2026 09:55 (deutsche Zeit)
+- FS-Spiel: match_id 8574352, Anstoß 30.11.2026 21:15 (deutsche Zeit), Spieltag 12
+- SM-Formdaten gelesen (Liga-Slug primeira-liga); Liga- und Europapokal-Spiele in beide Richtungen mit FS abgeglichen.
+- **Abweichungen SM ↔ FS:** keine in den Formdaten (Tabellenplatz mit SM-Tabelle selbst abgleichen)
+
+### Datenblatt Benfica (Heim, FS-Team-ID 78)
+1. **Tabelle (aus FS-Spielen; mit SM-Tabelle abgleichen, Punktabzüge zählt FS nicht):** Platz 2 von 18, 28 Pkt aus 11 Sp (2.55 je Spiel), TD +20. Nachbarn: 1. Porto 36 (12 Sp, TD +24) | 2. Benfica 28 (11 Sp, TD +20) | 3. Sporting CP 24 (12 Sp, TD +11) | 4. Santa Clara 24 (12 Sp, TD +10).
+   Abstände (Punkte des Platzes minus eigene): Platz 1: +8 Pkt · Platz 1: +8 · Platz 3: -4 · Relegationsplatz 16: -20 · erster Abstiegsplatz 17: -20
+2./4. **Zahlen mit Bezug** (FS; Spiel = über 2,5 / beide treffen, Team = Tor / Gegentor / zu null):
+- **letzte 6 Liga** (6 Sp.): 5-0-1, 12:7 · über 2,5 4/6 (3:2, 2:1, 1:3, 3:1) · beide treffen 4/6 (Spiel) · Tor 6/6, ohne Tor 0/6 (–) · Gegentor 4/6, zu null 2/6 (1:0, 2:0) (Team) · 3+ eigene Tore 2-mal (3:2, 3:1)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 08.11. A Estrela Amadora (Pl. 13) 3:2 · 02.11. H Alverca (Pl. 9) 1:0 · 26.10. A Santa Clara (Pl. 4) 2:1 · 11.10. H Vitória Guimarães (Pl. 14) 2:0 · 20.09. A Porto (Pl. 1) 1:3 · 13.09. H Gil Vicente (Pl. 5) 3:1
+- **letzte 6 alle Wb. (SM-Formdaten; mit FS abgeglichen, FS-Spiele die in SM fehlen ergänzt)** (6 Sp.): 5-0-1, 12:9 · über 2,5 5/6 (0:4, 3:1, 3:2, 3:1, 2:1) · beide treffen 4/6 (Spiel) · Tor 5/6, ohne Tor 1/6 (0:4) · Gegentor 5/6, zu null 1/6 (1:0) (Team) · 3+ eigene Tore 3-mal (3:1, 3:2, 3:1; davon nationaler Pokal/anderer Wb.: 3:1 Torreense (anderer Wb.) [taca-de-portugal] – Spielklasse des Gegners laut Quelle prüfen, Spiele gegen unterklassige Gegner zählen für die 3+-Regeln nicht (1.4.1))
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 26.11. A Viktoria Plzeň (anderer Wb.) 0:4 (europa-league) · Datum n. i. Q. A Torreense (anderer Wb.) 3:1 (taca-de-portugal) · 08.11. A Estrela Amadora (Pl. 13) 3:2 · 05.11. H Lech Poznań (anderer Wb.) 3:1 (europa-league) · 02.11. H Alverca (Pl. 9) 1:0 · 26.10. A Santa Clara (Pl. 4) 2:1
+- **Liga daheim Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (5 Sp.): 4-1-0, 10:4 · über 2,5 3/5 (3:1, 2:1, 2:2) · beide treffen 3/5 (Spiel) · Tor 5/5, ohne Tor 0/5 (–) · Gegentor 3/5, zu null 2/5 (1:0, 2:0) (Team) · 3+ eigene Tore 1-mal (3:1)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 02.11. H Alverca (Pl. 9) 1:0 · 11.10. H Vitória Guimarães (Pl. 14) 2:0 · 13.09. H Gil Vicente (Pl. 5) 3:1 · 31.08. H GD Estoril Praia (Pl. 18) 2:1 · 09.08. H Academico Viseu (Pl. 7) 2:2
+- **Liga auswärts Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (6 Sp.): 5-0-1, 20:6 · über 2,5 6/6 (3:2, 2:1, 1:3, 4:0, 3:0, 7:0) · beide treffen 3/6 (Spiel) · Tor 6/6, ohne Tor 0/6 (–) · Gegentor 3/6, zu null 3/6 (4:0, 3:0, 7:0) (Team) · 3+ eigene Tore 4-mal (3:2, 4:0, 3:0, 7:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 08.11. A Estrela Amadora (Pl. 13) 3:2 · 26.10. A Santa Clara (Pl. 4) 2:1 · 20.09. A Porto (Pl. 1) 1:3 · 09.09. A Moreirense FC (Pl. 10) 4:0 · 05.09. A CS Marítimo (Pl. 15) 3:0 · 17.08. A Casa Pia (Pl. 16) 7:0
+- **Liga letzte 5 daheim** (5 Sp.): 4-1-0, 10:4 · über 2,5 3/5 (3:1, 2:1, 2:2) · beide treffen 3/5 (Spiel) · Tor 5/5, ohne Tor 0/5 (–) · Gegentor 3/5, zu null 2/5 (1:0, 2:0) (Team) · 3+ eigene Tore 1-mal (3:1)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 02.11. H Alverca (Pl. 9) 1:0 · 11.10. H Vitória Guimarães (Pl. 14) 2:0 · 13.09. H Gil Vicente (Pl. 5) 3:1 · 31.08. H GD Estoril Praia (Pl. 18) 2:1 · 09.08. H Academico Viseu (Pl. 7) 2:2
+- **Liga letzte 5 auswärts** (5 Sp.): 4-0-1, 13:6 · über 2,5 5/5 (3:2, 2:1, 1:3, 4:0, 3:0) · beide treffen 3/5 (Spiel) · Tor 5/5, ohne Tor 0/5 (–) · Gegentor 3/5, zu null 2/5 (4:0, 3:0) (Team) · 3+ eigene Tore 3-mal (3:2, 4:0, 3:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 08.11. A Estrela Amadora (Pl. 13) 3:2 · 26.10. A Santa Clara (Pl. 4) 2:1 · 20.09. A Porto (Pl. 1) 1:3 · 09.09. A Moreirense FC (Pl. 10) 4:0 · 05.09. A CS Marítimo (Pl. 15) 3:0
+3. **Letzter Sieg, letztes Tor, Serien:**
+- **Serien Liga (FS)** (vom letzten Spiel an): Tor in Folge 11 · ohne Tor in Folge 0 · zu null in Folge 0 · Gegentor in Folge 1 · ungeschlagen 4 · sieglos 0 · letzter Sieg: 08.11. A Estrela Amadora (Pl. 13) 3:2 · letztes Tor: 08.11. A Estrela Amadora (Pl. 13) 3:2
+- **Serien alle Wb. (nur letzte 6)** (vom letzten Spiel an): Tor in Folge 0 · ohne Tor in Folge 1 · zu null in Folge 0 · Gegentor in Folge 4 · ungeschlagen 0 · sieglos 1 · letzter Sieg: Datum n. i. Q. A Torreense (anderer Wb.) 3:1 · letztes Tor: Datum n. i. Q. A Torreense (anderer Wb.) 3:1
+4b. **Gegnerstärke der letzten 6** (alle Wb.; obere Hälfte = Platz 1–9; Baustein (d) in Schritt 4b):
+- gegen obere Hälfte: 2 Sp. 2-0-0, 3:1 (ohne Tor 0, zu null 1) – Alverca (Pl. 9) 1:0, Santa Clara (Pl. 4) 2:1
+- gegen untere Hälfte: 1 Sp. 1-0-0, 3:2 (ohne Tor 0, zu null 0) – Estrela Amadora (Pl. 13) 3:2
+- Gegner ohne Liga-Platz (Pokal/andere Liga – Spielklasse laut Quelle ergänzen): 3 Sp. 2-0-1, 6:6 (ohne Tor 1, zu null 0) – Viktoria Plzeň (anderer Wb.) 0:4, Torreense (anderer Wb.) 3:1, Lech Poznań (anderer Wb.) 3:1
+7. **Spiele davor/danach (FS):** letztes Pflichtspiel in FS 26.11. (Europa League) · letztes Ligaspiel 08.11. · nächste Liga: 30.11. 21:15 Benfica – Famalicão | 05.12. 16:30 CD Nacional – Benfica · nationale Pokalspiele: siehe SM-Formdaten (Datum steht dort nicht)
+5. **Startelf letztes Pflichtspiel laut FS** (26.11., Europa League, Viktoria Plzeň – Benfica, match 8700890): Anatolii Trubin, Alessandro Circati, Enzo Barrenechea, Dodi Lukebakio, Jakub Kamiński, Evangelos Pavlidis, Manu Silva, Rafa Silva, Souffian Elkarouani, Tomás Araújo, Daniel Armando Fonseca da Silva Banjaqui
+   **Spieler aus den Teamnews (Regel 7b/7c – Status nach Originalwort trägt der Agent ein):**
+   - Leandro Barreiro: Midfielder, 8 Eins., 2 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 08.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Fredrik Aursnes: Midfielder, 6 Eins., 1 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 08.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Gianluca Prestianni Gross: Forward, 11 Eins., 7 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 08.11. (Liga): Startelf [Goal 26] → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Evangelos Pavlidis: Forward, 11 Eins., 11 Tore (Liga) · 26.11. (Europa League): Startelf, ausgewechselt 83' · 08.11. (Liga): Startelf [Goal 90+4] → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
+   Achtung: Nationale Pokalspiele und ihre Aufstellungen führt FS nicht – war das letzte Pflichtspiel ein Pokalspiel, 7c dort laut SM prüfen.
+
+### Datenblatt Famalicão (Gast, FS-Team-ID 1033)
+1. **Tabelle (aus FS-Spielen; mit SM-Tabelle abgleichen, Punktabzüge zählt FS nicht):** Platz 11 von 18, 13 Pkt aus 11 Sp (1.18 je Spiel), TD +1. Nachbarn: 9. Alverca 15 (12 Sp, TD +0) | 10. Moreirense FC 14 (12 Sp, TD -7) | 11. Famalicão 13 (11 Sp, TD +1) | 12. CD Nacional 13 (12 Sp, TD -7) | 13. Estrela Amadora 11 (12 Sp, TD -5).
+   Abstände (Punkte des Platzes minus eigene): Platz 1: +23 Pkt · Platz 10: +1 · Platz 12: +0 · Relegationsplatz 16: -5 · erster Abstiegsplatz 17: -5
+2./4. **Zahlen mit Bezug** (FS; Spiel = über 2,5 / beide treffen, Team = Tor / Gegentor / zu null):
+- **letzte 6 Liga** (6 Sp.): 3-1-2, 11:8 · über 2,5 4/6 (0:3, 4:0, 1:4, 4:0) · beide treffen 2/6 (Spiel) · Tor 5/6, ohne Tor 1/6 (0:3) · Gegentor 3/6, zu null 3/6 (1:0, 4:0, 4:0) (Team) · 3+ eigene Tore 2-mal (4:0, 4:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 06.11. H FC Arouca (Pl. 6) 1:0 · 01.11. A Sporting Braga (Pl. 8) 0:3 · 25.10. A Rio Ave FC (Pl. 17) 4:0 · 12.10. H Alverca (Pl. 9) 1:4 · 19.09. A CD Nacional (Pl. 12) 4:0 · 13.09. H Sporting CP (Pl. 3) 1:1
+- **letzte 6 alle Wb. (SM-Formdaten; mit FS abgeglichen, FS-Spiele die in SM fehlen ergänzt)** (6 Sp.): 3-0-3, 10:8 · über 2,5 4/6 (0:3, 4:0, 1:4, 4:0) · beide treffen 1/6 (Spiel) · Tor 4/6, ohne Tor 2/6 (0:3, 0:1) · Gegentor 3/6, zu null 3/6 (1:0, 4:0, 4:0) (Team) · 3+ eigene Tore 2-mal (4:0, 4:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 06.11. H FC Arouca (Pl. 6) 1:0 · 01.11. A Sporting Braga (Pl. 8) 0:3 · 25.10. A Rio Ave FC (Pl. 17) 4:0 · Datum n. i. Q. A Paredes (anderer Wb.) 0:1 (taca-de-portugal) · 12.10. H Alverca (Pl. 9) 1:4 · 19.09. A CD Nacional (Pl. 12) 4:0
+- **Liga daheim Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (5 Sp.): 1-2-2, 4:7 · über 2,5 2/5 (1:4, 1:2) · beide treffen 3/5 (Spiel) · Tor 4/5, ohne Tor 1/5 (0:0) · Gegentor 3/5, zu null 2/5 (1:0, 0:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 06.11. H FC Arouca (Pl. 6) 1:0 · 12.10. H Alverca (Pl. 9) 1:4 · 13.09. H Sporting CP (Pl. 3) 1:1 · 30.08. H Gil Vicente (Pl. 5) 0:0 · 16.08. H CS Marítimo (Pl. 15) 1:2
+- **Liga auswärts Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (6 Sp.): 2-2-2, 11:7 · über 2,5 4/6 (0:3, 4:0, 4:0, 2:2) · beide treffen 2/6 (Spiel) · Tor 4/6, ohne Tor 2/6 (0:3, 0:1) · Gegentor 4/6, zu null 2/6 (4:0, 4:0) (Team) · 3+ eigene Tore 2-mal (4:0, 4:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 01.11. A Sporting Braga (Pl. 8) 0:3 · 25.10. A Rio Ave FC (Pl. 17) 4:0 · 19.09. A CD Nacional (Pl. 12) 4:0 · 05.09. A Estrela Amadora (Pl. 13) 2:2 · 23.08. A Santa Clara (Pl. 4) 0:1 · 07.08. A GD Estoril Praia (Pl. 18) 1:1
+- **Liga letzte 5 daheim** (5 Sp.): 1-2-2, 4:7 · über 2,5 2/5 (1:4, 1:2) · beide treffen 3/5 (Spiel) · Tor 4/5, ohne Tor 1/5 (0:0) · Gegentor 3/5, zu null 2/5 (1:0, 0:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 06.11. H FC Arouca (Pl. 6) 1:0 · 12.10. H Alverca (Pl. 9) 1:4 · 13.09. H Sporting CP (Pl. 3) 1:1 · 30.08. H Gil Vicente (Pl. 5) 0:0 · 16.08. H CS Marítimo (Pl. 15) 1:2
+- **Liga letzte 5 auswärts** (5 Sp.): 2-1-2, 10:6 · über 2,5 4/5 (0:3, 4:0, 4:0, 2:2) · beide treffen 1/5 (Spiel) · Tor 3/5, ohne Tor 2/5 (0:3, 0:1) · Gegentor 3/5, zu null 2/5 (4:0, 4:0) (Team) · 3+ eigene Tore 2-mal (4:0, 4:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 01.11. A Sporting Braga (Pl. 8) 0:3 · 25.10. A Rio Ave FC (Pl. 17) 4:0 · 19.09. A CD Nacional (Pl. 12) 4:0 · 05.09. A Estrela Amadora (Pl. 13) 2:2 · 23.08. A Santa Clara (Pl. 4) 0:1
+3. **Letzter Sieg, letztes Tor, Serien:**
+- **Serien Liga (FS)** (vom letzten Spiel an): Tor in Folge 1 · ohne Tor in Folge 0 · zu null in Folge 1 · Gegentor in Folge 0 · ungeschlagen 1 · sieglos 0 · letzter Sieg: 06.11. H FC Arouca (Pl. 6) 1:0 · letztes Tor: 06.11. H FC Arouca (Pl. 6) 1:0
+- **Serien alle Wb. (nur letzte 6)** (vom letzten Spiel an): Tor in Folge 1 · ohne Tor in Folge 0 · zu null in Folge 1 · Gegentor in Folge 0 · ungeschlagen 1 · sieglos 0 · letzter Sieg: 06.11. H FC Arouca (Pl. 6) 1:0 · letztes Tor: 06.11. H FC Arouca (Pl. 6) 1:0
+4b. **Gegnerstärke der letzten 6** (alle Wb.; obere Hälfte = Platz 1–9; Baustein (d) in Schritt 4b):
+- gegen obere Hälfte: 3 Sp. 1-0-2, 2:7 (ohne Tor 1, zu null 1) – FC Arouca (Pl. 6) 1:0, Sporting Braga (Pl. 8) 0:3, Alverca (Pl. 9) 1:4
+- gegen untere Hälfte: 2 Sp. 2-0-0, 8:0 (ohne Tor 0, zu null 2) – Rio Ave FC (Pl. 17) 4:0, CD Nacional (Pl. 12) 4:0
+- Gegner ohne Liga-Platz (Pokal/andere Liga – Spielklasse laut Quelle ergänzen): 1 Sp. 0-0-1, 0:1 (ohne Tor 1, zu null 0) – Paredes (anderer Wb.) 0:1
+7. **Spiele davor/danach (FS):** letztes Pflichtspiel in FS 06.11. (Liga) · letztes Ligaspiel 06.11. · nächste Liga: 30.11. 21:15 Benfica – Famalicão | 06.12. 21:30 Famalicão – Academico Viseu · nationale Pokalspiele: siehe SM-Formdaten (Datum steht dort nicht)
+5. **Startelf letztes Pflichtspiel laut FS** (06.11., Liga, Famalicão – FC Arouca, match 8574361): Garcia, Finn van Breemen, Tommie van De Looi, Marcos Vinicios Lopes Moura, Pedro Miguel Costa Santos, Mathias De Amorim, Víctor Rofino Gordo, Roméo Beney, Lazar Carević, Pedro Bondo Francisco, Georgios Koutsias
+   **Spieler aus den Teamnews (Regel 7b/7c – Status nach Originalwort trägt der Agent ein):**
+   - Matheus Mattara Colombo: Defender, 1 Eins., 0 Tore (Liga) · 06.11. (Liga): nicht im Kader · 01.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Rodrigo Pinheiro Ferreira: Defender, 10 Eins., 0 Tore (Liga) · 06.11. (Liga): nicht im Kader · 01.11. (Liga): Startelf [Yellow 70, Second Yellow 70] → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Georgios Koutsias: Forward, 11 Eins., 5 Tore (Liga) · 06.11. (Liga): Startelf, ausgewechselt 74' · 01.11. (Liga): Startelf → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
+   Achtung: Nationale Pokalspiele und ihre Aufstellungen führt FS nicht – war das letzte Pflichtspiel ein Pokalspiel, 7c dort laut SM prüfen.
+
+### Kräfteverhältnis – Tabelle und Spielort (Schritt 4b; Gegnerstärke steht oben je Team, xG- und Tordifferenz im Block „Saisonstärke und Chancen“ unten; im Europapokal die Blöcke „letzte 6“ oben)
+- Tabelle: Benfica: Platz 2, 28 Pkt (2.55 je Spiel) · Famalicão: Platz 11, 13 Pkt (1.18 je Spiel) · Abstand 9 Plätze, 15 Punkte.
+- Tabellenhöher (für die Merkmale-Zeile, Punkt 10): Heim (Benfica).
+- Spielort (Gegenprobe in 4b; Bilanz der Saison): Benfica daheim (Liga, Saison): 5 Sp. 4-1-0, 10:4, 2.60 Pkt je Spiel · Famalicão auswärts (Liga, Saison): 6 Sp. 2-2-2, 11:7, 1.33 Pkt je Spiel.
+- Einstufung (klarer Favorit / ausgeglichen / nicht eindeutig) trifft der Agent: je Baustein „zeigt zu: Heim / Gast / keinem“ – seit 1.6 in nationalen Ligen: Tabelle, xG-Differenz der Saison, Tordifferenz der Saison, Gegnerstärke; im Europapokal wie bisher: Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke – und der Spielort als Gegenprobe (Schritt 4b).
+
+### Saisonstärke und Chancen (Rang 2 seit Version 1.6 · Liga, Saison · je Spiel · „Rang x/n“ = Platz unter den 18 Teams, 1 = bester Wert; bei „gegen“ ist der kleinste Wert Rang 1)
+- Benfica gesamt (11 Sp, xG in 11): Punkte 2.55 (Rang 2/18) · Tordifferenz +1.82 (Rang 2/18) · xG-Differenz +1.19 (Rang 1/18) · xG 2.07 (Rang 1/18) / xG gegen 0.88 (Rang 2/18) · Schüsse aufs Tor 6.1 (Rang 2/18) / gegen 2.6 (Rang 1/18)
+- Famalicão gesamt (11 Sp, xG in 11): Punkte 1.18 (Rang 10/18) · Tordifferenz +0.09 (Rang 8/18) · xG-Differenz -0.10 (Rang 9/18) · xG 1.16 (Rang 15/18) / xG gegen 1.25 (Rang 8/18) · Schüsse aufs Tor 3.4 (Rang 14/18) / gegen 3.3 (Rang 8/18)
+- Benfica daheim (5 Sp): Tore 2.00 (Rang 2/18) / Gegentore 0.80 (Rang 5/18) · xG 2.36 (Rang 1/18) / xG gegen 0.72 (Rang 1/18) · Schüsse aufs Tor 6.6 (Rang 2/18) / gegen 2.4 (Rang 4/18)
+- Famalicão auswärts (6 Sp): Tore 1.83 (Rang 4/18) / Gegentore 1.17 (Rang 10/18) · xG 1.11 (Rang 11/18) / xG gegen 1.28 (Rang 6/18) · Schüsse aufs Tor 3.8 (Rang 6/18) / gegen 3.0 (Rang 4/18)
+- **Liga-Schnitt je Team und Spiel** (Vergleichswert für „klar über / klar unter“): Heimteams – xG 1.53, Schüsse aufs Tor 4.4, xG gegen 1.22, Schüsse aufs Tor gegen 3.7, Tore 1.26 · Auswärtsteams – xG 1.22, Schüsse aufs Tor 3.7, xG gegen 1.52, Schüsse aufs Tor gegen 4.3, Tore 1.34 · gesamt – xG 1.37, Schüsse aufs Tor 4.0 (für und gegen gleich)
+- **Paarung für die Tor-Märkte (Schritt 5 – die Sätze schreibt der Agent; Werte am Spielort, in Klammern „gesamt“ als Gegenprobe):**
+  - Heim-Angriff daheim gegen Gast-Abwehr auswärts: Benfica xG 2.36 (Rang 1/18), Schüsse aufs Tor 6.6 (Rang 2/18) (gesamt 2.07 (Rang 1/18), 6.1 (Rang 2/18)) · trifft auf Famalicão xG gegen 1.28 (Rang 6/18), Schüsse aufs Tor gegen 3.0 (Rang 4/18) (gesamt 1.25 (Rang 8/18), 3.3 (Rang 8/18))
+  - Gast-Angriff auswärts gegen Heim-Abwehr daheim: Famalicão xG 1.11 (Rang 11/18), Schüsse aufs Tor 3.8 (Rang 6/18) (gesamt 1.16 (Rang 15/18), 3.4 (Rang 14/18)) · trifft auf Benfica xG gegen 0.72 (Rang 1/18), Schüsse aufs Tor gegen 2.4 (Rang 4/18) (gesamt 0.88 (Rang 2/18), 2.6 (Rang 1/18))
+  - Schwächerer Angriff (nach xG je Spiel der Saison gesamt: Benfica 2.07, Famalicão 1.16): Famalicão – am Spielort (auswärts) xG 1.11 (Rang 11/18), Schüsse aufs Tor 3.8 (Rang 6/18)
+
+_Werkzeug zählt nur; Teamnews-Status (Originalwort), Lage-Check, Einstufung, Märkte und Tipp trifft der Agent._

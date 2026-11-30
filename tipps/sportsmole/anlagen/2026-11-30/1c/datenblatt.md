@@ -1,0 +1,91 @@
+<!-- erzeugt von paket.py daten am 30.11.2026 09:56 (deutsche Zeit) · Werkzeug: datenblatt.py '17217' 'Casa Pia' 'Sporting Braga' '--sm' 'Casa Pia' 'Braga' '--spieler-heim' 'André Gomes,João Rego,Jérémy Livolant' '--spieler-gast' 'Vítor Carvalho,Sikou Niakaté,Jonas Wind,Ricardo Horta,Pau Víctor,Fran Navarro' -->
+## Datenblatt-Werkzeug · Casa Pia – Sporting Braga · FS-Saison 17217 · erstellt 30.11.2026 09:56 (deutsche Zeit)
+- FS-Spiel: match_id 8574335, Anstoß 30.11.2026 21:15 (deutsche Zeit), Spieltag 12
+- SM-Formdaten gelesen (Liga-Slug primeira-liga); Liga- und Europapokal-Spiele in beide Richtungen mit FS abgeglichen.
+- **Abweichungen SM ↔ FS:** keine in den Formdaten (Tabellenplatz mit SM-Tabelle selbst abgleichen)
+- **Hinweise zur Zuordnung (prüfen):** Casa Pia: SM H „Sporting Lisbon“ 0:2 über Spielort, Reihenfolge und Ergebnis dem FS-Spiel 30.10. gegen „Sporting CP“ zugeordnet (Name anders geschrieben) – Gegner prüfen; Sporting Braga: SM A „Aarhus“ 0:0 über Spielort, Reihenfolge und Ergebnis dem FS-Spiel 05.11. gegen „AGF“ zugeordnet (Name anders geschrieben) – Gegner prüfen
+
+### Datenblatt Casa Pia (Heim, FS-Team-ID 4810)
+1. **Tabelle (aus FS-Spielen; mit SM-Tabelle abgleichen, Punktabzüge zählt FS nicht):** Platz 16 von 18, 8 Pkt aus 11 Sp (0.73 je Spiel), TD -14. Nachbarn: 14. Vitória Guimarães 10 (12 Sp, TD -1) | 15. CS Marítimo 8 (11 Sp, TD -13) | 16. Casa Pia 8 (11 Sp, TD -14) | 17. Rio Ave FC 8 (12 Sp, TD -15) | 18. GD Estoril Praia 2 (11 Sp, TD -17).
+   Abstände (Punkte des Platzes minus eigene): Platz 1: +28 Pkt · Platz 15: +0 · Platz 17: +0 · Relegationsplatz 16: +0 · erster Abstiegsplatz 17: +0
+2./4. **Zahlen mit Bezug** (FS; Spiel = über 2,5 / beide treffen, Team = Tor / Gegentor / zu null):
+- **letzte 6 Liga** (6 Sp.): 2-1-3, 6:9 · über 2,5 2/6 (2:1, 1:4) · beide treffen 3/6 (Spiel) · Tor 4/6, ohne Tor 2/6 (0:2, 0:1) · Gegentor 5/6, zu null 1/6 (2:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 07.11. A Alverca (Pl. 9) 1:1 · 30.10. H Sporting CP (Pl. 3) 0:2 · 24.10. A Estrela Amadora (Pl. 13) 2:0 · 10.10. H Santa Clara (Pl. 4) 0:1 · 20.09. A GD Estoril Praia (Pl. 18) 2:1 · 12.09. H Porto (Pl. 1) 1:4
+- **letzte 6 alle Wb. (SM-Formdaten; mit FS abgeglichen, FS-Spiele die in SM fehlen ergänzt)** (6 Sp.): 2-1-3, 4:5 · über 2,5 0/6 (–) · beide treffen 1/6 (Spiel) · Tor 3/6, ohne Tor 3/6 (0:1, 0:2, 0:1) · Gegentor 4/6, zu null 2/6 (2:0, 1:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): Datum n. i. Q. A Atletico CP (anderer Wb.) 0:1 (taca-de-portugal) · 07.11. A Alverca (Pl. 9) 1:1 · 30.10. H Sporting CP (Pl. 3) 0:2 · 24.10. A Estrela Amadora (Pl. 13) 2:0 · Datum n. i. Q. A Alpendorada (anderer Wb.) 1:0 (taca-de-portugal) · 10.10. H Santa Clara (Pl. 4) 0:1
+- **Liga daheim Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (5 Sp.): 0-0-5, 1:15 · über 2,5 2/5 (1:4, 0:7) · beide treffen 1/5 (Spiel) · Tor 1/5, ohne Tor 4/5 (0:2, 0:1, 0:1, 0:7) · Gegentor 5/5, zu null 0/5 (–) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 30.10. H Sporting CP (Pl. 3) 0:2 · 10.10. H Santa Clara (Pl. 4) 0:1 · 12.09. H Porto (Pl. 1) 1:4 · 30.08. H Moreirense FC (Pl. 10) 0:1 · 17.08. H Benfica (Pl. 2) 0:7
+- **Liga auswärts Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (6 Sp.): 2-2-2, 5:5 · über 2,5 1/6 (2:1) · beide treffen 2/6 (Spiel) · Tor 3/6, ohne Tor 3/6 (0:0, 0:2, 0:1) · Gegentor 4/6, zu null 2/6 (2:0, 0:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 07.11. A Alverca (Pl. 9) 1:1 · 24.10. A Estrela Amadora (Pl. 13) 2:0 · 20.09. A GD Estoril Praia (Pl. 18) 2:1 · 06.09. A Vitória Guimarães (Pl. 14) 0:0 · 24.08. A Gil Vicente (Pl. 5) 0:2 · 08.08. A CS Marítimo (Pl. 15) 0:1
+- **Liga letzte 5 daheim** (5 Sp.): 0-0-5, 1:15 · über 2,5 2/5 (1:4, 0:7) · beide treffen 1/5 (Spiel) · Tor 1/5, ohne Tor 4/5 (0:2, 0:1, 0:1, 0:7) · Gegentor 5/5, zu null 0/5 (–) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 30.10. H Sporting CP (Pl. 3) 0:2 · 10.10. H Santa Clara (Pl. 4) 0:1 · 12.09. H Porto (Pl. 1) 1:4 · 30.08. H Moreirense FC (Pl. 10) 0:1 · 17.08. H Benfica (Pl. 2) 0:7
+- **Liga letzte 5 auswärts** (5 Sp.): 2-2-1, 5:4 · über 2,5 1/5 (2:1) · beide treffen 2/5 (Spiel) · Tor 3/5, ohne Tor 2/5 (0:0, 0:2) · Gegentor 3/5, zu null 2/5 (2:0, 0:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 07.11. A Alverca (Pl. 9) 1:1 · 24.10. A Estrela Amadora (Pl. 13) 2:0 · 20.09. A GD Estoril Praia (Pl. 18) 2:1 · 06.09. A Vitória Guimarães (Pl. 14) 0:0 · 24.08. A Gil Vicente (Pl. 5) 0:2
+3. **Letzter Sieg, letztes Tor, Serien:**
+- **Serien Liga (FS)** (vom letzten Spiel an): Tor in Folge 1 · ohne Tor in Folge 0 · zu null in Folge 0 · Gegentor in Folge 2 · ungeschlagen 1 · sieglos 2 · letzter Sieg: 24.10. A Estrela Amadora (Pl. 13) 2:0 · letztes Tor: 07.11. A Alverca (Pl. 9) 1:1
+- **Serien alle Wb. (nur letzte 6)** (vom letzten Spiel an): Tor in Folge 0 · ohne Tor in Folge 1 · zu null in Folge 0 · Gegentor in Folge 3 · ungeschlagen 0 · sieglos 3 · letzter Sieg: 24.10. A Estrela Amadora (Pl. 13) 2:0 · letztes Tor: 07.11. A Alverca (Pl. 9) 1:1
+4b. **Gegnerstärke der letzten 6** (alle Wb.; obere Hälfte = Platz 1–9; Baustein (d) in Schritt 4b):
+- gegen obere Hälfte: 3 Sp. 0-1-2, 1:4 (ohne Tor 2, zu null 0) – Alverca (Pl. 9) 1:1, Sporting CP (Pl. 3) 0:2, Santa Clara (Pl. 4) 0:1
+- gegen untere Hälfte: 1 Sp. 1-0-0, 2:0 (ohne Tor 0, zu null 1) – Estrela Amadora (Pl. 13) 2:0
+- Gegner ohne Liga-Platz (Pokal/andere Liga – Spielklasse laut Quelle ergänzen): 2 Sp. 1-0-1, 1:1 (ohne Tor 1, zu null 1) – Atletico CP (anderer Wb.) 0:1, Alpendorada (anderer Wb.) 1:0
+7. **Spiele davor/danach (FS):** letztes Pflichtspiel in FS 07.11. (Liga) · letztes Ligaspiel 07.11. · nächste Liga: 30.11. 21:15 Casa Pia – Sporting Braga | 06.12. 16:30 Rio Ave FC – Casa Pia · nationale Pokalspiele: siehe SM-Formdaten (Datum steht dort nicht)
+5. **Startelf letztes Pflichtspiel laut FS** (07.11., Liga, Alverca – Casa Pia, match 8574385): Patrick Gilmar Sequeira Mejías, Domingos José Gabriel Bandeira, Henrique Araújo, Silvi Clua Oya, André Geraldes de Barros, Sebastián Pérez, Jérémy Livolant, David Sousa Albino, João Pedro Seno Luis Rêgo, Pedro Silva Rosas, Benjamin Pauwels
+   **ACHTUNG Regel 7c:** Das neueste Spiel der SM-Formdaten (A Atletico CP (anderer Wb.) 0:1, taca-de-portugal) führt FS nicht – war das das letzte Pflichtspiel, „neu oder nicht“ dort laut SM-Artikel prüfen; die Angaben unten gelten für das letzte Spiel in FS.
+   **Spieler aus den Teamnews (Regel 7b/7c – Status nach Originalwort trägt der Agent ein):**
+   - Andre Nogueira Gomes: Goalkeeper, 5 Eins., 0 Tore (Liga) · 07.11. (Liga): nicht im Kader · 30.10. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - João Pedro Seno Luis Rêgo: Midfielder, 8 Eins., 1 Tore (Liga) · 07.11. (Liga): Startelf · 30.10. (Liga): Startelf → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
+   - Jérémy Livolant: Forward, 3 Eins., 0 Tore (Liga) · 07.11. (Liga): Startelf, ausgewechselt 55' · 30.10. (Liga): eingewechselt 46' für Mohamed Salah El Boukammiri → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
+   Achtung: Nationale Pokalspiele und ihre Aufstellungen führt FS nicht – war das letzte Pflichtspiel ein Pokalspiel, 7c dort laut SM prüfen.
+
+### Datenblatt Sporting Braga (Gast, FS-Team-ID 172)
+1. **Tabelle (aus FS-Spielen; mit SM-Tabelle abgleichen, Punktabzüge zählt FS nicht):** Platz 8 von 18, 17 Pkt aus 11 Sp (1.55 je Spiel), TD +2. Nachbarn: 6. FC Arouca 21 (12 Sp, TD +5) | 7. Academico Viseu 20 (12 Sp, TD +1) | 8. Sporting Braga 17 (11 Sp, TD +2) | 9. Alverca 15 (12 Sp, TD +0) | 10. Moreirense FC 14 (12 Sp, TD -7).
+   Abstände (Punkte des Platzes minus eigene): Platz 1: +19 Pkt · Platz 7: +3 · Platz 9: -2 · Relegationsplatz 16: -9 · erster Abstiegsplatz 17: -9
+2./4. **Zahlen mit Bezug** (FS; Spiel = über 2,5 / beide treffen, Team = Tor / Gegentor / zu null):
+- **letzte 6 Liga** (6 Sp.): 2-1-3, 6:6 · über 2,5 3/6 (3:0, 1:2, 1:3) · beide treffen 2/6 (Spiel) · Tor 4/6, ohne Tor 2/6 (0:1, 0:0) · Gegentor 3/6, zu null 3/6 (1:0, 3:0, 0:0) (Team) · 3+ eigene Tore 1-mal (3:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 08.11. A Rio Ave FC (Pl. 17) 1:0 · 01.11. H Famalicão (Pl. 11) 3:0 · 25.10. A CD Nacional (Pl. 12) 0:1 · 19.10. H Gil Vicente (Pl. 5) 1:2 · 09.10. H Sporting CP (Pl. 3) 1:3 · 20.09. A Santa Clara (Pl. 4) 0:0
+- **letzte 6 alle Wb. (SM-Formdaten; mit FS abgeglichen, FS-Spiele die in SM fehlen ergänzt)** (6 Sp.): 4-1-1, 10:1 · über 2,5 2/6 (4:0, 3:0) · beide treffen 0/6 (Spiel) · Tor 4/6, ohne Tor 2/6 (0:0, 0:1) · Gegentor 1/6, zu null 5/6 (4:0, 2:0, 1:0, 0:0, 3:0) (Team) · 3+ eigene Tore 2-mal (4:0, 3:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 26.11. H KuPS (anderer Wb.) 4:0 (europa-conference-league) · Datum n. i. Q. A Guimaraes (anderer Wb.) 2:0 (taca-de-portugal) · 08.11. A Rio Ave FC (Pl. 17) 1:0 · 05.11. A AGF (anderer Wb.) 0:0 (europa-conference-league) · 01.11. H Famalicão (Pl. 11) 3:0 · 25.10. A CD Nacional (Pl. 12) 0:1
+- **Liga daheim Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (5 Sp.): 3-0-2, 7:5 · über 2,5 3/5 (3:0, 1:2, 1:3) · beide treffen 2/5 (Spiel) · Tor 5/5, ohne Tor 0/5 (–) · Gegentor 2/5, zu null 3/5 (3:0, 1:0, 1:0) (Team) · 3+ eigene Tore 1-mal (3:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 01.11. H Famalicão (Pl. 11) 3:0 · 19.10. H Gil Vicente (Pl. 5) 1:2 · 09.10. H Sporting CP (Pl. 3) 1:3 · 14.09. H GD Estoril Praia (Pl. 18) 1:0 · 31.08. H Vitória Guimarães (Pl. 14) 1:0
+- **Liga auswärts Saison (Bilanz S-U-N: Rang 2 seit 1.6 · Tor-Anteile: Rang 3)** (6 Sp.): 2-2-2, 6:6 · über 2,5 3/6 (1:2, 2:1, 2:2) · beide treffen 3/6 (Spiel) · Tor 4/6, ohne Tor 2/6 (0:1, 0:0) · Gegentor 4/6, zu null 2/6 (1:0, 0:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 08.11. A Rio Ave FC (Pl. 17) 1:0 · 25.10. A CD Nacional (Pl. 12) 0:1 · 20.09. A Santa Clara (Pl. 4) 0:0 · 10.09. A Estrela Amadora (Pl. 13) 1:2 · 05.09. A Alverca (Pl. 9) 2:1 · 09.08. A Moreirense FC (Pl. 10) 2:2
+- **Liga letzte 5 daheim** (5 Sp.): 3-0-2, 7:5 · über 2,5 3/5 (3:0, 1:2, 1:3) · beide treffen 2/5 (Spiel) · Tor 5/5, ohne Tor 0/5 (–) · Gegentor 2/5, zu null 3/5 (3:0, 1:0, 1:0) (Team) · 3+ eigene Tore 1-mal (3:0)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 01.11. H Famalicão (Pl. 11) 3:0 · 19.10. H Gil Vicente (Pl. 5) 1:2 · 09.10. H Sporting CP (Pl. 3) 1:3 · 14.09. H GD Estoril Praia (Pl. 18) 1:0 · 31.08. H Vitória Guimarães (Pl. 14) 1:0
+- **Liga letzte 5 auswärts** (5 Sp.): 2-1-2, 4:4 · über 2,5 2/5 (1:2, 2:1) · beide treffen 2/5 (Spiel) · Tor 3/5, ohne Tor 2/5 (0:1, 0:0) · Gegentor 3/5, zu null 2/5 (1:0, 0:0) (Team) · 3+ eigene Tore 0-mal (–)
+  - Spiele (Sicht des Teams, eigene:gegen, neuestes zuerst): 08.11. A Rio Ave FC (Pl. 17) 1:0 · 25.10. A CD Nacional (Pl. 12) 0:1 · 20.09. A Santa Clara (Pl. 4) 0:0 · 10.09. A Estrela Amadora (Pl. 13) 1:2 · 05.09. A Alverca (Pl. 9) 2:1
+3. **Letzter Sieg, letztes Tor, Serien:**
+- **Serien Liga (FS)** (vom letzten Spiel an): Tor in Folge 2 · ohne Tor in Folge 0 · zu null in Folge 2 · Gegentor in Folge 0 · ungeschlagen 2 · sieglos 0 · letzter Sieg: 08.11. A Rio Ave FC (Pl. 17) 1:0 · letztes Tor: 08.11. A Rio Ave FC (Pl. 17) 1:0
+- **Serien alle Wb. (nur letzte 6)** (vom letzten Spiel an): Tor in Folge 3 · ohne Tor in Folge 0 · zu null in Folge 5 · Gegentor in Folge 0 · ungeschlagen 5 · sieglos 0 · letzter Sieg: 26.11. H KuPS (anderer Wb.) 4:0 · letztes Tor: 26.11. H KuPS (anderer Wb.) 4:0
+4b. **Gegnerstärke der letzten 6** (alle Wb.; obere Hälfte = Platz 1–9; Baustein (d) in Schritt 4b):
+- gegen obere Hälfte: keine
+- gegen untere Hälfte: 3 Sp. 2-0-1, 4:1 (ohne Tor 1, zu null 2) – Rio Ave FC (Pl. 17) 1:0, Famalicão (Pl. 11) 3:0, CD Nacional (Pl. 12) 0:1
+- Gegner ohne Liga-Platz (Pokal/andere Liga – Spielklasse laut Quelle ergänzen): 3 Sp. 2-1-0, 6:0 (ohne Tor 1, zu null 3) – KuPS (anderer Wb.) 4:0, Guimaraes (anderer Wb.) 2:0, AGF (anderer Wb.) 0:0
+7. **Spiele davor/danach (FS):** letztes Pflichtspiel in FS 26.11. (Conference League) · letztes Ligaspiel 08.11. · nächste Liga: 30.11. 21:15 Casa Pia – Sporting Braga | 05.12. 21:30 Sporting Braga – FC Arouca · nationale Pokalspiele: siehe SM-Formdaten (Datum steht dort nicht)
+5. **Startelf letztes Pflichtspiel laut FS** (26.11., Conference League, Sporting Braga – KuPS, match 8701110): Víctor Gómez, Diogo Martins Travassos, João Moutinho, Fran Navarro, Pau Victor, Gustaf Lagerbielke, Mario Dorgeles, Gorby Jean Baptiste, Bernardo Caltabiano Parise Fontes, Leon Adrian Barišić, Gabriel Martínez Aguilera
+   **Spieler aus den Teamnews (Regel 7b/7c – Status nach Originalwort trägt der Agent ein):**
+   - Vitor Carvalho: Midfielder, 10 Eins., 0 Tore (Liga) · 26.11. (Conference League): nicht im Kader · 08.11. (Liga): eingewechselt 81' für Gorby Jean Baptiste → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Sikou Niakaté: in FS nicht gefunden (auch nicht über den Nachnamen) – Position nicht in der Quelle (FS); Einsatz im letzten Pflichtspiel von Hand prüfen
+   - Jonas Wind: Forward, 4 Eins., 1 Tore (Liga) · 26.11. (Conference League): nicht im Kader · 08.11. (Liga): Bank, ungenutzt → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Ricardo Horta: Forward, 8 Eins., 2 Tore (Liga) · 26.11. (Conference League): Bank, ungenutzt · 08.11. (Liga): Startelf, ausgewechselt 81' [Penalty 67] → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Pau Victor: Forward, 11 Eins., 5 Tore (Liga) · 26.11. (Conference League): Startelf [Goal 18] · 08.11. (Liga): Startelf → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
+   - Fran Navarro: Forward, 9 Eins., 1 Tore (Liga) · 26.11. (Conference League): Startelf, ausgewechselt 60' [Goal 31] · 08.11. (Liga): Startelf, ausgewechselt 90+4' [Yellow 79] → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
+   Achtung: Nationale Pokalspiele und ihre Aufstellungen führt FS nicht – war das letzte Pflichtspiel ein Pokalspiel, 7c dort laut SM prüfen.
+
+### Kräfteverhältnis – Tabelle und Spielort (Schritt 4b; Gegnerstärke steht oben je Team, xG- und Tordifferenz im Block „Saisonstärke und Chancen“ unten; im Europapokal die Blöcke „letzte 6“ oben)
+- Tabelle: Casa Pia: Platz 16, 8 Pkt (0.73 je Spiel) · Sporting Braga: Platz 8, 17 Pkt (1.55 je Spiel) · Abstand 8 Plätze, 9 Punkte.
+- Tabellenhöher (für die Merkmale-Zeile, Punkt 10): Gast (Sporting Braga).
+- Spielort (Gegenprobe in 4b; Bilanz der Saison): Casa Pia daheim (Liga, Saison): 5 Sp. 0-0-5, 1:15, 0.00 Pkt je Spiel · Sporting Braga auswärts (Liga, Saison): 6 Sp. 2-2-2, 6:6, 1.33 Pkt je Spiel.
+- Einstufung (klarer Favorit / ausgeglichen / nicht eindeutig) trifft der Agent: je Baustein „zeigt zu: Heim / Gast / keinem“ – seit 1.6 in nationalen Ligen: Tabelle, xG-Differenz der Saison, Tordifferenz der Saison, Gegnerstärke; im Europapokal wie bisher: Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke – und der Spielort als Gegenprobe (Schritt 4b).
+
+### Saisonstärke und Chancen (Rang 2 seit Version 1.6 · Liga, Saison · je Spiel · „Rang x/n“ = Platz unter den 18 Teams, 1 = bester Wert; bei „gegen“ ist der kleinste Wert Rang 1)
+- Casa Pia gesamt (11 Sp, xG in 11): Punkte 0.73 (Rang 15/18) · Tordifferenz -1.27 (Rang 17/18) · xG-Differenz -0.64 (Rang 15/18) · xG 1.14 (Rang 16/18) / xG gegen 1.78 (Rang 17/18) · Schüsse aufs Tor 2.8 (Rang 18/18) / gegen 5.7 (Rang 18/18)
+- Sporting Braga gesamt (11 Sp, xG in 11): Punkte 1.55 (Rang 8/18) · Tordifferenz +0.18 (Rang 7/18) · xG-Differenz +0.75 (Rang 3/18) · xG 1.61 (Rang 5/18) / xG gegen 0.86 (Rang 1/18) · Schüsse aufs Tor 4.0 (Rang 6/18) / gegen 2.6 (Rang 1/18)
+- Casa Pia daheim (5 Sp): Tore 0.20 (Rang 18/18) / Gegentore 3.00 (Rang 18/18) · xG 1.11 (Rang 17/18) / xG gegen 1.76 (Rang 18/18) · Schüsse aufs Tor 2.2 (Rang 18/18) / gegen 6.0 (Rang 18/18)
+- Sporting Braga auswärts (6 Sp): Tore 1.00 (Rang 10/18) / Gegentore 1.00 (Rang 5/18) · xG 1.51 (Rang 3/18) / xG gegen 0.85 (Rang 1/18) · Schüsse aufs Tor 3.2 (Rang 11/18) / gegen 3.0 (Rang 4/18)
+- **Liga-Schnitt je Team und Spiel** (Vergleichswert für „klar über / klar unter“): Heimteams – xG 1.53, Schüsse aufs Tor 4.4, xG gegen 1.22, Schüsse aufs Tor gegen 3.7, Tore 1.26 · Auswärtsteams – xG 1.22, Schüsse aufs Tor 3.7, xG gegen 1.52, Schüsse aufs Tor gegen 4.3, Tore 1.34 · gesamt – xG 1.37, Schüsse aufs Tor 4.0 (für und gegen gleich)
+- **Paarung für die Tor-Märkte (Schritt 5 – die Sätze schreibt der Agent; Werte am Spielort, in Klammern „gesamt“ als Gegenprobe):**
+  - Heim-Angriff daheim gegen Gast-Abwehr auswärts: Casa Pia xG 1.11 (Rang 17/18), Schüsse aufs Tor 2.2 (Rang 18/18) (gesamt 1.14 (Rang 16/18), 2.8 (Rang 18/18)) · trifft auf Sporting Braga xG gegen 0.85 (Rang 1/18), Schüsse aufs Tor gegen 3.0 (Rang 4/18) (gesamt 0.86 (Rang 1/18), 2.6 (Rang 1/18))
+  - Gast-Angriff auswärts gegen Heim-Abwehr daheim: Sporting Braga xG 1.51 (Rang 3/18), Schüsse aufs Tor 3.2 (Rang 11/18) (gesamt 1.61 (Rang 5/18), 4.0 (Rang 6/18)) · trifft auf Casa Pia xG gegen 1.76 (Rang 18/18), Schüsse aufs Tor gegen 6.0 (Rang 18/18) (gesamt 1.78 (Rang 17/18), 5.7 (Rang 18/18))
+  - Schwächerer Angriff (nach xG je Spiel der Saison gesamt: Casa Pia 1.14, Sporting Braga 1.61): Casa Pia – am Spielort (daheim) xG 1.11 (Rang 17/18), Schüsse aufs Tor 2.2 (Rang 18/18)
+
+_Werkzeug zählt nur; Teamnews-Status (Originalwort), Lage-Check, Einstufung, Märkte und Tipp trifft der Agent._

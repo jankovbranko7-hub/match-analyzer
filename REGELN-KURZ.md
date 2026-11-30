@@ -29,7 +29,7 @@ Prüfer arbeiten weiter mit der Regeldatei. Jede Regeländerung wird im selben Z
   entscheidet die Länderquelle allein:** „geführt“ = Liste oder Status-Abschnitt der Teamseite oder jüngste eindeutige Meldung
   (Abschnitt D). Es gibt kein „nicht bestätigt“. 7b (Position aus FS-Spielerdaten oder Länderquelle) und 7c (neu laut
   FS-Aufstellung) gelten; **Rückkehrer geben keine Richtung**. Unklarer Status („Aufbautraining“, Meldung ohne eindeutigen
-  Wortlaut) bei einem **neuen** Spieler mit belegter Position des Teams, das der Tipp braucht → Teamnews-Seite „nicht eindeutig“ →
+  Wortlaut) bei einem **neuen** Spieler mit belegter Position, dessen Ausfall gegen den Tipp spräche → Teamnews-Seite „nicht eindeutig“ →
   „Spielen: nein – Teamnews unklar“. Lage-Check: Trainerwechsel und Besonderheit „nicht erhoben – kein Vorschau-Text (1.7)“;
   Feld 7 ebenso. **Eine** Stufe des Sammelaufrufs. Merkmale: (14) „Länderquelle allein“, (15) „entfällt (1.7)“, (19) „nein“.
 - **Weg „mit Vorschau-Text“** – alle anderen Ligen (auch Conference League, 2. Bundesliga) und beim Rückfall, wenn die
@@ -104,7 +104,7 @@ zeigen. Bekannt: Die SM-Spielseite zeigt nicht ausgetragene Spiele als 0:0; nati
     „questionable“
   - **gesperrt:** „suspended“, „banned“, „serving a ban“
   - **zurück:** „back“, „returns“, „available again“, „back in training“
-  - Passt kein Wort eindeutig: „unklar (Wortlaut: …)“ – nie verschärfen. „could“, „may“, „likely“, „in contention“, „must vie“,
+  - Passt kein Wort eindeutig: „unklar (Wortlaut: …)“ – nie zu „fehlt“ verschärfen. „could“, „may“, „likely“, „in contention“, „must vie“,
     „welcome back“, „unlikely to feature“, „in the treatment room“ sind nicht sicher.
   - Je Spieler: **Position** nur, wenn sie in der Quelle steht (SM-Artikel, mögliche Startelf, FS-Spielerdaten – auch
     normalisiert gesucht); sonst „Position nicht in der Quelle“. Rolle nur im Wortlaut der Quelle (FS „Midfielder“ ist kein
@@ -273,7 +273,8 @@ zusätzlich `--ep … --liga-heim … --liga-gast …`. Dann weiter bei Punkt 4.
    --ordner <Anlagen-Ordner> --arbeit <Arbeitsordner>` → `sm.txt` (Arbeitsordner), `abgleich.md`, `teamnews-listen.md` (Anlage).
 2. `sm.txt` lesen (Teamnews nach dem Originalwort), `teamnews-listen.md` lesen (wen führt nur die Länderquelle?).
 3. `python3 -I werkzeuge/paket.py daten <dieselben Angaben> --ordner <Anlagen-Ordner> --spieler-heim "A,B" --spieler-gast "C,D"`
-   (alle Spieler aus den Sports-Mole-Teamnews **und** die nur von der Länderquelle genannten – volle Namen) → `datenblatt.md`,
+   (alle Spieler aus den Sports-Mole-Teamnews **und** die nur von der Länderquelle genannten – volle Namen; Namen, die nur die
+   Sammelseite nennt, **nicht** übergeben – sie ist kein Beleg, und `teamnews.md` etikettiert sie sonst falsch) → `datenblatt.md`,
    `teamnews.md`. Europapokal zusätzlich `--ep … --liga-heim … --liga-gast …`.
 4. **Jede Warnzeile** am Anfang der Ausgabe klären und im Abschnitt vermerken („ABWEICHUNG“, „ZUORDNUNG PRÜFEN“, „ACHTUNG“ …).
 5. Einzelwerkzeuge nur bei Bedarf: `sm_spiel.py`, `datenblatt.py`, `teamnews2.py`, `abgleich.py`, `fs_spiel.py`, `kontext.py`,

@@ -704,3 +704,53 @@ Keine Fehlerart; hier nur, damit die offenen Punkte der Einträge vom 29.11. nic
   nach den Regeln behoben – ohne Blick auf die Quote – und das offen vermerkt).
 - Lehre zu den Werkzeugen: `regelcheck.py` prüft jetzt auch die neuen festen Begriffe (65); die Versionsangabe einer
   Begleitdatei muss als erste „Version …“ im Kopf stehen (Vorlage beim ersten Lauf noch „1.7“ – sofort berichtigt).
+
+## 30.11.2026 · Schritt 1 (Göztepe – Trabzonspor, Cagliari – AC Milan, Casa Pia – Sporting Braga, Benfica – Famalicão)
+
+Kein Tipp, keine Kennzeichnung, kein „Spielen“ geändert; keine neue Rang-1–2-Gegenangabe; Stichprobe von Hand (Casa Pia –
+Sporting Braga): keine Abweichung vom Werkzeug; Grenzfall-Runde (Casa Pia – Sporting Braga): Tipp bleibt. Alle Hinweise vor dem
+Senden der Tipps eingearbeitet.
+
+- Casa Pia/Braga und Benfica/Famalicão: Abweichung „letzte 6 alle Wb.“ (SM ↔ FS-Sammelwert) als „nicht klärbar“ geführt, obwohl
+  sie über FS `lastx` (letzte 5, 6, 10 mit Heim/Auswärts-Aufteilung) herleitbar ist: Den SM-Formdaten fehlt die
+  Taça-da-Liga-Runde Ende Oktober (Braga – Famalicão 2:2; Benfica Heimsieg 4:1, Gegner nicht belegt) – G (Hinweis) – UK. Folgen
+  geprüft: Famalicão nur 1-mal 3+ Tore, Benficas Block gegen die obere Hälfte dünner, Bragas 3+-Zählung gleich; kein Tipp
+  betroffen. **Lehre:** bei dieser Abweichung `lastx` 5, 6 und 10 gegen die SM-Liste legen, bevor „nicht klärbar“ steht.
+- Göztepe/Trabzonspor: Merkmal 8 „Datenlage vollständig: ja“ trotz zweier Sports-Mole-Spieler ohne FS-Eintrag – uneinheitlich
+  zum 29.11. (Brighton – Newcastle) – H (Hinweis) – UK; auf „nein“ berichtigt. Etikett „Spielen: nein – Teamnews unklar“ stammt
+  aus dem Weg ohne Vorschau-Text – M (Formhinweis, Claude in Stufe 1 selbst gesetzt) – UK; jetzt „nur Beobachtung“. Juans
+  letzter Einsatz in einer Widerlegung nicht ausgeschrieben – B/E (Hinweis; Lehre vom 24.11. und 29.11. erneut) – UK.
+- Cagliari/AC Milan: Stufe-1-Vermerk von Claude nannte die Folge von Baustein (b) „keinem“ falsch („Tipp wäre geteilt“ – richtig:
+  kein klarer Favorit, sicherster Markt wäre dann Beide treffen – Nein) – C/H (Hinweis) – UK; berichtigt.
+- Casa Pia/Braga: Überschrift „fehlt (dem Sinn nach)“ statt „unklar (Wortlaut …)“ – F (Formhinweis) – UK. Widerlegung einer
+  Gegenangabe stützte sich vorn auf „Werte der ganzen Saison“, die zu 5 von 11 Spielen aus denselben Heimspielen bestehen – C
+  (Hinweis) – UK2; umgestellt (tragend ist die Gegenseite, Bragas Abwehr). **Lehre:** Ein Gesamtwert ist keine unabhängige
+  Bestätigung eines Spielort-Werts, wenn er großteils aus denselben Spielen besteht – die Gegenseite nach vorn stellen.
+- Casa Pia/Braga und Benfica/Famalicão: H2H-Wortlaut in der Liste „nicht verwendet“ zitiert – L (Formhinweis; Wiederholung
+  28.11.) – UK; nur noch benannt. Göztepe/Trabzonspor: vom Bearbeiter selbst entfernt.
+- Kopf der Tagesliste: „Wahl des Nutzers: Die 4 Spiele mit Richtung“ verriet dem Prüfer, dass die Vorprüfung bei allen vier eine
+  Richtung zeigte (nicht welche) – N (Hinweis, Claude) – UK; neutral gefasst. **Lehre:** Im Kopf der Tagesliste steht bis zum
+  Ende der Kontrolle nur, dass der Nutzer gewählt hat – nicht nach welchem Merkmal der Vorprüfung.
+- Ablauf (N/M): Das FS-Stundenlimit (1800) war um 10:04 erschöpft (vier parallele Bearbeiter, Vorprüfung für vier Ligen, Stufe 1);
+  der Prüfer musste bis 10:12 warten. Kein Tipp verspätet. **Lehre:** Nach einer Vorprüfung mehrerer Ligen den Verbrauch im
+  Blick behalten; reicht die Zeit, zwischen Bearbeitern und Prüfer die Stunde abwarten.
+- Drei von vier Bearbeitern (1a, 1c, 1d) übergaben in Stufe 2 zunächst Namen, die nur die Sammelseite nennt; `teamnews.md`
+  etikettierte sie dadurch falsch („nur Sports Mole und Sammelseite“) – M – von den Bearbeitern selbst bemerkt und neu erzeugt.
+  Ursache: Kurzregeln Abschnitt E sagten es nicht ausdrücklich. **Behoben** (Kurzregeln E, Kurzfassung Lehre 22).
+- Werkzeug (M, Hinweis): `vorpruefung.py Monday` nahm auch „Monday, January 4“ mit (Estoril – Maritimo als angebliches Spiel
+  des 30.11.) – von Claude vor der Antwort geklärt, dem Nutzer gemeldet; Werkzeug nicht geändert (Frage an den Nutzer offen).
+  `paket.py holen` übergab im Weg ohne Vorschau-Text nur Nachnamen: „Terracciano“ traf zwei FS-Spieler ohne Warnzeile – vom
+  Bearbeiter 1b bemerkt, mit vollen Namen nachgereicht; Werkzeug nicht geändert (offen an den Nutzer).
+- **Kurzregeln an die Regeldatei angeglichen (keine Regeländerung):** (1) Feld 5 „nie verschärfen“ → „nie zu ‚fehlt‘
+  verschärfen“ wie Schritt 3 der Regeldatei; (2) A2, erster Punkt: „des Teams, das der Tipp braucht“ → „dessen Ausfall gegen den
+  Tipp spräche“ wie der Abschnitt „Ohne Vorschau-Text“; (3) E, Punkt 3: Namen, die nur die Sammelseite nennt, werden nicht
+  übergeben. `regelcheck.py` danach OK.
+- **Regellücken (an den Nutzer, keine Fehlerart, nichts geändert):** (1) Schritt 8 im Weg mit Vorschau-Text ohne Länderquelle:
+  ein **neuer** Spieler mit belegter Position, dessen Ausfall gegen den Tipp spräche, hat laut Wortliste den Status „unklar“
+  (Andre Henrique: „sweating on the fitness … is expected to miss“) – heute nach der vorsichtigen Seite „nicht eindeutig“ →
+  Spielen: nein (wie der Absatz „Unklarer Status“ im Weg ohne Vorschau-Text); nach der wörtlichen Lesart wäre es „beide einig“,
+  Spielen: ja. (2) Regel 7c nach einem Europapokal-Spiel zwischen zwei Ligaspielen: Wer im Ligaspiel spielte, im Europapokal-
+  Spiel danach nicht im Kader stand und jetzt fehlt, ist nach dem Wortlaut „nicht neu“ (Modrić, Bartesaghi, Pavlović; Savić,
+  Muçi) – bei AC Milan hängt „Spielen: ja“ daran. (3) Baustein (d), wenn ein Team in den letzten 6 keinen Gegner einer
+  Tabellenhälfte hatte (Braga; schon 29.11. Freiburg – Leipzig): heute „keinem“ – daran hängt, welcher Markt gespielt wird.
+  (4) Wortliste Feld 5: „will be without“, „remain without“, „could be without“, „is expected to miss“ stehen nicht in der Liste.
