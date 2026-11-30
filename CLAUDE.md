@@ -222,26 +222,10 @@ Sports-Mole-Check und ändert dort nichts:
 - Version 1.0 bleibt unverändert, bis 300 Stufe-A-Tipps ausgewertet sind; Änderungen nur nach Prüfung an alten Spielen mit
   getrenntem Nachprüf-Teil (`werkzeuge/c_test.py`).
 
-## System D („Mindestquoten-Check“) – neben Sports-Mole-Check und System C (seit 29.11.2026)
+## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 
-Am 29.11.2026 schickte der Nutzer fünf PDFs der FootyStats-Seite (Wettsysteme: Über/Unter 2,5 · Europa-League-Kater · Tore
-1. Halbzeit · 0:0 zur Pause · Heim-xG-Vorteil) mit dem Auftrag „forsche daraus ein komplett neues System aufzubauen auf diesen
-Daten“. Ergebnis: **System D / Mindestquoten-Check**, Regeln: `SYSTEM-D.md`. Es steht **neben** den anderen Systemen und ändert dort nichts:
-
-- **Auslöser:** „System D …“ / „Mindestquoten-Check …“ (mit Tag und Liga nach Wunsch); „Auswertung System D“. Alles andere wie
-  bisher („Analyse …“ = Sports-Mole-Check, „System C …“ = Zahlen-Check).
-- **Quoten nur in System C und D** (FootyStats, Felder `odds_*`); im Sports-Mole-Check bleiben sie ausgeschlossen.
-- **Ergebnis der Prüfung** (`system-d/pruefung-2026-11-29.md`, 94.029 Ligaspiele aus 46 Ligen): Keine der fünf PDF-Regeln bringt
-  den genannten Gewinn, alle liegen zur üblichen Quote im Minus; die „Combined %“, der xG-Abstand und die „AVG Goals“ wissen
-  nichts über die Quote hinaus. Was stimmt, ist die Markt-Wahrscheinlichkeit selbst (nachgeeicht).
-- **Kern von System D:** je Markt eine **Mindestquote** (faire Quote + 2 %). Teil 1 vor dem Spiel: Über/Unter 2,5, Tor in der
-  1. Halbzeit, 1X/X2. Teil 2 Pause: Mindestquote für „noch 2+ Tore“, falls es zur Halbzeit 0:0 steht. **Gespielt wird nur, wenn
-  der eigene Anbieter mindestens die Mindestquote zahlt.** **Kein Gewinnversprechen** – das bei jeder Liste dazusagen; ebenso,
-  dass die übliche Quote im Mittel 7–10 % darunter liegt.
-- **Ablauf:** `werkzeuge/d_tag.py liste --cache <Ordner> --tag <JJJJ-MM-TT> [--liga …] --eintragen`, Gegenprobe (zweiter Lauf),
-  Liste im Chat, Ablage `system-d/JJJJ-MM-TT.md`, Tippbuch `system-d/tipps.jsonl`; gemeldete Wetten mit `d_tag.py gespielt`;
-  Auswertung mit `d_tag.py auswertung`. Keine Agenten nötig. Daten: `werkzeuge/d_daten.py holen --cache <Ordner>`.
-- Version 1.0 bleibt unverändert, bis 600 Zeilen ausgewertet sind; Änderungen nur nach Prüfung an alten Spielen mit getrenntem
-  Nachprüf-Teil (`werkzeuge/d_test.py`).
+System D (aus fünf FootyStats-PDFs des Nutzers, 29.11.2026) liegt auf Wunsch des Nutzers vom 30.11.2026 **nur auf dem Branch
+`system-d`** – Regeln, Prüfbericht, Werkzeuge und Tippbuch. Hier (`forebet-system`) gibt es davon nichts. Schreibt der Nutzer
+„System D …“, auf den Branch `system-d` wechseln und dort arbeiten; nichts davon hierher zurückholen.
 
 Antworten auf Deutsch.
