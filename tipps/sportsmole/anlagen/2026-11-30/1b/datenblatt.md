@@ -1,5 +1,5 @@
-<!-- erzeugt von paket.py holen am 30.11.2026 09:52 (deutsche Zeit) · Werkzeug: datenblatt.py '17084' 'Cagliari' 'AC Milan' '--sm' 'Cagliari' 'AC Milan' '--spieler-heim' 'Felici,Liteta' '--spieler-gast' 'Terracciano,Chukwueze,Loftus-Cheek,Modric,Saelemaekers,Bartesaghi,Pavlovic,Gabbia' -->
-## Datenblatt-Werkzeug · Cagliari – AC Milan · FS-Saison 17084 · erstellt 30.11.2026 09:53 (deutsche Zeit)
+<!-- erzeugt von paket.py daten am 30.11.2026 09:54 (deutsche Zeit) · Werkzeug: datenblatt.py '17084' 'Cagliari' 'AC Milan' '--sm' 'Cagliari' 'AC Milan' '--spieler-heim' 'Mattia Felici,Joseph Liteta,Roberto Gagliardini,Harry Winks,Kingstone Mutandwa' '--spieler-gast' 'Pietro Terracciano,Samuel Chukwueze,Ruben Loftus-Cheek,Luka Modrić,Alexis Saelemaekers,Davide Bartesaghi,Strahinja Pavlović,Matteo Gabbia,Santiago Gimenez' -->
+## Datenblatt-Werkzeug · Cagliari – AC Milan · FS-Saison 17084 · erstellt 30.11.2026 09:54 (deutsche Zeit)
 - FS-Spiel: match_id 8545130, Anstoß 30.11.2026 20:45 (deutsche Zeit), Spieltag 13
 - SM-Formdaten gelesen (Liga-Slug serie-a); Liga- und Europapokal-Spiele in beide Richtungen mit FS abgeglichen.
 - **Abweichungen SM ↔ FS:** keine in den Formdaten (Tabellenplatz mit SM-Tabelle selbst abgleichen)
@@ -33,6 +33,9 @@
    **Spieler aus den Teamnews (Regel 7b/7c – Status nach Originalwort trägt der Agent ein):**
    - Mattia Felici: Forward, 2 Eins., 0 Tore (Liga) · 21.11. (Liga): nicht im Kader · 07.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    - Joseph Liteta: Midfielder, 4 Eins., 0 Tore (Liga) · 21.11. (Liga): nicht im Kader · 07.11. (Liga): eingewechselt 78' für Nicola Grandu → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Roberto Gagliardini: Midfielder, 3 Eins., 0 Tore (Liga) · 21.11. (Liga): Bank, ungenutzt · 07.11. (Liga): Bank, ungenutzt → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Harry Winks: Midfielder, 8 Eins., 0 Tore (Liga) · 21.11. (Liga): nicht im Kader · 07.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Kingstone Mutandwa: Forward, 1 Eins., 0 Tore (Liga) · 21.11. (Liga): nicht im Kader · 07.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    Achtung: Nationale Pokalspiele und ihre Aufstellungen führt FS nicht – war das letzte Pflichtspiel ein Pokalspiel, 7c dort laut SM prüfen.
 
 ### Datenblatt AC Milan (Gast, FS-Team-ID 461)
@@ -61,7 +64,6 @@
 7. **Spiele davor/danach (FS):** letztes Pflichtspiel in FS 26.11. (Europa League) · letztes Ligaspiel 22.11. · nächste Liga: 30.11. 20:45 Cagliari – AC Milan | 06.12. 20:45 AC Milan – Parma
 5. **Startelf letztes Pflichtspiel laut FS** (26.11., Europa League, Olympiakos Piraeus – AC Milan, match 8700973): Pervis Estupiñán, Koni De Winter, Gonçalo Ramos, Adrien Rabiot, Sankhoun Bocoum, Mike Maignan, Omari Giraud-Hutchinson, Diego Moreira, Ardon Jasari, Mario Gila, Alphadjo Cisse
    **Spieler aus den Teamnews (Regel 7b/7c – Status nach Originalwort trägt der Agent ein):**
-   - Filippo Terracciano: Defender, 3 Eins., 0 Tore (Liga) · 26.11. (Europa League): eingewechselt 67' für Sankhoun Bocoum · 22.11. (Liga): Bank, ungenutzt → spielte im letzten Pflichtspiel laut FS → bei fehlt/fraglich/gesperrt NEU
    - Pietro Terracciano: Goalkeeper, 0 Eins., 0 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 22.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    - Samuel Chukwueze: Forward, 7 Eins., 0 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 22.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    - Ruben Loftus-Cheek: Midfielder, 7 Eins., 0 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 22.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
@@ -70,6 +72,7 @@
    - Davide Bartesaghi: Defender, 7 Eins., 0 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 22.11. (Liga): Startelf, ausgewechselt 46' → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    - Strahinja Pavlović: Defender, 11 Eins., 0 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 22.11. (Liga): eingewechselt 71' für Sankhoun Bocoum → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
    - Matteo Gabbia: Defender, 3 Eins., 0 Tore (Liga) · 26.11. (Europa League): nicht im Kader · 22.11. (Liga): nicht im Kader → spielte im letzten Pflichtspiel laut FS nicht → bei fehlt/fraglich NICHT NEU; bei „zurück“ nur neu, wenn die Quelle klar „startet/spielt“ sagt (ungenutzt auf der Bank ≠ fehlte)
+   - Santiago Gimenez: in FS nicht gefunden (auch nicht über den Nachnamen) – Position nicht in der Quelle (FS); Einsatz im letzten Pflichtspiel von Hand prüfen
    Achtung: Nationale Pokalspiele und ihre Aufstellungen führt FS nicht – war das letzte Pflichtspiel ein Pokalspiel, 7c dort laut SM prüfen.
 
 ### Kräfteverhältnis – Tabelle und Spielort (Schritt 4b; Gegnerstärke steht oben je Team, xG- und Tordifferenz im Block „Saisonstärke und Chancen“ unten; im Europapokal die Blöcke „letzte 6“ oben)
