@@ -234,6 +234,12 @@ Sports-Mole-Check und ändert dort nichts:
 - Version 1.0 bleibt unverändert, bis 300 Stufe-A-Tipps ausgewertet sind; Änderungen nur nach Prüfung an alten Spielen mit
   getrenntem Nachprüf-Teil (`werkzeuge/c_test.py`).
 
+## System E („Filter-System“) – liegt nicht auf diesem Branch
+
+System E (aus drei FootyStats-PDFs des Nutzers, 30.11.2026; Version 2.0) liegt auf Wunsch des Nutzers vom 30.11.2026 **nur auf dem
+Branch `system-e`** – Regeln, Berichte, Werkzeuge und Tippbuch. Hier (`forebet-system`) gibt es davon nichts. Schreibt der Nutzer
+„System E …“, auf den Branch `system-e` wechseln und dort arbeiten; nichts davon hierher zurückholen.
+
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 
 System D (aus fünf FootyStats-PDFs des Nutzers, 29.11.2026) liegt auf Wunsch des Nutzers vom 30.11.2026 **nur auf dem Branch
