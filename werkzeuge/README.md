@@ -9,16 +9,20 @@ hier werden Quoten verwendet):
   `system-c/pruefung-2026-11-28.md`.
 - `c_modell.py` – Rechenkern (wird von den drei Werkzeugen benutzt).
 
-System E („Filter-System“, seit 30.11.2026, Regeln `SYSTEM-E.md` – eigenständig, aus drei FootyStats-PDFs des Nutzers; mit Quoten):
+System E („Filter-System“, seit 30.11.2026, Version 2.0, Regeln `SYSTEM-E.md` – eigenständig, aus drei FootyStats-PDFs des
+Nutzers, mit xG geschärft; mit Quoten):
 - `e_daten.py holen|stand --cache <Ordner> [--frisch-laufend]` – lädt die 46 Vereinsligen des Abos (ab 2020/21) schlank in einen
-  Cache-Ordner außerhalb des Repos.
-- `e_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga "<Teil des Namens>,…"] [--zeilen 8] [--eintragen]` – Tagesliste der
-  fünf Regeln (Starkes Heimteam, Starkes Auswärtsteam, Beide treffen Suche/Prüfliste, Tore satt); `--eintragen` schreibt ins
-  Tippbuch `system-e/tipps.jsonl`.
-- `e_tag.py gespielt <Spiel-ID> <Regel> <Quote>` · `e_tag.py auswertung --cache <Ordner>` – gespielte Wetten vermerken, Ergebnisse
-  nachtragen, je Regel Treffer und Gewinn/Verlust in Einheiten.
-- `e_test.py --cache <Ordner>` – Prüfung der Regeln an alten Spielen; Ergebnis in `system-e/pruefung-2026-11-30.md`.
-- `e_regeln.py` – die Regeln mit allen Zahlen (wird von Tagesliste und Prüfung benutzt).
+  Cache-Ordner außerhalb des Repos (Ergebnis, xG, Schüsse, Quoten).
+- `e_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga "<Teil des Namens>,…"] [--zeilen 20] [--eintragen]` – Tagesliste:
+  Regel A (Beide treffen, Kern) und Regel B (Starkes Heimteam mit echter Stärke) mit Listen-Quote und eigener Mindestquote, dazu
+  die Zahl der Beobachtungen; `--eintragen` schreibt alles ins Tippbuch `system-e/tipps.jsonl`.
+- `e_tag.py gespielt <Spiel-ID> <A|B> <Quote>` · `e_tag.py auswertung --cache <Ordner>` – gespielte Wetten vermerken, Ergebnisse
+  nachtragen, je Regel Treffer gegen erwartete Treffer und Gewinn/Verlust in Einheiten.
+- `e_suche.py --cache <Ordner> [--teil 1234]` (ohne `-I`, braucht numpy) – Verbesserungssuche in drei Zeiträumen: Preis-Karte,
+  Wissen neben dem Markt, einzelne Vermutungen, Stabilität; Ergebnis in `system-e/verbesserungssuche-2026-11-30.md`.
+- `e_test.py --cache <Ordner>` – Prüfung der Regeln der Version 1.0 (`system-e/pruefung-2026-11-30.md`) und Gegenrechnung zu
+  Regel A und B (Abschnitt 9).
+- `e_regeln.py` – alle Regeln mit ihren Zahlen (wird von Tagesliste und Prüfung benutzt).
 
 Sports-Mole-Check (seit 20.11.2026):
 - `datenblatt.py <saison> "<FS-Heim>" "<FS-Gast>" [--sm "<sm-heim>" "<sm-gast>" | --sm-seite <URL>] [--spieler-heim "A,B"]

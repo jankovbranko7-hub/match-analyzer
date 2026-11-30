@@ -10,8 +10,16 @@ Heimteam aus seinen Heimspielen und für den Gast aus seinen Auswärtsspielen:
   BTTS-Rang    Mittel aus „Anteil der Heimspiele des Heimteams, in denen beide trafen“ und demselben Anteil des Gastes auswärts
   Über-2,5-Rang  dasselbe für Spiele mit 3+ Toren
   AVG Goals    Mittel aus „Tore je Heimspiel des Heimteams“ und „Tore je Auswärtsspiel des Gastes“ (beide Teams zusammen)
+Dazu seit Version 2.0 aus allen Saisonspielen eines Teams (daheim und auswärts):
+  xG, xG gegen   erwartete Tore je Spiel für und gegen das Team · xG-Differenz = xG − xG gegen
 
-Die Regeln (Zahlen in GROSSBUCHSTABEN unten; „PDF“ = steht so im PDF, „Festlegung“ = das PDF nennt keine Zahl):
+VERSION 2.0 (30.11.2026, Wunsch des Nutzers „dein Wissen einsetzen“; Grundlage `system-e/verbesserungssuche-2026-11-30.md`):
+  A Beide treffen (Kern)       BTTS-Rang ≥ 65 % (PDF), schwächerer Angriff xG ≥ 1,20 (Wissen), Quote ≥ 1,80 (PDF)  → Beide treffen – Ja
+  B Starkes Heimteam, echt     PPG daheim ≥ 2,00, Quote Heimsieg ≥ 1,80 (PDF), xG-Differenz des Heimteams > 0 (Wissen),
+                               kein Widerspruch                                                                 → Heimsieg
+Nur Beobachtung (wird gemessen, nicht gespielt): die Regeln 1, 2, 3, 5 der Version 1.0, soweit sie nicht A oder B sind.
+
+VERSION 1.0 (bleibt für die Prüfung `e_test.py` und als Beobachtung; „PDF“ = steht so im PDF, „Festlegung“ = das PDF nennt keine Zahl):
   1 Starkes Heimteam        PPG daheim ≥ 2,00 (Festlegung) und Quote Heimsieg ≥ 1,80 (PDF)              → Heimsieg
   2 Starkes Auswärtsteam    PPG auswärts ≥ 2,00 (Festlegung) und Quote Auswärtssieg ≥ 1,80 (PDF)         → Auswärtssieg
   3 Beide treffen – Suche   BTTS-Rang ≥ 65 % (PDF) und Quote „Beide treffen – Ja“ ≥ 1,60 (PDF)           → Beide treffen – Ja
@@ -35,11 +43,18 @@ OHNE_TOR = 0.20
 LETZTE5 = 4
 AVG_TORE = 3.50
 Q_UEBER = 1.85
+# Version 2.0
+Q_KERN = 1.80          # Regel A: Mindestquote „Beide treffen – Ja“
+XG_ANGRIFF = 1.20      # Regel A: xG je Spiel des schwächeren Angriffs
+MIND_XG = 5            # je Team mindestens so viele Saisonspiele mit xG-Wert
+MARGE_MAX = 1.25       # Quotengruppe mit mehr als 25 % Marge gilt als Datenfehler
 EPS = 1e-9
 
 NAMEN = {1: "Regel 1 · Starkes Heimteam", 2: "Regel 2 · Starkes Auswärtsteam", 3: "Regel 3 · Beide treffen (Suche)",
          4: "Regel 4 · Beide treffen (Prüfliste)", 5: "Regel 5 · Tore satt"}
-WETTE = {1: "Heimsieg", 2: "Auswärtssieg", 3: "Beide treffen – Ja", 4: "Beide treffen – Ja", 5: "Über 2,5"}
+WETTE = {1: "Heimsieg", 2: "Auswärtssieg", 3: "Beide treffen – Ja", 4: "Beide treffen – Ja", 5: "Über 2,5",
+         "A": "Beide treffen – Ja", "B": "Heimsieg"}
+NAMEN.update({"A": "Regel A · Beide treffen (Kern)", "B": "Regel B · Starkes Heimteam mit echter Stärke"})
 
 
 def ohne_marge(*q):
@@ -62,8 +77,9 @@ def ohne_marge(*q):
 def nachtragen(m, H, A):
     """Hängt ein beendetes Spiel an die Saisonlisten beider Teams an (gf = eigene Tore, ga = Gegentore)."""
     gh, ga = m["homeGoalCount"], m["awayGoalCount"]
-    H.append(dict(heim=True, gf=gh, ga=ga))
-    A.append(dict(heim=False, gf=ga, ga=gh))
+    xh, xa = m.get("team_a_xg") or 0, m.get("team_b_xg") or 0
+    H.append(dict(heim=True, gf=gh, ga=ga, xf=xh, xa=xa))
+    A.append(dict(heim=False, gf=ga, ga=gh, xf=xa, xa=xh))
 
 
 def _anteil(l, f):
@@ -96,6 +112,13 @@ def merkmale(m, H, A):
              ohne=(_anteil(hh, lambda x: x["gf"] == 0), _anteil(aa, lambda x: x["gf"] == 0)),
              l5=(sum(1 for x in hh[-5:] if x["gf"] > 0), sum(1 for x in aa[-5:] if x["gf"] > 0)))
     z["btts_rang"], z["o25_rang"], z["avg_tore"] = sum(z["btts"]) / 2, sum(z["o25"]) / 2, sum(z["avg"]) / 2
+    # Version 2.0: xG aus allen Saisonspielen (daheim und auswärts), nur Spiele mit xG-Wert
+    Hx, Ax = [x for x in H if x["xf"] > 0 and x["xa"] > 0], [x for x in A if x["xf"] > 0 and x["xa"] > 0]
+    z["nx"] = (len(Hx), len(Ax))
+    if len(Hx) >= MIND_XG and len(Ax) >= MIND_XG:
+        z["xg"] = (_mittel(Hx, lambda x: x["xf"]), _mittel(Ax, lambda x: x["xf"]))          # Angriff Heim, Gast
+        z["xg_gegen"] = (_mittel(Hx, lambda x: x["xa"]), _mittel(Ax, lambda x: x["xa"]))
+        z["xgd"] = (z["xg"][0] - z["xg_gegen"][0], z["xg"][1] - z["xg_gegen"][1])
     return z
 
 
@@ -175,11 +198,57 @@ def r5(z, avg=AVG_TORE, q_min=Q_UEBER, mind=MIND_SPIELE):
     return (_erg(z, lambda h, a: h + a > 2), pm[0] if pm else None, q, z["avg_tore"])
 
 
+# ---------------------------------------------------------------- Version 2.0
+def _gruppe(m, *felder):
+    """Markt ohne Marge für eine vollständige, glaubwürdige Quotengruppe – sonst None."""
+    q = [m.get(f) or 0 for f in felder]
+    pm = ohne_marge(*q)
+    return pm if pm and sum(1 / x for x in q) <= MARGE_MAX else None
+
+
+def rA(z, rang=BTTS_RANG, angriff=XG_ANGRIFF, q_min=Q_KERN, mind=MIND_SPIELE):
+    """Kern-Regel: BTTS-Rang hoch, auch der schwächere Angriff erarbeitet sich genug Chancen, und die Quote ist hoch."""
+    m = z["m"]
+    q = m.get("odds_btts_yes") or 0
+    if not _genug(z, mind) or "xg" not in z or z["btts_rang"] < rang - EPS or min(z["xg"]) < angriff - EPS or q < q_min - EPS:
+        return None
+    pm = _gruppe(m, "odds_btts_yes", "odds_btts_no")
+    if not pm:
+        return None
+    return (_erg(z, lambda h, a: h > 0 and a > 0), pm[0], q, min(z["xg"]))
+
+
+def rB(z, ppg=PPG_STARK, q_min=Q_SIEG, mind=MIND_SPIELE):
+    """Starkes Heimteam (Regel 1), aber nur, wenn die Stärke auch in den Chancen steht: xG-Differenz der Saison > 0."""
+    x = r1(z, ppg=ppg, q_min=q_min, mind=mind)
+    if not x or "xgd" not in z or z["xgd"][0] <= 0 or not _gruppe(z["m"], "odds_ft_1", "odds_ft_x", "odds_ft_2"):
+        return None
+    return (x[0], x[1], x[2], z["xgd"][0])
+
+
+SPIEL = {"A": rA, "B": rB}
+# Nur Beobachtung: die Regeln der Version 1.0, soweit sie nicht schon A oder B sind (Regel 4 entfällt – 37 Wetten in 6,5 Jahren).
+BEOBACHTUNG = {
+    "1": lambda z: None if rB(z) else r1(z),          # starkes Heimteam ohne positive xG-Differenz („Schein-Stärke“) oder ohne xG
+    "2": r2,
+    "3": lambda z: None if rA(z) else r3(z),
+    "5": r5,
+}
+BEOB_NAMEN = {"1": "Regel 1 ohne echte Stärke (xG-Differenz ≤ 0)", "2": "Regel 2 Starkes Auswärtsteam",
+              "3": "Regel 3 Beide treffen ohne Kern-Bedingung", "5": "Regel 5 Tore satt"}
+BEOB_WETTE = {"1": "Heimsieg", "2": "Auswärtssieg", "3": "Beide treffen – Ja", "5": "Über 2,5"}
+
 REGELN = {1: r1, 2: r2, 3: r3, 4: r4, 5: r5}
 
 
 def grund(r, z):
     """Die Zahlen der Regel als Satz für die Tagesliste."""
+    if r == "A":
+        return (f"BTTS-Rang {100 * z['btts_rang']:.0f} % (Heim daheim {100 * z['btts'][0]:.0f} %, Gast auswärts {100 * z['btts'][1]:.0f} %) · "
+                f"xG je Spiel Heim {z['xg'][0]:.2f}, Gast {z['xg'][1]:.2f}")
+    if r == "B":
+        return (f"PPG daheim {z['ppg'][0]:.2f} ({z['nhh']} Heimspiele) · xG-Differenz Heimteam {z['xgd'][0]:+.2f}, Gast {z['xgd'][1]:+.2f} · "
+                f"Gast PPG auswärts {z['ppg'][1]:.2f}")
     if r == 1:
         return f"PPG daheim {z['ppg'][0]:.2f} ({z['nhh']} Heimspiele) · Gast auswärts {z['ppg'][1]:.2f}"
     if r == 2:

@@ -247,6 +247,17 @@ def main():
     beide("Regel 3 und Regel 5 im selben Spiel – Wette Beide treffen", G, er.r3, lambda z: er.r5(z))
     beide("Regel 3 und Regel 5 im selben Spiel – Wette Über 2,5", G, er.r5, lambda z: er.r3(z))
 
+    P("\n### 9 · Version 2.0 – Regel A und Regel B mit den Funktionen der Tagesliste (drei Zeiträume wie in der Verbesserungssuche)")
+    P("Gegenrechnung zu `e_suche.py` Teil 4: zwei getrennt geschriebene Rechnungen müssen dieselben Wetten finden.")
+    drei = (("A1 2020/21–2022/23", (0, 1, 2)), ("A2 2023/24–2024/25", (3, 4)), ("B 2025/26–2026/27", (5, 6)), ("zusammen", tuple(range(7))))
+    for titel, f in (("Regel A · Beide treffen (Kern): BTTS-Rang ≥ 65 %, schwächerer Angriff xG ≥ 1,20, Quote ≥ 1,80", er.rA),
+                     ("Regel B · Starkes Heimteam mit echter Stärke: PPG daheim ≥ 2,00, xG-Differenz > 0, Quote ≥ 1,80", er.rB),
+                     ("Beobachtung · Regel 1 ohne echte Stärke", er.BEOBACHTUNG["1"]), ("Beobachtung · Regel 2", er.BEOBACHTUNG["2"]),
+                     ("Beobachtung · Regel 3 ohne Kern-Bedingung", er.BEOBACHTUNG["3"]), ("Beobachtung · Regel 5", er.BEOBACHTUNG["5"])):
+        P(f"- **{titel}**")
+        for name, saisons in drei:
+            P(zeile(name, [x for x in (f(z) for z in G if z["m"]["saison"] in saisons) if x]))
+
 
 if __name__ == "__main__":
     main()

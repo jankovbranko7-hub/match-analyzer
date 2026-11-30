@@ -27,7 +27,16 @@ AUSSEN = {"International UEFA Nations League", "Europe UEFA Champions League", "
 FELDER = ("id", "homeID", "awayID", "home_name", "away_name", "status", "roundID", "game_week", "date_unix",
           "homeGoalCount", "awayGoalCount", "no_home_away",
           "odds_ft_1", "odds_ft_x", "odds_ft_2", "odds_ft_over25", "odds_ft_under25", "odds_btts_yes", "odds_btts_no",
-          "btts_potential", "o25_potential", "avg_potential", "pre_match_home_ppg", "pre_match_away_ppg")
+          "btts_potential", "o25_potential", "avg_potential", "pre_match_home_ppg", "pre_match_away_ppg",
+          # ab hier nur für die Verbesserungssuche (`e_suche.py`) – die Regeln von Version 1.0 brauchen sie nicht
+          "ht_goals_team_a", "ht_goals_team_b", "team_a_xg", "team_b_xg", "team_a_shotsOnTarget", "team_b_shotsOnTarget",
+          "team_a_shots", "team_b_shots", "team_a_possession", "team_b_possession", "team_a_dangerous_attacks",
+          "team_b_dangerous_attacks", "team_a_corners", "team_b_corners", "team_a_red_cards", "team_b_red_cards",
+          "odds_ft_over15", "odds_ft_under15", "odds_ft_over35", "odds_ft_under35", "odds_doublechance_1x",
+          "odds_doublechance_12", "odds_doublechance_x2", "odds_dnb_1", "odds_dnb_2", "odds_team_a_cs_yes", "odds_team_a_cs_no",
+          "odds_team_b_cs_yes", "odds_team_b_cs_no", "odds_win_to_nil_1", "odds_win_to_nil_2", "odds_1st_half_over05",
+          "odds_1st_half_under05", "pre_match_teamA_overall_ppg", "pre_match_teamB_overall_ppg", "team_a_xg_prematch",
+          "team_b_xg_prematch")
 
 
 def fs(*a):

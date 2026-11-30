@@ -234,27 +234,33 @@ Sports-Mole-Check und ändert dort nichts:
 - Version 1.0 bleibt unverändert, bis 300 Stufe-A-Tipps ausgewertet sind; Änderungen nur nach Prüfung an alten Spielen mit
   getrenntem Nachprüf-Teil (`werkzeuge/c_test.py`).
 
-## System E („Filter-System“) – eigenständiges System aus drei FootyStats-PDFs (seit 30.11.2026)
+## System E („Filter-System“) – eigenständiges System aus drei FootyStats-PDFs (seit 30.11.2026, Version 2.0)
 
 Am 30.11.2026 hat der Nutzer drei PDFs der FootyStats-„Academy“ geschickt („Match Search“, „Betting on BTTS“, „Match Feed“) und
-ein eigenständiges System daraus gewünscht. Es heißt **System E / Filter-System**, Regeln: `SYSTEM-E.md`. Es steht **neben** den
+ein eigenständiges System daraus gewünscht; am selben Tag danach: „Kannst du dein Wissen so einsetzen, um aus diesen Daten eine
+Perfektion zu bauen“ → **Version 2.0**. Es heißt **System E / Filter-System**, Regeln: `SYSTEM-E.md`. Es steht **neben** den
 anderen Systemen und ändert dort nichts:
 
 - **Auslöser:** „System E …“ (mit Tag und Ligen nach Wunsch) = System E. Ohne klares Wort nachfragen.
-- **Kern:** Die Suchfilter der PDFs werden so angewandt, wie sie dort stehen – Regel 1 Starkes Heimteam (PPG daheim ≥ 2,00, Quote
-  ≥ 1,80), Regel 2 Starkes Auswärtsteam, Regel 3 Beide treffen (BTTS-Rang ≥ 65 %, Quote ≥ 1,60), Regel 4 Beide treffen mit
-  Prüfliste (Quote ≥ 1,80), Regel 5 Tore satt (AVG Goals ≥ 3,50, Quote Über 2,5 ≥ 1,85); je Team mindestens 5 Spiele am Spielort;
-  Widerspruch Regel 1/2 im selben Spiel = keine Wette. Nicht durch eine eigene Rechnung ersetzen (Lehre aus System D 1.0).
+- **Gespielt werden zwei Regeln:** **Regel A – Beide treffen (Kern):** BTTS-Rang ≥ 65 %, schwächerer Angriff xG ≥ 1,20 je Spiel,
+  Quote „Beide treffen – Ja“ ≥ 1,80. **Regel B – Starkes Heimteam mit echter Stärke:** PPG daheim ≥ 2,00, xG-Differenz des
+  Heimteams > 0, Quote Heimsieg ≥ 1,80, kein Widerspruch (Gast nicht selbst „stark“). Je Team mindestens 5 Spiele am Spielort und
+  5 Saisonspiele mit xG.
+- **Preis-Regel:** höchste Quote suchen; je Wette nennt die Liste die eigene Mindestquote (A: höchstens 0,05 unter der
+  Listen-Quote, nie unter 1,80; B: mindestens die Listen-Quote) – darunter keine Wette; keine Kombiwetten.
+- **Nur Beobachtung** (im Tippbuch gemessen, nicht gespielt, in der Liste nur als Zahl): Regel 1 ohne echte Stärke, Regel 2, Regel 3
+  ohne Kern-Bedingung, Regel 5 der Version 1.0 (`archiv/SYSTEM-E-1.0.md`); Regel 4 entfällt.
 - **Quoten** gehören zu System E (FootyStats, `odds_*`); im Sports-Mole-Check bleiben sie ausgeschlossen – auch nicht nebenbei
   aus System E übernehmen.
-- **Kein Gewinnversprechen** – bei jeder Liste dazusagen: Im Rückblick (64.172 Spiele) lag jede Regel im Minus
-  (`system-e/pruefung-2026-11-30.md`).
+- **Kein Gewinnversprechen** – bei jeder Liste dazusagen: Im Rückblick (64.172 Spiele, drei Zeiträume) lag Regel A um die Null
+  (+1,5 % ±5,1), Regel B leicht im Minus (−1,8 % ±3,8); nichts in diesen Daten schlägt die Quote sicher
+  (`system-e/verbesserungssuche-2026-11-30.md`; Prüfung der Version 1.0: `system-e/pruefung-2026-11-30.md`).
 - **Ablauf:** `werkzeuge/e_daten.py holen --cache <Ordner>` (wenn der Cache leer ist), `werkzeuge/e_tag.py liste --cache <Ordner>
   --tag <JJJJ-MM-TT> [--liga …] --eintragen`, Gegenprobe (zweiter Lauf), Liste im Chat, Ablage `system-e/JJJJ-MM-TT.md`, Tippbuch
-  `system-e/tipps.jsonl`; Auswertung mit `werkzeuge/e_tag.py auswertung`. Keine Agenten nötig.
-- Version 1.0 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind; Änderungen nur auf Wunsch des Nutzers oder nach Prüfung
-  an alten Spielen mit getrenntem Nachprüf-Teil (`werkzeuge/e_test.py`). Schickt der Nutzer die Werte des Schnellfilters „Strong
-  Home Teams“, wird die Schwelle PPG ≥ 2,00 (Festlegung) darauf umgestellt und neu geprüft.
+  `system-e/tipps.jsonl`; Auswertung mit `werkzeuge/e_tag.py auswertung`. Keine Agenten nötig. Die Quoten für „Beide treffen“
+  stehen meist erst ein bis zwei Tage vor dem Spiel – Regel A am Spieltag oder Vorabend laufen lassen.
+- Version 2.0 bleibt unverändert, bis je Spiel-Regel 300 Wetten ausgewertet sind; Änderungen nur auf Wunsch des Nutzers oder nach
+  Prüfung an alten Spielen mit getrenntem Nachprüf-Teil (`werkzeuge/e_suche.py`, `werkzeuge/e_test.py`).
 
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 
