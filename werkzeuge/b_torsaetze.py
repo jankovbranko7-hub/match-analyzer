@@ -5,7 +5,7 @@ vier FootyStats-PDFs ansehen und etwas finden, das den Sports-Mole-Check „defi
 Frage: Was bringen die vier Tor-Märkte, wenn man sie genau dann spielt, wenn die Zahlen-Seite des Systems sie trägt
 (Über 2,5 – T1 „viele“ und T2 nicht „wenige“ · Unter 2,5 – T1 „wenige“ und T2 nicht „viele“ · Beide treffen – Ja – T3
 „trifft“ und weder T1 noch T2 „wenige“ · Beide treffen – Nein – T3 „trifft nicht“)? Vor allem: „Beide treffen – Ja“ gegen
-„Beide treffen – Nein“ (Version 1.7.2 spielt nur noch „Nein“).
+„Beide treffen – Nein“ (Stand der Prüfung: Version 1.7.2 spielte nur noch „Nein“; seit 1.7.3 werden beide nur beobachtet).
 
 Nachbau der Sätze aus `REGELN-KURZ.md`, Schritt 5 – ohne Teamnews, ohne Lage, ohne Kontrolle (wie die Vorprüfung):
   - Werte der Saison **am Spielort** vor dem Spiel (Heimteam daheim, Gast auswärts; mindestens 5 Spiele mit xG und Schüssen):

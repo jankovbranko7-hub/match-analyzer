@@ -37,6 +37,8 @@ mit mindestens 5 Spielen je Team am Spielort (mit xG und Schüssen aufs Tor). Dr
    günstigeren der beiden Märkte aus dem Spiel und lässt den teureren drin. In dieselbe Richtung zeigen die eigenen Tipps (Ja 21
    von 34, Nein 7 von 17) und die Verbesserungssuche vom 28.11. (Tor-Flaute → „Nein“ −13 % | −14 %). **Vorschlag:** die Regel
    umdrehen – „Beide treffen – Nein“ nur beobachten, „Beide treffen – Ja“ bei „beide einig“ wieder spielen.
+   **Nachtrag (30.11.2026, Entscheidung des Nutzers):** „Ne wir machen auch nein nur beobachten“ – seit **Version 1.7.3** werden
+   beide Märkte nur beobachtet; gespielt werden bei „beide einig“ nur noch Heimsieg, Auswärtssieg, Über 2,5 und Unter 2,5.
 4. **Was das nicht heißt.** Kein Markt lag im Plus; auch „Ja“ kostet im Rückblick rund 3 % je Einsatz. Der Vorschlag macht das
    Spielen billiger, nicht gewinnbringend. Ob „beide einig“ mit Teamnews und Kontrolle mehr weiß als die Zahlen-Seite allein,
    misst nur das Tippbuch (Merkmal 20).

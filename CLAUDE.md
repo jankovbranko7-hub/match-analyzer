@@ -119,6 +119,15 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   Claude bei „Zahlen zeigen zu: Beide treffen – Ja“ dazu, dass dieser Markt nur beobachtet wird. `tippanalyse.py` zählt diese
   Tipps eigens. Entscheidung des Nutzers nach Nennung der Zahlen (Beide treffen – Ja 21 von 34, – Nein 7 von 17); Claude hatte
   den Vorschlag zuvor zurückgenommen (Abschnitt „Änderungen am System“). Version 1.7.1 liegt in `archiv/SPORTSMOLE-CHECK-1.7.1.md`.
+- **Sports-Mole-Check Version 1.7.3** (seit 30.11.2026, Wunsch des Nutzers: „Ne wir machen auch nein nur beobachten“): **Auch
+  „Beide treffen – Nein“ wird nur noch beobachtet** – damit wird kein Tipp auf „Beide treffen“ mehr gespielt, weder Ja noch
+  Nein („Spielen: nein – nur Beobachtung (Beide treffen – Ja)“ bzw. „… (Beide treffen – Nein)“, auch bei „beide einig“).
+  Gespielt werden bei „beide einig“ nur noch Heimsieg, Auswärtssieg, Über 2,5 und Unter 2,5. Der Tipp wird weiter als sicherster
+  der sechs Märkte bestimmt (**kein Ausweichen**), gekennzeichnet, kontrolliert und ausgewertet; in der Vorprüfung sagt Claude
+  bei „Zahlen zeigen zu: Beide treffen – Ja/Nein“ dazu, dass der Markt nur beobachtet wird. Grundlage: Prüfung der Tor-Sätze an
+  63.291 alten Spielen (`tipps/sportsmole/pdf-pruefung-2026-11-30.md`, `werkzeuge/b_torsaetze.py`) – „Nein“ ist der teurere der
+  beiden Märkte; Claude hatte vorgeschlagen, 1.7.2 umzudrehen, der Nutzer entschied „beide beobachten“. Version 1.7.2 liegt in
+  `archiv/SPORTSMOLE-CHECK-1.7.2.md`.
 - **Stärkste Agenten** (Wunsch des Nutzers vom 29.11.2026: „Du sollst deine stärksten Prüfer oder Agenten einsetzen“): Bearbeiter
   und Prüfer laufen immer auf dem stärksten verfügbaren Modell – mindestens dem, auf dem Claude selbst läuft; nie auf einem
   kleineren Modell, auch nicht zum Limit-Sparen. Gespart wird an Lese- und Schreibmenge, nicht an der Stärke.
@@ -142,7 +151,7 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   FootyStats-Vorab-Werte), **keine Direktvergleiche (H2H)** – weder als Grund noch als
   Gegenangabe (Wunsch des Nutzers vom 20.11.2026), **keine Schwellen, keine Punkte**, **kein „We say“**
   (seit 1.3). Forebet und Odd Alerts werden nicht verwendet.
-- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.7.2) und alle seine Punkte gelten
+- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.7.3) und alle seine Punkte gelten
   **immer**, für jede Paarung, und dürfen **nicht umgangen** werden – kein Schritt ausgelassen,
   abgekürzt oder ersetzt, auch nicht unter Zeitdruck; was nicht erledigt werden kann, offen sagen
   (Abschnitt „Verbindlichkeit“ in `SPORTSMOLE-CHECK.md`).

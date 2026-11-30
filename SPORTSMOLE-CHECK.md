@@ -1,4 +1,4 @@
-# Sports-Mole-Check (System B) · Version 1.7.2
+# Sports-Mole-Check (System B) · Version 1.7.3
 
 ## ‼️ OBERSTE PRIORITÄT (Wunsch des Nutzers vom 26.11.2026)
 
@@ -111,6 +111,13 @@ hergeben“): **„Beide treffen – Ja“ wird nur noch beobachtet.** Lautet de
 wird wie bisher als sicherster der sechs Märkte bestimmt (kein Ausweichen auf einen anderen Markt), gekennzeichnet, kontrolliert
 und ausgewertet; „Beide treffen – Nein“ und alle anderen Märkte werden wie bisher bei „beide einig“ gespielt. Version 1.7.1 liegt
 in `archiv/SPORTSMOLE-CHECK-1.7.1.md`.
+**Version 1.7.3** (30.11.2026, Wunsch des Nutzers: „Ne wir machen auch nein nur beobachten“ – nach der Prüfung der Tor-Sätze an
+alten Spielen, `tipps/sportsmole/pdf-pruefung-2026-11-30.md`): **Auch „Beide treffen – Nein“ wird nur noch beobachtet.** Damit
+wird kein Tipp auf „Beide treffen“ mehr gespielt – weder Ja noch Nein: „Spielen: nein – nur Beobachtung (Beide treffen – Ja)“
+bzw. „Spielen: nein – nur Beobachtung (Beide treffen – Nein)“, auch bei „beide einig“ (Schritt 8). **Sonst ändert sich nichts:**
+Der Tipp wird wie bisher als sicherster der sechs Märkte bestimmt (kein Ausweichen auf einen anderen Markt), gekennzeichnet,
+kontrolliert und ausgewertet. Gespielt werden bei „beide einig“ nur noch Heimsieg, Auswärtssieg, Über 2,5 und Unter 2,5. Version
+1.7.2 liegt in `archiv/SPORTSMOLE-CHECK-1.7.2.md`.
 Je Paarung gibt es **immer genau einen Tipp**
 aus sechs Märkten, den Claude **selbst** aus dem Gesamtbild bestimmt – ohne Rechenmodell, ohne
 Schwellen, ohne Punkte (Wunsch des Nutzers vom 20.11.2026). Eigener Branch (`forebet-system`); getrennt von allen anderen Systemen.
@@ -177,8 +184,8 @@ der Auswahl, bei welchen Spielen wenigstens die Zahlenseite klar in eine Richtun
 - **Was die Vorprüfung nicht ist:** kein Tipp und keine Empfehlung zu spielen. Sie sieht **nur die Zahlenseite** – keine Teamnews,
   keine Lage, keine Regel 7c, keine Gegenangaben-Prüfung, keine Kontrolle. Ob auch die Teamnews-Seite passt („beide einig“),
   zeigt erst die volle Analyse; der Tipp dort kann ein anderer Markt sein als die Richtung der Vorprüfung. Claude sagt das bei
-  jeder Vorprüfung dazu. **Seit 1.7.2:** Zeigen die Zahlen zu „Beide treffen – Ja“, sagt Claude bei diesem Spiel dazu, dass ein
-  Tipp auf diesen Markt nur beobachtet und nicht gespielt wird.
+  jeder Vorprüfung dazu. **Seit 1.7.3** (1.7.2: nur Ja): Zeigen die Zahlen zu „Beide treffen – Ja“ oder „Beide treffen –
+  Nein“, sagt Claude bei diesem Spiel dazu, dass ein Tipp auf diesen Markt nur beobachtet und nicht gespielt wird.
 - **Auswahl:** Die 5 Spiele wählt der Nutzer – auch Spiele mit „keinem“ oder Spiele außerhalb der Vorprüfung. Danach läuft der
   Ablauf unten **unverändert und vollständig**.
 - **Kein Anker:** Bearbeiter und Prüfer bekommen das Ergebnis der Vorprüfung **nicht** (weder im Auftrag noch in der Tagesliste, bis
@@ -452,8 +459,9 @@ der Tagesliste eine Zeile „Prüfliste erledigt“ mit den gefundenen und korri
      beide „zum Tipp“ lauten (Schritt 8). **Seit 1.6:** Teamnews-Seite „zum Tipp“, wenn keine bestätigte neue Änderung und keine
      nicht bestätigte Angabe gegen den Tipp spricht (ein eigener Rang-1-Grund ist nicht nötig); Zahlen-Seite nach Rang 2.
    - **8b (seit 1.4):** „Spielen: ja“ nur bei „beide einig“, sonst „Spielen: nein – nur Beobachtung“ (Tagesliste und Chat).
-     **Seit 1.7.2:** Lautet der Tipp „Beide treffen – Ja“, steht auch bei „beide einig“ „Spielen: nein – nur Beobachtung
-     (Beide treffen – Ja)“; der Tipp selbst wurde deshalb nicht auf einen anderen Markt gelegt.
+     **Seit 1.7.3** (1.7.2: nur Ja): Lautet der Tipp „Beide treffen – Ja“ oder „Beide treffen – Nein“, steht auch bei „beide
+     einig“ „Spielen: nein – nur Beobachtung (Beide treffen – Ja)“ bzw. „Spielen: nein – nur Beobachtung (Beide treffen – Nein)“;
+     der Tipp selbst wurde deshalb nicht auf einen anderen Markt gelegt.
 9. Tipp ist der sicherste der sechs Märkte (seit 1.4: unter den nach Schritt 4b erlaubten Märkten; Vorrang Sieg-Markt nach Schritt 7 geht vor) (gegen ihn spricht am wenigsten; bei den anderen
    Märkten kurz gesagt, warum mehr dagegen spricht). Tipp passt zur Begründung: Die genannten Gründe tragen genau diesen Markt; **alle**
    Angaben aus Rang 1–2, die gegen den Tipp sprechen, sind genannt (bestätigte neue Änderungen bei beiden Teams,
@@ -899,23 +907,24 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    **Spielen nur bei „beide einig“** (seit Version 1.4, Wunsch des Nutzers vom 27.11.2026): Jede Paarung bekommt weiter genau
    einen Tipp. „beide einig“ → **„Spielen: ja“**; „geteilt“ → **„Spielen: nein – nur Beobachtung“**. Die Auswertung zählt beide
    Gruppen getrennt.
-   **„Beide treffen – Ja“ nur Beobachtung** (seit Version 1.7.2, Wunsch des Nutzers vom 30.11.2026): Lautet der Tipp „Beide
-   treffen – Ja“, wird er **nicht gespielt** – auch bei „beide einig“. Fester Wortlaut: „**Spielen: nein – nur Beobachtung (Beide
-   treffen – Ja)**“. Dabei gilt:
+   **„Beide treffen“ nur Beobachtung** (Ja seit Version 1.7.2, Nein seit Version 1.7.3 – Wünsche des Nutzers vom 30.11.2026):
+   Lautet der Tipp „Beide treffen – Ja“ oder „Beide treffen – Nein“, wird er **nicht gespielt** – auch bei „beide einig“. Fester
+   Wortlaut: „**Spielen: nein – nur Beobachtung (Beide treffen – Ja)**“ bzw. „**Spielen: nein – nur Beobachtung (Beide treffen –
+   Nein)**“. Dabei gilt:
    - **Der Tipp bleibt, wie er ist.** Er wird nach Schritt 1–7 unverändert als sicherster der sechs Märkte bestimmt. Es wird
-     **nicht** auf den zweitbesten Markt ausgewichen, um einen spielbaren Tipp zu bekommen; „Beide treffen – Ja“ bleibt einer der
-     sechs Märkte.
+     **nicht** auf den zweitbesten Markt ausgewichen, um einen spielbaren Tipp zu bekommen; „Beide treffen – Ja“ und „Beide
+     treffen – Nein“ bleiben zwei der sechs Märkte.
    - **Die Kennzeichnung bleibt, wie sie ist** („beide einig“ / „geteilt“ nach den zwei festen Sätzen). Die Regel ändert nur
      „Spielen“.
    - Ist der Tipp ohnehin „geteilt“, bleibt das bisherige Etikett („nur Beobachtung“, „Teamnews nicht bestätigt“, „Teamnews
      unklar“).
-   - **„Beide treffen – Nein“ bleibt unverändert:** bei „beide einig“ → „Spielen: ja“. Ebenso Heimsieg, Auswärtssieg, Über 2,5 und
-     Unter 2,5.
+   - **Gespielt werden bei „beide einig“ nur noch** Heimsieg, Auswärtssieg, Über 2,5 und Unter 2,5 – dort unverändert
+     „Spielen: ja“.
    - Kontrollen (Stufe 1–3), Merkmale, Merkmal 20 und Auswertung laufen für diese Tipps wie für jeden anderen. Die
      Grenzfall-Runde entfällt für sie wie für jedes „Spielen: nein“.
    - **Messen:** Aus Wettart (Merkmal 1), Kennzeichnung (2) und „Spielen“ (11) zählt `werkzeuge/tippanalyse.py` eigens, wie die
-     Tipps „Beide treffen – Ja, beide einig“ ausgehen, die nach Stand 1.7.1 gespielt worden wären – so lässt sich die Regel an
-     denselben Spielen mit dem Stand davor vergleichen.
+     Tipps „Beide treffen – Ja, beide einig“ und „Beide treffen – Nein, beide einig“ ausgehen, die nach Stand 1.7.1 gespielt
+     worden wären – so lässt sich die Regel an denselben Spielen mit dem Stand davor vergleichen.
 
 ## Regeln für den Tipp
 
@@ -923,8 +932,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    spricht, und der Kennzeichnung „beide einig“ oder „geteilt“. Der Tipp ist **immer der sicherste
    der sechs Märkte** – der, gegen den am wenigsten spricht (seit 1.4: unter den nach Schritt 4b erlaubten Märkten; Vorrang Sieg-Markt nach Schritt 7 geht vor). Die Kennzeichnung sagt, wie sicher
    er ist (beide einig = sicherer, geteilt = unsicherer); sie entscheidet nicht, ob ein Tipp bestimmt wird (immer genau
-   einer), seit Version 1.4 aber, ob er **gespielt** wird (nur „beide einig“, Schritt 8; seit 1.7.2 wird „Beide treffen – Ja“
-   nie gespielt, nur beobachtet).
+   einer), seit Version 1.4 aber, ob er **gespielt** wird (nur „beide einig“, Schritt 8; seit 1.7.3 wird ein Tipp auf „Beide treffen“
+   – Ja wie Nein – nie gespielt, nur beobachtet).
 2. **Erlaubte Märkte – nur diese sechs:** Heimsieg, Auswärtssieg, Beide treffen – Ja,
    Beide treffen – Nein, Über 2,5 Tore, Unter 2,5 Tore. Keine anderen Wettarten (kein Remis,
    keine Doppelte Chance, keine Ecken, keine anderen Torlinien).
@@ -957,8 +966,8 @@ Version 1.3); **im Chat** nur Punkt 7 mit Anstoß und Paarung, dazu seit 1.4 der
 6. Die sechs Märkte, je kurz dafür/dagegen
 7. ✅ **Tipp** mit Gründen, Gegenangaben (jede aus Rang 1–2 mit „dreht den Tipp: ja/nein, weil …“)
    und „beide einig“ / „geteilt“ (mit den zwei festen Sätzen, seit 1.4.1) sowie „Spielen: ja“ / „Spielen: nein – nur
-   Beobachtung“ (seit 1.4; seit 1.7.2 bei jedem Tipp „Beide treffen – Ja“: „Spielen: nein – nur Beobachtung (Beide treffen –
-   Ja)“)
+   Beobachtung“ (seit 1.4; seit 1.7.3 bei jedem Tipp auf „Beide treffen“: „Spielen: nein – nur Beobachtung (Beide treffen –
+   Ja)“ bzw. „… (Beide treffen – Nein)“)
 8. **Merkmale-Zeile** (Punkte 1–20; 13, 16 und 20 trägt Claude nach der Kontrolle ein)
 Vorlage für den ganzen Abschnitt: `VORLAGE-ABSCHNITT.md` (seit 1.4.1).
 (Kein „We say“ – seit Version 1.3 nicht mehr verwendet.)
@@ -992,7 +1001,8 @@ Schwellen):
    Vorrang für Sieg / Beide treffen – Nein bei fast gleich starken Märkten mehr Treffer gebracht hätte.
 10. Kräfteverhältnis: klarer Favorit (Team) / ausgeglichen / nicht eindeutig (seit 1.4); dazu seit 1.4.1 „Tabellenhöher: Heim /
     Gast“ (aus dem Werkzeug) – Vergleichswert für die Auswertung („der Tabellenhöhere gewinnt“).
-11. Spielen: ja / nein (seit 1.4). Seit 1.7.2 bei jedem Tipp „Beide treffen – Ja“ „nein“ – auch bei „beide einig“ (Schritt 8).
+11. Spielen: ja / nein (seit 1.4). Seit 1.7.3 bei jedem Tipp auf „Beide treffen“ (Ja oder Nein; 1.7.2: nur Ja) „nein“ – auch bei „beide
+    einig“ (Schritt 8).
 12. **Schattentipp** (seit 1.4.1): der Markt, der **ohne** die Ausschlüsse aus Schritt 4b und **ohne** den Vorrang Sieg-Markt der
     sicherste der sechs gewesen wäre – dazu „gleich“ oder „anders wegen 4b-Ausschluss“ bzw. „anders wegen Vorrang Sieg-Markt“. So
     lassen sich die Regeln von 1.4 an denselben Spielen mit dem Stand davor vergleichen und voneinander trennen.
@@ -1005,8 +1015,8 @@ Schwellen):
     Rang-1-Gegenangabe gewesen wäre.
 15. **Ohne Zweitquelle** (seit Version 1.5): welcher Markt und welches „Spielen“ es nach den Regeln **ohne** Regel 7e gewesen wäre
     (nur Sports Mole, wie in 1.4.1) – „Tipp <Markt>, Spielen <ja/nein> – gleich“ oder „– anders“. So lässt sich an denselben
-    Spielen messen, was die Zweitquelle verändert. (Seit 1.7.2 gilt auch hier: Wäre der Tipp ohne Zweitquelle „Beide treffen –
-    Ja“, lautet „Spielen“ in diesem Merkmal „nein“.)
+    Spielen messen, was die Zweitquelle verändert. (Seit 1.7.3 gilt auch hier: Wäre der Tipp ohne Zweitquelle „Beide treffen –
+    Ja“ oder „Beide treffen – Nein“, lautet „Spielen“ in diesem Merkmal „nein“.)
 16. **Ballbesitz-Duell** (seit Version 1.6; reines Beobachtungsmerkmal): „ja / nein (Summe … %)“ – ob beide Teams ballbesitzstark
     sind (Summe der Saison-Ballbesitzwerte ab 112 %). **Dieses Merkmal trägt Claude ein, nicht der Bearbeiter** – erst nach der
     Kontrolle, mit `werkzeuge/ballbesitz.py`; Bearbeiter und Prüfer sehen es nicht (kein Anker Richtung „Über 2,5“). Im
@@ -1044,7 +1054,7 @@ Beide treffen – Ja, Beide treffen – Nein, Über 2,5, Unter 2,5).
 Bei der Auswertung wird je Merkmal mitgezählt (Treffer mit/ohne Merkmal; seit 1.4 immer getrennt nach „Spielen: ja“ und „nein“); bei geänderten Tipps auch, ob der
 ursprüngliche Tipp getroffen hätte; immer auch, ob der zweitbeste Markt und der Schattentipp getroffen hätten; seit 1.7.1 aus
 Merkmal 20 der Gewinn oder Verlust je Einsatz (zum besten Preis und zum Mittel) und die laut Markt erwarteten Treffer; seit
-1.7.2 eigens die Tipps „Beide treffen – Ja, beide einig“, die nur beobachtet wurden (Treffer und Preis). **Ausgewertet und dem
+1.7.2 bzw. 1.7.3 eigens die Tipps auf „Beide treffen“ (Ja, Nein) mit „beide einig“, die nur beobachtet wurden (Treffer und Preis). **Ausgewertet und dem
 Nutzer berichtet wird, sobald 50 gespielte Tipps („Spielen: ja“) seit 1.4 ein Ergebnis haben** (seit 1.4.1; vorher „nach etwa 50
 Tipps“ – das wären zu wenige gespielte gewesen); `werkzeuge/tippanalyse.py` zeigt den Zählerstand. Ob ein
 Merkmal zum Aussortieren oder Kennzeichnen verwendet wird, entscheidet nur der Nutzer.
@@ -1070,5 +1080,14 @@ Merkmal zum Aussortieren oder Kennzeichnen verwendet wird, entscheidet nur der N
   Entscheidung genannt; die etwa 50 Fälle, ab denen Claude eine Regel empfiehlt, liegen nicht vor. Die Regel bleibt messbar
   (eigene Zeile in der Auswertung, Merkmal 20); die Zähler „50 gespielte Tipps“ laufen weiter, wachsen aber langsamer, weil
   Tipps auf „Beide treffen – Ja“ nicht mehr als gespielt zählen.
+- **Version 1.7.3 (30.11.2026)** – auch „Beide treffen – Nein“ nur noch beobachten – ist wieder eine **Entscheidung des
+  Nutzers** und betrifft nur „Spielen“. Grundlage: Prüfung der Tor-Sätze an 63.291 alten Spielen
+  (`tipps/sportsmole/pdf-pruefung-2026-11-30.md`, `werkzeuge/b_torsaetze.py`): blind kostete „Beide treffen – Nein“ −8,7 % je
+  Einsatz, „Ja“ −5,3 % (in allen drei Zeiträumen); wenn die Tor-Sätze den Markt tragen: „Nein“ −6,2 %, „Ja“ −3,2 %, Über 2,5
+  −5,7 %, Unter 2,5 −4,1 %. Claude hatte danach vorgeschlagen, die Regel von 1.7.2 umzudrehen („Nein“ beobachten, „Ja“ wieder
+  spielen); der Nutzer entschied, beide nur zu beobachten. Für „Nein“ ist die Regel durch die alten Spiele gedeckt; für „Ja“
+  bleibt es bei der Entscheidung des Nutzers (dort der günstigste der vier Tor-Märkte, aber ebenfalls im Minus). Messbar über
+  dieselben Zeilen der Auswertung. Die Zähler „50 gespielte Tipps“ wachsen nun noch langsamer: Bis 29.11. waren 51 von 108
+  Tipps solche auf „Beide treffen“.
 - Über jede Änderung entscheidet allein der Nutzer; Reparaturen an Werkzeugen (Zählfehler, Abruffehler) werden sofort gemeldet,
   ins Fehlerprotokoll eingetragen und behoben.

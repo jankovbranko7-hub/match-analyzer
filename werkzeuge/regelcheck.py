@@ -28,7 +28,9 @@ BEGRIFFE = ["keine Richtung (1.6)", "klarer Favorit", "ausgeglichen", "nicht ein
             # seit 1.7.1 (30.11.2026)
             "confirmed absentees", "is unavailable", "questionable", "auf der Bank", "letzten 6 aller Wettbewerbe", "am Schnitt genügt",
             # seit 1.7.2 (30.11.2026)
-            "Spielen: nein – nur Beobachtung (Beide treffen – Ja)"]
+            "Spielen: nein – nur Beobachtung (Beide treffen – Ja)",
+            # seit 1.7.3 (30.11.2026)
+            "Spielen: nein – nur Beobachtung (Beide treffen – Nein)"]
 
 
 def lies(name):

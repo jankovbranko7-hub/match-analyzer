@@ -184,7 +184,7 @@ def main():
             print("- Hinweise: " + "; ".join(hinw))
     print("\n_Den Satz „Zahlen zeigen zu: Heimsieg / Auswärtssieg / <Tor-Markt> / keinem – weil …“ schreibt Claude (im Zweifel „keinem“); "
           "die 5 Spiele wählt der Nutzer; danach läuft das volle System unverändert._")
-    print("_Seit Version 1.7.2: Zeigen die Zahlen zu „Beide treffen – Ja“, bei diesem Spiel dazusagen, dass ein Tipp auf diesen "
+    print("_Seit Version 1.7.3: Zeigen die Zahlen zu „Beide treffen – Ja“ oder „Beide treffen – Nein“, bei diesem Spiel dazusagen, dass ein Tipp auf diesen "
           "Markt nur beobachtet und nicht gespielt wird._")
 
 

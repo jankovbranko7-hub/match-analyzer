@@ -1,12 +1,13 @@
-# Kurzregeln für Bearbeiter · Sports-Mole-Check Version 1.7.2
+# Kurzregeln für Bearbeiter · Sports-Mole-Check Version 1.7.3
 
 Eingerichtet am 29.11.2026 (Sparplan 2, Wunsch des Nutzers: Limit sparen, ohne den Ablauf zu ändern). Diese Datei enthält **alle
 Schritte des Entscheidungswegs 1–8 und alle Regeln, die ein Bearbeiter anwendet** – ohne Versionsgeschichte, Anlässe und die Teile,
 die nur Claude oder den Prüfer betreffen. **Maßgeblich bleibt `SPORTSMOLE-CHECK.md`:** Bei jedem Zweifel dort den genannten
 Schritt nachschlagen; widersprechen sich die Dateien, gilt die Regeldatei – und der Widerspruch wird Claude gemeldet. Claude und der
 Prüfer arbeiten weiter mit der Regeldatei. Jede Regeländerung wird im selben Zug hier nachgezogen (`werkzeuge/regelcheck.py`).
-**Stand 30.11.2026, Version 1.7.2** – neu: Ein Tipp „Beide treffen – Ja“ wird nur noch beobachtet („Spielen: nein – nur
-Beobachtung (Beide treffen – Ja)“, Schritt 8); der Tipp selbst und die Kennzeichnung werden bestimmt wie bisher. Aus 1.7.1
+**Stand 30.11.2026, Version 1.7.3** – neu: Ein Tipp auf „Beide treffen“ – Ja (seit 1.7.2) wie Nein (seit 1.7.3) – wird nur
+noch beobachtet („Spielen: nein – nur Beobachtung (Beide treffen – Ja)“ bzw. „Spielen: nein – nur Beobachtung (Beide treffen –
+Nein)“, Schritt 8); der Tipp selbst und die Kennzeichnung werden bestimmt wie bisher. Aus 1.7.1
 (keine Tippregel geändert) klargestellt: Wortliste (Abschnitt B, Feld 5), „letzte 6“ der
 3+-Tore-Regeln = alle Wettbewerbe (4b, Schritt 6), 7c „ungenutzt auf der Bank“ (Schritt 5), Merkmal 17 (Abschnitt G).
 
@@ -235,11 +236,12 @@ Zwei feste Sätze; „**beide einig**“ nur, wenn **beide „zum Tipp“** laut
   - Rang 3 ändert den Satz nicht („Rang 3 – dreht nicht“).
 - **Spielen:** „beide einig“ → „**Spielen: ja**“; „geteilt“ → „**Spielen: nein – nur Beobachtung**“ (bzw. „– Teamnews nicht
   bestätigt“). Die Entscheidung trifft das System, sie wird nicht zurückgegeben.
-- **„Beide treffen – Ja“ nur Beobachtung (seit 1.7.2):** Lautet dein Tipp „Beide treffen – Ja“, schreibst du **immer** – auch bei
-  „beide einig“ – „**Spielen: nein – nur Beobachtung (Beide treffen – Ja)**“ und in Merkmal (11) „Spielen: nein“. Den Tipp
-  bestimmst du genau wie bisher (sicherster der sechs Märkte, Schritt 1–7); du weichst **nicht** auf einen anderen Markt aus, um
-  einen spielbaren Tipp zu bekommen. Die Kennzeichnung („beide einig“ / „geteilt“) bleibt, wie die zwei Sätze sie ergeben. Ist
-  der Tipp ohnehin „geteilt“, bleibt das bisherige Etikett. „Beide treffen – Nein“ und alle anderen Märkte: unverändert („beide
+- **„Beide treffen“ nur Beobachtung (Ja seit 1.7.2, Nein seit 1.7.3):** Lautet dein Tipp „Beide treffen – Ja“ oder „Beide
+  treffen – Nein“, schreibst du **immer** – auch bei „beide einig“ – „**Spielen: nein – nur Beobachtung (Beide treffen – Ja)**“
+  bzw. „**Spielen: nein – nur Beobachtung (Beide treffen – Nein)**“ und in Merkmal (11) „Spielen: nein“. Den Tipp bestimmst du
+  genau wie bisher (sicherster der sechs Märkte, Schritt 1–7); du weichst **nicht** auf einen anderen Markt aus, um einen
+  spielbaren Tipp zu bekommen. Die Kennzeichnung („beide einig“ / „geteilt“) bleibt, wie die zwei Sätze sie ergeben. Ist der
+  Tipp ohnehin „geteilt“, bleibt das bisherige Etikett. Heimsieg, Auswärtssieg, Über 2,5 und Unter 2,5: unverändert („beide
   einig“ → „Spielen: ja“). In Merkmal (15) gilt dasselbe für das „Spielen“ ohne Zweitquelle.
 
 ## D · Zweitquelle Teamnews (Regel 7e) – Einstufung

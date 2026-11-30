@@ -16,8 +16,9 @@ Ergebnis) und die Merkmale-Zeile des Abschnitts. Gibt aus:
 Ein Tipp zählt als „seit 1.4“, wenn seine Merkmale-Zeile Punkt (11) „Spielen“ enthält oder die Liste ab dem 28.11.2026 datiert.
   6. seit 1.7.1 (30.11.2026): Merkmal 20 „Quote“ – Gewinn/Verlust je Einsatz der Tipps mit notierter Quote (bester Preis und
      Mittel) und die laut Markt erwarteten Treffer. Nur Messen: Die Quote wird nach der Kontrolle notiert (`quote.py`).
-  7. seit 1.7.2 (30.11.2026): „Beide treffen – Ja“ wird nur noch beobachtet – eigene Zeilen für die Tipps „Beide treffen – Ja,
-     beide einig, Spielen: nein“ (wären nach Stand 1.7.1 gespielt worden) und zum Vergleich „Beide treffen – Nein“.
+  7. seit 1.7.2 / 1.7.3 (30.11.2026): „Beide treffen“ wird nur noch beobachtet (Ja seit 1.7.2, Nein seit 1.7.3) – eigene Zeilen
+     für die Tipps „Beide treffen, beide einig, Spielen: nein“ (wären nach Stand 1.7.1 gespielt worden) und zum Vergleich die
+     übrigen vier Märkte.
 Kein Rechenmodell – nur Ergebnisse der eigenen Tipps; Quoten nur aus Merkmal 20 und nur in dieser Auswertung.
 """
 import glob
@@ -372,21 +373,21 @@ def auswertung_quote(rows):
 
 
 def auswertung_172(rows):
-    """Version 1.7.2: „Beide treffen – Ja“ nur Beobachtung. Erkennbar an Wettart (1), Kennzeichnung (2) und Spielen (11):
-    Bis 1.7.1 war jeder Tipp „beide einig“ auch „Spielen: ja“ – „Beide treffen – Ja, beide einig, Spielen: nein“ gibt es erst seit 1.7.2."""
-    print("\n===== „Beide treffen – Ja“ nur Beobachtung (seit Version 1.7.2) =====")
-    bj = [r for r in rows if r["tip"] == "BJ"]
-    bn = [r for r in rows if r["tip"] == "BN"]
-    neu = [r for r in bj if r["kz"] == "einig" and r["spielen"] == "nein"]
-    alt = [r for r in bj if r["spielen"] == "ja"]
-    print(f"Beide treffen – Ja, gespielt bis 1.7.1 („beide einig“, seit 1.4): {q(alt)}")
-    print(f"Beide treffen – Ja, „beide einig“, seit 1.7.2 nur beobachtet (wären nach 1.7.1 gespielt worden): {q(neu)}")
-    mq = [r for r in neu if r.get("q_best") or r.get("q_mittel")]
-    if mq:
-        print(f"    bester Preis: {preis(mq, 'q_best')} · Mittel: {preis(mq, 'q_mittel')}")
-    print(f"Zum Vergleich – Beide treffen – Nein, gespielt (seit 1.4): {q([r for r in bn if r['spielen'] == 'ja'])}"
-          f" · alle Tipps Beide treffen – Nein seit 1.4: {q(bn)}")
-    print(f"Alle Tipps Beide treffen – Ja seit 1.4: {q(bj)}")
+    """Version 1.7.2 / 1.7.3: „Beide treffen“ nur Beobachtung (Ja seit 1.7.2, Nein seit 1.7.3). Erkennbar an Wettart (1),
+    Kennzeichnung (2) und Spielen (11): Bis 1.7.1 war jeder Tipp „beide einig“ auch „Spielen: ja“ – „Beide treffen, beide einig,
+    Spielen: nein“ gibt es erst seit diesen Versionen."""
+    print("\n===== „Beide treffen“ nur Beobachtung (Ja seit Version 1.7.2, Nein seit Version 1.7.3) =====")
+    for name, k in (("Beide treffen – Ja", "BJ"), ("Beide treffen – Nein", "BN")):
+        b = [r for r in rows if r["tip"] == k]
+        neu = [r for r in b if r["kz"] == "einig" and r["spielen"] == "nein"]
+        print(f"{name}: gespielt bis zur Regel („beide einig“, seit 1.4) {q([r for r in b if r['spielen'] == 'ja'])}"
+              f" · „beide einig“, nur beobachtet (wären nach 1.7.1 gespielt worden) {q(neu)} · alle seit 1.4 {q(b)}")
+        mq = [r for r in neu if r.get("q_best") or r.get("q_mittel")]
+        if mq:
+            print(f"    nur beobachtet – bester Preis: {preis(mq, 'q_best')} · Mittel: {preis(mq, 'q_mittel')}")
+    rest = [r for r in rows if r["tip"] not in ("BJ", "BN")]
+    print(f"Zum Vergleich – Heimsieg, Auswärtssieg, Über 2,5, Unter 2,5: gespielt {q([r for r in rest if r['spielen'] == 'ja'])}"
+          f" · alle seit 1.4 {q(rest)}")
     print("(Wenige Fälle sagen nichts – erst ab etwa 50 Fällen vergleichen.)")
 
 
