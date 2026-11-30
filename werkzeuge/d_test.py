@@ -211,11 +211,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
     ap.add_argument("--nur-auswahl", action="store_true", help="nur Abschnitt 10 (Weg A: eine Wette je Spiel)")
+    ap.add_argument("--nur-sicher", action="store_true", help="nur Abschnitt 11 (erkennt ein Merkmal „sichere“ Wetten?)")
     arg = ap.parse_args()
     sp, liga, Z = vorbereiten(arg.cache)
     A, B = [z for z in Z if z["per"] == "A"], [z for z in Z if z["per"] == "B"]
     if arg.nur_auswahl:
         return auswahl_test(Z)
+    if arg.nur_sicher:
+        return sicher_test(Z)
     P("## Prüfung der fünf FootyStats-Systeme an alten Spielen")
     P(f"- abgeschlossene Spiele im Cache: {len(sp)} · davon Ligaspiele {len(liga)} · gewertet (ohne Play-off-Runden) {len(Z)} "
       f"(A {len(A)}, B {len(B)}) · Ligen {len(set(z['m']['liga'] for z in Z))}")
@@ -410,6 +413,9 @@ def main():
     # ============================================================ 10
     auswahl_test(Z)
 
+    # ============================================================ 11
+    sicher_test(Z)
+
 
 def auswahl_test(Z):
     """Abschnitt 10: Weg A (eine Wette je Spiel nach fester Rangfolge) gegen alle Wetten und gegen andere Auswahlwege."""
@@ -437,6 +443,56 @@ def auswahl_test(Z):
     block("zum Vergleich Weg C – je Spiel die Wette mit der höchsten Quote", lambda w: [max(w, key=lambda x: x[2][2])[2]])
     block("nur Spiele mit 2 oder 3 Wetten: Weg A", lambda w: [w[0][2]] if len(w) > 1 else [])
     block("nur Spiele mit 2 oder 3 Wetten: die nicht gezeigten", lambda w: [x[2] for x in w[1:]] if len(w) > 1 else [])
+
+
+def sicher_test(Z):
+    """Abschnitt 11: Erkennt irgendein Merkmal unter den Weg-A-Wetten „sichere“ Wetten (mehr Treffer, als die Quote sagt)?"""
+    P("\n### 11 · Gibt es ein Merkmal, an dem das System „sichere“ Wetten erkennt?")
+    P("Nur die nach Weg A gezeigten Wetten (eine je Spiel). „Sicher“ im Sinn von Gewinn hieße: Lücke deutlich über 0 und Ertrag "
+      "nicht im Minus – in A und in B.")
+    W = [(z, w) for z, w in ((z, wetten(z)) for z in Z) if w]
+
+    def block(titel, filt):
+        P(f"- **{titel}**")
+        for per in "AB":
+            P(zeile(per, [w[0][2] for z, w in W if z["per"] == per and filt(z, w)]))
+
+    def zahl(w):          # Zahl der Regel der gezeigten Wette: Combined % (Regel 1, 3) bzw. xG-Abstand (Regel 5)
+        _, regel, x = w[0]
+        return x[4] + 1 / x[2] if regel in (1, 3) else x[4]
+
+    def ort(z):
+        return min(z["nhh"], z["naa"])
+    P("- Quote der gezeigten Wette")
+    for lo, hi in ((1, 1.15), (1.15, 1.25), (1.25, 1.35), (1.35, 1.5), (1.5, 1.8), (1.8, 99)):
+        block(f"Quote über {lo} bis {hi}", lambda z, w, lo=lo, hi=hi: lo < w[0][2][2] <= hi)
+    P("- Regel 3 gezeigt: Combined %")
+    for lo, hi in ((0, .7), (.7, .8), (.8, .9), (.9, 1.01)):
+        block(f"Combined {100 * lo:.0f}–{min(100, 100 * hi):.0f} %", lambda z, w, lo=lo, hi=hi: w[0][1] == 3 and lo <= zahl(w) < hi)
+    P("- Regel 3 gezeigt: Vorteil laut Regel")
+    for lo, hi in ((0, .05), (.05, .1), (.1, .2), (.2, 1)):
+        block(f"Vorteil {100 * lo:.0f}–{100 * hi:.0f} Punkte", lambda z, w, lo=lo, hi=hi: w[0][1] == 3 and lo <= w[0][2][4] < hi)
+    P("- Regel 5 (1X Favorit) gezeigt: xG-Abstand")
+    for lo, hi in ((0, .5), (.5, 1), (1, 1.5), (1.5, 9)):
+        block(f"xG-Abstand {lo}–{hi}", lambda z, w, lo=lo, hi=hi: w[0][0] == 2 and lo <= zahl(w) < hi)
+    P("- Zahl der Regeln, die im Spiel eine Wette anzeigen")
+    for n in (1, 2, 3):
+        block(f"{n} Regel(n)", lambda z, w, n=n: len(w) == n)
+    P("- Spiele am Spielort (das Team mit weniger Spielen)")
+    for lo, hi in ((0, 5), (5, 8), (8, 12), (12, 99)):
+        block(f"{lo} bis unter {hi} Spiele", lambda z, w, lo=lo, hi=hi: lo <= ort(z) < hi)
+    P("- Kombinationen")
+    block("Regel 3 gezeigt, Combined ≥ 80 % und Vorteil ≥ 5 Punkte und ≥ 8 Spiele am Spielort",
+          lambda z, w: w[0][1] == 3 and zahl(w) >= .8 and w[0][2][4] >= .05 and ort(z) >= 8)
+    block("Regel 3 gezeigt und Regel 1 sagt Über 2,5 und Regel 5 zeigt an",
+          lambda z, w: w[0][1] == 3 and len(w) == 3 and any(x[1] == 1 and x[2][3] == "über" for x in w))
+    block("Regel 3 gezeigt und Regel 1 sagt Über 2,5", lambda z, w: w[0][1] == 3 and any(x[1] == 1 and x[2][3] == "über" for x in w))
+    block("Regel 3 gezeigt und Regel 1 sagt Unter 2,5", lambda z, w: w[0][1] == 3 and any(x[1] == 1 and x[2][3] == "unter" for x in w))
+    block("Regel 5 (1X Favorit) gezeigt, xG-Abstand ≥ 1,0 und ≥ 8 Spiele am Spielort", lambda z, w: w[0][0] == 2 and zahl(w) >= 1 and ort(z) >= 8)
+    block("Quote höchstens 1,20 (Markt rund 80 % und mehr)", lambda z, w: w[0][2][2] <= 1.20)
+    block("Regel 1 oder 3 gezeigt, Vorteil ≥ 10 Punkte und Quote höchstens 1,35", lambda z, w: w[0][1] in (1, 3) and w[0][2][4] >= .10 and w[0][2][2] <= 1.35)
+    block("Vorschlag „trifft oft“: Regel 3 mit Combined ≥ 90 % ODER Regel 5 (1X Favorit) mit xG-Abstand ≥ 1,0",
+          lambda z, w: (w[0][1] == 3 and zahl(w) >= .9) or (w[0][0] == 2 and zahl(w) >= 1))
 
 
 def ligen_test(titel, Z, regel):
