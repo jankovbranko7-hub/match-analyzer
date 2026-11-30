@@ -198,6 +198,22 @@ def wetten(z):
     return out
 
 
+# ---------------------------------------------------------------- Stufe „trifft oft“ (Version 2.4)
+OFT_COMBINED, OFT_XG = 0.90, 1.0
+
+
+def oft(z):
+    """Stufe „trifft oft“: je Spiel höchstens eine Wette – Regel 3 mit Combined ≥ 90 %, sonst Regel 5 (1X Favorit) mit
+    xG-Abstand ≥ 1,0. Rückgabe (Regel, Wett-Tupel) oder None. Im Rückblick trafen diese Wetten zu rund 78 % (Quote rund 1,23)."""
+    x = r3(z)
+    if x and (z["fh"][0] + z["fh"][1]) / 2 >= OFT_COMBINED - 1e-9:
+        return 3, x
+    x = r5(z, "favorit")
+    if x and x[4] >= OFT_XG - 1e-9:
+        return 5, x
+    return None
+
+
 def r4(z):
     """Vorab-Bedingung der Pausen-Regel: je Team ≥ 11 Saisonspiele, „AVG Goals“ ≥ 2,50, kein Team 5 Spiele ohne eigenes Tor.
     Rückgabe: AVG Goals oder None."""
@@ -493,6 +509,31 @@ def sicher_test(Z):
     block("Regel 1 oder 3 gezeigt, Vorteil ≥ 10 Punkte und Quote höchstens 1,35", lambda z, w: w[0][1] in (1, 3) and w[0][2][4] >= .10 and w[0][2][2] <= 1.35)
     block("Vorschlag „trifft oft“: Regel 3 mit Combined ≥ 90 % ODER Regel 5 (1X Favorit) mit xG-Abstand ≥ 1,0",
           lambda z, w: (w[0][1] == 3 and zahl(w) >= .9) or (w[0][0] == 2 and zahl(w) >= 1))
+    P("- **Stufe „trifft oft“, wie seit Version 2.4 eingebaut** (je Spiel: Regel 3 mit Combined ≥ 90 %, sonst Regel 5 als "
+      "1X-Favorit mit xG-Abstand ≥ 1,0 – auch wenn Weg A in dem Spiel eine andere Wette zeigen würde)")
+    namen = ["2020/21", "2021/22", "2022/23", "2023/24", "2024/25", "2025/26", "2026/27"]
+    for per in "AB":
+        t = [(z, oft(z)) for z in Z if z["per"] == per]
+        t = [(z, x) for z, x in t if x]
+        P(zeile(per, [x[1] for _, x in t]) + f" · das sind {100 * len(t) / sum(1 for z, w in W if z['per'] == per):.0f} % der Spiele mit Wette")
+        P(zeile(per + ", davon Regel 3", [x[1] for _, x in t if x[0] == 3]))
+        P(zeile(per + ", davon Regel 5", [x[1] for _, x in t if x[0] == 5]))
+        for s in sorted({z["m"]["saison"] for z, _ in t}):
+            P(zeile(f"{per}, Spielzeit {namen[s]}", [x[1] for z, x in t if z["m"]["saison"] == s]))
+    # Wie laufen Serien? Tage mit n Wetten: wie oft treffen alle?
+    P("- **Stufe „trifft oft“: wie oft geht an einem Tag alles auf?** (alle Wetten eines Kalendertags zusammen betrachtet)")
+    for per in "AB":
+        tage = collections.defaultdict(list)
+        for z in Z:
+            x = oft(z) if z["per"] == per else None
+            if x:
+                tage[datum(z["m"]["date_unix"])].append((x[1][0], x[1][2]))
+        for lo, hi in ((1, 1), (2, 3), (4, 6), (7, 99)):
+            g = [v for v in tage.values() if lo <= len(v) <= hi]
+            if g:
+                P(f"  - {per}, Tage mit {lo}{'' if lo == hi else '–' + (str(hi) if hi < 99 else '…')} Wetten: {len(g)} Tage · alle getroffen an "
+                  f"{100 * sum(all(a for a, _ in v) for v in g) / len(g):.0f} % der Tage · Tage im Plus "
+                  f"{100 * sum(sum((q - 1) if a else -1 for a, q in v) > 0 for v in g) / len(g):.0f} %")
 
 
 def ligen_test(titel, Z, regel):

@@ -227,13 +227,18 @@ Sports-Mole-Check und ändert dort nichts:
 Am 29.11.2026 schickte der Nutzer fünf PDFs der FootyStats-Seite (Wettsysteme: Über/Unter 2,5 · Europa-League-Kater · Tore
 1. Halbzeit · 0:0 zur Pause · Heim-xG-Vorteil). Sein Wunsch: **ein passendes System aus diesen Dateien** („Ich wollte, dass du ein
 passendes System mit diesen Dateien bildest“). **System D wendet die PDF-Regeln selbst an**, Regeln: `SYSTEM-D.md`
-(Version 2.3). **Gespielt werden nur drei Regeln – 1, 3 und 5.** Auf Wunsch des Nutzers vom 30.11.2026 entfallen Regel 4 „0:0 zur
+(Version 2.4). **Gespielt werden nur drei Regeln – 1, 3 und 5.** Auf Wunsch des Nutzers vom 30.11.2026 entfallen Regel 4 „0:0 zur
 Pause“ („ich spiele keine Live-Wetten“) und Regel 2 „Europa-League-Kater“ („Regel 2 auch raus bitte“) – beide nicht listen und
 nicht wieder anbieten; nur Wetten, die vor dem Spiel gesetzt werden. **Seit Version 2.3 (Wunsch des Nutzers vom 30.11.2026: „Ich möchte nicht je Paarung 3
 Wetten abgeben“ – „Ja, Weg A“) zeigt die Liste je Spiel nur eine Wette** – die erste der festen Rangfolge Regel 3 → Regel 5
 (1X Favorit) → Regel 1 → Regel 5 (1X Außenseiter); nicht nach „Vorteil laut Regel“ oder xG-Abstand auswählen. Das Tippbuch führt
 weiter alle Wetten. Ehrlich dazusagen: Die Auswahl senkt die Zahl der Wetten (rund −42 %), nicht das Minus je Einsatz
-(`system-d/pruefung-weg-a-2026-11-30.md`). Ältere Fassungen: `archiv/SYSTEM-D-2.0.md`, `-2.1.md`, `-2.2.md`.
+(`system-d/pruefung-weg-a-2026-11-30.md`). **Seit Version 2.4 (Wunsch des Nutzers vom 30.11.2026: „etwas einbauen, was die Tipps
+auswählt, wo das System sich sicher ist“ – „für mich sind nur Wetten interessant, die auch aufgehen“) zeigt die Liste nur noch die
+Stufe „trifft oft“:** Regel 3 mit Combined ab 90 %, sonst Regel 5 als 1X-Favorit mit xG-Abstand ab 1,0 – je Spiel höchstens eine
+Wette; Weg A läuft nur noch im Tippbuch mit (`--weg-a` zum Nachsehen). Ehrlich dazusagen, bei jeder Liste: rund vier von fünf
+treffen (78 %), mittlere Quote um 1,23, im Rückblick trotzdem Minus (−3,2 % | −5,2 %); keine Wette ist sicher, ein Merkmal für
+Gewinn-Wetten gibt es nicht (`system-d/pruefung-sicher-2026-11-30.md`). Ältere Fassungen: `archiv/SYSTEM-D-2.0.md` bis `-2.3.md`.
 Version 1.0 („Mindestquoten-Check“, ersetzte die PDF-Regeln durch eine eigene Rechnung) war nicht gewünscht und
 liegt in `archiv/SYSTEM-D-1.0.md` – **nicht wieder einführen**, die PDF-Regeln nicht durch Eigenes ersetzen. Es steht **neben**
 den anderen Systemen und ändert dort nichts:
@@ -254,9 +259,9 @@ den anderen Systemen und ändert dort nichts:
   PDF-Gewinne bestätigt – die drei gespielten Regeln lagen zur üblichen Quote im Minus (−3,6 % bis −7,7 %). **Kein Gewinnversprechen** – das
   bei jeder Liste in einem Satz dazusagen, ohne die Regeln deshalb zu ändern oder dem Nutzer auszureden.
 - **Ablauf:** `werkzeuge/d_tag.py liste --cache <Ordner> --tag <JJJJ-MM-TT> [--liga …] --eintragen`, Gegenprobe (zweiter Lauf),
-  Liste im Chat (je Spiel eine Wette mit Quote, Regel und der Zahl der Regel; `--alle` nur zum Nachsehen), Ablage `system-d/JJJJ-MM-TT.md`, Tippbuch
+  Liste im Chat (Stufe „trifft oft“ mit Quote, Regel und der Zahl der Regel; `--weg-a`/`--alle` nur zum Nachsehen), Ablage `system-d/JJJJ-MM-TT.md`, Tippbuch
   `system-d/tipps.jsonl`; gemeldete Wetten mit `d_tag.py gespielt <Spiel-ID> <Regel> <Quote>`; Auswertung mit
   `d_tag.py auswertung`. Keine Agenten nötig. Der Cache liegt außerhalb des Repos (bei Bedarf `werkzeuge/d_daten.py holen`).
-- Version 2.3 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
+- Version 2.4 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
 
 Antworten auf Deutsch.

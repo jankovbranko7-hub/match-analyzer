@@ -2,8 +2,9 @@
 
 Anlass: Frage des Nutzers vom 30.11.2026, ob das System die Tipps auswählen kann, bei denen es „sich sicher ist“. Werkzeug:
 `werkzeuge/d_test.py --cache <Ordner> --nur-sicher` (Lauf 30.11.2026, 10:02 Uhr). Daten wie `pruefung-weg-a-2026-11-30.md`
-(100.494 abgeschlossene Spiele im Cache; A = 2020/21–2024/25, B = 2025/26–2026/27). Geprüft sind nur die nach Weg A gezeigten
-Wetten. **Noch nichts davon ist Teil des Systems** – das ist die Grundlage für einen Vorschlag an den Nutzer.
+(100.494 abgeschlossene Spiele im Cache; A = 2020/21–2024/25, B = 2025/26–2026/27). Geprüft sind die nach Weg A gezeigten
+Wetten. Nachtrag 30.11.2026, 10:58 Uhr: Der Nutzer wählte die Stufe „trifft oft“ als einzige gezeigte Auswahl (Version 2.4);
+Punkt 6 und der letzte Block der Ausgabe zeigen die Stufe so, wie sie eingebaut ist.
 
 ## Lesart (Claude)
 
@@ -22,7 +23,13 @@ Wetten. **Noch nichts davon ist Teil des Systems** – das ist die Grundlage fü
    vielen geprüften Gruppen eher Zufall und hat keinen Grund in den Regeln.
 5. **Vorsicht:** Bei 35 Gruppen fallen immer einige zufällig besser aus. Ein Vorschlag daraus muss sich im Tippbuch erst zeigen.
 
-## Ausgabe des Werkzeugs
+6. **Die Stufe „trifft oft“, wie in Version 2.4 eingebaut** (je Spiel: Regel 3 mit Combined ab 90 %, sonst Regel 5 als
+   1X-Favorit mit xG-Abstand ab 1,0 – auch wenn Weg A dort eine andere Wette zeigen würde): 4.690 | 2.090 Wetten, Treffer
+   78,7 % | 78,4 %, mittlere Quote 1,24 | 1,22, Ertrag −3,2 % | −5,2 %. Je Spielzeit zwischen −0,8 % und −7,9 %; keine im Plus,
+   die laufende (2026/27) mit −7,9 % die schwächste. An Tagen mit einer Wette ging sie an 82 % | 78 % der Tage auf, an Tagen
+   mit 4 bis 6 Wetten gingen nur an 29 % | 25 % der Tage alle auf.
+
+## Ausgabe des Werkzeugs (Lauf 30.11.2026, 10:58 Uhr)
 
 ### 11 · Gibt es ein Merkmal, an dem das System „sichere“ Wetten erkennt?
 Nur die nach Weg A gezeigten Wetten (eine je Spiel). „Sicher“ im Sinn von Gewinn hieße: Lücke deutlich über 0 und Ertrag nicht im Minus – in A und in B.
@@ -132,3 +139,26 @@ Nur die nach Weg A gezeigten Wetten (eine je Spiel). „Sicher“ im Sinn von Ge
 - **Vorschlag „trifft oft“: Regel 3 mit Combined ≥ 90 % ODER Regel 5 (1X Favorit) mit xG-Abstand ≥ 1,0**
   - A: 3679 Wetten · Treffer 77.8 % · Markt 76.5 % · Lücke +1.3 (±1.4) · mittlere Quote 1.25 · Ertrag -3.5 % (±1.7)
   - B: 1667 Wetten · Treffer 78.5 % · Markt 77.8 % · Lücke +0.7 (±2.0) · mittlere Quote 1.22 · Ertrag -4.7 % (±2.5)
+- **Stufe „trifft oft“, wie seit Version 2.4 eingebaut** (je Spiel: Regel 3 mit Combined ≥ 90 %, sonst Regel 5 als 1X-Favorit mit xG-Abstand ≥ 1,0 – auch wenn Weg A in dem Spiel eine andere Wette zeigen würde)
+  - A: 4690 Wetten · Treffer 78.7 % · Markt 77.0 % · Lücke +1.8 (±1.2) * · mittlere Quote 1.24 · Ertrag -3.2 % (±1.5) · das sind 10 % der Spiele mit Wette
+  - A, davon Regel 3: 1710 Wetten · Treffer 73.6 % · Markt 73.3 % · Lücke +0.3 (±2.1) · mittlere Quote 1.32 · Ertrag -3.3 % (±2.8)
+  - A, davon Regel 5: 2980 Wetten · Treffer 81.7 % · Markt 79.1 % · Lücke +2.7 (±1.5) * · mittlere Quote 1.19 · Ertrag -3.1 % (±1.7)
+  - A, Spielzeit 2020/21: 662 Wetten · Treffer 76.1 % · Markt 76.1 % · Lücke +0.0 (±3.3) · mittlere Quote 1.26 · Ertrag -4.7 % (±4.2)
+  - A, Spielzeit 2021/22: 966 Wetten · Treffer 77.4 % · Markt 77.0 % · Lücke +0.5 (±2.7) · mittlere Quote 1.24 · Ertrag -4.9 % (±3.4)
+  - A, Spielzeit 2022/23: 1183 Wetten · Treffer 79.5 % · Markt 77.4 % · Lücke +2.1 (±2.4) · mittlere Quote 1.22 · Ertrag -3.3 % (±2.9)
+  - A, Spielzeit 2023/24: 905 Wetten · Treffer 80.3 % · Markt 76.7 % · Lücke +3.6 (±2.8) * · mittlere Quote 1.24 · Ertrag -0.8 % (±3.3)
+  - A, Spielzeit 2024/25: 974 Wetten · Treffer 79.4 % · Markt 77.2 % · Lücke +2.1 (±2.7) · mittlere Quote 1.24 · Ertrag -2.6 % (±3.2)
+  - B: 2090 Wetten · Treffer 78.4 % · Markt 78.0 % · Lücke +0.5 (±1.8) · mittlere Quote 1.22 · Ertrag -5.2 % (±2.2) · das sind 16 % der Spiele mit Wette
+  - B, davon Regel 3: 709 Wetten · Treffer 76.0 % · Markt 76.2 % · Lücke -0.2 (±3.2) · mittlere Quote 1.27 · Ertrag -3.9 % (±4.1)
+  - B, davon Regel 5: 1381 Wetten · Treffer 79.7 % · Markt 78.8 % · Lücke +0.8 (±2.2) · mittlere Quote 1.19 · Ertrag -5.8 % (±2.6)
+  - B, Spielzeit 2025/26: 1317 Wetten · Treffer 79.5 % · Markt 77.7 % · Lücke +1.8 (±2.3) · mittlere Quote 1.22 · Ertrag -3.5 % (±2.7)
+  - B, Spielzeit 2026/27: 773 Wetten · Treffer 76.6 % · Markt 78.3 % · Lücke -1.7 (±2.9) · mittlere Quote 1.21 · Ertrag -7.9 % (±3.7)
+- **Stufe „trifft oft“: wie oft geht an einem Tag alles auf?** (alle Wetten eines Kalendertags zusammen betrachtet)
+  - A, Tage mit 1 Wetten: 369 Tage · alle getroffen an 82 % der Tage · Tage im Plus 81 %
+  - A, Tage mit 2–3 Wetten: 380 Tage · alle getroffen an 58 % der Tage · Tage im Plus 58 %
+  - A, Tage mit 4–6 Wetten: 243 Tage · alle getroffen an 29 % der Tage · Tage im Plus 40 %
+  - A, Tage mit 7–… Wetten: 203 Tage · alle getroffen an 10 % der Tage · Tage im Plus 46 %
+  - B, Tage mit 1 Wetten: 126 Tage · alle getroffen an 78 % der Tage · Tage im Plus 78 %
+  - B, Tage mit 2–3 Wetten: 114 Tage · alle getroffen an 68 % der Tage · Tage im Plus 68 %
+  - B, Tage mit 4–6 Wetten: 79 Tage · alle getroffen an 25 % der Tage · Tage im Plus 37 %
+  - B, Tage mit 7–… Wetten: 100 Tage · alle getroffen an 3 % der Tage · Tage im Plus 32 %
