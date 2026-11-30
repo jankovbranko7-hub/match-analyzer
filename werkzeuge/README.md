@@ -57,7 +57,7 @@ Sports-Mole-Check (seit 20.11.2026):
   aus dem Wortlaut lesen. Nicht erkannte Abschnitte und gesperrte Seiten werden gemeldet, nie umgangen; England: keine Teamseite.
 - `tippanalyse.py` – Auswertung aller Tipps aller Monate (Wettart, Kennzeichnung, Grenzfall, zweitbester Markt, geänderte Tipps,
   Liga, verfehlte Tor-Tipps), getrennt vor/seit 1.4; seit 1.4: „Spielen: ja/nein“ mit Zählerstand der gespielten Tipps (Bericht an
-  den Nutzer ab 50), Kräfteverhältnis, Schattentipp, Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13), Zweitquelle Teamnews (Merkmal 14), Tipp und „Spielen“ ohne Zweitquelle (Merkmal 15); seit 1.6 (29.11.2026) eigener Block mit eigenem Zählerstand, Sieg- und Tor-Märkte getrennt, Ballbesitz-Duell (16), Kennzeichnung nach 1.5 (17), alte Gründe (18).
+  den Nutzer ab 50), Kräfteverhältnis, Schattentipp, Vergleichswert „der Tabellenhöhere gewinnt“, Vorprüfung (Merkmal 13), Zweitquelle Teamnews (Merkmal 14), Tipp und „Spielen“ ohne Zweitquelle (Merkmal 15); seit 1.6 (29.11.2026) eigener Block mit eigenem Zählerstand, Sieg- und Tor-Märkte getrennt, Ballbesitz-Duell (16), Kennzeichnung nach 1.5 (17), alte Gründe (18); seit 1.7.2 (30.11.2026) eigener Block „Beide treffen – Ja nur Beobachtung“ (Tipps „Beide treffen – Ja, beide einig“, die nur beobachtet wurden, gegen „Beide treffen – Nein“).
 - `quote.py <match_id> "<Markt>"` (seit 30.11.2026, Version 1.7.1, Wunsch des Nutzers) – Merkmal 20 „Quote“, **nur zum Messen**:
   FootyStats-Quote des fertigen Tipps, bester Preis mit Anbieter und Mittel aus dem Quotenvergleich, Wahrscheinlichkeit laut
   Markt (ohne Marge). Claude ruft es erst nach Stufe 1 und Stufe 3 auf, vor dem Anstoß (danach „nicht erhoben (nach Anstoß)“);

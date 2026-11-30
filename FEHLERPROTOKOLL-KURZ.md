@@ -1,8 +1,8 @@
-# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.7.1, Wunsch des Nutzers vom 27.11.2026)
+# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.7.2, Wunsch des Nutzers vom 27.11.2026)
 
 Die Bearbeiter-Agenten lesen statt des vollständigen `FEHLERPROTOKOLL.md` diese Kurzfassung (spart Limit). Claude und die
 Prüfer lesen weiter die Vollfassung. Neue Fehler werden immer zuerst in `FEHLERPROTOKOLL.md` eingetragen; ergibt sich daraus eine
-neue Lehre, kommt sie hier dazu (Stand: 30.11.2026, Version 1.7.1).
+neue Lehre, kommt sie hier dazu (Stand: 30.11.2026, Version 1.7.2).
 
 **Zuerst Lehre 18 lesen (Version 1.6):** Sie ändert, was als Grund zählt. Wo eine ältere Lehre von „Rang-2-Block“, „SM-Seite“,
 „FS-Seite“ oder Serien als Rang 1 spricht, gilt die Fassung von Lehre 18.
@@ -57,7 +57,9 @@ neue Lehre, kommt sie hier dazu (Stand: 30.11.2026, Version 1.7.1).
 9. **Abweichung SM ↔ FS:** genau sagen, was welche Quelle belegt; als Grund nur, was beide gleich zeigen.
 10. **Korrekturen immer im ganzen Abschnitt suchen und ersetzen**, nicht nur an der genannten Stelle (dreimal passiert).
 11. **Version 1.4:** Kräfteverhältnis (4b) vor dem Spielbild; bei „klarer Favorit“ kein Beide treffen – Ja, Über 2,5 nur, wenn der
-    Favorit allein mehrfach 3+ Tore schoss; Vorrang Sieg-Markt; „Spielen: ja“ nur bei „beide einig“.
+    Favorit allein mehrfach 3+ Tore schoss; Vorrang Sieg-Markt; „Spielen: ja“ nur bei „beide einig“ – **seit 1.7.2 nie bei
+    einem Tipp „Beide treffen – Ja“** („Spielen: nein – nur Beobachtung (Beide treffen – Ja)“; Tipp und Kennzeichnung bleiben,
+    kein Ausweichen auf einen anderen Markt).
     (Bis 1.5 musste dafür auch die Lage zum Favoriten zeigen; seit 1.6 reicht „klarer Favorit“ ohne drehende Gegenangabe.)
 12. **Version 1.4.1 – feste Sätze:** In 4b je Baustein (seit 1.6: Tabelle, xG-Differenz der Saison, Tordifferenz der Saison,
     Gegnerstärke; im Europapokal Tabelle, letzte 6 alle Wb., letzte 6 Liga, Gegnerstärke) und für den

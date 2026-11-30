@@ -111,6 +111,14 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   Messen** – ändert nie Tipp, Kennzeichnung oder „Spielen“, Bearbeiter und Prüfer sehen sie nicht, im Chat steht sie nicht bei
   den Tipps, sondern erst in der Auswertung (`tippanalyse.py`: Gewinn/Verlust je Einsatz). Version 1.7 liegt in
   `archiv/SPORTSMOLE-CHECK-1.7.md`.
+- **Sports-Mole-Check Version 1.7.2** (seit 30.11.2026, Wunsch des Nutzers: „Nur ja beobachten Nein bleibt normal drin auch für
+  spielen wenn die Daten es hergeben“): **„Beide treffen – Ja“ wird nur noch beobachtet.** Lautet der Tipp „Beide treffen – Ja“,
+  heißt es immer – auch bei „beide einig“ – „Spielen: nein – nur Beobachtung (Beide treffen – Ja)“. Der Tipp wird wie bisher als
+  sicherster der sechs Märkte bestimmt (**kein Ausweichen** auf einen anderen Markt), gekennzeichnet, kontrolliert und
+  ausgewertet; „Beide treffen – Nein“ und alle anderen Märkte werden bei „beide einig“ weiter gespielt. In der Vorprüfung sagt
+  Claude bei „Zahlen zeigen zu: Beide treffen – Ja“ dazu, dass dieser Markt nur beobachtet wird. `tippanalyse.py` zählt diese
+  Tipps eigens. Entscheidung des Nutzers nach Nennung der Zahlen (Beide treffen – Ja 21 von 34, – Nein 7 von 17); Claude hatte
+  den Vorschlag zuvor zurückgenommen (Abschnitt „Änderungen am System“). Version 1.7.1 liegt in `archiv/SPORTSMOLE-CHECK-1.7.1.md`.
 - **Stärkste Agenten** (Wunsch des Nutzers vom 29.11.2026: „Du sollst deine stärksten Prüfer oder Agenten einsetzen“): Bearbeiter
   und Prüfer laufen immer auf dem stärksten verfügbaren Modell – mindestens dem, auf dem Claude selbst läuft; nie auf einem
   kleineren Modell, auch nicht zum Limit-Sparen. Gespart wird an Lese- und Schreibmenge, nicht an der Stärke.
@@ -134,7 +142,7 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   FootyStats-Vorab-Werte), **keine Direktvergleiche (H2H)** – weder als Grund noch als
   Gegenangabe (Wunsch des Nutzers vom 20.11.2026), **keine Schwellen, keine Punkte**, **kein „We say“**
   (seit 1.3). Forebet und Odd Alerts werden nicht verwendet.
-- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.7.1) und alle seine Punkte gelten
+- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.7.2) und alle seine Punkte gelten
   **immer**, für jede Paarung, und dürfen **nicht umgangen** werden – kein Schritt ausgelassen,
   abgekürzt oder ersetzt, auch nicht unter Zeitdruck; was nicht erledigt werden kann, offen sagen
   (Abschnitt „Verbindlichkeit“ in `SPORTSMOLE-CHECK.md`).

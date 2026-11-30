@@ -1,6 +1,6 @@
-# Musterfälle · Kräfteverhältnis, Tor-Sätze, Kennzeichnung und Zweitquelle (Sports-Mole-Check 1.7.1)
+# Musterfälle · Kräfteverhältnis, Tor-Sätze, Kennzeichnung und Zweitquelle (Sports-Mole-Check 1.7.2)
 
-Eingerichtet am 28.11.2026 (Wunsch des Nutzers nach der Systemprüfung), Stand Version 1.7.1 (neu gefasst für 1.6, um Fall 7 ergänzt für 1.7 am 29.11.2026; Kurzregel „Tor-Sätze T1–T3“ am 30.11.2026 an Schritt 5 angeglichen). Die Wörter
+Eingerichtet am 28.11.2026 (Wunsch des Nutzers nach der Systemprüfung), Stand Version 1.7.2 (neu gefasst für 1.6, um Fall 7 ergänzt für 1.7 am 29.11.2026; Kurzregel „Tor-Sätze T1–T3“ am 30.11.2026 an Schritt 5 angeglichen; Kurzregel „Beide treffen – Ja nur Beobachtung“ am 30.11.2026 ergänzt für 1.7.2). Die Wörter
 „klarer Favorit“ und „beide einig“ entscheiden über erlaubte Märkte und über „Spielen: ja/nein“. Damit alle Bearbeiter, Claude und
 der Prüfer gleich einstufen, stehen hier sechs ausgearbeitete Fälle. **Die Teams und Zahlen sind erfunden** – sie zeigen nur, wie
 die festen Sätze aus `SPORTSMOLE-CHECK.md` (Schritt 4, 4b, 5 und 8) geschrieben und gelesen werden. Es gibt keine Schwellen: Die
@@ -206,3 +206,7 @@ Heim N – Gast O, Bundesliga. Der Vorschau-Artikel wird nicht gelesen. Tipp nac
 - **Zahlen-Seite „zum Tipp“:** Sieg-Markt – (a), (b), (c) alle zu diesem Team, (d) und Spielort nicht zum anderen; Tor-Markt – was
   T1–T3 tragen. Rang 3 ändert den Satz nicht.
 - **„beide einig“** nur, wenn beide Sätze „zum Tipp“ lauten – nur dann „Spielen: ja“.
+- **„Beide treffen – Ja“ nur Beobachtung (seit 1.7.2):** Heim X – Gast Y, ausgeglichen; T3 „trifft“, weder T1 noch T2 „wenige“ →
+  Tipp Beide treffen – Ja; Teamnews-Seite und Zahlen-Seite zeigen beide „zum Tipp“ → **beide einig**, aber **Spielen: nein – nur
+  Beobachtung (Beide treffen – Ja)**; Merkmale (2) beide einig · (11) Spielen: nein. Der Tipp bleibt Beide treffen – Ja – kein
+  Ausweichen auf den zweitbesten Markt. Wäre der Tipp im selben Spiel Beide treffen – Nein und „beide einig“: Spielen: ja.

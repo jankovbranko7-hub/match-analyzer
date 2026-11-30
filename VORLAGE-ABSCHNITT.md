@@ -1,6 +1,6 @@
-# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.7.1)
+# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.7.2)
 
-Stand Version 1.7.1 (30.11.2026: Merkmal 20 trägt Claude ein); eingerichtet am 28.11.2026, an 1.7 angepasst am 29.11.2026. **Weg ohne Vorschau-Text (Ligen mit Länderquelle):**
+Stand Version 1.7.2 (30.11.2026: Tipp „Beide treffen – Ja“ = „Spielen: nein – nur Beobachtung (Beide treffen – Ja)“; aus 1.7.1: Merkmal 20 trägt Claude ein); eingerichtet am 28.11.2026, an 1.7 angepasst am 29.11.2026. **Weg ohne Vorschau-Text (Ligen mit Länderquelle):**
 Schritt 1 ohne Artikel; Zweitquelle-Zeile „Länderquelle allein“; Feld 5 je Spieler der Länderquelle eine Zeile (Statuswort im
 Original, Fundstelle mit Stand, Position, Einsatz im letzten Pflichtspiel, neu / nicht neu); Feld 7 Trainer und Besonderheit „nicht
 erhoben – kein Vorschau-Text (1.7)“; Anlage: `abgleich.md`, `teamnews.md`, `datenblatt.md`; Merkmale (14) „Länderquelle allein“,
@@ -84,7 +84,8 @@ Sätze T1–T3, Zahlen-Seite nach 1.5 (Abschnitt „Europapokal“ der Regeln). 
   - Zahlen-Seite (Rang 2 – Saisonstärke und Chancen) zeigt: <zum Tipp / woandershin (wohin) / nicht eindeutig> – weil
     <Sieg-Markt: Bausteine (a)–(c) alle zu diesem Team, (d) und Spielort nicht zum anderen · Tor-Markt: was T1–T3 tragen>
   - **Spielen: <ja / nein – nur Beobachtung / nein – Teamnews nicht bestätigt (Weg mit Vorschau-Text) / nein – Teamnews unklar
-    (Weg ohne Vorschau-Text)>**
+    (Weg ohne Vorschau-Text) / nein – nur Beobachtung (Beide treffen – Ja)>** (seit 1.7.2: Lautet der Tipp „Beide treffen –
+    Ja“ und ist er „beide einig“, steht hier immer „nein – nur Beobachtung (Beide treffen – Ja)“; Tipp und Kennzeichnung bleiben)
 - **Merkmale:** (1) <Wettart> · (2) <beide einig / geteilt>, <geändert / nicht geändert> · (3) Grenzfall: <ja (welcher Markt
   fast gleich stark) / nein> · (4) Tipp geändert: <ja (ursprünglicher Markt) / nein> · (5) neue Rang-1-Gegenangabe: <ja (wer) / nein> ·
   (6) Rang-2-Blöcke einig: <ja / nein (welcher nicht)> · (7) gegensätzliche Profile: <ja / nein> · (8) Datenlage vollständig:

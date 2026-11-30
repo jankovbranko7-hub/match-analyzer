@@ -16,6 +16,8 @@ Ergebnis) und die Merkmale-Zeile des Abschnitts. Gibt aus:
 Ein Tipp zählt als „seit 1.4“, wenn seine Merkmale-Zeile Punkt (11) „Spielen“ enthält oder die Liste ab dem 28.11.2026 datiert.
   6. seit 1.7.1 (30.11.2026): Merkmal 20 „Quote“ – Gewinn/Verlust je Einsatz der Tipps mit notierter Quote (bester Preis und
      Mittel) und die laut Markt erwarteten Treffer. Nur Messen: Die Quote wird nach der Kontrolle notiert (`quote.py`).
+  7. seit 1.7.2 (30.11.2026): „Beide treffen – Ja“ wird nur noch beobachtet – eigene Zeilen für die Tipps „Beide treffen – Ja,
+     beide einig, Spielen: nein“ (wären nach Stand 1.7.1 gespielt worden) und zum Vergleich „Beide treffen – Nein“.
 Kein Rechenmodell – nur Ergebnisse der eigenen Tipps; Quoten nur aus Merkmal 20 und nur in dieser Auswertung.
 """
 import glob
@@ -369,6 +371,25 @@ def auswertung_quote(rows):
         print(f"  davon mit Schlusskurs statt Preis zum Tipp-Zeitpunkt notiert: {sp}")
 
 
+def auswertung_172(rows):
+    """Version 1.7.2: „Beide treffen – Ja“ nur Beobachtung. Erkennbar an Wettart (1), Kennzeichnung (2) und Spielen (11):
+    Bis 1.7.1 war jeder Tipp „beide einig“ auch „Spielen: ja“ – „Beide treffen – Ja, beide einig, Spielen: nein“ gibt es erst seit 1.7.2."""
+    print("\n===== „Beide treffen – Ja“ nur Beobachtung (seit Version 1.7.2) =====")
+    bj = [r for r in rows if r["tip"] == "BJ"]
+    bn = [r for r in rows if r["tip"] == "BN"]
+    neu = [r for r in bj if r["kz"] == "einig" and r["spielen"] == "nein"]
+    alt = [r for r in bj if r["spielen"] == "ja"]
+    print(f"Beide treffen – Ja, gespielt bis 1.7.1 („beide einig“, seit 1.4): {q(alt)}")
+    print(f"Beide treffen – Ja, „beide einig“, seit 1.7.2 nur beobachtet (wären nach 1.7.1 gespielt worden): {q(neu)}")
+    mq = [r for r in neu if r.get("q_best") or r.get("q_mittel")]
+    if mq:
+        print(f"    bester Preis: {preis(mq, 'q_best')} · Mittel: {preis(mq, 'q_mittel')}")
+    print(f"Zum Vergleich – Beide treffen – Nein, gespielt (seit 1.4): {q([r for r in bn if r['spielen'] == 'ja'])}"
+          f" · alle Tipps Beide treffen – Nein seit 1.4: {q(bn)}")
+    print(f"Alle Tipps Beide treffen – Ja seit 1.4: {q(bj)}")
+    print("(Wenige Fälle sagen nichts – erst ab etwa 50 Fällen vergleichen.)")
+
+
 def main():
     rows = lies()
     grundauswertung(rows, "Alle Tipps")
@@ -379,6 +400,7 @@ def main():
         grundauswertung(seit, "Seit 1.4")
     auswertung_14(seit)
     auswertung_16([r for r in rows if r["v16"]])
+    auswertung_172(seit)
     auswertung_quote(rows)
 
 
