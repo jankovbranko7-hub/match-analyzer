@@ -227,9 +227,13 @@ Sports-Mole-Check und ändert dort nichts:
 Am 29.11.2026 schickte der Nutzer fünf PDFs der FootyStats-Seite (Wettsysteme: Über/Unter 2,5 · Europa-League-Kater · Tore
 1. Halbzeit · 0:0 zur Pause · Heim-xG-Vorteil). Sein Wunsch: **ein passendes System aus diesen Dateien** („Ich wollte, dass du ein
 passendes System mit diesen Dateien bildest“). **System D wendet die PDF-Regeln selbst an**, Regeln: `SYSTEM-D.md`
-(Version 2.2). **Gespielt werden nur drei Regeln – 1, 3 und 5.** Auf Wunsch des Nutzers vom 30.11.2026 entfallen Regel 4 „0:0 zur
+(Version 2.3). **Gespielt werden nur drei Regeln – 1, 3 und 5.** Auf Wunsch des Nutzers vom 30.11.2026 entfallen Regel 4 „0:0 zur
 Pause“ („ich spiele keine Live-Wetten“) und Regel 2 „Europa-League-Kater“ („Regel 2 auch raus bitte“) – beide nicht listen und
-nicht wieder anbieten; nur Wetten, die vor dem Spiel gesetzt werden. Ältere Fassungen: `archiv/SYSTEM-D-2.0.md`, `-2.1.md`.
+nicht wieder anbieten; nur Wetten, die vor dem Spiel gesetzt werden. **Seit Version 2.3 (Wunsch des Nutzers vom 30.11.2026: „Ich möchte nicht je Paarung 3
+Wetten abgeben“ – „Ja, Weg A“) zeigt die Liste je Spiel nur eine Wette** – die erste der festen Rangfolge Regel 3 → Regel 5
+(1X Favorit) → Regel 1 → Regel 5 (1X Außenseiter); nicht nach „Vorteil laut Regel“ oder xG-Abstand auswählen. Das Tippbuch führt
+weiter alle Wetten. Ehrlich dazusagen: Die Auswahl senkt die Zahl der Wetten (rund −42 %), nicht das Minus je Einsatz
+(`system-d/pruefung-weg-a-2026-11-30.md`). Ältere Fassungen: `archiv/SYSTEM-D-2.0.md`, `-2.1.md`, `-2.2.md`.
 Version 1.0 („Mindestquoten-Check“, ersetzte die PDF-Regeln durch eine eigene Rechnung) war nicht gewünscht und
 liegt in `archiv/SYSTEM-D-1.0.md` – **nicht wieder einführen**, die PDF-Regeln nicht durch Eigenes ersetzen. Es steht **neben**
 den anderen Systemen und ändert dort nichts:
@@ -250,9 +254,9 @@ den anderen Systemen und ändert dort nichts:
   PDF-Gewinne bestätigt – die drei gespielten Regeln lagen zur üblichen Quote im Minus (−3,6 % bis −7,7 %). **Kein Gewinnversprechen** – das
   bei jeder Liste in einem Satz dazusagen, ohne die Regeln deshalb zu ändern oder dem Nutzer auszureden.
 - **Ablauf:** `werkzeuge/d_tag.py liste --cache <Ordner> --tag <JJJJ-MM-TT> [--liga …] --eintragen`, Gegenprobe (zweiter Lauf),
-  Liste im Chat (je Regel die Wetten mit Quote und der Zahl der Regel), Ablage `system-d/JJJJ-MM-TT.md`, Tippbuch
+  Liste im Chat (je Spiel eine Wette mit Quote, Regel und der Zahl der Regel; `--alle` nur zum Nachsehen), Ablage `system-d/JJJJ-MM-TT.md`, Tippbuch
   `system-d/tipps.jsonl`; gemeldete Wetten mit `d_tag.py gespielt <Spiel-ID> <Regel> <Quote>`; Auswertung mit
   `d_tag.py auswertung`. Keine Agenten nötig. Der Cache liegt außerhalb des Repos (bei Bedarf `werkzeuge/d_daten.py holen`).
-- Version 2.2 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
+- Version 2.3 bleibt unverändert, bis je Regel 300 Wetten ausgewertet sind – außer auf Wunsch des Nutzers.
 
 Antworten auf Deutsch.

@@ -10,13 +10,15 @@ hier werden Quoten verwendet):
 - `c_modell.py` – Rechenkern (wird von den drei Werkzeugen benutzt).
 
 System D („PDF-Regeln-System“, Regeln `SYSTEM-D.md`):
-- `d_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga <Name[,Name…]>] [--zeilen 8] [--eintragen]` – Tagesliste nach den
+- `d_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga <Name[,Name…]>] [--zeilen 40] [--alle] [--eintragen]` – Tagesliste nach den
   PDF-Regeln 1, 3 und 5 (Über/Unter 2,5 · Tor 1. Halbzeit · Heim-xG-Vorteil; Kater und „0:0 zur Pause“ entfallen auf Wunsch des
-  Nutzers); holt die laufende Spielzeit frisch.
+  Nutzers); holt die laufende Spielzeit frisch. Seit Version 2.3 je Spiel nur eine Wette (Rangfolge Regel 3 → Regel 5 Favorit →
+  Regel 1 → Regel 5 Außenseiter); `--alle` zeigt zusätzlich alle Wetten je Regel; das Tippbuch führt immer alle.
 - `d_tag.py gespielt <Spiel-ID> <Regel 1, 3 oder 5> <Quote>` – vom Nutzer gemeldete Wette eintragen · `d_tag.py auswertung --cache <Ordner>`.
 - `d_test.py --cache <Ordner>` – Prüfung der fünf Regeln an alten Spielen (Nachbau der PDFs, alle Ligen, Preis-Karte, Eichung,
-  „mehrere Regeln einig“); Ergebnis in `system-d/pruefung-2026-11-29.md`. Enthält die Regeln `r1`, `r3`, `r4`, `r5` und
-  `merkmale`, die `d_tag.py` benutzt.
+  „mehrere Regeln einig“, Auswahl „eine Wette je Spiel“); Ergebnis in `system-d/pruefung-2026-11-29.md`. `--nur-auswahl` rechnet
+  nur die Auswahl (Ergebnis in `system-d/pruefung-weg-a-2026-11-30.md`). Enthält die Regeln `r1`, `r3`, `r4`, `r5`, `wetten`
+  (Rangfolge) und `merkmale`, die `d_tag.py` benutzt.
 - `d_daten.py holen --cache <Ordner> [--frisch-laufend]` – lädt alle Ligen des FootyStats-Abos ab 2020/21 schlank in den Cache
   (für die Prüfung; die Tagesliste braucht nur die laufende Spielzeit und holt sie selbst); `d_daten.py stand --cache <Ordner>`.
 - `d_modell.py` – Markt ohne Marge und Eichung (für die Prüfung).

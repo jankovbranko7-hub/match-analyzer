@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""System D („PDF-Regeln-System“, Version 2.2) – Tagesliste und Auswertung. Regeln: `SYSTEM-D.md`.
+"""System D („PDF-Regeln-System“, Version 2.3) – Tagesliste und Auswertung. Regeln: `SYSTEM-D.md`.
 
 Wendet die FootyStats-Wettsysteme (PDFs des Nutzers vom 29.11.2026) so an, wie sie dort stehen:
   Regel 1 Über/Unter 2,5 · Regel 3 Tor in der 1. Halbzeit · Regel 5 Heim-xG-Vorteil (1X).
 Auf Wunsch des Nutzers entfallen: Regel 4 „0:0 zur Pause“ (seit 2.1 – keine Live-Wetten) und Regel 2 „Europa-League-Kater“ (seit 2.2).
+Seit Version 2.3 (Wunsch des Nutzers vom 30.11.2026, „Weg A“) zeigt die Liste **je Spiel nur eine Wette** – die erste der festen
+Rangfolge Regel 3 → Regel 5 (1X Favorit) → Regel 1 → Regel 5 (1X Außenseiter); das Tippbuch führt weiter alle Wetten (`auswahl`).
 `--liga` nimmt einen oder mehrere Teile von FootyStats-Liganamen, durch Komma getrennt (z. B. "Germany Bundesliga,Italy Serie A").
 
-Aufruf:  python3 -I werkzeuge/d_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga <Teil des Namens>] [--zeilen 8] [--eintragen]
+Aufruf:  python3 -I werkzeuge/d_tag.py liste --cache <Ordner> [--tag JJJJ-MM-TT] [--liga <Teil des Namens>] [--zeilen 40] [--alle] [--eintragen]
          python3 -I werkzeuge/d_tag.py gespielt <Spiel-ID> <Regel 1, 3 oder 5> <Quote>     (der Nutzer hat zu dieser Quote gespielt)
          python3 -I werkzeuge/d_tag.py auswertung --cache <Ordner>
 """
@@ -29,6 +31,16 @@ BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
 BUCH = os.path.join(os.path.dirname(S), "system-d", "tipps.jsonl")
 NAMEN = {1: "Regel 1 · Über/Unter 2,5", 3: "Regel 3 · Tor in der 1. Halbzeit",
          5: "Regel 5 · Heim-xG-Vorteil (1X)"}
+RANGNAME = {r: n for r, _, n in dt.RANGFOLGE}
+
+
+def rang(z):
+    """Rang einer Wette nach Weg A: 1 = Regel 3, 2 = Regel 5 (1X Favorit), 3 = Regel 1, 4 = Regel 5 (1X Außenseiter)."""
+    return {3: 1, 1: 3}.get(z["regel"]) or (2 if z.get("zweig") == "favorit" else 4)
+
+
+def gilt_ab(z):
+    return math.floor(100 / (z["vorteil"] + 1 / z["quote"])) / 100
 
 
 def zeit(z):
@@ -76,10 +88,18 @@ def tageszeilen(sp, tag, liga=None):
         # ---- Regel 5: Heim-xG-Vorteil
         x = dt.r5(z)
         if x:
-            out.append(dict(kopf, regel=5, wette="Doppelte Chance 1X", quote=round(x[2], 2), treffer_markt="1X",
+            out.append(dict(kopf, regel=5, wette="Doppelte Chance 1X", quote=round(x[2], 2), treffer_markt="1X", zweig=x[3],
                             grund=(f"xG-Differenz Heim daheim {z['xgd'][0]:+.2f}, Gast auswärts {z['xgd'][1]:+.2f} (Abstand {x[4]:.2f}); "
                                    + ("1X ist der Außenseiter" if x[3] == "außenseiter" else "1X ist Favorit, xG-Abstand größer als Quoten-Abstand")),
                             vorteil=round(x[4], 3), sort=x[4]))
+    # ---- Weg A (seit 2.3): je Spiel ist genau eine Wette die Auswahl – die erste der Rangfolge
+    erste = {}
+    for z in out:
+        z["rang"] = rang(z)
+        if z["id"] not in erste or z["rang"] < erste[z["id"]]["rang"]:
+            erste[z["id"]] = z
+    for z in out:
+        z["auswahl"] = erste[z["id"]] is z
     return out, spiele
 
 
@@ -89,30 +109,36 @@ def liste(arg):
     zeilen, spiele = tageszeilen(sp, tag, arg.liga)
     P = print
     P(f"# System D · PDF-Regeln-System · {tag}" + (f" · {arg.liga}" if arg.liga else ""))
-    P(f"Stand {datetime.datetime.now(BERLIN).strftime('%d.%m.%Y %H:%M')} · Ligaspiele des Tages: {spiele} · Wetten nach den Regeln: "
-      + " · ".join(f"Regel {r}: {sum(1 for z in zeilen if z['regel'] == r)}" for r in (1, 3, 5))
+    wahl = sorted((z for z in zeilen if z["auswahl"]), key=lambda z: (z["rang"], z["anstoss"], z["liga"], z["id"]))
+    P(f"Stand {datetime.datetime.now(BERLIN).strftime('%d.%m.%Y %H:%M')} · Ligaspiele des Tages: {spiele} · gezeigt: {len(wahl)} "
+      f"(eine Wette je Spiel) · Wetten nach den Regeln zusammen: {len(zeilen)} ("
+      + " · ".join(f"Regel {r}: {sum(1 for z in zeilen if z['regel'] == r)}" for r in (1, 3, 5)) + ")"
       + (f" · ACHTUNG, nicht frisch abrufbar (alter Stand aus dem Cache, Quoten können veraltet sein): {', '.join(fehl)}" if fehl else ""))
     P("\nDie Regeln stammen aus den FootyStats-PDFs (Über/Unter 2,5 · Tor 1. Halbzeit · Heim-xG-Vorteil). Kein Gewinnversprechen: Im Rückblick (94.077 Spiele) lag jede der Regeln "
       "zur üblichen Quote im Minus. Einsatz je Wette: eine Einheit.")
-    je_spiel = collections.Counter(z["id"] for z in zeilen)
-    mehr = sorted((z for z in zeilen if je_spiel[z["id"]] >= 3), key=lambda z: (-je_spiel[z["id"]], z["anstoss"], z["id"], z["regel"]))
-    if mehr:
-        P("\n## Spiele, in denen alle drei Regeln eine Wette anzeigen")
-        for i in dict.fromkeys(z["id"] for z in mehr):
-            t = [z for z in mehr if z["id"] == i]
-            P(f"- {t[0]['anstoss']} · {t[0]['liga']} · {t[0]['paarung']}: " + " · ".join(
-                f"R{z['regel']} {z['wette']} ({z['quote']:.2f})" for z in t))
-    for r in (1, 3, 5):
-        t = sorted((z for z in zeilen if z["regel"] == r), key=lambda z: -z["sort"])
-        nach = {1: "mit dem größten Vorteil laut Regel", 3: "mit dem größten Vorteil laut Regel", 5: "mit dem größten xG-Abstand"}[r]
-        P(f"\n## {NAMEN[r]} – {len(t)} Wette(n)" + (f", gezeigt die {arg.zeilen} {nach}" if len(t) > arg.zeilen else ""))
-        if not t:
-            P("- keine")
-        for z in t[:arg.zeilen]:
-            P(f"- {z['anstoss']} · {z['liga']} · {z['paarung']} · **{z['wette']}** · Quote {z['quote']:.2f}"
-              + (" (aus Sieg- und Remis-Quote gebaut)" if r == 5 else "") + f" · {z['grund']}"
-              + (f" · Vorteil laut Regel {100 * z['vorteil']:+.0f} Punkte · gilt, solange deine Quote über "
-                 f"{math.floor(100 / (z['vorteil'] + 1 / z['quote'])) / 100:.2f} liegt" if r in (1, 3) else ""))
+    P("\nJe Spiel nur eine Wette (Weg A): die erste der Rangfolge Regel 3 → Regel 5 (1X Favorit) → Regel 1 → Regel 5 (1X Außenseiter) – "
+      "so geordnet, weil die Regeln im Rückblick in dieser Reihenfolge am wenigsten verloren. Alle Wetten stehen weiter im Tippbuch.")
+
+    def text(z):
+        return (f"- {z['anstoss']} · {z['liga']} · {z['paarung']} · **{z['wette']}** · Quote {z['quote']:.2f}"
+                + (" (aus Sieg- und Remis-Quote gebaut)" if z["regel"] == 5 else "") + f" · Regel {z['regel']} · {z['grund']}"
+                + (f" · Vorteil laut Regel {100 * z['vorteil']:+.0f} Punkte · gilt, solange deine Quote über {gilt_ab(z):.2f} liegt"
+                   if z["regel"] in (1, 3) else ""))
+    gezeigt = sorted(wahl[:arg.zeilen], key=lambda z: (z["anstoss"], z["liga"], z["id"]))
+    P(f"\n## Eine Wette je Spiel – {len(wahl)} Wette(n)"
+      + (f", gezeigt die ersten {arg.zeilen} der Rangfolge" if len(wahl) > arg.zeilen else "") + " (nach Anstoß)")
+    if not wahl:
+        P("- keine")
+    for z in gezeigt:
+        P(text(z))
+    if arg.alle:
+        for r in (1, 3, 5):
+            t = sorted((z for z in zeilen if z["regel"] == r), key=lambda z: -z["sort"])
+            P(f"\n## Zum Nachsehen: alle Wetten nach {NAMEN[r]} – {len(t)}")
+            if not t:
+                P("- keine")
+            for z in t:
+                P(text(z) + ("" if z["auswahl"] else " · nicht gezeigt (Weg A)"))
     if arg.eintragen:
         os.makedirs(os.path.dirname(BUCH), exist_ok=True)
         alt = [json.loads(x) for x in open(BUCH)] if os.path.exists(BUCH) else []
@@ -162,6 +188,19 @@ def auswertung(arg):
 
     def gewinn(a, q):
         return (q - 1) if a["treffer"] else -1.0
+
+    def summe(name, t):
+        if not t:
+            return P(f"- {name}: noch keine ausgewertete Wette")
+        w = [gewinn(a, a["quote"]) for a in t]
+        P(f"- {name}: {len(t)} · Treffer {sum(a['treffer'] for a in t)} ({100 * sum(a['treffer'] for a in t) / len(t):.0f} %) · "
+          f"mittlere Quote {sum(a['quote'] for a in t) / len(t):.2f} · Gewinn/Verlust {sum(w):+.2f} Einheiten ({100 * sum(w) / len(w):+.1f} % je Einsatz)")
+    neu = [a for a in alt if a.get("fertig") and "auswahl" in a]
+    P("\n## Eine Wette je Spiel (Weg A, seit Version 2.3)")
+    summe("gezeigte Wetten (Auswahl)", [a for a in neu if a["auswahl"]])
+    summe("nicht gezeigte Wetten derselben Spiele und Tage", [a for a in neu if not a["auswahl"]])
+    for r in (1, 2, 3, 4):
+        summe(f"gezeigt, Rang {r} ({RANGNAME[r]})", [a for a in neu if a["auswahl"] and a.get("rang") == r])
     for r in (1, 3, 5):
         t = [a for a in alt if a.get("fertig") and a["regel"] == r]
         P(f"\n## {NAMEN[r]}")
@@ -185,7 +224,8 @@ def main():
     sub = ap.add_subparsers(dest="was", required=True)
     a = sub.add_parser("liste")
     a.add_argument("--cache", required=True); a.add_argument("--tag"); a.add_argument("--liga")
-    a.add_argument("--zeilen", type=int, default=8); a.add_argument("--eintragen", action="store_true")
+    a.add_argument("--zeilen", type=int, default=40); a.add_argument("--eintragen", action="store_true")
+    a.add_argument("--alle", action="store_true", help="zusätzlich alle Wetten je Regel zeigen (zum Nachsehen)")
     a = sub.add_parser("gespielt")
     a.add_argument("id"); a.add_argument("regel"); a.add_argument("quote")
     a = sub.add_parser("auswertung")

@@ -1,15 +1,19 @@
-# PDF-Regeln-System (System D) · Version 2.2
+# PDF-Regeln-System (System D) · Version 2.3
 
 System aus den fünf Wettsystemen der FootyStats-Seite, die der Nutzer am 29.11.2026 als PDF geschickt hat: Über/Unter 2,5 ·
 Europa-League-Kater · Tore in der 1. Halbzeit · 0:0 zur Pause · Heim-xG-Vorteil. **System D wendet diese Regeln so an, wie
 sie in den PDFs stehen** – jede Regel ist ein Baustein, alle laufen in einer Tagesliste zusammen.
 
-**Version 2.2 (30.11.2026, Wunsch des Nutzers):** Gespielt werden **drei Regeln – 1, 3 und 5** (die Nummern bleiben wie in den
+**Version 2.3 (30.11.2026, Wunsch des Nutzers: „Ich möchte nicht je Paarung 3 Wetten abgeben“ – „Ja, Weg A“):** Die Liste
+zeigt **je Spiel nur noch eine Wette** – die erste der festen Rangfolge (Abschnitt „Eine Wette je Spiel“). Die drei Regeln
+selbst sind unverändert; das Tippbuch führt weiter alle Wetten.
+
+**Seit Version 2.2 (30.11.2026, Wunsch des Nutzers):** Gespielt werden **drei Regeln – 1, 3 und 5** (die Nummern bleiben wie in den
 PDFs und im Prüfbericht). Es entfallen:
 - **Regel 4 (0:0 zur Pause)** seit Version 2.1 – sie ist eine Wette während des Spiels („ich spiele keine Live-Wetten“).
 - **Regel 2 (Europa-League-Kater)** seit Version 2.2 – „Regel 2 auch raus bitte“.
 
-Die Versionen 2.0 und 2.1 liegen in `archiv/SYSTEM-D-2.0.md` und `archiv/SYSTEM-D-2.1.md`.
+Die Versionen 2.0, 2.1 und 2.2 liegen in `archiv/SYSTEM-D-2.0.md`, `archiv/SYSTEM-D-2.1.md` und `archiv/SYSTEM-D-2.2.md`.
 
 Version 1.0 vom selben Tag („Mindestquoten-Check“) hatte die PDF-Regeln durch eine eigene Rechnung ersetzt; das war nicht der
 Wunsch des Nutzers („Ich wollte, dass du ein passendes System mit diesen Dateien bildest“). Sie liegt in
@@ -50,15 +54,36 @@ Halbzeitpause gesetzt; der Nutzer spielt keine Live-Wetten. Die Liste zeigt dazu
 - Ist die Quote für 1X höher als die für X2 (1X ist der Außenseiter) → **Doppelte Chance 1X**.
 - Ist 1X der Favorit → **1X** nur, wenn der xG-Abstand größer ist als der Quoten-Abstand (Quote X2 minus Quote 1X).
 
+## Eine Wette je Spiel (Weg A, seit Version 2.3)
+
+Oft zeigen zwei oder drei Regeln im selben Spiel eine Wette an (im Rückblick in rund 57 % der Spiele mit Wette). Die Liste zeigt
+dann nur **eine** – die erste dieser festen Rangfolge:
+
+1. **Regel 3** – Über 0,5 Tore 1. Halbzeit
+2. **Regel 5, wenn 1X der Favorit ist**
+3. **Regel 1** – Über oder Unter 2,5
+4. **Regel 5, wenn 1X der Außenseiter ist**
+
+- Zeigt ein Spiel nur eine Regel an, wird diese Wette gezeigt – gleich welchen Rang sie hat.
+- Die Rangfolge folgt dem Ertrag je Einsatz der Regeln in der Prüfung vom 29.11.2026 (kleinstes Minus zuerst): Regel 3
+  −3,6 % | −5,2 % · Regel 5 Favorit −4,5 % | −7,2 % · Regel 1 −6,5 % | −7,2 % · Regel 5 Außenseiter −9,5 % | −9,0 %.
+- Die Größe des „Vorteils laut Regel“ und der xG-Abstand entscheiden **nicht** – beide sagten im Rückblick nichts über den Ertrag.
+- **Was die Auswahl bringt und was nicht** (`system-d/pruefung-weg-a-2026-11-30.md`, dieselben Spiele wie die Prüfung): Die
+  Zahl der Wetten sinkt um rund 42 % (78.456 → 45.709 im älteren, 22.743 → 13.169 im neueren Zeitraum). Der Ertrag je Einsatz
+  bleibt praktisch gleich: alle Wetten −5,7 % | −6,9 %, Weg A −5,3 % | −6,9 %. Die Auswahl macht die Wetten also nicht besser –
+  sie senkt die Zahl der Einsätze und damit den erwarteten Verlust in Einheiten.
+- Das Tippbuch führt weiter **alle** Wetten nach den drei Regeln (Feld `auswahl`: gezeigt ja/nein, `rang`), damit die Auswertung
+  die gezeigten mit den nicht gezeigten vergleichen kann.
+
 ## Wie die Regeln zusammenlaufen
 
-1. **Eine Tagesliste für alle drei Regeln.** Jede Regel steht für sich; jede Wette ist eine Einzelwette, vor dem Spiel gesetzt.
+1. **Eine Tagesliste, je Spiel eine Wette.** Jede Wette ist eine Einzelwette, vor dem Spiel gesetzt.
 2. **Ligen:** alle 46 Vereinsligen des FootyStats-Abos, auf Wunsch nur die Ligen, die der Nutzer nennt – eine oder mehrere.
    (Die PDFs selbst nutzten Regel 1 in der MLS, Regel 3 in Brasilien, Regel 5 in den fünf großen Ligen Europas.)
-3. **Reihenfolge in der Liste:** Regel 1 und 3 nach dem größten „Vorteil laut Regel“ (Combined % minus Wahrscheinlichkeit der
-   Quote), Regel 5 nach dem größten xG-Abstand.
-4. **Spiele, in denen alle drei Regeln eine Wette anzeigen,** stehen oben in einem eigenen Block. Das ist nur eine Übersicht: Im Rückblick waren
-   Wetten, bei denen mehrere Regeln dasselbe Spiel anzeigen, nicht besser als die anderen (Abschnitt 9 der Prüfung).
+3. **Reihenfolge in der Liste:** nach Anstoß. Sind es mehr Wetten als Zeilen (`--zeilen`, Vorgabe 40), werden die ersten der
+   Rangfolge gezeigt und die Gesamtzahl genannt.
+4. **Mehrere Regeln im selben Spiel** sind kein Zeichen für eine bessere Wette (Abschnitt 9 der Prüfung); die Liste hebt sie
+   nicht mehr hervor. Zum Nachsehen zeigt `--alle` zusätzlich alle Wetten je Regel.
 5. **Einsatz:** immer dieselbe Einheit je Wette, wie in den PDFs („level stakes“). Eine Einheit = 1 % des Spielgeldes, das der
    Nutzer für sich festgelegt hat und verlieren kann. Keine Kombiwetten.
 6. **Monatsgrenze:** Sind in einem Kalendermonat 10 Einheiten verloren, ist bis zum Monatsende Pause.
@@ -84,8 +109,8 @@ verlieren. Das steht bei jeder Liste dabei; das Tippbuch misst, wie die Regeln a
 2. Claude lässt `werkzeuge/d_tag.py liste --cache <Ordner> --tag <JJJJ-MM-TT> [--liga …] --eintragen` laufen, speichert die Liste
    unter `system-d/JJJJ-MM-TT.md` und macht die **Gegenprobe:** zweiter Lauf, Vergleich der gezeigten Wetten; Uhrzeit mit
    `TZ=Europe/Berlin date`.
-3. **Im Chat** (handytauglich, Liste): je Regel die Wetten mit Anstoß, Liga, Paarung, Wette, Quote und der Zahl der Regel
-   (Combined %, xG-Abstand); bei vielen Wetten die ersten der Reihenfolge und die Gesamtzahl. Immer
+3. **Im Chat** (handytauglich, Liste): je Spiel die eine Wette mit Anstoß, Liga, Paarung, Wette, Quote, Regel und der Zahl der
+   Regel (Combined %, xG-Abstand); dazu die Spiele ohne Wette. Immer
    mit dem Satz, dass die Regeln aus den PDFs stammen, im Rückblick im Minus lagen und kein Gewinn versprochen ist.
 4. **Quote des eigenen Anbieters:** Regel 1 und 3 gelten nur, solange Combined % über der Wahrscheinlichkeit der Quote liegt, die
    der Nutzer tatsächlich bekommt – ist seine Quote niedriger als die der Liste, kann die Wette herausfallen (die Liste nennt
@@ -97,10 +122,11 @@ verlieren. Das steht bei jeder Liste dabei; das Tippbuch misst, wie die Regeln a
 ## Messen und Bericht
 
 - **Tippbuch** (`system-d/tipps.jsonl`): jede Wette, die nach einer der drei Regeln qualifiziert – auch die nicht gezeigten und
-  nicht gespielten –, mit Quote und der Zahl der Regel, später Ergebnis; gespielte Wetten mit der gemeldeten Quote.
+  nicht gespielten –, mit Quote und der Zahl der Regel, `auswahl` (gezeigt nach Weg A) und `rang`, später Ergebnis; gespielte
+  Wetten mit der gemeldeten Quote. Die Auswertung nennt die gezeigten und die nicht gezeigten Wetten getrennt.
 - **Bericht an den Nutzer** nach je 100 ausgewerteten Wetten einer Regel: Treffer, mittlere Quote, Gewinn/Verlust in Einheiten –
   je Regel getrennt, dazu die gespielten Wetten.
-- **Version 2.2 bleibt unverändert**, bis je Regel 300 Wetten ausgewertet sind – außer bei einem Fehler im Werkzeug oder auf
+- **Version 2.3 bleibt unverändert**, bis je Regel 300 Wetten ausgewertet sind – außer bei einem Fehler im Werkzeug oder auf
   Wunsch des Nutzers. Änderungen erst an alten Spielen mit getrenntem Nachprüf-Teil testen (`werkzeuge/d_test.py`).
 
 ## Grenzen
@@ -113,10 +139,11 @@ verlieren. Das steht bei jeder Liste dabei; das Tippbuch misst, wie die Regeln a
 
 ## Werkzeuge und Dateien
 
-- `werkzeuge/d_tag.py` – Tagesliste (`liste`), gespielte Wetten (`gespielt`), Auswertung (`auswertung`).
+- `werkzeuge/d_tag.py` – Tagesliste (`liste`, je Spiel eine Wette; `--alle` zeigt zusätzlich alle), gespielte Wetten (`gespielt`),
+  Auswertung (`auswertung`).
 - `werkzeuge/d_test.py` – Prüfung der fünf Regeln an alten Spielen; enthält die Regeln selbst (`r1`, `r3`, `r4`, `r5`), die die
   Tagesliste benutzt – Liste und Prüfung rechnen also gleich.
 - `werkzeuge/d_daten.py` – lädt die Ligen des Abos in einen Cache-Ordner außerhalb des Repos (`holen`, `stand`).
 - `werkzeuge/d_modell.py` – Markt ohne Marge und Eichung (für die Prüfung; die Tagesliste nutzt daraus nur die Treffer-Wertung).
-- `system-d/pruefung-2026-11-29.md` – Ergebnis der Prüfung · `system-d/JJJJ-MM-TT.md` – Tageslisten · `system-d/tipps.jsonl` – Tippbuch.
+- `system-d/pruefung-2026-11-29.md` – Ergebnis der Prüfung · `system-d/pruefung-weg-a-2026-11-30.md` – Prüfung der Auswahl · `system-d/JJJJ-MM-TT.md` – Tageslisten · `system-d/tipps.jsonl` – Tippbuch.
 - Der Schlüssel bleibt in der Umgebung (`APIKEY`) und wird nie ausgegeben oder gespeichert.

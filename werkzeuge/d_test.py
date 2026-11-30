@@ -184,6 +184,20 @@ def r5(z, zweig=None):
     return None
 
 
+# ---------------------------------------------------------------- Weg A (Version 2.3): eine Wette je Spiel
+RANGFOLGE = ((1, 3, "Regel 3"), (2, 5, "Regel 5, 1X ist Favorit"), (3, 1, "Regel 1"), (4, 5, "Regel 5, 1X ist Außenseiter"))
+
+
+def wetten(z):
+    """Alle Wetten eines Spiels nach den Regeln 1, 3 und 5: Liste (Rang nach Weg A, Regel, Wett-Tupel), nach Rang geordnet.
+    Rangfolge = Ertrag je Einsatz in der Prüfung vom 29.11.2026 (die Regel mit dem kleinsten Minus zuerst)."""
+    out = []
+    for rang, x in ((1, r3(z)), (2, r5(z, "favorit")), (3, r1(z)), (4, r5(z, "außenseiter"))):
+        if x:
+            out.append((rang, RANGFOLGE[rang - 1][1], x))
+    return out
+
+
 def r4(z):
     """Vorab-Bedingung der Pausen-Regel: je Team ≥ 11 Saisonspiele, „AVG Goals“ ≥ 2,50, kein Team 5 Spiele ohne eigenes Tor.
     Rückgabe: AVG Goals oder None."""
@@ -196,9 +210,12 @@ def r4(z):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
+    ap.add_argument("--nur-auswahl", action="store_true", help="nur Abschnitt 10 (Weg A: eine Wette je Spiel)")
     arg = ap.parse_args()
     sp, liga, Z = vorbereiten(arg.cache)
     A, B = [z for z in Z if z["per"] == "A"], [z for z in Z if z["per"] == "B"]
+    if arg.nur_auswahl:
+        return auswahl_test(Z)
     P("## Prüfung der fünf FootyStats-Systeme an alten Spielen")
     P(f"- abgeschlossene Spiele im Cache: {len(sp)} · davon Ligaspiele {len(liga)} · gewertet (ohne Play-off-Runden) {len(Z)} "
       f"(A {len(A)}, B {len(B)}) · Ligen {len(set(z['m']['liga'] for z in Z))}")
@@ -389,6 +406,37 @@ def main():
     for n in (0, 1, 2):
         beide(f"Regel 3 (Tor in der 1. Halbzeit) · weitere Tor-Regeln einig: {n}", Z, r3,
               lambda z, n=n: (r1(z, nur="über") is not None) + (r4(z) is not None) == n)
+
+    # ============================================================ 10
+    auswahl_test(Z)
+
+
+def auswahl_test(Z):
+    """Abschnitt 10: Weg A (eine Wette je Spiel nach fester Rangfolge) gegen alle Wetten und gegen andere Auswahlwege."""
+    P("\n### 10 · Eine Wette je Spiel (Weg A, Version 2.3): bringt die Auswahl etwas?")
+    P("Je Spiel alle Wetten nach den Regeln 1, 3 und 5; Weg A zeigt davon nur die erste der Rangfolge "
+      "Regel 3 → Regel 5 (1X Favorit) → Regel 1 → Regel 5 (1X Außenseiter).")
+    W = [(z["per"], wetten(z)) for z in Z]
+    W = [(per, w) for per, w in W if w]
+    namen = (("A", "A 2020/21–2024/25"), ("B", "B 2025/26–2026/27"))
+
+    def block(titel, nimm):
+        P(f"- **{titel}**")
+        for per, name in namen:
+            P(zeile(name, [x for p, w in W if p == per for x in nimm(w)]))
+    for per, name in namen:
+        t = [w for p, w in W if p == per]
+        P(f"- {name}: Spiele mit mindestens einer Wette {len(t)} · Wetten zusammen {sum(len(w) for w in t)} · "
+          f"Spiele mit 2 Wetten {sum(len(w) == 2 for w in t)} · mit 3 Wetten {sum(len(w) == 3 for w in t)}")
+    block("alle Wetten nach den drei Regeln (wie bis Version 2.2 gezeigt)", lambda w: [x[2] for x in w])
+    block("Weg A – eine Wette je Spiel nach Rangfolge", lambda w: [w[0][2]])
+    block("zum Vergleich: die bei Weg A NICHT gezeigten Wetten", lambda w: [x[2] for x in w[1:]])
+    for rang, _, name in RANGFOLGE:
+        block(f"Weg A, gezeigte Wette ist Rang {rang} ({name})", lambda w, rang=rang: [w[0][2]] if w[0][0] == rang else [])
+    block("zum Vergleich Weg B – je Spiel die Wette mit der niedrigsten Quote", lambda w: [min(w, key=lambda x: x[2][2])[2]])
+    block("zum Vergleich Weg C – je Spiel die Wette mit der höchsten Quote", lambda w: [max(w, key=lambda x: x[2][2])[2]])
+    block("nur Spiele mit 2 oder 3 Wetten: Weg A", lambda w: [w[0][2]] if len(w) > 1 else [])
+    block("nur Spiele mit 2 oder 3 Wetten: die nicht gezeigten", lambda w: [x[2] for x in w[1:]] if len(w) > 1 else [])
 
 
 def ligen_test(titel, Z, regel):
