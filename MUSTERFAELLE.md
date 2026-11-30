@@ -1,6 +1,6 @@
-# Musterfälle · Kräfteverhältnis, Tor-Sätze, Kennzeichnung und Zweitquelle (Sports-Mole-Check 1.7)
+# Musterfälle · Kräfteverhältnis, Tor-Sätze, Kennzeichnung und Zweitquelle (Sports-Mole-Check 1.7.1)
 
-Eingerichtet am 28.11.2026 (Wunsch des Nutzers nach der Systemprüfung), Stand Version 1.7 (neu gefasst für 1.6, um Fall 7 ergänzt für 1.7 am 29.11.2026). Die Wörter
+Eingerichtet am 28.11.2026 (Wunsch des Nutzers nach der Systemprüfung), Stand Version 1.7.1 (neu gefasst für 1.6, um Fall 7 ergänzt für 1.7 am 29.11.2026; Kurzregel „Tor-Sätze T1–T3“ am 30.11.2026 an Schritt 5 angeglichen). Die Wörter
 „klarer Favorit“ und „beide einig“ entscheiden über erlaubte Märkte und über „Spielen: ja/nein“. Damit alle Bearbeiter, Claude und
 der Prüfer gleich einstufen, stehen hier sechs ausgearbeitete Fälle. **Die Teams und Zahlen sind erfunden** – sie zeigen nur, wie
 die festen Sätze aus `SPORTSMOLE-CHECK.md` (Schritt 4, 4b, 5 und 8) geschrieben und gelesen werden. Es gibt keine Schwellen: Die
@@ -190,8 +190,16 @@ Heim N – Gast O, Bundesliga. Der Vorschau-Artikel wird nicht gelesen. Tipp nac
   „viele Chancen“ genügt es nicht (Angriff klar über **und** Abwehr klar schlechter).
 - **„ausgeglichen“ und Spielort:** Der Spielort ist kein Baustein. Zeigt nur er zu einem Team, bleibt die Einstufung
   „ausgeglichen“.
-- **Tor-Sätze T1–T3:** „viele“/„wenige“/„trifft“/„trifft nicht“ nur, wenn Angriff **und** Abwehr gegenüber klar vom Liga-Schnitt
-  abweichen und xG und Schüsse aufs Tor dasselbe zeigen; sonst „keinem“. Tor-Serien und Tor-Profile tragen keinen Tor-Markt.
+- **Tor-Sätze T1–T3:** „viele“/„wenige“/„trifft nicht“ nur, wenn Angriff **und** Abwehr gegenüber klar vom Liga-Schnitt
+  abweichen und xG und Schüsse aufs Tor dasselbe zeigen. „trifft“ (T3) schon, wenn der schwächere Angriff am Spielort nicht unter
+  dem Schnitt liegt (am Schnitt genügt) und die Abwehr gegenüber nicht klar besser als der Schnitt ist – wie in Schritt 5 und in
+  der Kurzregel „Am Schnitt“ oben (berichtigt am 30.11.2026; vorher stand „trifft“ fälschlich bei „klar abweichen“). Sonst
+  „keinem“. Tor-Serien und Tor-Profile tragen keinen Tor-Markt.
+- **„Letzte 6“ der 3+-Tore-Regeln** (Favoriten-Bedingung Über 2,5, feste Unter-2,5-Gegenangabe): die letzten 6 **aller
+  Wettbewerbe**, mehrfach = mindestens zweimal; unterklassige Pokalgegner zählen nicht (W: Liga 2-mal, alle Wb. 1-mal → Bedingung
+  nicht erfüllt).
+- **7c „ungenutzt auf der Bank“:** W stand am letzten Spieltag im Kader, kam aber nicht zum Einsatz, und ist jetzt fraglich →
+  „nicht neu – keine Richtung“; die Teamnews-Seite bleibt „zum Tipp“.
 - **Teamnews-Seite „zum Tipp“:** wenn keine bestätigte neue Änderung und keine nicht bestätigte Angabe gegen den Tipp spricht – ein
   eigener Grund ist nicht nötig. Bestätigte neue Änderung gegen den Tipp → „woandershin“, auch ohne Drehen. Nicht bestätigte
   Angabe gegen den Tipp → „nicht eindeutig“. Die Sammelseite zählt nie; Liste und Teamseite derselben Länderquelle zählen gleich.

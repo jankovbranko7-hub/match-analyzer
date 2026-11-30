@@ -1,10 +1,12 @@
-# Kurzregeln für Bearbeiter · Sports-Mole-Check Version 1.7
+# Kurzregeln für Bearbeiter · Sports-Mole-Check Version 1.7.1
 
 Eingerichtet am 29.11.2026 (Sparplan 2, Wunsch des Nutzers: Limit sparen, ohne den Ablauf zu ändern). Diese Datei enthält **alle
 Schritte des Entscheidungswegs 1–8 und alle Regeln, die ein Bearbeiter anwendet** – ohne Versionsgeschichte, Anlässe und die Teile,
 die nur Claude oder den Prüfer betreffen. **Maßgeblich bleibt `SPORTSMOLE-CHECK.md`:** Bei jedem Zweifel dort den genannten
 Schritt nachschlagen; widersprechen sich die Dateien, gilt die Regeldatei – und der Widerspruch wird Claude gemeldet. Claude und der
 Prüfer arbeiten weiter mit der Regeldatei. Jede Regeländerung wird im selben Zug hier nachgezogen (`werkzeuge/regelcheck.py`).
+**Stand 30.11.2026, Version 1.7.1** – keine Tippregel geändert; klargestellt: Wortliste (Abschnitt B, Feld 5), „letzte 6“ der
+3+-Tore-Regeln = alle Wettbewerbe (4b, Schritt 6), 7c „ungenutzt auf der Bank“ (Schritt 5), Merkmal 17 (Abschnitt G).
 
 ## A · Was immer gilt
 
@@ -41,7 +43,8 @@ Prüfer arbeiten weiter mit der Regeldatei. Jede Regeländerung wird im selben Z
      spräche, hat einen **unklaren Status** („Aufbautraining“, Meldung ohne eindeutigen Wortlaut oder zu einem anderen Spiel) →
      „**Spielen: nein – Teamnews unklar**“. Nicht neu → keine Richtung. Ausfall spräche nicht gegen den Tipp → ändert nichts.
      Statt „Meldung ohne Status – nicht bestätigt“ (Abschnitt D) heißt es hier „unklar“.
-  3. **7c:** Es entscheidet die FS-Aufstellung des letzten Pflichtspiels. War das ein nationales Pokalspiel („ACHTUNG Regel 7c“)
+  3. **7c:** Es entscheidet die FS-Aufstellung des letzten Pflichtspiels (Startelf oder eingewechselt = spielte; **ungenutzt auf
+     der Bank** oder nicht im Kader = „nicht neu“). War das ein nationales Pokalspiel („ACHTUNG Regel 7c“)
      oder lässt sich der Einsatz nicht belegen: **im Zweifel „neu“**.
   4. **Position:** aus FS; aus der Länderquelle nur, wenn ihre Ausgabe sie nennt. Sammelseite nie.
   5. **Veralteter Stand:** Ist der Stand der Teamseite älter als das letzte Pflichtspiel des Teams, gelten Liste und Meldungen
@@ -95,8 +98,10 @@ zeigen. Bekannt: Die SM-Spielseite zeigt nicht ausgetragene Spiele als 0:0; nati
 - **Feld 5 im Weg mit Vorschau-Text – Teamnews nach dem Originalwort** (schreibt der Bearbeiter), je Team vier Listen, je Spieler
   mit englischem Wortlaut:
   - **fehlt:** „ruled out“, „out“, „sidelined“ (auch „on the sidelines“), „will miss“, „injured“, „on the injury list“, „has not
-    played since …“ (ohne Einschränkung; mit „expected to“, „likely“ davor: unklar)
-  - **fraglich:** „doubt“, „doubtful“, „fitness test“, „touch and go“, „concern“, „assessed“, „could miss“, „uncertain“
+    played since …“, „confirmed absentees“ (auch „confirmed absentee“), „is unavailable“ (auch „are unavailable“, „remains
+    unavailable“) (ohne Einschränkung; mit „expected to“, „likely“ davor: unklar)
+  - **fraglich:** „doubt“, „doubtful“, „fitness test“, „touch and go“, „concern“, „assessed“, „could miss“, „uncertain“,
+    „questionable“
   - **gesperrt:** „suspended“, „banned“, „serving a ban“
   - **zurück:** „back“, „returns“, „available again“, „back in training“
   - Passt kein Wort eindeutig: „unklar (Wortlaut: …)“ – nie verschärfen. „could“, „may“, „likely“, „in contention“, „must vie“,
@@ -138,8 +143,8 @@ zum anderen; „**ausgeglichen**“, wenn kein Baustein zu einem Team zeigt (der
 nur er zu einem Team, bleibt es bei „ausgeglichen“); sonst „**nicht eindeutig**“.
 **Wirkung bei „klarer Favorit“:**
 - **Beide treffen – Ja ist nicht erlaubt.**
-- **Über 2,5 nur**, wenn der Favorit in seinen letzten 6 (Bezug nennen) mehrfach **allein** 3 oder mehr Tore schoss – mit
-  Spielständen.
+- **Über 2,5 nur**, wenn der Favorit in seinen **letzten 6 aller Wettbewerbe** (Block „letzte 6 alle Wb.“ der Anlage; Bezug
+  nennen) mehrfach – mindestens zweimal – **allein** 3 oder mehr Tore schoss – mit Spielständen. Nicht die letzten 6 Ligaspiele.
 - Bei **Unter 2,5** die feste Gegenangabe (Schritt 6) für den Favoriten ausdrücklich nennen.
 **Unterklassige Pokalgegner:** Ein Spiel gegen einen laut Quelle tiefer spielenden Gegner zählt **nicht** für „mehrfach 3+ eigene
 Tore“ (weder Favoriten-Bedingung noch feste Unter-Gegenangabe) – „unterklassiger Gegner – zählt hier nicht“. Steht die Spielklasse
@@ -179,7 +184,9 @@ Beide treffen – Ja – T3 „trifft“ und weder T1 noch T2 „wenige“ · Be
   midfielder“ oder die Aufzählung unter „defensive players“ / „attackers“); steht nur „Midfielder“ da: „Mittelfeld – für Tor-Märkte
   keine Richtung“.
 - **7c – neu:** nur wer im letzten Pflichtspiel noch spielte (Startelf oder eingewechselt) und jetzt fehlt/gesperrt/fraglich ist,
-  oder wer fehlte und laut Quelle **klar** startet/spielt. Ungenutzt auf der Bank ≠ fehlte. War das letzte Pflichtspiel ein
+  oder wer fehlte und laut Quelle **klar** startet/spielt. **Ungenutzt auf der Bank** ≠ spielte und ≠ fehlte: Fehlt so ein
+  Spieler jetzt oder ist er fraglich → „nicht neu – keine Richtung“; als sicherer Rückkehrer zählt er auch nicht. Es zählt
+  allein das letzte Pflichtspiel, nicht frühere Einsätze. War das letzte Pflichtspiel ein
   nationales Pokalspiel („ACHTUNG Regel 7c“), gilt der SM-Artikel. Alles andere: „nicht neu – keine Richtung“.
 - **7e – bestätigt:** Gibt es für die Liga eine Länderquelle, zählt eine Angabe nur, wenn **Sports Mole und die Länderquelle** den
   Spieler führen (bei verschiedenem Status der schwächere); sonst „nicht bestätigt – keine Richtung“. Rückkehrer: Sports Mole sagt
@@ -194,8 +201,8 @@ Markt, gegen den Rang 1–2 sprechen, wird nicht durch Rang 3 zum stärksten. Be
   der letzten 6 über 2,5“, Saison-Anteile – dürfen genannt werden mit „**Rang 3 – kein Grund (1.6)**“, tragen aber keinen Tipp und
   sind keine Gegenangabe. Die Richtung der Tor-Märkte kommt aus T1–T3.
 - **Zwei Ausnahmen bleiben:** die Favoriten-Bedingung für Über 2,5 (4b) und die **feste Unter-2,5-Gegenangabe:** Bei jedem
-  Unter-Markt prüfen, ob eines der Teams in seinen letzten 6 (Bezug nennen) mehrfach allein 3 oder mehr Tore schoss – mit
-  Spielständen; wenn ja: Gegenangabe (wie Rang 2) mit „dreht den Tipp: ja/nein, weil …“.
+  Unter-Markt prüfen, ob eines der Teams in seinen **letzten 6 aller Wettbewerbe** (Bezug nennen) mehrfach – mindestens zweimal –
+  allein 3 oder mehr Tore schoss – mit Spielständen; wenn ja: Gegenangabe (wie Rang 2) mit „dreht den Tipp: ja/nein, weil …“.
 - „Ohne Tor“ nie gegen Über/Unter 2,5 ohne Spielstände (ein 0:3 liegt über 2,5).
 
 ### Schritt 7 – Tipp
@@ -291,10 +298,12 @@ wegen Vorrang Sieg-Markt (der sicherste Markt ohne 4b-Ausschlüsse und ohne Vorr
 bestätigt / weicht ab (wer, was) – Rang 1 betroffen: ja/nein / nicht verfügbar · (15) Ohne Zweitquelle: Tipp <Markt>, Spielen
 <ja/nein> – gleich / anders (im Weg ohne Vorschau-Text: (14) „Länderquelle allein“, (15) „entfällt (1.7)“) · (17) Kennzeichnung nach 1.5: beide einig / geteilt – weil … (derselbe Tipp nach alter Lesart: Die
 SM-Seite brauchte einen eigenen Rang-1-Grund – bestätigte neue Änderung, Serie oder Lage mit Bezug zum Markt –, und kein Block der
-letzten 6 durfte deutlich gegen den Tipp zeigen) · (18) Alte Gründe: zeigten zu: <Markt> / zum Tipp / keinem – weil … (Serien,
+letzten 6 durfte deutlich gegen den Tipp zeigen; spricht eine bestätigte neue Änderung **gegen** den Tipp – z. B. neue Schwächung
+beim Favoriten –, lautet (17) „geteilt“, auch wenn sie den Tipp nicht dreht) · (18) Alte Gründe: zeigten zu: <Markt> / zum Tipp / keinem – weil … (Serien,
 Dringlichkeit, Trainerwechsel, Belastung, Tor-Flauten, Gegentor-Serien, Tor-Profile).
 · (19) Vorschau-Text gelesen: nein / ja – Liga ohne Länderquelle / ja – Länderquelle ausgefallen.
-**Merkmal 13 (Vorprüfung) und 16 (Ballbesitz-Duell) trägt Claude ein** – weglassen; Ballbesitz ist kein Grund.
+**Merkmal 13 (Vorprüfung), 16 (Ballbesitz-Duell) und 20 (Quote, seit 1.7.1) trägt Claude ein** – weglassen; Ballbesitz ist kein
+Grund. Quoten rufst du nie ab und nennst sie nie (Abschnitt A).
 
 ## H · Kontrolldurchgang am Ende
 Jede Aussage gegen Anlage und Quelle lesen; jede Fehlerart A–N aus `FEHLERPROTOKOLL-KURZ.md` durchgehen; Korrekturen im ganzen

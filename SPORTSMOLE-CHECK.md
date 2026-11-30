@@ -1,4 +1,4 @@
-# Sports-Mole-Check (System B) · Version 1.7
+# Sports-Mole-Check (System B) · Version 1.7.1
 
 ## ‼️ OBERSTE PRIORITÄT (Wunsch des Nutzers vom 26.11.2026)
 
@@ -96,6 +96,15 @@ Sperren entscheidet dort die Länderquelle allein; Zahlen kommen weiter aus Foot
 weiter von der Sports-Mole-Spielseite. In allen anderen Ligen bleibt alles wie in 1.6. Dazu (ebenfalls „ja“): „on the injury
 list“ und „has not played since …“ gelten als „fehlt“. Abschnitt „Ohne Vorschau-Text“ unten; Grundlage Teil G der
 Verbesserungssuche. Version 1.6 liegt in `archiv/SPORTSMOLE-CHECK-1.6.md`.
+**Version 1.7.1** (30.11.2026, Wunsch des Nutzers: „Alle 6“ – die sechs Punkte aus Claudes Antwort auf die Frage, was von den
+offenen Punkten eingeführt werden soll): **Kein Tipp und keine Tippregel ändert sich.** Fünf Klarstellungen offener Regelfragen
+vom 29.11. und ein neues Merkmal zum Messen: (1) Kurzregel „Tor-Sätze T1–T3“ in `MUSTERFAELLE.md` an Schritt 5 angeglichen (für
+„trifft“ genügt „am Schnitt“); (2) Wortliste: „confirmed absentees“ und „is unavailable“ = fehlt, „questionable“ = fraglich
+(Schritt 3, Feld 5); (3) die „letzten 6“ der beiden 3+-Tore-Regeln sind die **letzten 6 aller Wettbewerbe** (Schritt 4b,
+Schritt 6); (4) Regel 7c: Wer im letzten Pflichtspiel **ungenutzt auf der Bank** saß, ist „nicht neu“ (Schritt 5); (5) Merkmal
+17: eine bestätigte neue Änderung gegen den Tipp heißt auch nach alter Lesart „geteilt“; (6) **Merkmal 20 „Quote“** – Claude
+notiert nach der Kontrolle die Quote des Tipps, **nur zum Messen**; sie fließt in keinen Tipp ein, Bearbeiter und Prüfer sehen
+sie nicht (Grundsatz 1, Abschnitt „Tagesliste“). Version 1.7 liegt in `archiv/SPORTSMOLE-CHECK-1.7.md`.
 Je Paarung gibt es **immer genau einen Tipp**
 aus sechs Märkten, den Claude **selbst** aus dem Gesamtbild bestimmt – ohne Rechenmodell, ohne
 Schwellen, ohne Punkte (Wunsch des Nutzers vom 20.11.2026). Eigener Branch (`forebet-system`); getrennt von allen anderen Systemen.
@@ -109,7 +118,8 @@ Reihenfolge, Regeln für den Tipp, Antwortaufbau, Tagesliste und Kontrollstufen.
 - Für **jede** Paarung, ohne Ausnahme – auch bei vielen Spielen, Zeitdruck oder kurz vor Anpfiff.
 - Kein Schritt wird ausgelassen, abgekürzt, zusammengelegt oder durch etwas anderes ersetzt.
 - Nichts außerhalb des Systems fließt ein (keine Quoten, kein Rechenmodell, keine Direktvergleiche,
-  keine Schwellen oder Punkte, kein „We say“, keine Vermutung ohne Quelle).
+  keine Schwellen oder Punkte, kein „We say“, keine Vermutung ohne Quelle). Merkmal 20 (Quote, seit 1.7.1) wird erst nach der
+  Kontrolle notiert und fließt nicht ein (Grundsatz 1).
 - Kann ein Schritt nicht vollständig erledigt werden (Quelle fehlt, Seite nicht erreichbar), sagt
   Claude das dem Nutzer offen und vermerkt es in der Tagesliste – nie stillschweigend übergehen.
 - Erst wenn die Prüfliste für alle 5 Paarungen eines Schritts erfüllt ist, gehen deren Tipps an den Nutzer.
@@ -276,7 +286,8 @@ die Länderquellen genauer und aktueller.
   eindeutig**“ → „Spielen: nein – Teamnews unklar“. Ist der Spieler **nicht neu**, gibt er keine Richtung und ändert nichts; ein
   unklarer Spieler, dessen Ausfall nicht gegen den Tipp spräche, ändert ebenfalls nichts. (Das „nicht bestätigt“ aus 7e und der
   Satz „Meldung ohne Status – nicht bestätigt“ gelten nur im Weg mit Vorschau-Text; hier heißt es „unklar“.)
-- **Regel 7c ohne Vorschau:** „neu“ entscheidet allein die FootyStats-Aufstellung des letzten Pflichtspiels. War das letzte
+- **Regel 7c ohne Vorschau:** „neu“ entscheidet allein die FootyStats-Aufstellung des letzten Pflichtspiels (Startelf oder
+  eingewechselt = spielte; ungenutzt auf der Bank oder nicht im Kader = „nicht neu“ – Klarstellung 1.7.1, Schritt 5). War das letzte
   Pflichtspiel ein nationales Pokalspiel (das Werkzeug warnt „ACHTUNG Regel 7c“) oder führt FootyStats den Spieler nicht und lässt
   sich sein Einsatz auch von Hand nicht belegen: **im Zweifel „neu“** (vorsichtige Seite – die Angabe kann nur stoppen, nie
   einen Tipp tragen).
@@ -367,7 +378,8 @@ League One. Schickt er mehr als 5 Spiele auf einmal, fragt Claude, welche 5 zuer
    Korrekturen werden eingearbeitet; bei einem Grenzfall mit „Spielen: ja“ folgt danach die kurze Grenzfall-Runde (ein neuer
    Prüfer); Grenzfälle mit „Spielen: nein“ bekommen keine zweite Runde (seit 27.11.2026).
    Erst **nach** der Kontrolle trägt Claude Merkmal 13 (Vorprüfung) und – seit 1.6 – Merkmal 16 (Ballbesitz-Duell,
-   `werkzeuge/ballbesitz.py <season_id> "<FS-Heim>" "<FS-Gast>"`) ein; Bearbeiter und Prüfer bekommen beides nicht.
+   `werkzeuge/ballbesitz.py <season_id> "<FS-Heim>" "<FS-Gast>"`) ein, seit 1.7.1 auch Merkmal 20 (Quote,
+   `werkzeuge/quote.py <match_id> "<Markt>"` – vor dem Anstoß); Bearbeiter und Prüfer bekommen nichts davon.
 5. Alle Tipps kommen mit dem vollständigen Antwortaufbau in die Tagesliste; im Chat steht je Paarung,
    was unter „Alles im Chat“ festgelegt ist (Variante 1), mit dem Kontrollergebnis, handytauglich als Liste statt
    breiter Tabellen.
@@ -410,7 +422,8 @@ der Tagesliste eine Zeile „Prüfliste erledigt“ mit den gefundenen und korri
      mehr/weniger Tore oder Sieg/Niederlage verwendet; sonst steht „Position nicht in der Quelle –
      keine Richtung“.
    - **7c (seit 26.11.2026):** Als Rang-1-Grund oder -Gegenangabe nur Spieler, die neu fehlen (spielten im letzten
-     Pflichtspiel laut FS-Aufstellung) oder sicher zurück sind (fehlten im letzten Spiel, Quelle sagt klar „spielt“);
+     Pflichtspiel laut FS-Aufstellung – Startelf oder eingewechselt; **ungenutzt auf der Bank zählt nicht als gespielt**,
+     Klarstellung 1.7.1) oder sicher zurück sind (fehlten im letzten Spiel, Quelle sagt klar „spielt“);
      sonst im Datenblatt „nicht neu – keine Richtung“ (Schritt 5).
    - **7e (seit 1.5):** Zweitquelle Teamnews abgerufen (`teamnews2.py`); jeder Spieler im Datenblatt mit „bestätigt“ oder „nicht
      bestätigt – nur …“; als Rang-1-Grund oder -Gegenangabe nur bestätigte Angaben (wo es eine Länderquelle gibt); eine nicht
@@ -423,7 +436,8 @@ der Tagesliste eine Zeile „Prüfliste erledigt“ mit den gefundenen und korri
      (c) Tordifferenz der Saison, (d) Gegnerstärke; im Europapokal wie in 1.5.
    - **7f (seit 1.6, nationale Ligen):** Die drei festen Sätze für die Tor-Märkte stehen da (Schritt 5), ihre Zahlen wörtlich aus
      dem Block „Saisonstärke und Chancen“ des Werkzeugs; kein Tor-Tipp ruht auf einer Tor-Serie oder einem Tor-Profil (Schritt 6);
-     feste Unter-2,5-Gegenangabe und Favoriten-Bedingung für Über 2,5 sind geprüft.
+     feste Unter-2,5-Gegenangabe und Favoriten-Bedingung für Über 2,5 sind geprüft – beide an den **letzten 6 aller
+     Wettbewerbe** (Klarstellung 1.7.1).
 8. Gegenseitiger Abgleich gemacht (letzte Ergebnisse, Tabellenplatz);
    Abweichungen vermerkt, nur übereinstimmende Angaben als Grund verwendet.
    - **8a:** Kennzeichnung „beide einig“ oder „geteilt“ gesetzt und bei „geteilt“ begründet – seit 1.4.1 mit den zwei festen
@@ -441,13 +455,15 @@ der Tagesliste eine Zeile „Prüfliste erledigt“ mit den gefundenen und korri
    kein Beide treffen – Ja und Über 2,5 nur mit der Favoriten-Bedingung (Schritt 4b).
 10. Keine Quoten, kein Rechenmodell (weder Sports-Mole-Datenanalyse noch FootyStats-Vorab-Werte),
     **keine Direktvergleiche (H2H)**, keine Schwellen, keine Punkte, **kein „We say“** verwendet –
-    auch nicht nebenbei in Datenblatt, Spielbild oder Gegenangaben.
+    auch nicht nebenbei in Datenblatt, Spielbild oder Gegenangaben. **Seit 1.7.1:** Die Quote für Merkmal 20 hat Claude erst
+    **nach** Stufe 1 und Stufe 3 abgerufen; sie steht nur in der Merkmale-Zeile – nicht im Auftrag an Bearbeiter oder Prüfer,
+    nicht in Gründen oder Gegenangaben, nicht im Chat bei den Tipps.
 
 **Abschluss**
 
 11. Tagesliste vollständig (alle Spalten, Gründe je Paarung, **Merkmale-Zeile je Tipp** – seit 25.11.2026; seit 1.4.1 mit den
     Punkten 1–12, also auch „Tabellenhöher“ und Schattentipp; seit 1.5 mit den Punkten 14 „Zweitquelle“ und 15 „ohne Zweitquelle“; Punkt 13 „Vorprüfung“ von Claude nach der Kontrolle
-    ergänzt), committet und auf den Arbeitsbranch
+    ergänzt; seit 1.7.1 ebenso Punkt 20 „Quote“ – `werkzeuge/quote.py`, vor dem Anstoß), committet und auf den Arbeitsbranch
     **und** `forebet-system` gepusht.
 12. **Nur bei der Auswertung:** nach Abpfiff alle Ergebnisse aus FootyStats eingetragen und ausgewertet – kein Spiel vergessen.
     Je Spiel auch Platzverweise aus FootyStats (`card_details`: Team, Minute, Spielstand) vermerken und
@@ -517,6 +533,12 @@ vermerkt).
 
 1. **Keine Quoten.** Quoten (auch der Quotenbereich der Sports-Mole-Spielseite), Buchmacher und
    Vorteil/fair werden weder abgerufen noch genannt noch als Begründung verwendet.
+   **Einzige Ausnahme (seit 1.7.1, Wunsch des Nutzers vom 30.11.2026): Merkmal 20 „Quote“ – nur zum Messen.** Claude ruft die
+   Quote des fertigen Tipps mit `werkzeuge/quote.py` aus FootyStats ab – erst **nach** Stufe 1 und Stufe 3, wenn Tipp,
+   Kennzeichnung und „Spielen“ feststehen – und trägt sie in die Merkmale-Zeile ein. Sie ändert nichts mehr: kein Tipp, keine
+   Kennzeichnung, kein „Spielen: ja/nein“ wird ihretwegen angefasst. Bearbeiter und Prüfer bekommen sie nicht und rufen das
+   Werkzeug nicht auf (kein Anker); im Chat steht sie bei den Tipps nicht, sondern erst in der Auswertung (Gewinn/Verlust je
+   Einsatz). Für alles andere gilt der Grundsatz unverändert – auch die Vorprüfung bleibt ohne Quoten.
 2. **Grundbasis ist Sports Mole** (seit Version 1.7 in Ligen mit Länderquelle ohne Teil 2, den Vorschau-Artikel – Abschnitt
    „Ohne Vorschau-Text“) – vier Teile, je Paarung von Claude selbst abgerufen
    (`werkzeuge/sm_spiel.py`):
@@ -619,9 +641,11 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
       englischen Wortlaut in Klammern:
       - **fehlt:** „ruled out“, „out“, „sidelined“ (auch „on the sidelines“ – ergänzt am 29.11.2026 als Schreibvariante),
         „will miss“, „injured“, „on the injury list“, „has not played since …“ (die letzten beiden ergänzt am 29.11.2026 auf
-        Wunsch des Nutzers; alle ohne Einschränkung – mit „expected to“, „likely“ davor: unklar)
+        Wunsch des Nutzers), „confirmed absentees“ (auch „confirmed absentee“), „is unavailable“ (auch „are unavailable“,
+        „remains unavailable“ – beide ergänzt am 30.11.2026 auf Wunsch des Nutzers, Version 1.7.1; alle ohne Einschränkung –
+        mit „expected to“, „likely“ davor: unklar)
       - **fraglich:** „doubt“, „doubtful“, „fitness test“, „touch and go“, „concern“, „assessed“,
-        „could miss“, „uncertain“
+        „could miss“, „uncertain“, „questionable“ (ergänzt am 30.11.2026, Version 1.7.1)
       - **gesperrt:** „suspended“, „banned“, „serving a ban“
       - **zurück:** „back“, „returns“, „available again“, „back in training“
       Passt kein Wort eindeutig: „unklar (Wortlaut: …)“ – nie zu „fehlt“ verschärfen.
@@ -709,6 +733,11 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
      Spielständen) – der Tipp darf nicht davon abhängen, dass der Außenseiter trifft. (Diese Bedingung und die feste
      Unter-2,5-Gegenangabe bleiben in 1.6 unverändert, obwohl sie sich auf die letzten 6 stützen – sie haben sich bewährt.)
    - Bei **Unter 2,5** ist die feste Gegenangabe (3+ eigene Tore) für den Favoriten immer ausdrücklich zu nennen.
+   **Welche „letzten 6“ (Klarstellung 1.7.1, Wunsch des Nutzers vom 30.11.2026):** Für die Favoriten-Bedingung und für die feste
+   Unter-2,5-Gegenangabe (Schritt 6) zählen die **letzten 6 Spiele aller Wettbewerbe** (Block „letzte 6 alle Wb.“ der Anlage) –
+   nicht die letzten 6 Ligaspiele. „Mehrfach“ heißt mindestens zweimal in diesen 6. Der Bezug wird weiter genannt („letzte 6
+   alle Wb.“). Nur so ergibt die folgende Klausel zu Pokalgegnern einen Sinn; ein Spiel, das danach nicht zählt, wird nicht durch
+   ein älteres ersetzt.
    **Unterklassige Pokalgegner (seit 1.4.1, Wunsch des Nutzers vom 28.11.2026):** Ein Spiel gegen einen Gegner, der laut Quelle
    (SM-Artikel, SM-Spielseite, FS) in einer **tieferen Spielklasse** spielt als das Team, zählt **nicht** für „Favorit schoss
    mehrfach allein 3+ Tore“ und **nicht** für die feste Unter-2,5-Gegenangabe (Schritt 6); es wird genannt mit „unterklassiger
@@ -763,7 +792,12 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    und jetzt fehlt, gesperrt oder fraglich ist, oder (b) im **letzten Pflichtspiel fehlte** und jetzt **sicher zurück** ist
    (Quelle sagt klar, dass er spielt/startet – nicht „could“, „may“, „in contention“, „must vie“). Geprüft wird das über die
    FS-Aufstellungen des letzten Spiels (beide Wettbewerbe). Alle anderen Ausfälle/Rückkehrer stehen im Datenblatt mit
-   „nicht neu – keine Richtung“, weil sie schon in den Zahlen der letzten Spiele stecken. (Anlass: Chaloupek, Ordóñez,
+   „nicht neu – keine Richtung“, weil sie schon in den Zahlen der letzten Spiele stecken.
+   **Ungenutzt auf der Bank (Klarstellung 1.7.1, Wunsch des Nutzers vom 30.11.2026):** Wer im letzten Pflichtspiel im Kader
+   stand, aber **nicht eingesetzt** wurde, hat nicht „gespielt“ – fehlt er jetzt oder ist er fraglich: „**nicht neu – keine
+   Richtung**“ (das letzte Spiel lief schon ohne ihn). Umgekehrt hat er auch nicht „gefehlt“ – als sicherer Rückkehrer zählt er
+   nicht. Es zählt allein das letzte Pflichtspiel, nicht frühere Einsätze. (Anlass: Bernal und Balerdi am 29.11.; Test „Gewicht
+   der Ausfälle“ an 3.867 Spielen – einzelne Ausfälle ändern am Preis des Marktes nichts Messbares.) (Anlass: Chaloupek, Ordóñez,
    Neuer/Davies, Bastoni, Pedrinho, Ueda/E. Mbappé am 25.11.)
    **Nur bestätigte Teamnews geben eine Richtung** (seit Version 1.5, Wunsch des Nutzers vom 28.11.2026 – Regel 7e): Gibt es für
    die Liga eine Länderquelle (Abschnitt „Zweitquelle Teamnews“), zählt ein Ausfall, eine Sperre oder ein fraglicher Spieler nur
@@ -790,7 +824,8 @@ vom neuesten zum ältesten (letztes Spiel zuerst).
    „Beide treffen – Nein“ in 45,1 % / 43,5 %, erwartet waren 48,4 % / 47,4 %, in 10 von 12 Ligen im Minus; kassieren beide seit 6+
    Spielen immer, trifft „Über 2,5“ in 52 % statt 55 %; zwei der drei Fehltipps von Schritt 2 am 28.11. ruhten auf Tor-Flauten.)
    **Unter 2,5 – feste Gegenangabe** (Wunsch des Nutzers vom 24.11.2026): Bei jedem Unter-Markt wird
-   ausdrücklich geprüft, ob eines der Teams in seinen letzten 6 Spielen (Bezug nennen) schon mehrfach
+   ausdrücklich geprüft, ob eines der Teams in seinen letzten 6 Spielen (seit 1.7.1 festgelegt: **letzte 6 aller Wettbewerbe**,
+   Schritt 4b; Bezug nennen) schon mehrfach
    allein 3 oder mehr Tore geschossen hat – mit Spielständen. Trifft das zu, ist es eine feste Gegenangabe
    (zu behandeln wie Rang 2 – auch seit 1.6) mit „dreht den Tipp: ja/nein, weil …“. (Anlass: Auswertung 24.11. – alle 5 Unter-Fehltipps hatten ein
    Team mit 3+ eigenen Toren.) Spiele gegen laut Quelle unterklassige Pokalgegner zählen dabei nicht mit (seit 1.4.1, Schritt 4b).
@@ -896,7 +931,7 @@ Version 1.3); **im Chat** nur Punkt 7 mit Anstoß und Paarung, dazu seit 1.4 der
 7. ✅ **Tipp** mit Gründen, Gegenangaben (jede aus Rang 1–2 mit „dreht den Tipp: ja/nein, weil …“)
    und „beide einig“ / „geteilt“ (mit den zwei festen Sätzen, seit 1.4.1) sowie „Spielen: ja“ / „Spielen: nein – nur
    Beobachtung“ (seit 1.4)
-8. **Merkmale-Zeile** (Punkte 1–19; 13 und 16 trägt Claude nach der Kontrolle ein)
+8. **Merkmale-Zeile** (Punkte 1–20; 13, 16 und 20 trägt Claude nach der Kontrolle ein)
 Vorlage für den ganzen Abschnitt: `VORLAGE-ABSCHNITT.md` (seit 1.4.1).
 (Kein „We say“ – seit Version 1.3 nicht mehr verwendet.)
 
@@ -905,7 +940,8 @@ Vorlage für den ganzen Abschnitt: `VORLAGE-ABSCHNITT.md` (seit 1.4.1).
 Alle Tipps eines Tages kommen nach `tipps/sportsmole/JJJJ-MM-TT.md` (Anstoß, Paarung, Liga,
 FootyStats-`match_id`, Tipp, „beide einig“/„geteilt“, seit 1.4 „Spielen ja/nein“) und werden dort nach Abpfiff mit
 den Ergebnissen aus FootyStats ausgewertet: Treffer und Trefferquote, Treffer je Wettart,
-**Treffer „beide einig“ gegenüber „geteilt“**; keine Einheiten, keine Quoten, kein „We say“
+**Treffer „beide einig“ gegenüber „geteilt“**; keine Einheiten, keine Quoten in Tabelle und Gründen (seit 1.7.1 nur Merkmal 20
+und daraus in der Auswertung „Gewinn/Verlust je Einsatz“ der gespielten Tipps), kein „We say“
 (ältere Listen behalten ihre We-say-Spalte als Verlauf, sie wird ab dem 21.11.2026 nicht mehr
 ausgewertet). Tipps möglichst vor Anpfiff; Tipps
 nach Anpfiff werden vermerkt.
@@ -950,22 +986,35 @@ Schwellen):
     Regeln von Version 1.5 gekennzeichnet worden wäre: Die SM-Seite brauchte dort einen eigenen Rang-1-Grund für den Tipp (eine
     bestätigte neue Änderung, eine Serie oder eine Lage mit Bezug zum Markt), und kein Block der letzten 6 durfte gegen den Tipp
     zeigen (ein Block zeigt „gegen“ den Tipp nur, wenn er deutlich zum Gegenmarkt zeigt – ein ausgeglichener Block wie 3 von 6
-    zählt nicht dagegen). So lässt sich „Weg B“ an denselben Spielen mit der alten Lesart vergleichen.
+    zählt nicht dagegen). **Klarstellung 1.7.1:** Spricht eine bestätigte neue Änderung **gegen** den Tipp (z. B. neue
+    Schwächung beim Favoriten), lautet Merkmal 17 „geteilt“ – auch wenn sie den Tipp nicht dreht; so wurde es in 1.5 gehandhabt
+    (Birmingham – Bolton, 28.11.). So lässt sich „Weg B“ an denselben Spielen mit der alten Lesart vergleichen.
 18. **Alte Gründe** (seit Version 1.6, Schatten): „zeigten zu: <Markt> / zum Tipp / keinem – weil …“ – wohin die Gründe gezeigt
     hätten, die seit 1.6 keine Richtung mehr geben (Serien, Dringlichkeit, Trainerwechsel, Belastung, Tor-Flauten, Gegentor-Serien,
     Tor-Profile). So lässt sich messen, was ihr Wegfall verändert – getrennt nach Sieg-Märkten (Vorschläge 1, 3, 4) und
     Tor-Märkten (Vorschläge 2, 12).
 19. **Vorschau-Text gelesen** (seit Version 1.7): „nein“ (Liga mit Länderquelle) / „ja – Liga ohne Länderquelle“ / „ja –
     Länderquelle ausgefallen“. In Ligen mit Länderquelle lautet Merkmal 14 „Länderquelle allein“ und Merkmal 15 „entfällt (1.7)“.
+20. **Quote** (seit Version 1.7.1, Wunsch des Nutzers vom 30.11.2026; **nur zum Messen**): die Quote des Tipps aus FootyStats –
+    „FS <Quote> · bester Preis <Quote> bei <Anbieter> · Mittel <Quote> aus <n> Anbietern · Markt <…> % · Stand TT.MM. HH:MM“
+    oder „nicht erhoben (<Grund>)“. „Markt“ ist die Wahrscheinlichkeit, die der Markt dem Tipp gibt (FS-Quoten ohne Marge).
+    **Dieses Merkmal trägt Claude ein, nicht der Bearbeiter** – mit `werkzeuge/quote.py <match_id> "<Markt>"`, erst **nach**
+    Stufe 1 und Stufe 3, wenn Tipp, Kennzeichnung und „Spielen“ feststehen, und **vor dem Anstoß** (nach dem Anstoß meldet das
+    Werkzeug „nach Anstoß“ – dann „nicht erhoben“). Für **jeden** Tipp, auch „Spielen: nein“. Bearbeiter und Prüfer sehen es
+    nicht; es ändert nie einen Tipp, eine Kennzeichnung oder „Spielen“ und steht nicht im Chat bei den Tipps. So zeigt der
+    Bericht nach 50 gespielten Tipps nicht nur die Trefferzahl, sondern auch, ob „Spielen: ja“ am Preis im Plus oder im Minus
+    lag. Ältere Tipps ohne Merkmal 20 rechnet `werkzeuge/tipps_preis.py` mit den Quoten nach, die FootyStats heute führt.
 Schreibweise (fest, damit `werkzeuge/tippanalyse.py` sie liest): „(10) Kräfteverhältnis: … ; Tabellenhöher: Heim · (11) Spielen: ja ·
 (12) Schattentipp: Über 2,5 – anders wegen Vorrang Sieg-Markt · (13) Vorprüfung: ja – Zahlen zeigten zu: Heimsieg ·
 (14) Zweitquelle: weicht ab (Mwene nur in LigaInsider, angeschlagen seit gestern) – Rang 1 betroffen: nein ·
 (15) Ohne Zweitquelle: Tipp Heimsieg, Spielen ja – gleich · (16) Ballbesitz-Duell: nein (Summe 104.2 %) ·
 (17) Kennzeichnung nach 1.5: geteilt – weil kein eigener Rang-1-Grund · (18) Alte Gründe: zeigten zu: Beide treffen – Nein – weil
-Gast seit 3 Spielen ohne Tor · (19) Vorschau-Text gelesen: nein“; die Märkte immer mit ihren festen Namen (Heimsieg, Auswärtssieg,
+Gast seit 3 Spielen ohne Tor · (19) Vorschau-Text gelesen: nein · (20) Quote: FS 1.95 · bester Preis 2.00 bei 1xbet · Mittel
+1.94 aus 15 Anbietern · Markt 49 % · Stand 30.11. 09:10“; die Märkte immer mit ihren festen Namen (Heimsieg, Auswärtssieg,
 Beide treffen – Ja, Beide treffen – Nein, Über 2,5, Unter 2,5).
 Bei der Auswertung wird je Merkmal mitgezählt (Treffer mit/ohne Merkmal; seit 1.4 immer getrennt nach „Spielen: ja“ und „nein“); bei geänderten Tipps auch, ob der
-ursprüngliche Tipp getroffen hätte; immer auch, ob der zweitbeste Markt und der Schattentipp getroffen hätten. **Ausgewertet und dem
+ursprüngliche Tipp getroffen hätte; immer auch, ob der zweitbeste Markt und der Schattentipp getroffen hätten; seit 1.7.1 aus
+Merkmal 20 der Gewinn oder Verlust je Einsatz (zum besten Preis und zum Mittel) und die laut Markt erwarteten Treffer. **Ausgewertet und dem
 Nutzer berichtet wird, sobald 50 gespielte Tipps („Spielen: ja“) seit 1.4 ein Ergebnis haben** (seit 1.4.1; vorher „nach etwa 50
 Tipps“ – das wären zu wenige gespielte gewesen); `werkzeuge/tippanalyse.py` zeigt den Zählerstand. Ob ein
 Merkmal zum Aussortieren oder Kennzeichnen verwendet wird, entscheidet nur der Nutzer.
@@ -981,5 +1030,7 @@ Merkmal zum Aussortieren oder Kennzeichnen verwendet wird, entscheidet nur der N
   Kennzeichnung müssen zusammenpassen); der Nutzer hat die Entscheidung dazu an Claude übertragen. Jede Regel darin ruht auf
   mehreren Hundert bis Tausenden alten Spielen; messbar bleibt sie über zwei getrennte Pakete (Sieg-Märkte: Vorschläge 1, 3, 4 ·
   Tor-Märkte: 2, 12) und die Merkmale 17–18. Danach gilt wieder: eine Änderung nach der anderen.
+- **Version 1.7.1 (30.11.2026)** ändert keine Tippregel: fünf Klarstellungen und ein Merkmal zum Messen (Quote). Damit läuft der
+  Zähler „50 gespielte Tipps nach 1.6“ unverändert weiter.
 - Über jede Änderung entscheidet allein der Nutzer; Reparaturen an Werkzeugen (Zählfehler, Abruffehler) werden sofort gemeldet,
   ins Fehlerprotokoll eingetragen und behoben.

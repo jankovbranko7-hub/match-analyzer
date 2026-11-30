@@ -682,3 +682,25 @@ Augsburg): keine Abweichung vom Werkzeug. Alle Hinweise vor dem Senden der Tipps
 - Knappe Stellen (kein Fehler, dem Nutzer offen gesagt): 3a T3 „trifft“ (Toulouse daheim roh knapp unter dem Schnitt, nach der
   Leseregel am Schnitt); 3b Baustein (b) (Twente +1.34 gegen NEC +0.57, NEC selbst Rang 6/18 – bei „keinem“ wäre „Spielen: nein“).
 - **Offen an den Nutzer:** Wortliste Feld 5 – „confirmed absentees“, „is unavailable“, „questionable“ stehen nicht in der Liste.
+
+## 30.11.2026 · Version 1.7.1 – offene Regelfragen vom 29.11. geklärt (Wunsch des Nutzers: „Alle 6“), kein Tipp betroffen
+
+Keine Fehlerart; hier nur, damit die offenen Punkte der Einträge vom 29.11. nicht stehen bleiben. Keine Tippregel geändert.
+
+- **Musterfälle, Kurzregel „Tor-Sätze T1–T3“** (offen seit Schritt 3 vom 29.11.): an Schritt 5 angeglichen – für „trifft“ genügt
+  „am Schnitt“, wenn die Abwehr gegenüber nicht klar besser ist. Erledigt.
+- **Wortliste Feld 5** (offen seit Schritt 3): „confirmed absentees“ und „is unavailable“ = fehlt, „questionable“ = fraglich.
+  Erledigt.
+- **„Letzte 6“ der 3+-Tore-Regeln** (offen seit Schritt 1, Napoli): letzte 6 **aller Wettbewerbe**, mehrfach = mindestens
+  zweimal; ein nicht zählendes Pokalspiel wird nicht ersetzt. Erledigt.
+- **Regel 7c, ungenutzt auf der Bank** (offen seit Schritt 1 und 2, Bernal, Balerdi): „nicht neu – keine Richtung“; als sicherer
+  Rückkehrer zählt so ein Spieler auch nicht. So war am 29.11. nach dem Wortlaut entschieden worden – jetzt ausdrücklich. Erledigt.
+- **Merkmal 17** (offen seit Schritt 1): bestätigte neue Änderung gegen den Tipp = „geteilt“ nach alter Lesart, auch ohne Drehen.
+  Erledigt.
+- **Neu: Merkmal 20 „Quote“** – nur zum Messen, von Claude nach Stufe 1 und Stufe 3 und vor dem Anstoß mit `werkzeuge/quote.py`
+  eingetragen; Bearbeiter und Prüfer sehen sie nicht. **Worauf zu achten ist (neue mögliche Fehlerquelle, Fehlerart N – Ablauf):**
+  Quote nie vor dem Ende der Kontrolle abrufen; nie in Gründen, Gegenangaben, im Auftrag an Agenten oder im Chat bei den Tipps
+  nennen; nach dem Abruf nichts mehr an Tipp, Kennzeichnung oder „Spielen“ ändern (findet sich danach doch noch ein Fehler, wird er
+  nach den Regeln behoben – ohne Blick auf die Quote – und das offen vermerkt).
+- Lehre zu den Werkzeugen: `regelcheck.py` prüft jetzt auch die neuen festen Begriffe (65); die Versionsangabe einer
+  Begleitdatei muss als erste „Version …“ im Kopf stehen (Vorlage beim ersten Lauf noch „1.7“ – sofort berichtigt).

@@ -14,7 +14,9 @@ Ergebnis) und die Merkmale-Zeile des Abschnitts. Gibt aus:
      Zweitquelle Teamnews (Merkmal 14: bestätigt / weicht ab / nicht verfügbar; Rang 1 betroffen ja/nein),
      Merkmal 15: Tipp und „Spielen“ ohne Zweitquelle (Vergleich Version 1.5 mit dem Stand davor an denselben Spielen).
 Ein Tipp zählt als „seit 1.4“, wenn seine Merkmale-Zeile Punkt (11) „Spielen“ enthält oder die Liste ab dem 28.11.2026 datiert.
-Keine Quoten, kein Rechenmodell – nur Ergebnisse der eigenen Tipps.
+  6. seit 1.7.1 (30.11.2026): Merkmal 20 „Quote“ – Gewinn/Verlust je Einsatz der Tipps mit notierter Quote (bester Preis und
+     Mittel) und die laut Markt erwarteten Treffer. Nur Messen: Die Quote wird nach der Kontrolle notiert (`quote.py`).
+Kein Rechenmodell – nur Ergebnisse der eigenen Tipps; Quoten nur aus Merkmal 20 und nur in dieser Auswertung.
 """
 import glob
 import re
@@ -58,7 +60,7 @@ def seg(mm, n):
     if i < 0:
         return None
     # Ende = der nächste höhere Marker (ein Merkmal kann fehlen, z. B. 13, das Claude erst später einträgt)
-    enden = [mm.find(f"({m})", i) for m in range(n + 1, 20)]
+    enden = [mm.find(f"({m})", i) for m in range(n + 1, 21)]
     enden = [j for j in enden if j > 0]
     return mm[i + len(f"({n})"):min(enden) if enden else len(mm)].strip(" ·")
 
@@ -145,6 +147,13 @@ def lies():
         s19 = seg(mm, 19) or ""
         r["vorschau"] = ("nein" if re.search(r"gelesen:\s*nein", s19) else "ja – ausgefallen" if "ausgefallen" in s19
                          else "ja – ohne Länderquelle" if "ja" in s19 else None)
+        # seit 1.7.1: Quote (20) – nur zum Messen
+        s20 = seg(mm, 20) or ""
+        for key, muster in (("q_fs", r"FS (\d+\.\d+)"), ("q_best", r"bester Preis (\d+\.\d+)"), ("q_mittel", r"Mittel (\d+\.\d+)"),
+                            ("q_markt", r"Markt (\d+) %")):
+            mq = re.search(muster, s20)
+            r[key] = float(mq.group(1)) if mq else None
+        r["q_spaet"] = "Schlusskurs" in s20
         r["hit"] = out(r["h"], r["a"])[r["tip"]]
         del r["txt"]
     return rows
@@ -327,6 +336,39 @@ def auswertung_16(rows):
         print(f"  {lab}: {len(sub)} Spiele · über 2,5 fiel in {ue} · Tipps {q(sub)}")
 
 
+def preis(sub, key):
+    """Gewinn/Verlust je Einsatz (Einsatz 1 je Tipp) zur notierten Quote `key`."""
+    g = [r for r in sub if r.get(key)]
+    if not g:
+        return "–"
+    gew = [(r[key] - 1) if r["hit"] else -1.0 for r in g]
+    return f"{sum(gew):+.2f} Einsätze aus {len(g)} Tipps = {100 * sum(gew) / len(g):+.1f} % je Einsatz"
+
+
+def auswertung_quote(rows):
+    """Version 1.7.1: Merkmal 20 – was die Tipps zur notierten Quote gebracht hätten. Nur Messen."""
+    g = [r for r in rows if r.get("q_best") or r.get("q_fs") or r.get("q_mittel")]
+    print(f"\n===== Quote (Merkmal 20, seit Version 1.7.1 – nur zum Messen): {len(g)} Tipps mit notierter Quote =====")
+    if not g:
+        print("noch keine ausgewerteten Tipps mit notierter Quote")
+        return
+    print("(Wenige Tipps sagen am Preis nichts: Bericht an den Nutzer erst ab 50 gespielten Tipps; Schwankung dann noch groß.)")
+    for lab, sub in (("gespielt („Spielen: ja“)", [r for r in g if r["spielen"] == "ja"]),
+                     ("nur Beobachtung", [r for r in g if r["spielen"] == "nein"]),
+                     ("Sieg-Märkte, gespielt", [r for r in g if r["spielen"] == "ja" and r["tip"] in ("H", "A")]),
+                     ("Tor-Märkte, gespielt", [r for r in g if r["spielen"] == "ja" and r["tip"] not in ("H", "A")])):
+        if not sub:
+            print(f"  {lab}: –")
+            continue
+        m = [r for r in sub if r.get("q_markt")]
+        erw = f" · Markt erwartete {sum(r['q_markt'] for r in m) / 100:.1f} Treffer aus {len(m)}" if m else ""
+        print(f"  {lab}: Treffer {q(sub)}{erw}")
+        print(f"    bester Preis: {preis(sub, 'q_best')} · Mittel: {preis(sub, 'q_mittel')} · FS-Quote: {preis(sub, 'q_fs')}")
+    sp = sum(1 for r in g if r["q_spaet"])
+    if sp:
+        print(f"  davon mit Schlusskurs statt Preis zum Tipp-Zeitpunkt notiert: {sp}")
+
+
 def main():
     rows = lies()
     grundauswertung(rows, "Alle Tipps")
@@ -337,6 +379,7 @@ def main():
         grundauswertung(seit, "Seit 1.4")
     auswertung_14(seit)
     auswertung_16([r for r in rows if r["v16"]])
+    auswertung_quote(rows)
 
 
 if __name__ == "__main__":

@@ -101,6 +101,16 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   Vorschau-Text (`--mit-vorschau`). **Alle anderen Ligen bleiben wie in 1.6.** Im Chat je Paarung „Teamnews: Länderquelle allein
   (<Quelle>, Stand …)“. Merkmal 19 (Vorschau-Text gelesen), Merkmal 14 „Länderquelle allein“, 15 „entfällt“. Wortliste: „on the
   injury list“ und „has not played since …“ = fehlt. Version 1.6 liegt in `archiv/SPORTSMOLE-CHECK-1.6.md`.
+- **Sports-Mole-Check Version 1.7.1** (seit 30.11.2026, Wunsch des Nutzers: „Alle 6“): **keine Tippregel geändert** – fünf
+  Klarstellungen und ein Merkmal zum Messen. (1) Kurzregel „Tor-Sätze T1–T3“ in `MUSTERFAELLE.md` berichtigt (für „trifft“ genügt
+  „am Schnitt“); (2) Wortliste: „confirmed absentees“, „is unavailable“ = fehlt, „questionable“ = fraglich; (3) die „letzten 6“
+  der 3+-Tore-Regeln (Favoriten-Bedingung Über 2,5, feste Unter-2,5-Gegenangabe) = **letzte 6 aller Wettbewerbe**; (4) Regel 7c:
+  **ungenutzt auf der Bank** im letzten Pflichtspiel = „nicht neu“; (5) Merkmal 17: bestätigte neue Änderung gegen den Tipp =
+  „geteilt“ nach alter Lesart; (6) **Merkmal 20 „Quote“** – Claude ruft nach Stufe 1 und Stufe 3, vor dem Anstoß,
+  `werkzeuge/quote.py <match_id> "<Markt>"` auf und trägt die Zeile ans Ende der Merkmale ein (für jeden Tipp); **nur zum
+  Messen** – ändert nie Tipp, Kennzeichnung oder „Spielen“, Bearbeiter und Prüfer sehen sie nicht, im Chat steht sie nicht bei
+  den Tipps, sondern erst in der Auswertung (`tippanalyse.py`: Gewinn/Verlust je Einsatz). Version 1.7 liegt in
+  `archiv/SPORTSMOLE-CHECK-1.7.md`.
 - **Stärkste Agenten** (Wunsch des Nutzers vom 29.11.2026: „Du sollst deine stärksten Prüfer oder Agenten einsetzen“): Bearbeiter
   und Prüfer laufen immer auf dem stärksten verfügbaren Modell – mindestens dem, auf dem Claude selbst läuft; nie auf einem
   kleineren Modell, auch nicht zum Limit-Sparen. Gespart wird an Lese- und Schreibmenge, nicht an der Stärke.
@@ -124,7 +134,7 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   FootyStats-Vorab-Werte), **keine Direktvergleiche (H2H)** – weder als Grund noch als
   Gegenangabe (Wunsch des Nutzers vom 20.11.2026), **keine Schwellen, keine Punkte**, **kein „We say“**
   (seit 1.3). Forebet und Odd Alerts werden nicht verwendet.
-- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.7) und alle seine Punkte gelten
+- **Verbindlich** (Wunsch des Nutzers vom 21.11.2026): Das System in seiner aktuellen Version (1.7.1) und alle seine Punkte gelten
   **immer**, für jede Paarung, und dürfen **nicht umgangen** werden – kein Schritt ausgelassen,
   abgekürzt oder ersetzt, auch nicht unter Zeitdruck; was nicht erledigt werden kann, offen sagen
   (Abschnitt „Verbindlichkeit“ in `SPORTSMOLE-CHECK.md`).
@@ -164,7 +174,8 @@ anderen Systeme gelten hier nicht. Änderungen nur auf ausdrücklichen Wunsch de
   der alle Quellen neu abruft, Fehlerprotokoll und Entscheidungsweg Schritt 1–8 in seiner Reihenfolge
   prüft und nur berichtet; Fehler korrigieren, dann Tipps mit Kontrollergebnis im Chat. Schreibt der
   Nutzer zusätzlich „unabhängige Kontrolle“, eine weitere Runde.
-- **Keine Quoten** (seit 07.11.2026). Antworten handytauglich: Listen statt breiter Tabellen.
+- **Keine Quoten** (seit 07.11.2026) – einzige Ausnahme seit 1.7.1: Merkmal 20, nur zum Messen, nach der Kontrolle notiert
+  (Grundsatz 1 in `SPORTSMOLE-CHECK.md`). Antworten handytauglich: Listen statt breiter Tabellen.
 - Alle Tipps eines Tages in `tipps/sportsmole/JJJJ-MM-TT.md`, nach Abpfiff dort auswerten (Platzverweise
   mit Minute und Spielstand gesondert mitzählen, Wertung bleibt – Wunsch vom 24.11.2026); je Tipp eine feste **Merkmale-Zeile**
   (Wettart, Kennzeichnung, Grenzfall, Tipp geändert, neue Rang-1-Gegenangabe, Rang-2-Blöcke einig, gegensätzliche Profile,
@@ -211,7 +222,8 @@ Sports-Mole-Check und ändert dort nichts:
 
 - **Welches System gilt, bestimmt der Auftrag des Nutzers:** „Analyse …“, „Vorprüfung …“, „Kontrolle“ = Sports-Mole-Check wie oben,
   unverändert und verbindlich. „System C …“ / „Zahlen-Check …“ = System C. Ohne klares Wort nachfragen.
-- **Quoten nur in System C** (aus FootyStats, Felder `odds_*`); im Sports-Mole-Check bleiben Quoten ausgeschlossen – auch nicht
+- **Quoten nur in System C** (aus FootyStats, Felder `odds_*`); im Sports-Mole-Check bleiben Quoten für die Tippwahl ausgeschlossen
+  (dort nur Merkmal 20 zum Messen, seit 1.7.1) – auch nicht
   nebenbei aus System C übernehmen.
 - **Kern von System C:** Die Wahrscheinlichkeit kommt aus dem Markt (Quote ohne Marge), nicht aus Form, Tabelle oder Teamnews.
   Stufe A (Sieg-Markt, Markt ≥ 75 %, Preis nicht schlechter als −2 %) ist die einzige Zone mit annähernd fairem Preis; alles

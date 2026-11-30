@@ -1,8 +1,8 @@
-# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.7, Wunsch des Nutzers vom 27.11.2026)
+# Fehlerprotokoll – Kurzfassung für Bearbeiter-Agenten (Hebel 2, Version 1.7.1, Wunsch des Nutzers vom 27.11.2026)
 
 Die Bearbeiter-Agenten lesen statt des vollständigen `FEHLERPROTOKOLL.md` diese Kurzfassung (spart Limit). Claude und die
 Prüfer lesen weiter die Vollfassung. Neue Fehler werden immer zuerst in `FEHLERPROTOKOLL.md` eingetragen; ergibt sich daraus eine
-neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.7).
+neue Lehre, kommt sie hier dazu (Stand: 30.11.2026, Version 1.7.1).
 
 **Zuerst Lehre 18 lesen (Version 1.6):** Sie ändert, was als Grund zählt. Wo eine ältere Lehre von „Rang-2-Block“, „SM-Seite“,
 „FS-Seite“ oder Serien als Rang 1 spricht, gilt die Fassung von Lehre 18.
@@ -36,14 +36,16 @@ neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.7).
 ## Die wichtigsten Lehren aus den Einzelfällen (20.–27.11.)
 
 1. **Regel 7c:** „neu“ nur, wer im letzten Pflichtspiel spielte (Startelf/eingewechselt) und jetzt fehlt/fraglich/gesperrt ist,
-   oder wer fehlte und laut Quelle **klar** startet/spielt. **Ungenutzt auf der Bank ≠ fehlte** (Provod 25.11., Manning 27.11.).
+   oder wer fehlte und laut Quelle **klar** startet/spielt. **Ungenutzt auf der Bank ≠ fehlte** (Provod 25.11., Manning 27.11.)
+   **und ≠ spielte** (seit 1.7.1: fehlt so ein Spieler jetzt oder ist er fraglich → „nicht neu – keine Richtung“; Bernal, Balerdi 29.11.).
    „Will welcome back from suspension“ + nur mögliche Startelf ≠ sicher (Vaessen/Hateboer 27.11.). Eine **unveränderte Elf** ist
    keine Änderung (Rizespor 27.11.). Letzte Einsätze immer über die Aufstellungen (das Werkzeug macht das), nie über das veraltete
    FS-Feld „letzter Einsatz“.
 2. **Regel 7b:** Positionen aus den FS-Spielerdaten suchen – auch normalisiert (Sonderzeichen, andere Schreibweise: Mayor/Major,
    Šturm); erst dann „Position nicht in der Quelle – keine Richtung“.
 3. **„Ohne Tor“ nie gegen Über/Unter 2,5 ohne Spielstände** – ein 0:3 liegt über 2,5 (viermal passiert).
-4. **Unter 2,5:** feste Gegenangabe „Team mit mehrfach 3+ eigenen Toren in den letzten 6“ mit Spielständen; bei klarem Favoriten
+4. **Unter 2,5:** feste Gegenangabe „Team mit mehrfach 3+ eigenen Toren in den letzten 6“ mit Spielständen – seit 1.7.1
+   festgelegt: letzte 6 **aller Wettbewerbe**, ebenso bei der Favoriten-Bedingung für Über 2,5; bei klarem Favoriten
    immer für den Favoriten nennen (Schritt 4b).
 5. **Widerlegung mit Spielort-Werten:** Bezug „daheim“/„auswärts“ immer nennen; Heim-Zu-null-Spiele widerlegen keine
    Auswärts-Gegenangabe (Levante 23.11., Marítimo 27.11.).
@@ -96,7 +98,7 @@ neue Lehre, kommt sie hier dazu (Stand: 29.11.2026, Version 1.7).
     Tor-Markt – was T1–T3 tragen.
     (e) **Europapokal:** Zahlenseite wie in 1.5 (Bausteine (b)/(c) = letzte 6, keine T-Sätze); (a) und die Teamnews-Seite nach
     Weg B gelten auch dort.
-    (f) **Ballbesitz** ist kein Grund; Merkmal 16 und 13 trägt Claude ein. Merkmale 17 und 18 trägt der Bearbeiter ein.
+    (f) **Ballbesitz** ist kein Grund; Merkmal 16 und 13 trägt Claude ein – seit 1.7.1 auch Merkmal 20 (Quote; Quoten ruft der Bearbeiter nie ab). Merkmale 17 und 18 trägt der Bearbeiter ein.
     (g) **Zweitquelle:** Liste und Teamseite derselben Länderquelle zählen gleich; Fundstelle, Stand und Wortlaut dazuschreiben;
     eine Schlagzeile ist Text – Status aus dem Wortlaut, im Zweifel „unklar“.
     (h) Aus alten Tageslisten (bis 28.11.) keine Begründungsmuster übernehmen.

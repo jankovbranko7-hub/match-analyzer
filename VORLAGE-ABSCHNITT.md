@@ -1,6 +1,6 @@
-# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.7)
+# Vorlage · Abschnitt einer Paarung in der Tagesliste (Sports-Mole-Check 1.7.1)
 
-Eingerichtet am 28.11.2026, an Version 1.7 angepasst am 29.11.2026. **Weg ohne Vorschau-Text (Ligen mit Länderquelle):**
+Stand Version 1.7.1 (30.11.2026: Merkmal 20 trägt Claude ein); eingerichtet am 28.11.2026, an 1.7 angepasst am 29.11.2026. **Weg ohne Vorschau-Text (Ligen mit Länderquelle):**
 Schritt 1 ohne Artikel; Zweitquelle-Zeile „Länderquelle allein“; Feld 5 je Spieler der Länderquelle eine Zeile (Statuswort im
 Original, Fundstelle mit Stand, Position, Einsatz im letzten Pflichtspiel, neu / nicht neu); Feld 7 Trainer und Besonderheit „nicht
 erhoben – kein Vorschau-Text (1.7)“; Anlage: `abgleich.md`, `teamnews.md`, `datenblatt.md`; Merkmale (14) „Länderquelle allein“,
@@ -110,7 +110,10 @@ Tabellenzeile im Kopf der Tagesliste (Spalten seit 1.4.1):
 Merkmal **(13) Vorprüfung** trägt nicht der Bearbeiter ein, sondern Claude nach der Kontrolle (vor Merkmal 14 einfügen):
 „· (13) Vorprüfung: ja – Zahlen zeigten zu: <Heimsieg / Auswärtssieg / Tor-Markt / keinem>“ oder „· (13) Vorprüfung: nein“.
 Ebenso Merkmal **(16) Ballbesitz-Duell** (vor Merkmal 17 einfügen, Ausgabe von `werkzeuge/ballbesitz.py`):
-„· (16) Ballbesitz-Duell: <ja / nein> (Summe <…> %)“ oder „· (16) Ballbesitz-Duell: nicht erhoben“. Der Bearbeiter ruft
+„· (16) Ballbesitz-Duell: <ja / nein> (Summe <…> %)“ oder „· (16) Ballbesitz-Duell: nicht erhoben“. Ebenso Merkmal **(20)
+Quote** (seit 1.7.1, ans Ende der Zeile, Ausgabe von `werkzeuge/quote.py <match_id> "<Markt>"` – nach der Kontrolle, vor dem
+Anstoß): „· (20) Quote: FS <…> · bester Preis <…> bei <Anbieter> · Mittel <…> aus <n> Anbietern · Markt <…> % · Stand TT.MM.
+HH:MM“ oder „· (20) Quote: nicht erhoben (<Grund>)“. Der Bearbeiter ruft
 `ballbesitz.py` **nicht** auf und nennt den Ballbesitz nicht als Grund.
 
 Märkte immer mit ihren festen Namen: Heimsieg, Auswärtssieg, Beide treffen – Ja, Beide treffen – Nein, Über 2,5, Unter 2,5
