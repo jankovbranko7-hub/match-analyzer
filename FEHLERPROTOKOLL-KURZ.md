@@ -121,4 +121,10 @@ neue Lehre, kommt sie hier dazu (Stand: 30.11.2026, Version 1.7.1).
     gegen `teamnews.md` lesen – fehlt einer oder ist einer zu viel, melden und mit Stufe 2 nachreichen. (d) Rückkehrer geben keine
     Richtung. (e) Trainer und Besonderheit „nicht erhoben“ – nicht aus dem Gedächtnis ergänzen (Fehlerart E). (f) „UNVOLLSTÄNDIG“
     heißt: erst den Teamnamen der Quelle versuchen, dann `--mit-vorschau` – nie ohne Teamnews weiterarbeiten.
-
+22. **Lehren vom 30.11.:** (a) In Stufe 2 nur Namen aus den Sports-Mole-Teamnews und aus der Länderquelle übergeben – **nicht**
+    die, die nur die Sammelseite nennt (sonst falsches Etikett in `teamnews.md`). (b) Abweichung „letzte 6 alle Wb.“ zwischen SM
+    und dem FS-Sammelwert: erst `werkzeuge/fs.sh lastx team_id=…` (letzte 5, 6, 10 mit Heim/Auswärts) gegen die SM-Liste legen –
+    oft fehlt den SM-Formdaten ein Ligapokal-Spiel; erst dann „nicht klärbar“. (c) Eine Gegenangabe zu einem Spielort-Wert nicht
+    vorn mit dem Gesamtwert der Saison widerlegen, wenn dieser großteils aus denselben Spielen besteht – die Gegenseite (Abwehr
+    bzw. Angriff des Gegners) nach vorn. (d) Jeden Spieler in einer Widerlegung mit seinem letzten Einsatz nennen. (e) Sätze zu
+    früheren Duellen in der Liste „nicht verwendet“ nur benennen, nicht zitieren.
