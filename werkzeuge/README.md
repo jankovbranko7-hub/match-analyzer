@@ -70,16 +70,10 @@ Sports-Mole-Check (seit 20.11.2026):
 - `b_torsaetze.py --cache <Ordner>` (30.11.2026, Auftrag des Nutzers: vier FootyStats-PDFs) – Prüfung der Tor-Sätze T1–T3 an
   alten Spielen: was die vier Tor-Märkte bringen, wenn die Zahlen-Seite sie trägt; „Beide treffen – Ja“ gegen „Nein“; Sätze der
   PDFs. Liest einen Cache im Format von `e_daten.py` (Branch `system-e`). Bericht: `tipps/sportsmole/pdf-pruefung-2026-11-30.md`.
-- `h_daten.py holen --cache <Ordner>` und `h_schatten.py --cache <Ordner> [--preise <Ordner>]` (01.12.2026) – System H
-  („Schattenmarkt“), Forschung: eigenes Modell für Ecken- und Halbzeit-Märkte aus den erweiterten FootyStats-Feldern. **Keine
-  Tipps** aus der Probe; seit Version 0.2 `h_tag.py liste|auswertung --cache <Ordner>` für den Probelauf nach vorn (Tagesliste mit
-  Mindestquoten, Tippbuch `system-h/tipps.jsonl`) – siehe `SYSTEM-H.md` und `system-h/probe-2026-12-01.md`.
-- `g_verbund.py --cache <Ordner> [--preise <Ordner>]` (01.12.2026) – System G („Verbund“), Forschung: Pi-Ratings, Tor-Rechnung
-  und Quermarkt als Merkmale für Gradient Boosting, das beim Markt startet und nur die Korrektur lernt. **Keine Tipps** –
-  siehe `SYSTEM-G.md` und `system-g/probe-2026-12-01.md`. Braucht `lightgbm`.
-- `f_daten.py`, `f_modell.py`, `f_probe.py` (01.12.2026) – System F („Spielfilm“), eigenes Modell von Claude ohne FootyStats:
-  ESPN-Spielverläufe, eigener Chancenwert je Schuss, Profile je Spielstand und Kanal, Ablaufrechnung. Rohbau, **keine Tipps** –
-  siehe `SYSTEM-F.md` und `system-f/probe-2026-12-01.md`.
+- `h_daten.py holen --cache <Ordner>`, `h_schatten.py`, `g_verbund.py`, `f_daten.py` (01.12.2026) – auf diesem Branch
+  (`spielsuche`) nur **Datenlader** für die Spielsuche: FootyStats-Spielzeiten mit erweiterten Feldern (`h_daten.py`, gelesen über
+  `h_schatten.lade`) und ESPN-Spielpläne/Aufstellungen (`f_daten.py`). Die Systeme H, F und G selbst (Regeln, Proben, Endmodell,
+  Tippbuch, `h_tag.py`, `f_modell.py`, `f_probe.py`) liegen nur auf dem Branch `system-h`.
 - `spielsuche.py --cache <Ordner> --tag <Datum> --aus <Datei.html> [--news <json>]` mit `spielsuche_vorlage.html` (01.12.2026, Wunsch des Nutzers) – eigene
   Seite nach dem Vorbild der FootyStats-Spielsuche: Spiele **eines Tages** mit Kennzahlen, Filtern, Sortierung, Formart und
   angehefteten Teams; veröffentlicht als Artifact (Adresse und Ablauf in `SPIELSUCHE.md`).

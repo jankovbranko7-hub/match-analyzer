@@ -257,42 +257,36 @@ System E (aus drei FootyStats-PDFs des Nutzers, 30.11.2026; Version 2.0) liegt a
 Branch `system-e`** – Regeln, Berichte, Werkzeuge und Tippbuch. Hier (`forebet-system`) gibt es davon nichts. Schreibt der Nutzer
 „System E …“, auf den Branch `system-e` wechseln und dort arbeiten; nichts davon hierher zurückholen.
 
-## System H („Schattenmarkt“) – eigenes Modell von Claude für die Ecken-Märkte (Branch `system-h`, seit 01.12.2026)
+## Spielsuche mit „Fables Auswahl“ – eigener Branch `spielsuche` (seit 01.12.2026)
 
-**Dies ist der Branch `system-h`.** System H liegt auf Wunsch des Nutzers vom 01.12.2026 nur hier – Regeln und Ablauf in
-`SYSTEM-H.md`, Probe `system-h/probe-2026-12-01.md`, Endmodell `system-h/modell/`, Tippbuch `system-h/tipps.jsonl`. Auf diesem
-Branch liegen auch die Forschungsstände System F („Spielfilm“, `SYSTEM-F.md`) und System G („Verbund“, `SYSTEM-G.md`) – beide
-ohne Tipps. Auf `forebet-system` steht nur ein Hinweis; nichts von hier dorthin zurückholen.
-
-- **Auslöser:** „System H …“, „Schattenmarkt …“, „Ecken-Liste [Tage] [Ligen]“. „Analyse …“, „Vorprüfung …“, „Kontrolle“ bleiben
-  der Sports-Mole-Check (dafür auf `forebet-system` arbeiten).
-- **Vorbereiten je Sitzung:** `pip install lightgbm scipy`; `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>` (323 Abrufe,
-  rund 5 Minuten; Cache außerhalb des Repos).
-- **Tagesliste:** `python3 -I werkzeuge/h_tag.py liste --cache <Ordner> --tage 3 [--ligen …] --eintragen` – Kandidaten sind
-  Ecken-Wetten mit mindestens 2 % Vorteil laut Modell; je Kandidat Wahrscheinlichkeit, **Mindestquote**, Quote im FootyStats-Feld
-  und die Preise echter Anbieter. Im Chat als Listen je Spiel, „spielbare“ zuerst, mit dem Satz „Probelauf, kein
-  Gewinnversprechen“ und der Regel: nur spielen, wenn der eigene Anbieter mindestens die Mindestquote zahlt.
-- **Ablage:** `system-h/JJJJ-MM-TT.md` und das Tippbuch committen und auf `system-h` pushen.
-- **Auswertung:** `python3 -I werkzeuge/h_tag.py auswertung --cache <Ordner>` – vollständig im Chat. Belastbar erst ab einigen
-  hundert Wetten.
-- **Version 0.2 bleibt unverändert**, bis mindestens 300 Kandidaten ausgewertet sind; Änderungen nur auf Wunsch des Nutzers.
-- Quoten gehören hier zum System (Ecken-Märkte aus FootyStats); im Sports-Mole-Check bleiben sie für die Tippwahl ausgeschlossen.
-
-## Spielsuche mit „Fables Auswahl“ (Branch `system-h`, seit 01.12.2026)
-
-Eigene Seite des Nutzers (Wunsch vom 01.12.2026): https://claude.ai/artifact/4Fif9hAzX83CiWmHK349ar (privat). Beschreibung und
-Ablauf in `SPIELSUCHE.md`. Kein System mit Regeln für den Sports-Mole-Check – eine Suchhilfe mit Claudes Auswahl.
+**Dies ist der Branch `spielsuche`.** Die Spielsuche liegt auf Wunsch des Nutzers vom 01.12.2026 („Ich möchte einen eigenen
+Branch für dieses Modell hier“) nur hier – Beschreibung und Ablauf in `SPIELSUCHE.md`, Werkzeuge `werkzeuge/spielsuche.py`,
+`werkzeuge/spielsuche_vorlage.html`, `werkzeuge/auswahl_news.py`, Mappen und Urteile in `spielsuche/`. Seite des Nutzers:
+https://claude.ai/artifact/4Fif9hAzX83CiWmHK349ar (privat). Kein System mit Regeln für den Sports-Mole-Check – eine Suchhilfe
+mit Claudes Auswahl. **Nicht mit System H verwechseln** (Ecken-Modell, Branch `system-h`).
 
 - **Auslöser:** Der Nutzer schreibt **„Spielsuche <Datum>“** (z. B. „Spielsuche 02.12.“; ohne Datum: heute). **Nur dieser eine
-  Tag – keine Mehrtages-Vorschau** (Wunsch des Nutzers vom 01.12.2026). Dann: Daten holen (`h_daten.py holen --cache <Ordner>`),
-  Teamnews-Mappe (`auswahl_news.py --cache <Ordner> --tag <Datum>`), Mappe lesen und Urteile nach der festen Regel in
-  `spielsuche/news-JJJJ-MM-TT.json` schreiben, Seite erzeugen (`spielsuche.py … --tag <Datum> --news …`) und **unter derselben
-  Adresse** neu veröffentlichen (`url` angeben, vorher lesen). Im Chat: die Auswahl dieses Tages als Liste je Spiel mit Wettart,
-  Begründung und Teamnews-Urteil; dazu „Probelauf, kein Gewinnversprechen“.
+  Tag – keine Mehrtages-Vorschau** (Wunsch des Nutzers vom 01.12.2026). Fragt der Nutzer hier nach „dem System“ oder „dem
+  Modell“, ist die Spielsuche gemeint.
+- **Vorbereiten je Sitzung:** `pip install scipy numpy`; `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>` (323 Abrufe,
+  rund 5 Minuten; Cache außerhalb des Repos). `h_daten.py`, `h_schatten.py` und `f_daten.py` dienen hier nur als Datenlader.
+- **Ablauf:** Teamnews-Mappe (`auswahl_news.py --cache <Ordner> --tag <Datum> > spielsuche/mappe-<Tag>.md`), Mappe lesen und
+  Urteile nach der festen Regel in `spielsuche/news-JJJJ-MM-TT.json` schreiben, Seite erzeugen
+  (`spielsuche.py --cache <Ordner> --tag <Datum> --aus <Datei.html> --news …`) und **unter derselben Adresse** neu
+  veröffentlichen (`url` angeben, vorher lesen). Im Chat: die Auswahl dieses Tages als Liste je Spiel mit Wettart, Begründung
+  und Teamnews-Urteil; dazu „Probelauf, kein Gewinnversprechen“.
 - **Fables Auswahl betrifft nur die sechs Märkte** (Heimsieg, Auswärtssieg, Beide treffen Ja/Nein, Über/Unter 2,5) – **keine
-  Ecken-Wetten** (Wunsch des Nutzers vom 01.12.2026). Ecken bleiben bei System H („Ecken-Liste“).
-- Die Seite aktualisiert sich **nicht von selbst** – sie zeigt immer den Stand des letzten Laufs.
-- Mappe und Urteile committen und auf `system-h` pushen.
+  Ecken-Wetten** (Wunsch des Nutzers vom 01.12.2026).
+- Die Seite aktualisiert sich **nicht von selbst** – sie zeigt immer den Tag und Stand des letzten Laufs.
+- Mappe und Urteile committen und auf `spielsuche` pushen. „Analyse …“, „Vorprüfung …“, „Kontrolle“ bleiben der
+  Sports-Mole-Check (dafür auf `forebet-system` arbeiten).
+
+## System H („Schattenmarkt“), System F und System G – liegen nicht auf diesem Branch
+
+System H (Claudes Ecken-Modell, Version 0.2) und die Forschungsstände System F („Spielfilm“) und System G („Verbund“) liegen
+**nur auf dem Branch `system-h`** – Regeln, Proben, Endmodell und Tippbuch. Hier gibt es davon nur die Werkzeuge, die die
+Spielsuche als Datenlader braucht. Schreibt der Nutzer „System H …“, „Schattenmarkt …“ oder „Ecken-Liste …“, auf den Branch
+`system-h` wechseln und dort arbeiten; nichts davon hierher zurückholen.
 
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 

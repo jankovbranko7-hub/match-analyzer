@@ -2,6 +2,8 @@
 
 Wunsch des Nutzers vom 01.12.2026 (zwei FootyStats-Texte zur Spielsuche und zur Spielübersicht): eine eigene Seite, die das
 kann. Sie ist eine **Suchhilfe**, kein System und gibt keine Tipps; der Sports-Mole-Check bleibt unberührt.
+Seit 01.12.2026 liegt sie auf Wunsch des Nutzers auf einem **eigenen Branch `spielsuche`** – getrennt von System H (Ecken-Modell,
+Branch `system-h`).
 
 - **Seite:** https://claude.ai/artifact/4Fif9hAzX83CiWmHK349ar (privat – nur der Nutzer kann sie öffnen)
 - **Ein Tag, kein Mehrtages-Vorlauf** (Wunsch des Nutzers vom 01.12.2026: „Das Programm soll keine 5 Tage Vorschau machen!
@@ -13,7 +15,7 @@ kann. Sie ist eine **Suchhilfe**, kein System und gibt keine Tipps; der Sports-M
 - **Fables Auswahl** (Wunsch des Nutzers vom 01.12.2026: „es fehlt, dass du Spiele aussuchst, die gespielt werden sollen“; am
   selben Tag: „die Empfehlung soll nur die 6 Märkte betreffen, keine Corner-Wetten“): Die Seite öffnet mit den Spielen, die
   Claude aussucht – **nur aus den sechs Märkten** (Heimsieg, Auswärtssieg, Beide treffen Ja/Nein, Über/Unter 2,5), **keine
-  Ecken-Wetten** (die bleiben bei System H, Auslöser „Ecken-Liste“). Ausgewählt wird, was in den Prüfungen an alten Spielen etwa
+  Ecken-Wetten** (die bleiben bei System H auf dem Branch `system-h`). Ausgewählt wird, was in den Prüfungen an alten Spielen etwa
   bei null lag (alles andere im Minus): (1) **Heimsieg** des klaren Favoriten – Punkte, xG-Differenz und Tordifferenz je Spiel
   jeweils mindestens 0,5 besser als der Gast, Spielort nicht dagegen, und die Quote sieht das Heimteam ebenfalls vorn;
   (2) **Beide treffen – Ja** ab 9 von 11 Punkten im BTTS-Profil. Für Auswärtssieg, Beide treffen – Nein, Über 2,5 und Unter 2,5
