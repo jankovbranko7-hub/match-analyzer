@@ -70,6 +70,9 @@ Sports-Mole-Check (seit 20.11.2026):
 - `b_torsaetze.py --cache <Ordner>` (30.11.2026, Auftrag des Nutzers: vier FootyStats-PDFs) – Prüfung der Tor-Sätze T1–T3 an
   alten Spielen: was die vier Tor-Märkte bringen, wenn die Zahlen-Seite sie trägt; „Beide treffen – Ja“ gegen „Nein“; Sätze der
   PDFs. Liest einen Cache im Format von `e_daten.py` (Branch `system-e`). Bericht: `tipps/sportsmole/pdf-pruefung-2026-11-30.md`.
+- `g_verbund.py --cache <Ordner> [--preise <Ordner>]` (01.12.2026) – System G („Verbund“), Forschung: Pi-Ratings, Tor-Rechnung
+  und Quermarkt als Merkmale für Gradient Boosting, das beim Markt startet und nur die Korrektur lernt. **Keine Tipps** –
+  siehe `SYSTEM-G.md` und `system-g/probe-2026-12-01.md`. Braucht `lightgbm`.
 - `f_daten.py`, `f_modell.py`, `f_probe.py` (01.12.2026) – System F („Spielfilm“), eigenes Modell von Claude ohne FootyStats:
   ESPN-Spielverläufe, eigener Chancenwert je Schuss, Profile je Spielstand und Kanal, Ablaufrechnung. Rohbau, **keine Tipps** –
   siehe `SYSTEM-F.md` und `system-f/probe-2026-12-01.md`.
