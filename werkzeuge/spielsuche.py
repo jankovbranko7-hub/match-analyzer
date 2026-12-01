@@ -108,17 +108,12 @@ def paar(th, ta):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--cache", required=True)
-    ap.add_argument("--tage", type=float, default=5)
-    ap.add_argument("--aus", required=True)
-    ap.add_argument("--ohne-abruf", action="store_true")
-    arg = ap.parse_args()
-    if not arg.ohne_abruf:
-        subprocess.run([sys.executable, "-I", os.path.join(S, "h_daten.py"), "holen", "--cache", arg.cache, "--frisch-laufend"], capture_output=True)
-    sp = hs.lade(arg.cache, mit_offenen=True)
-    profil = {z["m"]["id"]: z["zahl"] for z in bp.pruefe(arg.cache, True)}
+def sammle(cache, tage, abruf=True):
+    """Alle Spiele der nächsten Tage mit Kennzahlen und Fables Auswahl. Rückgabe: Liste der Spiele."""
+    if abruf:
+        subprocess.run([sys.executable, "-I", os.path.join(S, "h_daten.py"), "holen", "--cache", cache, "--frisch-laufend"], capture_output=True)
+    sp = hs.lade(cache, mit_offenen=True)
+    profil = {z["m"]["id"]: z["zahl"] for z in bp.pruefe(cache, True)}
     ecken = collections.defaultdict(list)                     # spielbare Ecken-Kandidaten aus dem Tippbuch von System H
     buch = os.path.join(os.path.dirname(S), "system-h", "tipps.jsonl")
     if os.path.exists(buch):
@@ -131,7 +126,7 @@ def main():
         k = (m["liga"], m["saison"])
         H, A = hist[k + (m["homeID"],)], hist[k + (m["awayID"],)]
         if m["status"] != "complete":
-            if jetzt - 2 * 3600 < m["date_unix"] <= jetzt + arg.tage * 86400:
+            if jetzt - 2 * 3600 < m["date_unix"] <= jetzt + tage * 86400:
                 q = lambda f: (lambda v: round(v, 2) if v and v > 1 else None)(zahl(m.get(f)))  # noqa: E731
                 out.append(dict(id=m["id"], t=int(m["date_unix"]), liga=m["liga"], h=m["home_name"], a=m["away_name"],
                                 q=dict(q1=q("odds_ft_1"), qx=q("odds_ft_x"), q2=q("odds_ft_2"), qo25=q("odds_ft_over25"), qu25=q("odds_ft_under25"),
@@ -142,6 +137,26 @@ def main():
         H.append(eintrag(m, True))
         A.append(eintrag(m, False))
     out.sort(key=lambda z: (z["t"], z["liga"], z["h"]))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", required=True)
+    ap.add_argument("--tage", type=float, default=5)
+    ap.add_argument("--aus", required=True)
+    ap.add_argument("--ohne-abruf", action="store_true")
+    ap.add_argument("--news", default="", help="JSON mit dem Teamnews-Urteil je Spiel (auswahl_news.py; Urteil schreibt Claude)")
+    arg = ap.parse_args()
+    out = sammle(arg.cache, arg.tage, not arg.ohne_abruf)
+    if arg.news and os.path.exists(arg.news):
+        news = json.load(open(arg.news))
+        for z in out:
+            n = news.get(str(z["id"]))
+            if n and z["pick"]:
+                z["news"] = n
+                if n.get("urteil") == "gestrichen":       # Heimsieg und Beide treffen fallen weg, Ecken-Wetten bleiben
+                    z["pick"] = [p for p in z["pick"] if p["art"].startswith("Ecken")]
     meta = dict(stand=time.strftime("%d.%m.%Y %H:%M"), tage=arg.tage, spiele=len(out), ligen=len({z["liga"] for z in out}),
                 auswahl=sum(1 for z in out if z["pick"]))
     seite = open(os.path.join(S, "spielsuche_vorlage.html"), encoding="utf-8").read()
@@ -149,7 +164,8 @@ def main():
     open(arg.aus, "w", encoding="utf-8").write(seite)
     for z in out:
         for pck in z["pick"]:
-            print(f"AUSWAHL {time.strftime('%d.%m. %H:%M', time.localtime(z['t']))} · {z['h']} – {z['a']} · {z['liga']} · {pck['art']} · {pck['text']} · Quoten {z['q']}")
+            print(f"AUSWAHL {time.strftime('%d.%m. %H:%M', time.localtime(z['t']))} · {z['h']} – {z['a']} · {z['liga']} · {pck['art']} · {pck['text']} · Quoten {z['q']}"
+                  + (f" · Teamnews: {z['news']['urteil']}" if z.get("news") else ""))
     print(f"{len(out)} Spiele aus {meta['ligen']} Ligen · Stand {meta['stand']} · {len(seite) // 1024} KB → {arg.aus}")
 
 
