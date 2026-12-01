@@ -80,12 +80,7 @@ Sports-Mole-Check (seit 20.11.2026):
 - `f_daten.py`, `f_modell.py`, `f_probe.py` (01.12.2026) – System F („Spielfilm“), eigenes Modell von Claude ohne FootyStats:
   ESPN-Spielverläufe, eigener Chancenwert je Schuss, Profile je Spielstand und Kanal, Ablaufrechnung. Rohbau, **keine Tipps** –
   siehe `SYSTEM-F.md` und `system-f/probe-2026-12-01.md`.
-- `spielsuche.py --cache <Ordner> --tag <Datum> --aus <Datei.html> [--news <json>]` mit `spielsuche_vorlage.html` (01.12.2026, Wunsch des Nutzers) – eigene
-  Seite nach dem Vorbild der FootyStats-Spielsuche: Spiele **eines Tages** mit Kennzahlen, Filtern, Sortierung, Formart und
-  angehefteten Teams; veröffentlicht als Artifact (Adresse und Ablauf in `SPIELSUCHE.md`).
-- `auswahl_news.py --cache <Ordner> --tag <Datum>` (01.12.2026, Wunsch des Nutzers) – Teamnews-Mappe für Fables Auswahl: je Spiel
-  Sports-Mole-Teamnews, Länderquelle (`teamnews2.py`) und Stammelf/Torschützen laut ESPN (`f_daten.py`); bewertet nichts – das Urteil
-  schreibt Claude in `spielsuche/news-<Tag>.json`, `spielsuche.py --news` übernimmt es in die Seite.
+- Die Werkzeuge der Spielsuche (`spielsuche.py`, `spielsuche_vorlage.html`, `auswahl_news.py`) liegen nur auf dem Branch `spielsuche`.
 - `btts_profil.py liste|rueckblick --cache <Ordner>` (01.12.2026, Wunsch des Nutzers) – Spiele finden, die so aufgebaut sind wie im
   FootyStats-Text „Betting on BTTS“: elf Prüfpunkte je Spiel (Gast auswärts, beide kassieren, Heim trifft, Form, BTTS- und
   Über-2,5-Rang, Quote); Listen in `btts-profil/`. Keine Regel eines Systems.
