@@ -257,13 +257,26 @@ System E (aus drei FootyStats-PDFs des Nutzers, 30.11.2026; Version 2.0) liegt a
 Branch `system-e`** – Regeln, Berichte, Werkzeuge und Tippbuch. Hier (`forebet-system`) gibt es davon nichts. Schreibt der Nutzer
 „System E …“, auf den Branch `system-e` wechseln und dort arbeiten; nichts davon hierher zurückholen.
 
-## System H („Schattenmarkt“) – liegt nicht auf diesem Branch
+## System H („Schattenmarkt“) – eigenes Modell von Claude für die Ecken-Märkte (Branch `system-h`, seit 01.12.2026)
 
-System H (eigenes Modell von Claude für die Ecken-Märkte, aus den erweiterten FootyStats-Feldern; Version 0.2, Probelauf nach vorn
-seit 01.12.2026) liegt auf Wunsch des Nutzers vom 01.12.2026 **nur auf dem Branch `system-h`** – Regeln (`SYSTEM-H.md`), Probe,
-Werkzeuge, Endmodell und Tippbuch. Dort liegen auch die Forschungsstände System F („Spielfilm“) und System G („Verbund“). Hier
-(`forebet-system`) gibt es davon nichts. Schreibt der Nutzer „System H …“, „Schattenmarkt …“ oder „Ecken-Liste …“, auf den Branch
-`system-h` wechseln und dort arbeiten; nichts davon hierher zurückholen.
+**Dies ist der Branch `system-h`.** System H liegt auf Wunsch des Nutzers vom 01.12.2026 nur hier – Regeln und Ablauf in
+`SYSTEM-H.md`, Probe `system-h/probe-2026-12-01.md`, Endmodell `system-h/modell/`, Tippbuch `system-h/tipps.jsonl`. Auf diesem
+Branch liegen auch die Forschungsstände System F („Spielfilm“, `SYSTEM-F.md`) und System G („Verbund“, `SYSTEM-G.md`) – beide
+ohne Tipps. Auf `forebet-system` steht nur ein Hinweis; nichts von hier dorthin zurückholen.
+
+- **Auslöser:** „System H …“, „Schattenmarkt …“, „Ecken-Liste [Tage] [Ligen]“. „Analyse …“, „Vorprüfung …“, „Kontrolle“ bleiben
+  der Sports-Mole-Check (dafür auf `forebet-system` arbeiten).
+- **Vorbereiten je Sitzung:** `pip install lightgbm scipy`; `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>` (323 Abrufe,
+  rund 5 Minuten; Cache außerhalb des Repos).
+- **Tagesliste:** `python3 -I werkzeuge/h_tag.py liste --cache <Ordner> --tage 3 [--ligen …] --eintragen` – Kandidaten sind
+  Ecken-Wetten mit mindestens 2 % Vorteil laut Modell; je Kandidat Wahrscheinlichkeit, **Mindestquote**, Quote im FootyStats-Feld
+  und die Preise echter Anbieter. Im Chat als Listen je Spiel, „spielbare“ zuerst, mit dem Satz „Probelauf, kein
+  Gewinnversprechen“ und der Regel: nur spielen, wenn der eigene Anbieter mindestens die Mindestquote zahlt.
+- **Ablage:** `system-h/JJJJ-MM-TT.md` und das Tippbuch committen und auf `system-h` pushen.
+- **Auswertung:** `python3 -I werkzeuge/h_tag.py auswertung --cache <Ordner>` – vollständig im Chat. Belastbar erst ab einigen
+  hundert Wetten.
+- **Version 0.2 bleibt unverändert**, bis mindestens 300 Kandidaten ausgewertet sind; Änderungen nur auf Wunsch des Nutzers.
+- Quoten gehören hier zum System (Ecken-Märkte aus FootyStats); im Sports-Mole-Check bleiben sie für die Tippwahl ausgeschlossen.
 
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 
