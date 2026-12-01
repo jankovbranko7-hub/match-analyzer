@@ -1,0 +1,16 @@
+# Spielsuche – eigene Seite nach dem Vorbild von „Match Search“ und „Match Feed“ (seit 01.12.2026)
+
+Wunsch des Nutzers vom 01.12.2026 (zwei FootyStats-Texte zur Spielsuche und zur Spielübersicht): eine eigene Seite, die das
+kann. Sie ist eine **Suchhilfe**, kein System und gibt keine Tipps; der Sports-Mole-Check bleibt unberührt.
+
+- **Seite:** https://claude.ai/artifact/4Fif9hAzX83CiWmHK349ar (privat – nur der Nutzer kann sie öffnen)
+- **Inhalt:** alle Ligaspiele der nächsten 5 Tage aus dem FootyStats-Abo; je Spiel Punkte je Spiel beider Teams, Quoten
+  (1, X, 2, Über 2,5, Beide treffen) und die Kennzahlen aus dem Text: Über/Unter 1,5 bis 4,5, Tor in der 1. Halbzeit über
+  0,5 und 1,5, Beide treffen, Tore, Karten und Ecken je Spiel, Ecken über 8,5 / 9,5 / 10,5, dazu das BTTS-Profil (Punkte von 11).
+- **Bedienung:** Tag wählen · Formart „Heim / Auswärts“ oder „Gesamt“ · Schnellfilter · jeder Filter einzeln ein- und
+  ausschaltbar mit „von“ und „bis“ · sortieren nach jeder Kennzahl · Team oder Liga suchen · Stern heftet ein Team oben an
+  (merkt sich nur das Gerät).
+- **Auffrischen** (Auslöser: der Nutzer schreibt „Spielsuche“): `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>` (einmal
+  je Sitzung), dann `python3 -I werkzeuge/spielsuche.py --cache <Ordner> --tage 5 --aus <Datei.html>` und die Datei mit derselben
+  Adresse (`url`) neu veröffentlichen. Die Seite zeigt immer den Stand des letzten Laufs.
+- **Dateien:** `werkzeuge/spielsuche.py` (Zahlen), `werkzeuge/spielsuche_vorlage.html` (Seite).

@@ -80,6 +80,9 @@ Sports-Mole-Check (seit 20.11.2026):
 - `f_daten.py`, `f_modell.py`, `f_probe.py` (01.12.2026) – System F („Spielfilm“), eigenes Modell von Claude ohne FootyStats:
   ESPN-Spielverläufe, eigener Chancenwert je Schuss, Profile je Spielstand und Kanal, Ablaufrechnung. Rohbau, **keine Tipps** –
   siehe `SYSTEM-F.md` und `system-f/probe-2026-12-01.md`.
+- `spielsuche.py --cache <Ordner> --tage 5 --aus <Datei.html>` mit `spielsuche_vorlage.html` (01.12.2026, Wunsch des Nutzers) – eigene
+  Seite nach dem Vorbild der FootyStats-Spielsuche: Spiele der nächsten Tage mit Kennzahlen, Filtern, Sortierung, Formart und
+  angehefteten Teams; veröffentlicht als Artifact (Adresse und Ablauf in `SPIELSUCHE.md`).
 - `btts_profil.py liste|rueckblick --cache <Ordner>` (01.12.2026, Wunsch des Nutzers) – Spiele finden, die so aufgebaut sind wie im
   FootyStats-Text „Betting on BTTS“: elf Prüfpunkte je Spiel (Gast auswärts, beide kassieren, Heim trifft, Form, BTTS- und
   Über-2,5-Rang, Quote); Listen in `btts-profil/`. Keine Regel eines Systems.

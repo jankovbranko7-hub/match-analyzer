@@ -1,0 +1,331 @@
+<title>Spielsuche</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Aufbau: eine Spalte. Oben klebt die Leiste mit Tag und Formart; darunter Schnellfilter und das aufklappbare Filterfeld;
+   die Spiele stehen als Zeilen mit einer seitlich rollenden Kennzahlen-Leiste, wie auf einer Anzeigetafel. */
+:root {
+  --bg: #EEF2F4; --surface: #FFFFFF; --ink: #13202A; --muted: #586874; --line: #D5DDE3;
+  --accent: #0A5FA8; --accent-ink: #FFFFFF; --accent-soft: #DCEBF7;
+  --good: #15803D; --good-bg: #DDF3E4; --mid: #8A5A00; --mid-bg: #FBEFC9; --low: #B42318; --low-bg: #FBE1DD;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E151B; --surface: #16212A; --ink: #E6EDF2; --muted: #94A6B3; --line: #263541;
+  --accent: #5AB0F2; --accent-ink: #06202F; --accent-soft: #15324A;
+  --good: #4ADE80; --good-bg: #123522; --mid: #FACC15; --mid-bg: #3A3009; --low: #F87171; --low-bg: #3F1714; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E151B; --surface: #16212A; --ink: #E6EDF2; --muted: #94A6B3; --line: #263541;
+  --accent: #5AB0F2; --accent-ink: #06202F; --accent-soft: #15324A;
+  --good: #4ADE80; --good-bg: #123522; --mid: #FACC15; --mid-bg: #3A3009; --low: #F87171; --low-bg: #3F1714; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; margin: 0; }
+.sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+*, *::before, *::after { box-sizing: border-box; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.leiste { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
+.reihe { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.reihe::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.steuer { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 7px 11px; font-size: 14px; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+select, input[type="search"], input[type="number"] { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 9px; min-width: 0; }
+.steuer select { flex: 1 1 150px; }
+.steuer input[type="search"] { flex: 1 1 130px; }
+.richtung { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 10px; }
+
+.label { font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+details.filter { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+details.filter > summary { list-style: none; cursor: pointer; padding: 11px 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+details.filter > summary::-webkit-details-marker { display: none; }
+details.filter > summary::after { content: "öffnen"; font-weight: 400; color: var(--accent); font-size: 14px; }
+details.filter[open] > summary::after { content: "schließen"; }
+.filterliste { padding: 0 14px 12px; display: flex; flex-direction: column; }
+.gruppe { font-family: var(--display); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); margin: 12px 0 2px; }
+.frow { display: grid; grid-template-columns: minmax(0, 1fr) 70px 70px; gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+.frow label { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.frow input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.frow input[type="number"] { width: 100%; padding: 6px 7px; text-align: right; }
+.aktiv { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.aktiv .chip { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.reset { border: 0; background: transparent; color: var(--accent); text-decoration: underline; padding: 6px 4px; }
+.zahl { color: var(--muted); font-size: 14px; }
+
+.tag { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; margin: 10px 0 0; }
+.liste { display: flex; flex-direction: column; gap: 8px; }
+.spiel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.kopf { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; }
+.kopf b { color: var(--ink); font-weight: 600; }
+.teams { display: flex; flex-direction: column; gap: 6px; }
+.team { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.team .name { font-weight: 600; font-size: 16px; overflow-wrap: break-word; min-width: 0; }
+.pin { border: 0; background: transparent; padding: 2px; font-size: 18px; line-height: 1; color: var(--muted); }
+.pin[aria-pressed="true"] { color: var(--accent); }
+.box { flex: none; min-width: 44px; text-align: center; border-radius: 6px; padding: 2px 6px; font-weight: 600; font-size: 14px; background: var(--bg); color: var(--muted); }
+.box.good, .wert.good { background: var(--good-bg); color: var(--good); }
+.box.mid, .wert.mid { background: var(--mid-bg); color: var(--mid); }
+.box.low, .wert.low { background: var(--low-bg); color: var(--low); }
+.quoten { display: flex; gap: 4px; flex-wrap: wrap; }
+.quoten span { flex: 1 1 52px; max-width: 80px; text-align: center; border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; font-size: 14px; }
+.quoten small { display: block; color: var(--muted); font-size: 10px; line-height: 1.1; }
+.werte { display: flex; gap: 6px; overflow-x: auto; min-width: 0; scrollbar-width: thin; padding-bottom: 2px; }
+.wert { flex: none; border-radius: 6px; padding: 3px 8px; background: var(--bg); text-align: center; min-width: 58px; }
+.wert small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.wert b { font-weight: 600; font-size: 15px; }
+.leer { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); padding: 22px 16px; text-align: center; color: var(--muted); }
+.fuss { color: var(--muted); font-size: 13px; max-width: 62ch; }
+@media (prefers-reduced-motion: no-preference) { .chip, .seg button { transition: background-color .12s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Spielsuche</h1>
+    <p class="sub" id="stand"></p>
+  </header>
+
+  <div class="leiste">
+    <div class="reihe" id="tage" role="group" aria-label="Tag"></div>
+    <div class="steuer">
+      <div class="seg" role="group" aria-label="Formart">
+        <button type="button" id="form_ort" aria-pressed="true">Heim / Auswärts</button>
+        <button type="button" id="form_ges" aria-pressed="false">Gesamt</button>
+      </div>
+      <select id="sortierung" aria-label="Sortieren nach"></select>
+      <button type="button" class="richtung" id="richtung" aria-label="Sortierrichtung umkehren">↓</button>
+      <input type="search" id="suche" placeholder="Team oder Liga" aria-label="Team oder Liga suchen">
+    </div>
+  </div>
+
+  <section>
+    <p class="label">Schnellfilter</p>
+    <div class="reihe" id="schnell" role="group" aria-label="Schnellfilter"></div>
+  </section>
+
+  <details class="filter" id="filterfeld">
+    <summary><span id="filtertitel">Filter</span></summary>
+    <div class="filterliste" id="filterliste"></div>
+  </details>
+
+  <div class="aktiv" id="aktiv"></div>
+  <div class="zahl" id="treffer"></div>
+  <div class="liste" id="liste"></div>
+
+  <p class="fuss">Die Zahlen stammen aus den Ligaspielen der laufenden Saison (FootyStats). Werte für ein Spiel sind das Mittel beider Teams. „Heim / Auswärts“ nimmt die Heimspiele des Heimteams und die Auswärtsspiele des Gastes, „Gesamt“ alle Saisonspiele. Die Seite ist eine Suchhilfe und gibt keine Tipps. Der Stern heftet ein Team oben an; das merkt sich nur dieses Gerät.</p>
+</div>
+
+<script>
+const DATA = /*DATEN*/[];
+const META = /*META*/{};
+const STATS = [
+  {g: "Stärke", k: "ppgH", n: "Punkte je Spiel – Heim", s: "PPG Heim", typ: "ppg"},
+  {g: "Stärke", k: "ppgA", n: "Punkte je Spiel – Gast", s: "PPG Gast", typ: "ppg"},
+  {g: "Tore", k: "avg", n: "Tore je Spiel", s: "Ø Tore", typ: "num"},
+  {g: "Tore", k: "btts", n: "Beide treffen", s: "Beide treffen", typ: "pct"},
+  {g: "Tore", k: "o15", n: "Über 1,5 Tore", s: "+1,5", typ: "pct"},
+  {g: "Tore", k: "o25", n: "Über 2,5 Tore", s: "+2,5", typ: "pct"},
+  {g: "Tore", k: "o35", n: "Über 3,5 Tore", s: "+3,5", typ: "pct"},
+  {g: "Tore", k: "o45", n: "Über 4,5 Tore", s: "+4,5", typ: "pct"},
+  {g: "Tore", k: "u15", n: "Unter 1,5 Tore", s: "−1,5", typ: "pct", von: "o15"},
+  {g: "Tore", k: "u25", n: "Unter 2,5 Tore", s: "−2,5", typ: "pct", von: "o25"},
+  {g: "Tore", k: "u35", n: "Unter 3,5 Tore", s: "−3,5", typ: "pct", von: "o35"},
+  {g: "Tore", k: "u45", n: "Unter 4,5 Tore", s: "−4,5", typ: "pct", von: "o45"},
+  {g: "Tore", k: "fh05", n: "1. Halbzeit über 0,5 Tore", s: "1. HZ +0,5", typ: "pct"},
+  {g: "Tore", k: "fh15", n: "1. Halbzeit über 1,5 Tore", s: "1. HZ +1,5", typ: "pct"},
+  {g: "Tore", k: "prof", n: "BTTS-Profil (Punkte von 11)", s: "BTTS-Profil", typ: "num"},
+  {g: "Karten und Ecken", k: "cards", n: "Karten je Spiel", s: "Ø Karten", typ: "num"},
+  {g: "Karten und Ecken", k: "corners", n: "Ecken je Spiel", s: "Ø Ecken", typ: "num"},
+  {g: "Karten und Ecken", k: "c85", n: "Ecken über 8,5", s: "Ecken +8,5", typ: "pct"},
+  {g: "Karten und Ecken", k: "c95", n: "Ecken über 9,5", s: "Ecken +9,5", typ: "pct"},
+  {g: "Karten und Ecken", k: "c105", n: "Ecken über 10,5", s: "Ecken +10,5", typ: "pct"},
+  {g: "Quoten", k: "q1", n: "Quote Heimsieg", s: "Quote 1", typ: "q"},
+  {g: "Quoten", k: "qx", n: "Quote Remis", s: "Quote X", typ: "q"},
+  {g: "Quoten", k: "q2", n: "Quote Auswärtssieg", s: "Quote 2", typ: "q"},
+  {g: "Quoten", k: "qo25", n: "Quote Über 2,5", s: "Quote +2,5", typ: "q"},
+  {g: "Quoten", k: "qbtts", n: "Quote Beide treffen", s: "Quote BTTS", typ: "q"}
+];
+const BY = Object.fromEntries(STATS.map(s => [s.k, s]));
+const SCHNELL = [
+  {n: "Starke Heimteams", f: {ppgH: {min: 2}}},
+  {n: "Starke Auswärtsteams", f: {ppgA: {min: 2}}},
+  {n: "Tore satt", f: {avg: {min: 3.2}}},
+  {n: "Beide treffen", f: {btts: {min: 65}}},
+  {n: "Torarm", f: {avg: {max: 2.2}}},
+  {n: "Viele Ecken", f: {corners: {min: 10.5}}},
+  {n: "BTTS-Profil ab 9", f: {prof: {min: 9}}}
+];
+const STANDARD = ["avg", "btts", "o25", "corners"];
+const state = {tag: "alle", form: "ort", sort: "t", ab: false, filter: {}, text: "", pins: []};
+const KEY = "spielsuche.v1";
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+state.tag = "alle"; state.text = "";
+function merken() { try { localStorage.setItem(KEY, JSON.stringify({form: state.form, sort: state.sort, ab: state.ab, filter: state.filter, pins: state.pins})); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fTag = new Intl.DateTimeFormat("de-DE", {timeZone: "Europe/Berlin", weekday: "long", day: "2-digit", month: "2-digit"});
+const fKurz = new Intl.DateTimeFormat("de-DE", {timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit"});
+const fZeit = new Intl.DateTimeFormat("de-DE", {timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit"});
+const fSchl = new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Berlin"});
+const tagVon = m => fSchl.format(new Date(m.t * 1000));
+
+function wert(m, k) {
+  const s = BY[k];
+  if (!s) return null;
+  if (s.typ === "q") return m.q[k];
+  if (k === "prof") return m.prof == null ? null : m.prof;
+  const f = m[state.form];
+  if (!f) return null;
+  if (s.von) return f[s.von] == null ? null : 100 - f[s.von];
+  return f[k] == null ? null : f[k];
+}
+function zeige(k, v) {
+  if (v == null) return "–";
+  const t = BY[k].typ;
+  if (t === "pct") return Math.round(v) + " %";
+  if (k === "prof") return v + "/11";
+  return v.toFixed(2).replace(".", ",");
+}
+function farbe(k, v) {
+  if (v == null) return "";
+  const t = BY[k].typ;
+  if (t === "pct") return v >= 65 ? "good" : v >= 45 ? "mid" : "low";
+  if (t === "ppg") return v >= 2 ? "good" : v >= 1.3 ? "mid" : "low";
+  return "";
+}
+const aktive = () => Object.keys(state.filter).filter(k => state.filter[k] && state.filter[k].an && BY[k]);
+
+function passt(m) {
+  if (state.tag !== "alle" && tagVon(m) !== state.tag) return false;
+  if (state.text) {
+    const t = state.text.toLowerCase();
+    if (!(m.h + " " + m.a + " " + m.liga).toLowerCase().includes(t)) return false;
+  }
+  for (const k of aktive()) {
+    const f = state.filter[k], v = wert(m, k);
+    if (v == null) return false;
+    if (f.min != null && v < f.min) return false;
+    if (f.max != null && v > f.max) return false;
+  }
+  return true;
+}
+
+function baueTage() {
+  const tage = [...new Set(DATA.map(tagVon))];
+  const html = [`<button type="button" class="chip" data-tag="alle" aria-pressed="${state.tag === "alle"}">Alle Tage</button>`];
+  for (const t of tage) {
+    const m = DATA.find(x => tagVon(x) === t);
+    html.push(`<button type="button" class="chip" data-tag="${t}" aria-pressed="${state.tag === t}">${esc(fKurz.format(new Date(m.t * 1000)))} · ${DATA.filter(x => tagVon(x) === t).length}</button>`);
+  }
+  $("tage").innerHTML = html.join("");
+}
+function baueSchnell() {
+  $("schnell").innerHTML = SCHNELL.map((q, i) => {
+    const an = Object.keys(q.f).every(k => { const f = state.filter[k]; return f && f.an && f.min == q.f[k].min && f.max == q.f[k].max; }) && aktive().length === Object.keys(q.f).length;
+    return `<button type="button" class="chip" data-schnell="${i}" aria-pressed="${an}">${esc(q.n)}</button>`;
+  }).join("");
+}
+function baueFilter() {
+  let g = "", html = "";
+  for (const s of STATS) {
+    if (s.g !== g) { g = s.g; html += `<div class="gruppe">${esc(g)}</div>`; }
+    const f = state.filter[s.k] || {};
+    html += `<div class="frow"><label for="f_${s.k}"><input type="checkbox" id="f_${s.k}" data-k="${s.k}" ${f.an ? "checked" : ""}><span>${esc(s.n)}</span></label>` +
+      `<input type="number" inputmode="decimal" step="any" id="min_${s.k}" data-k="${s.k}" data-art="min" placeholder="von" aria-label="${esc(s.n)} von" value="${f.min ?? ""}">` +
+      `<input type="number" inputmode="decimal" step="any" id="max_${s.k}" data-k="${s.k}" data-art="max" placeholder="bis" aria-label="${esc(s.n)} bis" value="${f.max ?? ""}"></div>`;
+  }
+  $("filterliste").innerHTML = html;
+}
+function baueSort() {
+  const opt = [["t", "Anstoß"]].concat(STATS.map(s => [s.k, s.n]));
+  $("sortierung").innerHTML = opt.map(([k, n]) => `<option value="${k}" ${state.sort === k ? "selected" : ""}>Sortieren: ${esc(n)}</option>`).join("");
+  $("richtung").textContent = state.ab ? "↑" : "↓";
+}
+function spielHtml(m, spalten) {
+  const f = m[state.form] || {};
+  const box = (k, v) => `<span class="box ${farbe(k, v)}" title="Punkte je Spiel">${v == null ? "–" : v.toFixed(2).replace(".", ",")}</span>`;
+  const pin = name => `<button type="button" class="pin" data-pin="${esc(name)}" aria-pressed="${state.pins.includes(name)}" aria-label="${esc(name)} anheften">${state.pins.includes(name) ? "★" : "☆"}</button>`;
+  const q = (l, v) => `<span><small>${l}</small>${v == null ? "–" : v.toFixed(2).replace(".", ",")}</span>`;
+  return `<article class="spiel">
+    <div class="kopf"><span><b>${esc(fZeit.format(new Date(m.t * 1000)))}</b> · ${esc(fKurz.format(new Date(m.t * 1000)))}</span><span>${esc(m.liga)}</span></div>
+    <div class="teams">
+      <div class="team">${pin(m.h)}${box("ppgH", f.ppgH)}<span class="name">${esc(m.h)}</span></div>
+      <div class="team">${pin(m.a)}${box("ppgA", f.ppgA)}<span class="name">${esc(m.a)}</span></div>
+    </div>
+    <div class="quoten" aria-label="Quoten">${q("1", m.q.q1)}${q("X", m.q.qx)}${q("2", m.q.q2)}${q("+2,5", m.q.qo25)}${q("BTTS", m.q.qbtts)}</div>
+    <div class="werte">${spalten.map(k => { const v = wert(m, k); return `<span class="wert ${farbe(k, v)}"><small>${esc(BY[k].s)}</small><b>${zeige(k, v)}</b></span>`; }).join("")}</div>
+  </article>`;
+}
+function zeichne() {
+  const akt = aktive();
+  const spalten = [...new Set(STANDARD.concat(akt, state.sort !== "t" ? [state.sort] : []))].filter(k => !["ppgH", "ppgA", "q1", "qx", "q2", "qo25", "qbtts"].includes(k));
+  let L = DATA.filter(passt);
+  const richtung = state.ab ? 1 : -1;
+  if (state.sort === "t") L.sort((a, b) => (state.ab ? b.t - a.t : a.t - b.t) || a.liga.localeCompare(b.liga));
+  else L.sort((a, b) => { const x = wert(a, state.sort), y = wert(b, state.sort); return (x == null) - (y == null) || richtung * ((x ?? 0) - (y ?? 0)) || a.t - b.t; });
+  const istPin = m => state.pins.includes(m.h) || state.pins.includes(m.a);
+  const oben = L.filter(istPin), rest = L.filter(m => !istPin(m));
+  let html = "";
+  if (oben.length) html += `<h2 class="tag">Angeheftet</h2>` + oben.map(m => spielHtml(m, spalten)).join("");
+  let tag = "";
+  for (const m of rest) {
+    if (state.sort === "t" && tagVon(m) !== tag) { tag = tagVon(m); html += `<h2 class="tag">${esc(fTag.format(new Date(m.t * 1000)))}</h2>`; }
+    html += spielHtml(m, spalten);
+  }
+  if (!L.length) html = `<div class="leer">Kein Spiel erfüllt alle Filter. Nimm einen Filter heraus oder setze alles zurück.</div>`;
+  $("liste").innerHTML = html;
+  $("treffer").textContent = `${L.length} von ${DATA.length} Spielen`;
+  $("filtertitel").textContent = akt.length ? `Filter (${akt.length} aktiv)` : "Filter";
+  $("aktiv").innerHTML = akt.map(k => { const f = state.filter[k]; const t = (f.min != null ? " ab " + String(f.min).replace(".", ",") : "") + (f.max != null ? " bis " + String(f.max).replace(".", ",") : "");
+    return `<button type="button" class="chip" data-weg="${k}" aria-label="Filter ${esc(BY[k].n)} entfernen">${esc(BY[k].s)}${t} ✕</button>`; }).join("") + (akt.length ? `<button type="button" class="reset" id="reset">Alle Filter zurücksetzen</button>` : "");
+  $("form_ort").setAttribute("aria-pressed", state.form === "ort");
+  $("form_ges").setAttribute("aria-pressed", state.form === "ges");
+  baueSchnell();
+  merken();
+}
+
+$("stand").textContent = `${META.spiele ?? DATA.length} Spiele aus ${META.ligen ?? "–"} Ligen · nächste ${String(META.tage ?? "").replace(".", ",")} Tage · Stand ${META.stand ?? "–"} Uhr`;
+baueTage(); baueFilter(); baueSort(); zeichne();
+
+$("tage").addEventListener("click", e => { const b = e.target.closest("[data-tag]"); if (!b) return; state.tag = b.dataset.tag; baueTage(); zeichne(); });
+$("form_ort").addEventListener("click", () => { state.form = "ort"; zeichne(); });
+$("form_ges").addEventListener("click", () => { state.form = "ges"; zeichne(); });
+$("sortierung").addEventListener("change", e => { state.sort = e.target.value; zeichne(); });
+$("richtung").addEventListener("click", () => { state.ab = !state.ab; baueSort(); zeichne(); });
+$("suche").addEventListener("input", e => { state.text = e.target.value.trim(); zeichne(); });
+$("schnell").addEventListener("click", e => {
+  const b = e.target.closest("[data-schnell]"); if (!b) return;
+  const q = SCHNELL[+b.dataset.schnell], war = b.getAttribute("aria-pressed") === "true";
+  state.filter = {};
+  if (!war) for (const k in q.f) state.filter[k] = {an: true, min: q.f[k].min ?? null, max: q.f[k].max ?? null};
+  baueFilter(); zeichne();
+});
+$("filterliste").addEventListener("input", e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const f = state.filter[k] || (state.filter[k] = {an: false, min: null, max: null});
+  if (e.target.type === "checkbox") f.an = e.target.checked;
+  else { const v = e.target.value === "" ? null : parseFloat(e.target.value); f[e.target.dataset.art] = Number.isNaN(v) ? null : v; if (v != null) { f.an = true; $("f_" + k).checked = true; } }
+  zeichne();
+});
+$("aktiv").addEventListener("click", e => {
+  if (e.target.id === "reset") { state.filter = {}; baueFilter(); zeichne(); return; }
+  const b = e.target.closest("[data-weg]"); if (!b) return;
+  delete state.filter[b.dataset.weg]; baueFilter(); zeichne();
+});
+$("liste").addEventListener("click", e => {
+  const b = e.target.closest("[data-pin]"); if (!b) return;
+  const n = b.dataset.pin, i = state.pins.indexOf(n);
+  if (i >= 0) state.pins.splice(i, 1); else state.pins.push(n);
+  zeichne();
+});
+</script>
