@@ -70,6 +70,9 @@ Sports-Mole-Check (seit 20.11.2026):
 - `b_torsaetze.py --cache <Ordner>` (30.11.2026, Auftrag des Nutzers: vier FootyStats-PDFs) – Prüfung der Tor-Sätze T1–T3 an
   alten Spielen: was die vier Tor-Märkte bringen, wenn die Zahlen-Seite sie trägt; „Beide treffen – Ja“ gegen „Nein“; Sätze der
   PDFs. Liest einen Cache im Format von `e_daten.py` (Branch `system-e`). Bericht: `tipps/sportsmole/pdf-pruefung-2026-11-30.md`.
+- `h_daten.py holen --cache <Ordner>` und `h_schatten.py --cache <Ordner> [--preise <Ordner>]` (01.12.2026) – System H
+  („Schattenmarkt“), Forschung: eigenes Modell für Ecken- und Halbzeit-Märkte aus den erweiterten FootyStats-Feldern. **Keine
+  Tipps** – siehe `SYSTEM-H.md` und `system-h/probe-2026-12-01.md`.
 - `g_verbund.py --cache <Ordner> [--preise <Ordner>]` (01.12.2026) – System G („Verbund“), Forschung: Pi-Ratings, Tor-Rechnung
   und Quermarkt als Merkmale für Gradient Boosting, das beim Markt startet und nur die Korrektur lernt. **Keine Tipps** –
   siehe `SYSTEM-G.md` und `system-g/probe-2026-12-01.md`. Braucht `lightgbm`.
