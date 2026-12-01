@@ -50,7 +50,33 @@ def eintrag(m, heim):
     if None in (ka, kb):
         ya, yb, ra, rb = (zahl(m.get(f"team_{s}_{k}")) for k in ("yellow_cards", "red_cards") for s in "ab")
         ka, kb = (ya + ra, yb + rb) if None not in (ya, yb, ra, rb) else (None, None)
-    return dict(heim=heim, gf=gf, ga=ga, ht=ht, ecken=ecken, karten=(ka + kb) if None not in (ka, kb) else None)
+    xf, xa = zahl(m.get(f"team_{a}_xg")) or 0, zahl(m.get(f"team_{b}_xg")) or 0
+    return dict(heim=heim, gf=gf, ga=ga, ht=ht, ecken=ecken, karten=(ka + kb) if None not in (ka, kb) else None, xf=xf, xa=xa)
+
+
+def auswahl(m, H, A, profil, ecken):
+    """Fables Auswahl: die drei Wettarten, die in den Prüfungen an alten Spielen am besten abschnitten (jeweils um null statt
+    4 bis 11 % Verlust): Heimsieg des klaren Favoriten, „Beide treffen“ bei vollem BTTS-Profil, Ecken-Wetten des Modells System H.
+    Beim Heimsieg muss auch der Markt das Heimteam vorn sehen – wo Zahlen und Quote auseinanderliegen, hatte bisher die Quote recht."""
+    out = []
+    de = lambda x, f="{:.2f}": f.format(x).replace(".", ",")  # noqa: E731
+    mit = lambda l, f: sum(f(x) for x in l) / len(l)  # noqa: E731
+    pk = lambda l: mit(l, lambda x: 3 if x["gf"] > x["ga"] else 1 if x["gf"] == x["ga"] else 0)  # noqa: E731
+    hh, aa = [x for x in H if x["heim"]], [x for x in A if not x["heim"]]
+    Hx, Ax = [x for x in H if x["xf"] > 0 and x["xa"] > 0], [x for x in A if x["xf"] > 0 and x["xa"] > 0]
+    q1, q2 = zahl(m.get("odds_ft_1")) or 0, zahl(m.get("odds_ft_2")) or 0
+    if len(hh) >= 5 and len(aa) >= 5 and len(Hx) >= 5 and len(Ax) >= 5 and 1 < q1 < q2:
+        d = (pk(H) - pk(A), mit(Hx, lambda x: x["xf"] - x["xa"]) - mit(Ax, lambda x: x["xf"] - x["xa"]),
+             mit(H, lambda x: x["gf"] - x["ga"]) - mit(A, lambda x: x["gf"] - x["ga"]))
+        if all(x >= 0.5 for x in d) and pk(hh) - pk(aa) > -0.5:
+            out.append(dict(art="Heimsieg", text=f"Klarer Favorit daheim: je Spiel {de(d[0], '{:+.2f}')} Punkte, {de(d[1], '{:+.2f}')} xG-Differenz und "
+                            f"{de(d[2], '{:+.2f}')} Tordifferenz mehr als der Gast. Solche Heimteams gewannen bisher in rund 73 % der Spiele."))
+    if profil is not None and profil >= 9:
+        out.append(dict(art="Beide treffen – Ja", text=f"BTTS-Profil {profil} von 11. Bei 9 oder mehr Punkten trafen bisher in rund 61 bis 66 % der Spiele beide."))
+    for e in ecken:
+        out.append(dict(art=e["markt"], text=f"Ecken-Modell: {round(100 * e['p'])} % laut Modell. Nur spielen ab Quote {de(e['mindest'])} "
+                        f"(zuletzt {de(e['best'])} bei {e['best_bei']})."))
+    return out
 
 
 def team(l):
@@ -93,6 +119,12 @@ def main():
         subprocess.run([sys.executable, "-I", os.path.join(S, "h_daten.py"), "holen", "--cache", arg.cache, "--frisch-laufend"], capture_output=True)
     sp = hs.lade(arg.cache, mit_offenen=True)
     profil = {z["m"]["id"]: z["zahl"] for z in bp.pruefe(arg.cache, True)}
+    ecken = collections.defaultdict(list)                     # spielbare Ecken-Kandidaten aus dem Tippbuch von System H
+    buch = os.path.join(os.path.dirname(S), "system-h", "tipps.jsonl")
+    if os.path.exists(buch):
+        for e in map(json.loads, open(buch)):
+            if e.get("spielbar") and not e.get("auffaellig") and (e.get("best") or 0) <= 1.25 * e["fs"]:
+                ecken[e["id"]].append(e)
     hist = collections.defaultdict(list)
     jetzt, out = time.time(), []
     for m in sp:
@@ -105,15 +137,19 @@ def main():
                                 q=dict(q1=q("odds_ft_1"), qx=q("odds_ft_x"), q2=q("odds_ft_2"), qo25=q("odds_ft_over25"), qu25=q("odds_ft_under25"),
                                        qbtts=q("odds_btts_yes"), qc95=q("odds_corners_over_95")),
                                 ort=paar(team([x for x in H if x["heim"]]), team([x for x in A if not x["heim"]])), ges=paar(team(H), team(A)),
-                                prof=profil.get(m["id"])))
+                                prof=profil.get(m["id"]), pick=auswahl(m, H, A, profil.get(m["id"]), ecken.get(m["id"], []))))
             continue
         H.append(eintrag(m, True))
         A.append(eintrag(m, False))
     out.sort(key=lambda z: (z["t"], z["liga"], z["h"]))
-    meta = dict(stand=time.strftime("%d.%m.%Y %H:%M"), tage=arg.tage, spiele=len(out), ligen=len({z["liga"] for z in out}))
+    meta = dict(stand=time.strftime("%d.%m.%Y %H:%M"), tage=arg.tage, spiele=len(out), ligen=len({z["liga"] for z in out}),
+                auswahl=sum(1 for z in out if z["pick"]))
     seite = open(os.path.join(S, "spielsuche_vorlage.html"), encoding="utf-8").read()
     seite = seite.replace("/*DATEN*/[]", json.dumps(out, ensure_ascii=False, separators=(",", ":"))).replace("/*META*/{}", json.dumps(meta, ensure_ascii=False))
     open(arg.aus, "w", encoding="utf-8").write(seite)
+    for z in out:
+        for pck in z["pick"]:
+            print(f"AUSWAHL {time.strftime('%d.%m. %H:%M', time.localtime(z['t']))} · {z['h']} – {z['a']} · {z['liga']} · {pck['art']} · {pck['text']} · Quoten {z['q']}")
     print(f"{len(out)} Spiele aus {meta['ligen']} Ligen · Stand {meta['stand']} · {len(seite) // 1024} KB → {arg.aus}")
 
 

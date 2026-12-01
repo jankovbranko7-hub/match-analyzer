@@ -7,6 +7,12 @@ kann. Sie ist eine **Suchhilfe**, kein System und gibt keine Tipps; der Sports-M
 - **Inhalt:** alle Ligaspiele der nächsten 5 Tage aus dem FootyStats-Abo; je Spiel Punkte je Spiel beider Teams, Quoten
   (1, X, 2, Über 2,5, Beide treffen) und die Kennzahlen aus dem Text: Über/Unter 1,5 bis 4,5, Tor in der 1. Halbzeit über
   0,5 und 1,5, Beide treffen, Tore, Karten und Ecken je Spiel, Ecken über 8,5 / 9,5 / 10,5, dazu das BTTS-Profil (Punkte von 11).
+- **Fables Auswahl** (Wunsch des Nutzers vom 01.12.2026: „es fehlt, dass du Spiele aussuchst, die gespielt werden sollen“):
+  Die Seite öffnet mit den Spielen, die Claude aussucht – drei Wettarten, die in den Prüfungen an alten Spielen etwa bei null
+  lagen (alle anderen im Minus): (1) **Heimsieg** des klaren Favoriten – Punkte, xG-Differenz und Tordifferenz je Spiel jeweils
+  mindestens 0,5 besser als der Gast, Spielort nicht dagegen, und die Quote sieht das Heimteam ebenfalls vorn; (2) **Beide
+  treffen – Ja** ab 9 von 11 Punkten im BTTS-Profil; (3) die **spielbaren Ecken-Kandidaten** aus dem Tippbuch von System H mit
+  Mindestquote. Je Spiel steht die Wettart mit einem Satz Begründung. **Kein Gewinnversprechen** – das im Chat dazusagen.
 - **Bedienung:** Tag wählen · Formart „Heim / Auswärts“ oder „Gesamt“ · Schnellfilter · jeder Filter einzeln ein- und
   ausschaltbar mit „von“ und „bis“ · sortieren nach jeder Kennzahl · Team oder Liga suchen · Stern heftet ein Team oben an
   (merkt sich nur das Gerät).

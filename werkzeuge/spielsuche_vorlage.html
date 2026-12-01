@@ -83,6 +83,9 @@ details.filter[open] > summary::after { content: "schließen"; }
 .wert { flex: none; border-radius: 6px; padding: 3px 8px; background: var(--bg); text-align: center; min-width: 58px; }
 .wert small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .wert b { font-weight: 600; font-size: 15px; }
+.auswahl { list-style: none; margin: 0; padding: 8px 10px; border-radius: 6px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.auswahl b { color: var(--accent); }
+.chip.haupt { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .leer { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); padding: 22px 16px; text-align: center; color: var(--muted); }
 .fuss { color: var(--muted); font-size: 13px; max-width: 62ch; }
 @media (prefers-reduced-motion: no-preference) { .chip, .seg button { transition: background-color .12s; } }
@@ -121,7 +124,7 @@ details.filter[open] > summary::after { content: "schließen"; }
   <div class="zahl" id="treffer"></div>
   <div class="liste" id="liste"></div>
 
-  <p class="fuss">Die Zahlen stammen aus den Ligaspielen der laufenden Saison (FootyStats). Werte für ein Spiel sind das Mittel beider Teams. „Heim / Auswärts“ nimmt die Heimspiele des Heimteams und die Auswärtsspiele des Gastes, „Gesamt“ alle Saisonspiele. Die Seite ist eine Suchhilfe und gibt keine Tipps. Der Stern heftet ein Team oben an; das merkt sich nur dieses Gerät.</p>
+  <p class="fuss">Die Zahlen stammen aus den Ligaspielen der laufenden Saison (FootyStats). Werte für ein Spiel sind das Mittel beider Teams. „Heim / Auswärts“ nimmt die Heimspiele des Heimteams und die Auswärtsspiele des Gastes, „Gesamt“ alle Saisonspiele. „Fables Auswahl“ zeigt nur die Spiele, die ich aussuche: den Heimsieg eines klaren Favoriten (Punkte, xG-Differenz und Tordifferenz der Saison sprechen alle deutlich für das Heimteam, und auch die Quote sieht es vorn), „Beide treffen“ ab 9 von 11 Punkten im BTTS-Profil und die Ecken-Wetten meines Ecken-Modells. Diese drei Wettarten lagen in den Prüfungen an alten Spielen etwa bei null, alle anderen im Minus. Das ist kein Gewinnversprechen. Der Stern heftet ein Team oben an; das merkt sich nur dieses Gerät.</p>
 </div>
 
 <script>
@@ -165,11 +168,11 @@ const SCHNELL = [
   {n: "BTTS-Profil ab 9", f: {prof: {min: 9}}}
 ];
 const STANDARD = ["avg", "btts", "o25", "corners"];
-const state = {tag: "alle", form: "ort", sort: "t", ab: false, filter: {}, text: "", pins: []};
+const state = {tag: "alle", form: "ort", sort: "t", ab: false, filter: {}, text: "", pins: [], auswahl: true};
 const KEY = "spielsuche.v1";
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 state.tag = "alle"; state.text = "";
-function merken() { try { localStorage.setItem(KEY, JSON.stringify({form: state.form, sort: state.sort, ab: state.ab, filter: state.filter, pins: state.pins})); } catch (e) {} }
+function merken() { try { localStorage.setItem(KEY, JSON.stringify({form: state.form, sort: state.sort, ab: state.ab, filter: state.filter, pins: state.pins, auswahl: state.auswahl})); } catch (e) {} }
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -206,6 +209,7 @@ function farbe(k, v) {
 const aktive = () => Object.keys(state.filter).filter(k => state.filter[k] && state.filter[k].an && BY[k]);
 
 function passt(m) {
+  if (state.auswahl && !(m.pick && m.pick.length)) return false;
   if (state.tag !== "alle" && tagVon(m) !== state.tag) return false;
   if (state.text) {
     const t = state.text.toLowerCase();
@@ -230,7 +234,7 @@ function baueTage() {
   $("tage").innerHTML = html.join("");
 }
 function baueSchnell() {
-  $("schnell").innerHTML = SCHNELL.map((q, i) => {
+  $("schnell").innerHTML = `<button type="button" class="chip haupt" id="nur_auswahl" aria-pressed="${state.auswahl}">Fables Auswahl · ${META.auswahl ?? DATA.filter(m => m.pick && m.pick.length).length}</button>` + SCHNELL.map((q, i) => {
     const an = Object.keys(q.f).every(k => { const f = state.filter[k]; return f && f.an && f.min == q.f[k].min && f.max == q.f[k].max; }) && aktive().length === Object.keys(q.f).length;
     return `<button type="button" class="chip" data-schnell="${i}" aria-pressed="${an}">${esc(q.n)}</button>`;
   }).join("");
@@ -263,6 +267,7 @@ function spielHtml(m, spalten) {
       <div class="team">${pin(m.a)}${box("ppgA", f.ppgA)}<span class="name">${esc(m.a)}</span></div>
     </div>
     <div class="quoten" aria-label="Quoten">${q("1", m.q.q1)}${q("X", m.q.qx)}${q("2", m.q.q2)}${q("+2,5", m.q.qo25)}${q("BTTS", m.q.qbtts)}</div>
+    ${m.pick && m.pick.length ? `<ul class="auswahl">${m.pick.map(p => `<li><b>${esc(p.art)}</b> – ${esc(p.text)}</li>`).join("")}</ul>` : ""}
     <div class="werte">${spalten.map(k => { const v = wert(m, k); return `<span class="wert ${farbe(k, v)}"><small>${esc(BY[k].s)}</small><b>${zeige(k, v)}</b></span>`; }).join("")}</div>
   </article>`;
 }
@@ -282,7 +287,7 @@ function zeichne() {
     if (state.sort === "t" && tagVon(m) !== tag) { tag = tagVon(m); html += `<h2 class="tag">${esc(fTag.format(new Date(m.t * 1000)))}</h2>`; }
     html += spielHtml(m, spalten);
   }
-  if (!L.length) html = `<div class="leer">Kein Spiel erfüllt alle Filter. Nimm einen Filter heraus oder setze alles zurück.</div>`;
+  if (!L.length) html = `<div class="leer">${state.auswahl && !aktive().length && !state.text ? "Für diesen Tag steht kein Spiel in Fables Auswahl. Tippe auf „Fables Auswahl“, um alle Spiele zu sehen." : "Kein Spiel erfüllt alle Filter. Nimm einen Filter heraus oder setze alles zurück."}</div>`;
   $("liste").innerHTML = html;
   $("treffer").textContent = `${L.length} von ${DATA.length} Spielen`;
   $("filtertitel").textContent = akt.length ? `Filter (${akt.length} aktiv)` : "Filter";
@@ -304,6 +309,7 @@ $("sortierung").addEventListener("change", e => { state.sort = e.target.value; z
 $("richtung").addEventListener("click", () => { state.ab = !state.ab; baueSort(); zeichne(); });
 $("suche").addEventListener("input", e => { state.text = e.target.value.trim(); zeichne(); });
 $("schnell").addEventListener("click", e => {
+  if (e.target.closest("#nur_auswahl")) { state.auswahl = !state.auswahl; zeichne(); return; }
   const b = e.target.closest("[data-schnell]"); if (!b) return;
   const q = SCHNELL[+b.dataset.schnell], war = b.getAttribute("aria-pressed") === "true";
   state.filter = {};
