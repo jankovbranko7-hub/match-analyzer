@@ -28,8 +28,12 @@ import os
 import re
 import sys
 
+import warnings
+
 import numpy as np
 from scipy.stats import poisson
+
+warnings.filterwarnings("ignore", category=RuntimeWarning)      # Mittelwerte über leere Listen sind hier gewollt (→ NaN)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import b_torsaetze as bt  # noqa: E402
@@ -85,8 +89,33 @@ def lam_aus(p, linie):
     return out
 
 
-def merkmale(cache):
-    sp = bt.alle(cache)
+def lade(cache, mit_offenen=False):
+    """Alle abgeschlossenen Ligaspiele im Cache (wie `b_torsaetze.alle`); mit `mit_offenen` auch die noch nicht gespielten."""
+    import json
+    import time
+    out, jetzt = [], time.time()
+    for l in json.load(open(os.path.join(cache, "league-list.json")))["data"]:
+        if l["name"] in bt.AUSSEN:
+            continue
+        for x in l["season"]:
+            f = os.path.join(cache, f"e_{x['id']}.json")
+            if str(x["year"]) not in bt.JAHRE or not os.path.exists(f):
+                continue
+            for m in json.load(open(f)):
+                offen = mit_offenen and m["status"] == "incomplete" and (m.get("date_unix") or 0) > jetzt - 3 * 3600
+                if m["status"] != "complete" and not offen:
+                    continue
+                m["liga"], m["saison"] = l["name"], bt.JAHRE[str(x["year"])]
+                out.append(m)
+    out.sort(key=lambda m: (m["date_unix"], m["id"]))
+    return out
+
+
+ECKEN = ("Ecken über 8,5", "Ecken über 9,5", "Ecken über 10,5", "Ecken: Heim mehr", "Ecken: Gast mehr")
+
+
+def merkmale(cache, mit_offenen=False):
+    sp = lade(cache, mit_offenen)
     runden = collections.Counter((m["liga"], m["saison"], m["roundID"]) for m in sp)
     sp = [m for m in sp if runden[(m["liga"], m["saison"], m["roundID"])] >= 10]
     f = lambda k: np.array([float(m.get(k) or 0) for m in sp])  # noqa: E731
@@ -144,6 +173,8 @@ def merkmale(cache):
         ls = liga_s[(L, S)]
         zl["liga_e"], zl["liga_hz"] = (ls[1] / ls[0], ls[2] / max(ls[3], 1)) if ls[0] >= 20 else (np.nan, np.nan)
         Z.append(zl)
+        if m["status"] != "complete":
+            continue
         # --- nachtragen ---
         g = lambda k: (zahl(m.get(f"team_a_{k}")), zahl(m.get(f"team_b_{k}")))  # noqa: E731
         (ch, ca), (fh, fa), (dh, da), (ath, ata), (sh, sa), (soh, soa) = g("corners"), g("fh_corners"), g("dangerous_attacks"), g("attacks"), g("shots"), g("shotsOnTarget")
@@ -197,7 +228,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
     ap.add_argument("--preise", default="", help="Ordner mit dem Quotenvergleich einzelner Anbieter (c_quer_preis.py sammeln)")
+    ap.add_argument("--speichern", default="", help="Endmodell der Ecken-Märkte in diesen Ordner schreiben (statt der Probe)")
     arg = ap.parse_args()
+    if arg.speichern:
+        return endmodell(arg.cache, arg.speichern)
     X, namen, ziele, per, genug, saison, sp = merkmale(arg.cache)
     P("## System H („Schattenmarkt“) · Probe")
     P(f"- Spiele: {len(X)} · mit mindestens 5 Saisonspielen je Team: {int(genug.sum())} · Merkmale: {len(namen)}")
@@ -264,6 +298,32 @@ def main():
     P("- schwächste: " + " · ".join(f"{L} {100 * r:+.0f} % ({n})" for r, L, n in je[-6:]))
     if arg.preise:
         echte_preise(arg.preise, vorh)
+
+
+def endmodell(cache, ziel):
+    """Endmodell für die Tagesliste: Zahl der Lernrunden wie in der Probe (gelernt an A1, Abbruch an A2), dann mit dieser
+    festen Rundenzahl an ALLEN abgeschlossenen Spielen gelernt und abgelegt."""
+    import json
+    import time
+    import lightgbm as lgb
+    os.makedirs(ziel, exist_ok=True)
+    X, namen, ziele, per, genug, saison, sp = merkmale(cache)
+    alle_sp = list(range(len(namen)))
+    cat = [namen.index("liga")]
+    meta = dict(namen=namen, ligen=sorted({m["liga"] for m in sp}), runden={}, spiele=len(sp), bis=time.strftime("%Y-%m-%d", time.gmtime(max(m["date_unix"] for m in sp))),
+                erstellt=time.strftime("%Y-%m-%d %H:%M", time.gmtime()), version="0.2")
+    for i, name in enumerate(ECKEN):
+        y, pm, q_ja, q_nein, gut = ziele[name]
+        y, g = np.where(gut, y, False).astype(float), genug & gut
+        _, runden, _, _ = gv.lauf(X, namen, y, pm, q_ja, q_nein, per, g, ("A1",), ("A2",), ("B",), alle_sp)
+        ok = np.isfinite(pm) & g & (q_ja > 1)
+        ds = lgb.Dataset(X[ok], label=y[ok], init_score=cq.logit(pm[ok]), categorical_feature=cat, free_raw_data=False)
+        mod = lgb.train(gv.PARAM, ds, num_boost_round=runden)
+        mod.save_model(os.path.join(ziel, f"ecken_{i}.txt"))
+        meta["runden"][name] = runden
+        P(f"- {name}: {runden} Runden, gelernt an {int(ok.sum())} Spielen")
+    json.dump(meta, open(os.path.join(ziel, "meta.json"), "w"), ensure_ascii=False, indent=1)
+    P(f"Endmodell abgelegt in {ziel} (Spiele bis {meta['bis']}).")
 
 
 def echte_preise(ordner, vorh):
