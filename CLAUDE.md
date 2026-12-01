@@ -278,6 +278,20 @@ ohne Tipps. Auf `forebet-system` steht nur ein Hinweis; nichts von hier dorthin 
 - **Version 0.2 bleibt unverändert**, bis mindestens 300 Kandidaten ausgewertet sind; Änderungen nur auf Wunsch des Nutzers.
 - Quoten gehören hier zum System (Ecken-Märkte aus FootyStats); im Sports-Mole-Check bleiben sie für die Tippwahl ausgeschlossen.
 
+## Spielsuche mit „Fables Auswahl“ (Branch `system-h`, seit 01.12.2026)
+
+Eigene Seite des Nutzers (Wunsch vom 01.12.2026): https://claude.ai/artifact/4Fif9hAzX83CiWmHK349ar (privat). Beschreibung und
+Ablauf in `SPIELSUCHE.md`. Kein System mit Regeln für den Sports-Mole-Check – eine Suchhilfe mit Claudes Auswahl.
+
+- **Auslöser:** Der Nutzer schreibt „Spielsuche“ (auch „Spielsuche aktualisieren“, „Fables Auswahl“). Dann: Daten holen
+  (`h_daten.py holen --cache <Ordner>`), Ecken-Liste (`h_tag.py liste … --eintragen`), Teamnews-Mappe
+  (`auswahl_news.py --cache <Ordner> --tage 1.3`), Mappe lesen und Urteile nach der festen Regel in
+  `spielsuche/news-JJJJ-MM-TT.json` schreiben, Seite erzeugen (`spielsuche.py … --news …`) und **unter derselben Adresse** neu
+  veröffentlichen (`url` angeben, vorher lesen). Im Chat: Auswahl der nächsten rund 30 Stunden als Liste je Spiel mit Wettart,
+  Begründung und Teamnews-Urteil; dazu „Probelauf, kein Gewinnversprechen“.
+- Die Seite aktualisiert sich **nicht von selbst** – sie zeigt immer den Stand des letzten Laufs.
+- Mappe, Urteile und Tippbuch committen und auf `system-h` pushen.
+
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 
 System D (aus fünf FootyStats-PDFs des Nutzers, 29.11.2026) liegt auf Wunsch des Nutzers vom 30.11.2026 **nur auf dem Branch
