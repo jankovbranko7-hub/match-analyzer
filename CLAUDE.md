@@ -265,6 +265,9 @@ Werkzeuge, Endmodell und Tippbuch. Dort liegen auch die Forschungsstände System
 (`forebet-system`) gibt es davon nichts. Schreibt der Nutzer „System H …“, „Schattenmarkt …“ oder „Ecken-Liste …“, auf den Branch
 `system-h` wechseln und dort arbeiten; nichts davon hierher zurückholen.
 
+Auf `system-h` liegt auch die **Spielsuche mit „Fables Auswahl“** (eigene Seite des Nutzers, seit 01.12.2026; Ablauf dort in
+`SPIELSUCHE.md` und `CLAUDE.md`). Schreibt der Nutzer „Spielsuche“, ebenfalls auf den Branch `system-h` wechseln und dort arbeiten.
+
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 
 System D (aus fünf FootyStats-PDFs des Nutzers, 29.11.2026) liegt auf Wunsch des Nutzers vom 30.11.2026 **nur auf dem Branch
