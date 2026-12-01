@@ -80,6 +80,9 @@ Sports-Mole-Check (seit 20.11.2026):
 - `f_daten.py`, `f_modell.py`, `f_probe.py` (01.12.2026) – System F („Spielfilm“), eigenes Modell von Claude ohne FootyStats:
   ESPN-Spielverläufe, eigener Chancenwert je Schuss, Profile je Spielstand und Kanal, Ablaufrechnung. Rohbau, **keine Tipps** –
   siehe `SYSTEM-F.md` und `system-f/probe-2026-12-01.md`.
+- `c_inhalt.py --cache <Ordner>` (01.12.2026, Frage des Nutzers) – was in den Quoten steckt: Marge und wer sie zahlt, Ehrlichkeit der
+  Quote, Nachbau aus öffentlichen Zahlen nach Gruppen, Mehrwissen, Zusammenhang der Märkte. Bericht:
+  `system-c/quoten-inhalt-2026-12-01.md`. Baut auf `g_verbund.py` auf.
 - `c_quer.py --cache <Ordner>` und `c_quer_preis.py sammeln|auswerten --cache <Ordner> --ziel <Ordner>` (30.11.2026, Forschung,
   Auftrag des Nutzers „das gewisse Etwas“) – Quermarkt-Test: Nebenmärkte gegen das Torbild der Hauptmärkte; Teil 2 mit dem
   Quotenvergleich vieler Anbieter gegen die Pinnacle-Linie (Probe). Bericht: `system-c/quermarkt-2026-11-30.md`. Keine Regel.
