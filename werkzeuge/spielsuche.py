@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Spielsuche – eigene Seite nach dem Vorbild von „Match Search“ und „Match Feed“ bei FootyStats (Wunsch des Nutzers vom
-01.12.2026): alle Spiele der nächsten Tage mit Punkteschnitt, Quoten und Kennzahlen, Filter zum Ein- und Ausschalten,
+01.12.2026): alle Spiele **eines Tages** mit Punkteschnitt, Quoten und Kennzahlen, Filter zum Ein- und Ausschalten,
 Sortierung, Formart (Heim/Auswärts oder gesamt) und Teams zum Anheften.
 
 Rechnet je Spiel aus den Ligaspielen der laufenden Saison (FootyStats `league-matches`):
@@ -9,7 +9,9 @@ Rechnet je Spiel aus den Ligaspielen der laufenden Saison (FootyStats `league-ma
 Paar-Werte sind wie bei FootyStats das Mittel beider Teams; „Heim/Auswärts“ nimmt die Heimspiele des Heimteams und die
 Auswärtsspiele des Gastes, „gesamt“ alle Saisonspiele beider.
 
-Aufruf:  python3 -I werkzeuge/spielsuche.py --cache <Ordner> [--tage 5] --aus <Datei.html>
+Aufruf:  python3 -I werkzeuge/spielsuche.py --cache <Ordner> --tag <JJJJ-MM-TT oder TT.MM.> --aus <Datei.html> [--news <json>]
+Seit 01.12.2026 (Wunsch des Nutzers): keine Mehrtages-Vorschau mehr – der Nutzer schreibt „Spielsuche <Datum>“, die Seite zeigt
+genau diesen Tag (deutsche Zeit). Fables Auswahl betrifft nur die sechs Märkte, keine Ecken-Wetten.
 Die Seite entsteht aus `werkzeuge/spielsuche_vorlage.html`; veröffentlicht wird sie als Artifact (Adresse in SPIELSUCHE.md).
 Keine Tipps, kein Gewinnversprechen – eine Suchhilfe.
 """
@@ -17,6 +19,7 @@ import argparse
 import collections
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -54,10 +57,12 @@ def eintrag(m, heim):
     return dict(heim=heim, gf=gf, ga=ga, ht=ht, ecken=ecken, karten=(ka + kb) if None not in (ka, kb) else None, xf=xf, xa=xa)
 
 
-def auswahl(m, H, A, profil, ecken):
-    """Fables Auswahl: die drei Wettarten, die in den Prüfungen an alten Spielen am besten abschnitten (jeweils um null statt
-    4 bis 11 % Verlust): Heimsieg des klaren Favoriten, „Beide treffen“ bei vollem BTTS-Profil, Ecken-Wetten des Modells System H.
-    Beim Heimsieg muss auch der Markt das Heimteam vorn sehen – wo Zahlen und Quote auseinanderliegen, hatte bisher die Quote recht."""
+def auswahl(m, H, A, profil):
+    """Fables Auswahl – nur aus den sechs Märkten (Heimsieg, Auswärtssieg, Beide treffen Ja/Nein, Über/Unter 2,5; Wunsch des
+    Nutzers vom 01.12.2026: keine Ecken-Wetten). Ausgewählt wird, was in den Prüfungen an alten Spielen etwa bei null lag statt
+    4 bis 11 % im Minus: Heimsieg des klaren Favoriten und „Beide treffen – Ja“ bei vollem BTTS-Profil. Für die anderen vier
+    Märkte gibt es bisher kein Merkmal, das hielt – sie erscheinen deshalb nicht. Beim Heimsieg muss auch der Markt das Heimteam
+    vorn sehen – wo Zahlen und Quote auseinanderliegen, hatte bisher die Quote recht."""
     out = []
     de = lambda x, f="{:.2f}": f.format(x).replace(".", ",")  # noqa: E731
     mit = lambda l, f: sum(f(x) for x in l) / len(l)  # noqa: E731
@@ -73,9 +78,6 @@ def auswahl(m, H, A, profil, ecken):
                             f"{de(d[2], '{:+.2f}')} Tordifferenz mehr als der Gast. Solche Heimteams gewannen bisher in rund 73 % der Spiele."))
     if profil is not None and profil >= 9:
         out.append(dict(art="Beide treffen – Ja", text=f"BTTS-Profil {profil} von 11. Bei 9 oder mehr Punkten trafen bisher in rund 61 bis 66 % der Spiele beide."))
-    for e in ecken:
-        out.append(dict(art=e["markt"], text=f"Ecken-Modell: {round(100 * e['p'])} % laut Modell. Nur spielen ab Quote {de(e['mindest'])} "
-                        f"(zuletzt {de(e['best'])} bei {e['best_bei']})."))
     return out
 
 
@@ -108,31 +110,45 @@ def paar(th, ta):
     return out
 
 
-def sammle(cache, tage, abruf=True):
-    """Alle Spiele der nächsten Tage mit Kennzahlen und Fables Auswahl. Rückgabe: Liste der Spiele."""
+def tag_iso(text):
+    """„02.12.“, „2.12.2026“ oder „2026-12-02“ → „2026-12-02“; ohne Angabe heute (deutsche Zeit)."""
+    text = (text or "").strip()
+    if not text or text.lower() == "heute":
+        return time.strftime("%Y-%m-%d")
+    if text.lower() == "morgen":
+        return time.strftime("%Y-%m-%d", time.localtime(time.time() + 86400))
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", text)
+    if m:
+        return f"{int(m[1]):04d}-{int(m[2]):02d}-{int(m[3]):02d}"
+    m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.?(\d{2,4})?", text)
+    if not m:
+        raise SystemExit(f"Datum nicht lesbar: {text!r} – erwartet TT.MM. oder JJJJ-MM-TT")
+    jahr = int(m[3]) if m[3] else time.localtime().tm_year
+    jahr += 2000 if jahr < 100 else 0
+    if not m[3] and (int(m[2]), int(m[1])) < (time.localtime().tm_mon - 6, 0):          # Januar-Datum im Dezember geschrieben → nächstes Jahr
+        jahr += 1
+    return f"{jahr:04d}-{int(m[2]):02d}-{int(m[1]):02d}"
+
+
+def sammle(cache, tag, abruf=True):
+    """Alle noch nicht beendeten Spiele eines Tages (JJJJ-MM-TT, deutsche Zeit) mit Kennzahlen und Fables Auswahl."""
     if abruf:
         subprocess.run([sys.executable, "-I", os.path.join(S, "h_daten.py"), "holen", "--cache", cache, "--frisch-laufend"], capture_output=True)
     sp = hs.lade(cache, mit_offenen=True)
     profil = {z["m"]["id"]: z["zahl"] for z in bp.pruefe(cache, True)}
-    ecken = collections.defaultdict(list)                     # spielbare Ecken-Kandidaten aus dem Tippbuch von System H
-    buch = os.path.join(os.path.dirname(S), "system-h", "tipps.jsonl")
-    if os.path.exists(buch):
-        for e in map(json.loads, open(buch)):
-            if e.get("spielbar") and not e.get("auffaellig") and (e.get("best") or 0) <= 1.25 * e["fs"]:
-                ecken[e["id"]].append(e)
     hist = collections.defaultdict(list)
-    jetzt, out = time.time(), []
+    out = []
     for m in sp:
         k = (m["liga"], m["saison"])
         H, A = hist[k + (m["homeID"],)], hist[k + (m["awayID"],)]
         if m["status"] != "complete":
-            if jetzt - 2 * 3600 < m["date_unix"] <= jetzt + tage * 86400:
+            if time.strftime("%Y-%m-%d", time.localtime(m["date_unix"])) == tag:
                 q = lambda f: (lambda v: round(v, 2) if v and v > 1 else None)(zahl(m.get(f)))  # noqa: E731
                 out.append(dict(id=m["id"], t=int(m["date_unix"]), liga=m["liga"], h=m["home_name"], a=m["away_name"],
                                 q=dict(q1=q("odds_ft_1"), qx=q("odds_ft_x"), q2=q("odds_ft_2"), qo25=q("odds_ft_over25"), qu25=q("odds_ft_under25"),
                                        qbtts=q("odds_btts_yes"), qc95=q("odds_corners_over_95")),
                                 ort=paar(team([x for x in H if x["heim"]]), team([x for x in A if not x["heim"]])), ges=paar(team(H), team(A)),
-                                prof=profil.get(m["id"]), pick=auswahl(m, H, A, profil.get(m["id"]), ecken.get(m["id"], []))))
+                                prof=profil.get(m["id"]), pick=auswahl(m, H, A, profil.get(m["id"]))))
             continue
         H.append(eintrag(m, True))
         A.append(eintrag(m, False))
@@ -143,21 +159,23 @@ def sammle(cache, tage, abruf=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
-    ap.add_argument("--tage", type=float, default=5)
+    ap.add_argument("--tag", default="", help="Tag der Spiele: TT.MM., JJJJ-MM-TT, heute, morgen (Vorgabe: heute)")
     ap.add_argument("--aus", required=True)
     ap.add_argument("--ohne-abruf", action="store_true")
     ap.add_argument("--news", default="", help="JSON mit dem Teamnews-Urteil je Spiel (auswahl_news.py; Urteil schreibt Claude)")
     arg = ap.parse_args()
-    out = sammle(arg.cache, arg.tage, not arg.ohne_abruf)
+    tag = tag_iso(arg.tag)
+    out = sammle(arg.cache, tag, not arg.ohne_abruf)
     if arg.news and os.path.exists(arg.news):
         news = json.load(open(arg.news))
         for z in out:
             n = news.get(str(z["id"]))
             if n and z["pick"]:
                 z["news"] = n
-                if n.get("urteil") == "gestrichen":       # Heimsieg und Beide treffen fallen weg, Ecken-Wetten bleiben
-                    z["pick"] = [p for p in z["pick"] if p["art"].startswith("Ecken")]
-    meta = dict(stand=time.strftime("%d.%m.%Y %H:%M"), tage=arg.tage, spiele=len(out), ligen=len({z["liga"] for z in out}),
+                if n.get("urteil") == "gestrichen":       # der Tipp fällt aus der Auswahl; der Vermerk bleibt am Spiel stehen
+                    z["pick"] = []
+    wt = ("Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa.", "So.")[time.strptime(tag, "%Y-%m-%d").tm_wday]
+    meta = dict(stand=time.strftime("%d.%m.%Y %H:%M"), tag=f"{wt}, {tag[8:]}.{tag[5:7]}.{tag[:4]}", spiele=len(out), ligen=len({z["liga"] for z in out}),
                 auswahl=sum(1 for z in out if z["pick"]))
     seite = open(os.path.join(S, "spielsuche_vorlage.html"), encoding="utf-8").read()
     seite = seite.replace("/*DATEN*/[]", json.dumps(out, ensure_ascii=False, separators=(",", ":"))).replace("/*META*/{}", json.dumps(meta, ensure_ascii=False))
@@ -166,7 +184,7 @@ def main():
         for pck in z["pick"]:
             print(f"AUSWAHL {time.strftime('%d.%m. %H:%M', time.localtime(z['t']))} · {z['h']} – {z['a']} · {z['liga']} · {pck['art']} · {pck['text']} · Quoten {z['q']}"
                   + (f" · Teamnews: {z['news']['urteil']}" if z.get("news") else ""))
-    print(f"{len(out)} Spiele aus {meta['ligen']} Ligen · Stand {meta['stand']} · {len(seite) // 1024} KB → {arg.aus}")
+    print(f"{meta['tag']} · {len(out)} Spiele aus {meta['ligen']} Ligen · Stand {meta['stand']} · {len(seite) // 1024} KB → {arg.aus}")
 
 
 if __name__ == "__main__":

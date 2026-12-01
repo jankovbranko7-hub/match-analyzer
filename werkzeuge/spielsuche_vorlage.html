@@ -128,7 +128,7 @@ details.filter[open] > summary::after { content: "schließen"; }
   <div class="zahl" id="treffer"></div>
   <div class="liste" id="liste"></div>
 
-  <p class="fuss">Die Zahlen stammen aus den Ligaspielen der laufenden Saison (FootyStats). Werte für ein Spiel sind das Mittel beider Teams. „Heim / Auswärts“ nimmt die Heimspiele des Heimteams und die Auswärtsspiele des Gastes, „Gesamt“ alle Saisonspiele. „Fables Auswahl“ zeigt nur die Spiele, die ich aussuche: den Heimsieg eines klaren Favoriten (Punkte, xG-Differenz und Tordifferenz der Saison sprechen alle deutlich für das Heimteam, und auch die Quote sieht es vorn), „Beide treffen“ ab 9 von 11 Punkten im BTTS-Profil und die Ecken-Wetten meines Ecken-Modells. Bei Spielen mit dem Vermerk „Teamnews“ habe ich die Ausfälle aus Sports Mole, den Länderquellen und die Stammelf laut ESPN gelesen: „in Ordnung“ heißt, es fehlen höchstens zwei Stammspieler des gewählten Teams (bei „Beide treffen“: je Team); „Vorsicht“, wenn der beste Torschütze fehlt oder nur auf der Bank sitzt oder eine Rotation angekündigt ist; ab drei fehlenden Stammspielern streiche ich den Tipp; „nicht geprüft“, wenn es für das Spiel keine lesbare Quelle gibt. Stammspieler ist, wer in den letzten 5 Ligaspielen mindestens dreimal in der Startelf stand. Diese drei Wettarten lagen in den Prüfungen an alten Spielen etwa bei null, alle anderen im Minus. Das ist kein Gewinnversprechen. Der Stern heftet ein Team oben an; das merkt sich nur dieses Gerät.</p>
+  <p class="fuss">Die Zahlen stammen aus den Ligaspielen der laufenden Saison (FootyStats). Werte für ein Spiel sind das Mittel beider Teams. „Heim / Auswärts“ nimmt die Heimspiele des Heimteams und die Auswärtsspiele des Gastes, „Gesamt“ alle Saisonspiele. „Fables Auswahl“ zeigt nur die Spiele, die ich aussuche: den Heimsieg eines klaren Favoriten (Punkte, xG-Differenz und Tordifferenz der Saison sprechen alle deutlich für das Heimteam, und auch die Quote sieht es vorn), und „Beide treffen – Ja“ ab 9 von 11 Punkten im BTTS-Profil. Die Auswahl betrifft nur die sechs Märkte (Heimsieg, Auswärtssieg, Beide treffen Ja/Nein, Über/Unter 2,5), keine Ecken-Wetten; für Auswärtssieg, Beide treffen – Nein, Über und Unter 2,5 habe ich bisher kein Merkmal, das in den Prüfungen hielt – deshalb erscheinen sie nicht. Bei Spielen mit dem Vermerk „Teamnews“ habe ich die Ausfälle aus Sports Mole, den Länderquellen und die Stammelf laut ESPN gelesen: „in Ordnung“ heißt, es fehlen höchstens zwei Stammspieler des gewählten Teams (bei „Beide treffen“: je Team); „Vorsicht“, wenn der beste Torschütze fehlt oder nur auf der Bank sitzt oder eine Rotation angekündigt ist; ab drei fehlenden Stammspielern streiche ich den Tipp; „nicht geprüft“, wenn es für das Spiel keine lesbare Quelle gibt. Stammspieler ist, wer in den letzten 5 Ligaspielen mindestens dreimal in der Startelf stand. Diese beiden Wettarten lagen in den Prüfungen an alten Spielen etwa bei null, alle anderen im Minus. Das ist kein Gewinnversprechen. Der Stern heftet ein Team oben an; das merkt sich nur dieses Gerät.</p>
 </div>
 
 <script>
@@ -230,6 +230,7 @@ function passt(m) {
 
 function baueTage() {
   const tage = [...new Set(DATA.map(tagVon))];
+  if (tage.length <= 1) { $("tage").style.display = "none"; return; }
   const html = [`<button type="button" class="chip" data-tag="alle" aria-pressed="${state.tag === "alle"}">Alle Tage</button>`];
   for (const t of tage) {
     const m = DATA.find(x => tagVon(x) === t);
@@ -304,7 +305,7 @@ function zeichne() {
   merken();
 }
 
-$("stand").textContent = `${META.spiele ?? DATA.length} Spiele aus ${META.ligen ?? "–"} Ligen · nächste ${String(META.tage ?? "").replace(".", ",")} Tage · Stand ${META.stand ?? "–"} Uhr`;
+$("stand").textContent = `${META.tag ? META.tag + " · " : ""}${META.spiele ?? DATA.length} Spiele aus ${META.ligen ?? "–"} Ligen · Stand ${META.stand ?? "–"} Uhr`;
 baueTage(); baueFilter(); baueSort(); zeichne();
 
 $("tage").addEventListener("click", e => { const b = e.target.closest("[data-tag]"); if (!b) return; state.tag = b.dataset.tag; baueTage(); zeichne(); });

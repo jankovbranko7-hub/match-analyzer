@@ -283,14 +283,16 @@ ohne Tipps. Auf `forebet-system` steht nur ein Hinweis; nichts von hier dorthin 
 Eigene Seite des Nutzers (Wunsch vom 01.12.2026): https://claude.ai/artifact/4Fif9hAzX83CiWmHK349ar (privat). Beschreibung und
 Ablauf in `SPIELSUCHE.md`. Kein System mit Regeln für den Sports-Mole-Check – eine Suchhilfe mit Claudes Auswahl.
 
-- **Auslöser:** Der Nutzer schreibt „Spielsuche“ (auch „Spielsuche aktualisieren“, „Fables Auswahl“). Dann: Daten holen
-  (`h_daten.py holen --cache <Ordner>`), Ecken-Liste (`h_tag.py liste … --eintragen`), Teamnews-Mappe
-  (`auswahl_news.py --cache <Ordner> --tage 1.3`), Mappe lesen und Urteile nach der festen Regel in
-  `spielsuche/news-JJJJ-MM-TT.json` schreiben, Seite erzeugen (`spielsuche.py … --news …`) und **unter derselben Adresse** neu
-  veröffentlichen (`url` angeben, vorher lesen). Im Chat: Auswahl der nächsten rund 30 Stunden als Liste je Spiel mit Wettart,
+- **Auslöser:** Der Nutzer schreibt **„Spielsuche <Datum>“** (z. B. „Spielsuche 02.12.“; ohne Datum: heute). **Nur dieser eine
+  Tag – keine Mehrtages-Vorschau** (Wunsch des Nutzers vom 01.12.2026). Dann: Daten holen (`h_daten.py holen --cache <Ordner>`),
+  Teamnews-Mappe (`auswahl_news.py --cache <Ordner> --tag <Datum>`), Mappe lesen und Urteile nach der festen Regel in
+  `spielsuche/news-JJJJ-MM-TT.json` schreiben, Seite erzeugen (`spielsuche.py … --tag <Datum> --news …`) und **unter derselben
+  Adresse** neu veröffentlichen (`url` angeben, vorher lesen). Im Chat: die Auswahl dieses Tages als Liste je Spiel mit Wettart,
   Begründung und Teamnews-Urteil; dazu „Probelauf, kein Gewinnversprechen“.
+- **Fables Auswahl betrifft nur die sechs Märkte** (Heimsieg, Auswärtssieg, Beide treffen Ja/Nein, Über/Unter 2,5) – **keine
+  Ecken-Wetten** (Wunsch des Nutzers vom 01.12.2026). Ecken bleiben bei System H („Ecken-Liste“).
 - Die Seite aktualisiert sich **nicht von selbst** – sie zeigt immer den Stand des letzten Laufs.
-- Mappe, Urteile und Tippbuch committen und auf `system-h` pushen.
+- Mappe und Urteile committen und auf `system-h` pushen.
 
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 

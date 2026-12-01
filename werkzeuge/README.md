@@ -80,10 +80,10 @@ Sports-Mole-Check (seit 20.11.2026):
 - `f_daten.py`, `f_modell.py`, `f_probe.py` (01.12.2026) – System F („Spielfilm“), eigenes Modell von Claude ohne FootyStats:
   ESPN-Spielverläufe, eigener Chancenwert je Schuss, Profile je Spielstand und Kanal, Ablaufrechnung. Rohbau, **keine Tipps** –
   siehe `SYSTEM-F.md` und `system-f/probe-2026-12-01.md`.
-- `spielsuche.py --cache <Ordner> --tage 5 --aus <Datei.html>` mit `spielsuche_vorlage.html` (01.12.2026, Wunsch des Nutzers) – eigene
-  Seite nach dem Vorbild der FootyStats-Spielsuche: Spiele der nächsten Tage mit Kennzahlen, Filtern, Sortierung, Formart und
+- `spielsuche.py --cache <Ordner> --tag <Datum> --aus <Datei.html> [--news <json>]` mit `spielsuche_vorlage.html` (01.12.2026, Wunsch des Nutzers) – eigene
+  Seite nach dem Vorbild der FootyStats-Spielsuche: Spiele **eines Tages** mit Kennzahlen, Filtern, Sortierung, Formart und
   angehefteten Teams; veröffentlicht als Artifact (Adresse und Ablauf in `SPIELSUCHE.md`).
-- `auswahl_news.py --cache <Ordner> [--tage 1.3]` (01.12.2026, Wunsch des Nutzers) – Teamnews-Mappe für Fables Auswahl: je Spiel
+- `auswahl_news.py --cache <Ordner> --tag <Datum>` (01.12.2026, Wunsch des Nutzers) – Teamnews-Mappe für Fables Auswahl: je Spiel
   Sports-Mole-Teamnews, Länderquelle (`teamnews2.py`) und Stammelf/Torschützen laut ESPN (`f_daten.py`); bewertet nichts – das Urteil
   schreibt Claude in `spielsuche/news-<Tag>.json`, `spielsuche.py --news` übernimmt es in die Seite.
 - `btts_profil.py liste|rueckblick --cache <Ordner>` (01.12.2026, Wunsch des Nutzers) – Spiele finden, die so aufgebaut sind wie im
