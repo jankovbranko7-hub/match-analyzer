@@ -257,6 +257,14 @@ System E (aus drei FootyStats-PDFs des Nutzers, 30.11.2026; Version 2.0) liegt a
 Branch `system-e`** – Regeln, Berichte, Werkzeuge und Tippbuch. Hier (`forebet-system`) gibt es davon nichts. Schreibt der Nutzer
 „System E …“, auf den Branch `system-e` wechseln und dort arbeiten; nichts davon hierher zurückholen.
 
+## System H („Schattenmarkt“) – liegt nicht auf diesem Branch
+
+System H (eigenes Modell von Claude für die Ecken-Märkte, aus den erweiterten FootyStats-Feldern; Version 0.2, Probelauf nach vorn
+seit 01.12.2026) liegt auf Wunsch des Nutzers vom 01.12.2026 **nur auf dem Branch `system-h`** – Regeln (`SYSTEM-H.md`), Probe,
+Werkzeuge, Endmodell und Tippbuch. Dort liegen auch die Forschungsstände System F („Spielfilm“) und System G („Verbund“). Hier
+(`forebet-system`) gibt es davon nichts. Schreibt der Nutzer „System H …“, „Schattenmarkt …“ oder „Ecken-Liste …“, auf den Branch
+`system-h` wechseln und dort arbeiten; nichts davon hierher zurückholen.
+
 ## System D („Fünf-Regeln-System“) – liegt nicht auf diesem Branch
 
 System D (aus fünf FootyStats-PDFs des Nutzers, 29.11.2026) liegt auf Wunsch des Nutzers vom 30.11.2026 **nur auf dem Branch
