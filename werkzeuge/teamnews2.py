@@ -258,6 +258,37 @@ def cartola(_):
     return out, f"Stand zur Runde {runde}, Liste ohne Zeitstempel"
 
 
+def apifootball(liga_id):
+    """API-Football (bezahlter Datenanbieter, Abfrage „injuries“). Nur Spielsuche (Wunsch des Nutzers vom 03.12.2026).
+    Der Schlüssel liegt nicht im Projekt: Er ist in der Umgebung für v3.football.api-sports.io hinterlegt und wird beim Abruf eingesetzt."""
+    basis = "https://v3.football.api-sports.io"
+    liga = json.loads(hole(f"{basis}/leagues?id={liga_id}&current=true"))
+    if liga.get("errors"):
+        raise ValueError(f"API-Football meldet: {str(liga['errors'])[:120]}")
+    jahr = liga["response"][0]["seasons"][0]["year"]
+    d = json.loads(hole(f"{basis}/injuries?league={liga_id}&season={jahr}"))
+    if d.get("errors"):
+        raise ValueError(f"API-Football meldet: {str(d['errors'])[:120]}")
+    heute = time.strftime("%Y-%m-%d", time.gmtime())
+    out, naechstes = {}, {}
+    for e in d["response"]:
+        e["team"]["name"] = {"FC Copenhagen": "FC København"}.get(e["team"]["name"], e["team"]["name"])  # Name wie bei FootyStats
+    for e in d["response"]:
+        team, tag = e["team"]["name"], e["fixture"]["date"][:10]
+        out.setdefault(team, [])
+        if tag >= heute and tag < naechstes.get(team, "9999"):
+            naechstes[team] = tag
+    for e in d["response"]:
+        team, tag, p = e["team"]["name"], e["fixture"]["date"][:10], e["player"]
+        if tag != naechstes.get(team):
+            continue  # nur die Meldungen zum nächsten Spiel des Teams
+        grund = p.get("reason") or ""
+        status = ("gesperrt" if re.search(r"card|suspen", grund, re.I) else "fraglich" if p.get("type") == "Questionable" else "fehlt") + f" (Original: „{p.get('type')}“)"
+        out[team].append(dict(spieler=p.get("name") or "?", namen=[p.get("name") or ""], status=status, wortlaut=grund, seit="", pos="",
+                              mehr=f"Meldung zum Spiel am {tag[8:]}.{tag[5:7]}."))
+    return out, "Meldungen je Spiel; sie erscheinen meist erst 1–2 Tage vorher – eine leere Liste kann auch „noch nicht gemeldet“ heißen"
+
+
 def sportsgambler(slug):
     h = hole(f"https://www.sportsgambler.com/injuries/football/{slug}/")
     stand = re.search(r"Last Updated:\s*([^<]+)<", h)
@@ -288,13 +319,13 @@ LIGEN = [
     (("premier-league", "premier league"), [("offizielle Fantasy-Liste der Premier League", fpl, None, True), (SG, sportsgambler, "england-premier-league", False)]),
     (("champions-league", "champions league"), [("FútbolFantasy (Champions League)", futbolfantasy, "champions", True), (SG, sportsgambler, "uefa-champions-league", False)]),
     (("europa-league", "europa league"), [("FútbolFantasy (Europa League)", futbolfantasy, "europa-league", True), (SG, sportsgambler, "uefa-europa-league", False)]),
-    (("ligue-1", "ligue 1"), [(SG, sportsgambler, "france-ligue-1", False)]),
+    (("ligue-1", "ligue 1"), [("API-Football (Datenanbieter)", apifootball, 61, True), (SG, sportsgambler, "france-ligue-1", False)]),
     (("championship",), [("offizielle Fantasy-Liste der EFL", efl, "Championship", True), (SG, sportsgambler, "england-championship", False)]),
     (("league-one", "league one"), [("offizielle Fantasy-Liste der EFL", efl, "League One", True)]),
     (("league-two", "league two"), [("offizielle Fantasy-Liste der EFL", efl, "League Two", True)]),
-    (("eredivisie",), [(SG, sportsgambler, "netherlands-eredivisie", False)]),
+    (("eredivisie",), [("API-Football (Datenanbieter)", apifootball, 88, True), (SG, sportsgambler, "netherlands-eredivisie", False)]),
     (("primeira-liga", "primeira liga", "liga portugal"), [("offizielle Fantasy-Liste der Liga Portugal", fpl, "fantasy.ligaportugal.pt", True), (SG, sportsgambler, "portugal-primeira-liga", False)]),
-    (("super-lig", "super lig", "süper lig", "turkish"), [(SG, sportsgambler, "turkey-super-lig", False)]),
+    (("super-lig", "super lig", "süper lig", "turkish"), [("API-Football (Datenanbieter)", apifootball, 203, True), (SG, sportsgambler, "turkey-super-lig", False)]),
     (("scottish-premiership", "scottish premiership"), [(SG, sportsgambler, "scotland-premiership", False)]),
     # Nur Spielsuche (Branch `spielsuche`, Wunsch des Nutzers vom 03.12.2026) – nicht Teil des Sports-Mole-Checks:
     (("la-liga-2",), [("FútbolFantasy (LaLiga 2)", futbolfantasy, "laliga2", True), (SG, sportsgambler, "spain-la-liga-2", False)]),
@@ -305,12 +336,12 @@ LIGEN = [
     (("conference-league",), [(SG, sportsgambler, "uefa-europa-conference-league", False)]),
     (("austria-bundesliga",), [(SG, sportsgambler, "austria-bundesliga", False)]),
     (("belgium-pro-league",), [(SG, sportsgambler, "belgium-first-division-a", False)]),
-    (("denmark-superliga",), [(SG, sportsgambler, "denmark-superliga", False)]),
+    (("denmark-superliga",), [("API-Football (Datenanbieter)", apifootball, 119, True), (SG, sportsgambler, "denmark-superliga", False)]),
     (("switzerland-super-league",), [(SG, sportsgambler, "switzerland-super-league", False)]),
     (("serie-b",), [(SG, sportsgambler, "italy-serie-b", False)]),
     (("liga-mx",), [(SG, sportsgambler, "mexico-liga-mx", False)]),
     (("argentina-primera",), [(SG, sportsgambler, "argentine-primera-division", False)]),
-    (("mls",), [(SG, sportsgambler, "usa-mls", False)]),
+    (("mls",), [("API-Football (Datenanbieter)", apifootball, 253, True), (SG, sportsgambler, "usa-mls", False)]),
     (("ireland-premier",), [(SG, sportsgambler, "ireland-premier-division", False)]),
 ]
 

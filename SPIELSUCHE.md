@@ -57,6 +57,18 @@ Branch `system-h`).
   Ausfallquelle:** Ligue 2, Eerste Divisie, Griechenland, Japan, 3. Liga, Österreich 2. Liga, Portugal LigaPro, Türkei 1. Lig,
   Polen (beide), Serbien, Bulgarien, Litauen, Irland First Division, Nations League, Chile, Ecuador, Paraguay (beide), Bolivien,
   USL. Ohne **Länderquelle** (nur Sammelseite): Ligue 1, 2. Bundesliga, Eredivisie, Süper Lig.
+- **API-Football als Länderquelle** (Wunsch des Nutzers vom 03.12.2026; der Nutzer hat dafür das Paket „Pro“ gebucht, 7.500
+  Abrufe am Tag, zunächst bis 03.01.2027): Abfrage „injuries“ für **Ligue 1, Eredivisie, Süper Lig, Dänemark Superliga und MLS**
+  (`teamnews2.py`, `apifootball`) – zählt in der Spielsuche als Beleg. Geprüft am 03.12.2026: Fulham 4 von 4 Namen wie in der
+  offiziellen Fantasy-Liste, Tottenham alle 5 Verletzten ebenso, Bayern 10 Einträge gegen 9 bei LigaInsider (mit Kimmich-Sperre).
+  Die Meldungen hängen am Spiel und erscheinen meist erst 1–2 Tage vorher: eine leere Liste kann „noch nicht gemeldet“ heißen.
+  Position des Spielers liefert der Anbieter nicht. **Ohne Ausfalldaten dort** (Abfrage leer, am 03.12.2026 geprüft bzw. laut
+  Ligaliste des Anbieters): 2. Bundesliga, 3. Liga, Österreich (beide), Belgien, Schweiz, Serie B, Ligue 2, Eerste Divisie,
+  Griechenland, Polen, Serbien, Bulgarien, Türkei 1. Lig, Portugal, Segunda, Schottland, Saudi-Arabien, League Two, Mexiko,
+  Argentinien, Chile, Ecuador, Paraguay, Bolivien, Japan, Irland, Litauen, USL, Conference League, Nations League. Aufstellungen
+  führt der Anbieter für fast alle Ligen (erst kurz vor dem Anstoß) – nicht eingebaut. **Schlüssel:** nicht im Projekt; er ist in
+  der Umgebung des Nutzers für `v3.football.api-sports.io` hinterlegt und wird beim Abruf eingesetzt. Sports Monks (29 € für 5
+  Ligen) und TheStatsAPI (ab 50 $) hat der Nutzer nicht gewählt. Nur für die Spielsuche.
 - **Bedienung:** Formart „Heim / Auswärts“ oder „Gesamt“ · Schnellfilter · jeder Filter einzeln ein- und ausschaltbar mit „von“
   und „bis“ · sortieren nach jeder Kennzahl · Team oder Liga suchen · Stern heftet ein Team oben an (merkt sich nur das Gerät).
 - **Ablauf** (Auslöser: der Nutzer schreibt „Spielsuche <Datum>“): `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>`

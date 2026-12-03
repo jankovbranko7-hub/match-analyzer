@@ -281,6 +281,8 @@ mit Claudes Auswahl. **Nicht mit System H verwechseln** (Ecken-Modell, Branch `s
   der EFL (Championship, League One, League Two) und für Schottland der BBC-Beitrag „<Heim> v <Gast>: Team news“ – Einzelheiten
   in `SPIELSUCHE.md`; dazu am selben Tag offizielle Fantasy-Listen für Portugal, Schweden, Norwegen, Saudi-Arabien, Cartola FC
   für Brasilien, FútbolFantasy für Spaniens Segunda und den Europapokal sowie die Sammelseite für weitere Ligen (Liste dort).
+  Seit 03.12.2026 außerdem **API-Football** (bezahltes Paket des Nutzers) für Ligue 1, Eredivisie, Süper Lig, Dänemark und MLS;
+  der Schlüssel liegt nur in der Umgebung (für `v3.football.api-sports.io`), nie im Projekt oder im Chat.
   Nur für die Spielsuche; nicht in den Sports-Mole-Check übernehmen. Für `auswahl_news.py` zusätzlich
   `pip install lightgbm`.
 - Die Seite aktualisiert sich **nicht von selbst** – sie zeigt immer den Tag und Stand des letzten Laufs.
