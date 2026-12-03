@@ -69,6 +69,16 @@ Branch `system-h`).
   führt der Anbieter für fast alle Ligen (erst kurz vor dem Anstoß) – nicht eingebaut. **Schlüssel:** nicht im Projekt; er ist in
   der Umgebung des Nutzers für `v3.football.api-sports.io` hinterlegt und wird beim Abruf eingesetzt. Sports Monks (29 € für 5
   Ligen) und TheStatsAPI (ab 50 $) hat der Nutzer nicht gewählt. Nur für die Spielsuche.
+- **Quellenvergleich** (Wunsch des Nutzers vom 03.12.2026: „Prüfe die Quellen gegeneinander“): `werkzeuge/quellenvergleich.py`
+  misst die Teamnews-Quellen an den echten Aufstellungen (API-Football). `rueckblick` prüft API-Football am letzten Spieltag
+  (nur dort bleiben die Meldungen je Spiel nachlesbar); `stand --aus spielsuche/quellenvergleich-JJJJ-MM-TT.json` legt die
+  heutigen Listen aller Quellen ab; `auswertung --aus …` prüft sie nach den Spielen. **Rückblick 03.12.2026** (16 Ligen):
+  „fehlt“ gemeldet und wirklich nicht im Kader 1.265 von 1.309 (97 %; 11 standen trotzdem in der Startelf); neu fehlende
+  Stammspieler vorher gemeldet 131 von 215 (61 %) – Serie A 87 %, Eliteserien 85 %, Ligue 1 82 %, La Liga 80 %, Bundesliga
+  79 %, Eredivisie 78 %, Brasilien 74 %, Premier League 67 %, MLS 62 %, Championship 47 %, Allsvenskan 42 %, League One 25 %,
+  Süper Lig 22 %, Dänemark 22 % (je Liga nur 8–35 Fälle, ein Spieltag). Ob der Anbieter Meldungen nach dem Anpfiff nachträgt,
+  ist nicht erkennbar. Abgelegt am 03.12.2026: 196 Teams (Spiele 03.–07.12.) – Auswertung steht aus. Schreibt der Nutzer
+  „Quellenvergleich auswerten“, läuft `auswertung` mit dieser Datei; Ergebnis als Liste in den Chat.
 - **Bedienung:** Formart „Heim / Auswärts“ oder „Gesamt“ · Schnellfilter · jeder Filter einzeln ein- und ausschaltbar mit „von“
   und „bis“ · sortieren nach jeder Kennzahl · Team oder Liga suchen · Stern heftet ein Team oben an (merkt sich nur das Gerät).
 - **Ablauf** (Auslöser: der Nutzer schreibt „Spielsuche <Datum>“): `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>`

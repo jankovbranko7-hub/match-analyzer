@@ -285,6 +285,8 @@ mit Claudes Auswahl. **Nicht mit System H verwechseln** (Ecken-Modell, Branch `s
   der Schlüssel liegt nur in der Umgebung (für `v3.football.api-sports.io`), nie im Projekt oder im Chat.
   Nur für die Spielsuche; nicht in den Sports-Mole-Check übernehmen. Für `auswahl_news.py` zusätzlich
   `pip install lightgbm`.
+- **„Quellenvergleich auswerten“** (seit 03.12.2026): `werkzeuge/quellenvergleich.py auswertung` mit der abgelegten Datei in
+  `spielsuche/` laufen lassen und das Ergebnis je Quelle als Liste in den Chat (Abschnitt „Quellenvergleich“ in `SPIELSUCHE.md`).
 - Die Seite aktualisiert sich **nicht von selbst** – sie zeigt immer den Tag und Stand des letzten Laufs.
 - Mappe und Urteile committen und auf `spielsuche` pushen. „Analyse …“, „Vorprüfung …“, „Kontrolle“ bleiben der
   Sports-Mole-Check (dafür auf `forebet-system` arbeiten).
