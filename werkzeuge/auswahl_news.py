@@ -50,6 +50,8 @@ LIGA = {"England Premier League": ("premier-league", "eng.1"), "England Champion
         "Europe UEFA Europa Conference League": ("conference-league", "uefa.europa.conf"), "International UEFA Nations League": (None, "uefa.nations"),
         "Chile Primera División": (None, "chi.1"), "Ecuador Primera Categoría Serie A": (None, "ecu.1"), "Paraguay Division Profesional": (None, "par.1"),
         "Bolivia LFPB": (None, "bol.1"), "USA USL Championship": (None, "usa.usl.1")}
+# FootyStats-Name → Name in der Länderquelle, wenn teamnews2 das Team sonst nicht eindeutig findet (03.12.2026)
+T2_NAME = {"Al Draih": "Diriyah Club"}
 FUELL = {"fc", "cf", "afc", "sc", "sv", "ac", "as", "cd", "ud", "club", "de", "the", "1", "fk", "sk", "bk", "if"}
 
 
@@ -58,6 +60,7 @@ def norm(s):
     s = s.replace("munchen", "munich").replace("monchengladbach", "gladbach").replace("m'gladbach", "gladbach")
     s = s.replace("kbenhavn", "copenhagen").replace("kobenhavn", "copenhagen")
     s = s.replace("heart of midlothian", "hearts").replace("wolverhampton wanderers", "wolves").replace("internazionale", "inter")
+    s = s.replace("tottenham hotspur", "spurs").replace("draih", "diriyah")   # 03.12.2026: Sports Mole schreibt „Spurs“ und „Al Diriyah“
     return {w for w in re.split(r"[^a-z0-9]+", s) if w and w not in FUELL}
 
 
@@ -200,7 +203,7 @@ def main():
         zeilen = []
         if liga:
             try:
-                zeilen = [x for x in t2.bericht(liga, z["h"], z["a"], [], []) if x.strip()]
+                zeilen = [x for x in t2.bericht(liga, T2_NAME.get(z["h"], z["h"]), T2_NAME.get(z["a"], z["a"]), [], []) if x.strip()]
                 P("\n".join(x[:400] for x in zeilen[:60]))
             except Exception as e:                           # noqa: BLE001
                 P(f"- nicht abrufbar ({type(e).__name__}: {str(e)[:80]})")
