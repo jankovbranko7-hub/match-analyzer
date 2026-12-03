@@ -4,7 +4,8 @@
 Trägt für jedes Spiel der Auswahl (Heimsieg, Beide treffen) zusammen, was den reinen Zahlen fehlt:
   1. Sports Mole – der Teamnews-Teil des Vorschau-Artikels (wer fehlt, wer fraglich ist), ohne „We say“.
   2. Länderquelle – Ausfall- und Sperrenlisten (`teamnews2.py`: LigaInsider, FútbolFantasy, Fantacalcio, Fantasy-Liste der
-     Premier League; sonst die Sammelseite).
+     Premier League, seit 03.12.2026 die offizielle Fantasy-Liste der EFL für Championship, League One und League Two; sonst die
+     Sammelseite). Für Schottland seit 03.12.2026 zusätzlich der Beitrag „<Heim> v <Gast>: Team news“ von BBC Sport.
   3. ESPN – die Startelf der letzten 5 Ligaspiele je Team: Wer dort mindestens 3-mal begann, gilt als Stammspieler; dazu die
      Tore in diesen Spielen.
 Das Werkzeug bewertet nichts. Das Urteil je Spiel schreibt Claude nach dem Lesen in eine JSON-Datei
@@ -33,7 +34,7 @@ import teamnews2 as t2  # noqa: E402
 
 P = print
 # FootyStats-Liga → (Liga-Name für teamnews2, ESPN-Kürzel)
-LIGA = {"England Premier League": ("premier-league", "eng.1"), "England Championship": ("championship", "eng.2"), "England EFL League One": ("league-one", "eng.3"),
+LIGA = {"England Premier League": ("premier-league", "eng.1"), "England Championship": ("championship", "eng.2"), "England EFL League One": ("league-one", "eng.3"), "England EFL League Two": ("league-two", "eng.4"),
         "Scotland Premiership": ("scottish-premiership", "sco.1"), "Germany Bundesliga": ("bundesliga", "ger.1"), "Germany 2. Bundesliga": ("2-bundesliga", "ger.2"),
         "Spain La Liga": ("la-liga", "esp.1"), "Spain Segunda División": (None, "esp.2"), "Italy Serie A": ("serie-a", "ita.1"), "Italy Serie B": (None, "ita.2"),
         "France Ligue 1": ("ligue-1", "fra.1"), "France Ligue 2": (None, "fra.2"), "Netherlands Eredivisie": ("eredivisie", "ned.1"),
@@ -71,6 +72,61 @@ def sm_teamnews(heim, gast, liste):
     teil = text[a + 1:] if a is not None else [x for x in text if re.search(r"injur|suspen|doubt|absent|unavailable|ruled out|sidelined|miss ", x, re.I)]
     teil = [x for x in teil if len(x) > 60 and "possible starting lineup" not in x.lower()][:8]
     return [f"- Vorschau: {best[3]} ({best[1]}, {best[2]})"] + [f"  > {x}" for x in teil] if teil else [f"- Vorschau {best[3]} gefunden, aber ohne erkennbaren Teamnews-Teil"]
+
+
+# Schottland: BBC Sport führt je Verein eine Seite mit Kurzbeiträgen; vor jedem Ligaspiel erscheint dort „<Heim> v <Gast>: Team news“
+# (Wunsch des Nutzers vom 03.12.2026: mehr Teamnews für Ligen ohne Länderquelle).
+BBC_LIGEN = {"Scotland Premiership"}
+BBC_SLUG = {"hearts": "heart-of-midlothian", "heart of midlothian": "heart-of-midlothian", "st. mirren": "st-mirren", "st mirren": "st-mirren",
+            "st. johnstone": "st-johnstone", "st johnstone": "st-johnstone"}
+
+
+BBC_MONAT = {m: k + 1 for k, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august", "september",
+                                              "october", "november", "december"))}
+
+
+def bbc_alter(zeit, anstoss):
+    """Tage zwischen Beitrag und Anstoß (ohne Datum im Zeitstempel = heute → 0); None, wenn das Datum nicht lesbar ist."""
+    m = re.search(r"(\d{1,2}) ([A-Za-z]+)\s*$", zeit or "")
+    if not m:
+        return 0
+    mon = BBC_MONAT.get(m.group(2).lower())
+    if not mon:
+        return None
+    a = time.localtime(anstoss)
+    jahr = a.tm_year - 1 if mon > a.tm_mon + 6 else a.tm_year      # Beitrag aus dem Dezember, Spiel im Januar
+    return (time.mktime((a.tm_year, a.tm_mon, a.tm_mday, 0, 0, 0, 0, 0, -1)) - time.mktime((jahr, mon, int(m.group(1)), 0, 0, 0, 0, 0, -1))) / 86400
+
+
+def bbc_teamnews(heim, gast, anstoss):
+    """Beitrag „<Heim> v <Gast>: Team news“ von der BBC-Vereinsseite (erst Heim, dann Gast) oder ein Hinweis, dass es keinen gibt."""
+    fehler = []
+    for team in (heim, gast):
+        slug = BBC_SLUG.get(team.lower().strip()) or re.sub(r"[^a-z0-9]+", "-", team.lower().replace(".", "")).strip("-")
+        try:
+            h = t2.hole(f"https://www.bbc.com/sport/football/teams/{slug}")
+        except Exception as e:                               # noqa: BLE001
+            fehler.append(f"{team}: Seite nicht lesbar ({type(e).__name__})")
+            continue
+        for p in re.split(r'<article data-testid="content-post"', h)[1:]:
+            kopf = re.search(r"HeadlineWrap[^>]*><span>([^<]*)</span>", p)
+            titel = t2.sauber(kopf.group(1)) if kopf else ""
+            if "team news" not in titel.lower() or " v " not in titel:
+                continue
+            links, rechts = titel.split(":")[0].split(" v ", 1)
+            if min(aehnlich(heim, links), aehnlich(gast, rechts)) < 0.6:
+                continue                                     # Beitrag zu einem anderen (älteren) Spiel
+            zeit = re.search(r"published at ([^<]*)<", p)
+            alter = bbc_alter(zeit.group(1) if zeit else "", anstoss)
+            if alter is None or not -1 <= alter <= 3:
+                fehler.append(f"älterer Beitrag „{titel}“ ({zeit.group(1) if zeit else '?'}) gehört nicht zu diesem Spiel")
+                break                                        # Beiträge stehen neueste zuerst – ein neuerer zu dieser Paarung fehlt
+            text = [t2.sauber(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", p, re.S)]
+            text = [x for x in text if len(x) > 30][:8]
+            return [f"- BBC Sport · „{titel}“ · veröffentlicht {zeit.group(1) if zeit else '?'} (britische Zeit; ohne Datum = am Tag des Abrufs)"] \
+                + [f"  > {x}" for x in text] if text else [f"- BBC Sport: Beitrag „{titel}“ gefunden, aber ohne lesbaren Text"]
+    return ["- BBC Sport: kein Beitrag „Team news“ zu diesem Spiel auf den Vereinsseiten (erscheint meist am Spieltag)"
+            + (" · " + "; ".join(dict.fromkeys(fehler)) if fehler else "")]
 
 
 def espn_stamm(code, heim, gast):
@@ -139,6 +195,9 @@ def main():
                 P(f"- nicht abrufbar ({type(e).__name__}: {str(e)[:80]})")
         else:
             P("- für diese Liga ist keine Länderquelle eingerichtet")
+        if z["liga"] in BBC_LIGEN:
+            P("### BBC Sport")
+            P("\n".join(bbc_teamnews(z["h"], z["a"], z["t"])))
         P("### ESPN")
         P("\n".join(espn_stamm(code, z["h"], z["a"])) if code else "- für diese Liga ist kein ESPN-Kürzel hinterlegt")
 

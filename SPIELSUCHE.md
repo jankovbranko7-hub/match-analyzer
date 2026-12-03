@@ -32,6 +32,14 @@ Branch `system-h`).
   Stammspielern (mit Namen); **nicht geprüft**, wenn es keine lesbare Quelle gibt. Die Regel ist eine Setzung von Claude, nicht
   an alten Spielen geprüft. Mappe: `spielsuche/mappe-JJJJ-MM-TT.md`. Teamnews gibt es erst
   rund einen Tag vor dem Anstoß; liegt der gewünschte Tag weiter weg, steht „nicht geprüft“ dabei.
+- **Mehr Teamnews für Ligen ohne Länderquelle** (Wunsch des Nutzers vom 03.12.2026, nach der Beobachtung, dass Spiele mit
+  „in Ordnung“ häufiger eintrafen): (1) **offizielle Fantasy-Liste der EFL** (`fantasy.efl.com`) als Länderquelle für
+  Championship, League One und League Two – je Spieler verletzt/fraglich/gesperrt, Art, Beginn, erwartete Rückkehr, Dauer der
+  Sperre (`teamnews2.py`, Parser `efl`); (2) **BBC Sport** für die schottische Premiership – der Beitrag „<Heim> v <Gast>: Team
+  news“ von der Vereinsseite, nur wenn er höchstens 3 Tage vor dem Anstoß erschien (`auswahl_news.py`, Abschnitt „BBC Sport“ in
+  der Mappe; erscheint meist erst am Spieltag). Beides sind Befehlszeilen-Werkzeuge im Repo. Geprüft und **nicht verwendet**,
+  weil die Seiten den Abruf sperren: Transfermarkt, Sofascore, WhoScored, Premier Injuries, Football Web Pages. Für Bolivien
+  gibt es weiter keine Quelle. Diese Quellen gelten **nur für die Spielsuche**, nicht für den Sports-Mole-Check.
 - **Bedienung:** Formart „Heim / Auswärts“ oder „Gesamt“ · Schnellfilter · jeder Filter einzeln ein- und ausschaltbar mit „von“
   und „bis“ · sortieren nach jeder Kennzahl · Team oder Liga suchen · Stern heftet ein Team oben an (merkt sich nur das Gerät).
 - **Ablauf** (Auslöser: der Nutzer schreibt „Spielsuche <Datum>“): `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>`

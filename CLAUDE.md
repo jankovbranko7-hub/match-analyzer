@@ -277,6 +277,10 @@ mit Claudes Auswahl. **Nicht mit System H verwechseln** (Ecken-Modell, Branch `s
   und Teamnews-Urteil; dazu „Probelauf, kein Gewinnversprechen“.
 - **Fables Auswahl betrifft nur die sechs Märkte** (Heimsieg, Auswärtssieg, Beide treffen Ja/Nein, Über/Unter 2,5) – **keine
   Ecken-Wetten** (Wunsch des Nutzers vom 01.12.2026).
+- **Teamnews-Quellen der Spielsuche** (ergänzt am 03.12.2026 auf Wunsch des Nutzers): zusätzlich die offizielle Fantasy-Liste
+  der EFL (Championship, League One, League Two) und für Schottland der BBC-Beitrag „<Heim> v <Gast>: Team news“ – Einzelheiten
+  in `SPIELSUCHE.md`. Nur für die Spielsuche; nicht in den Sports-Mole-Check übernehmen. Für `auswahl_news.py` zusätzlich
+  `pip install lightgbm`.
 - Die Seite aktualisiert sich **nicht von selbst** – sie zeigt immer den Tag und Stand des letzten Laufs.
 - Mappe und Urteile committen und auf `spielsuche` pushen. „Analyse …“, „Vorprüfung …“, „Kontrolle“ bleiben der
   Sports-Mole-Check (dafür auf `forebet-system` arbeiten).
