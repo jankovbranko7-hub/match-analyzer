@@ -40,6 +40,19 @@ Branch `system-h`).
   der Mappe; erscheint meist erst am Spieltag). Beides sind Befehlszeilen-Werkzeuge im Repo. Geprüft und **nicht verwendet**,
   weil die Seiten den Abruf sperren: Transfermarkt, Sofascore, WhoScored, Premier Injuries, Football Web Pages. Für Bolivien
   gibt es weiter keine Quelle. Diese Quellen gelten **nur für die Spielsuche**, nicht für den Sports-Mole-Check.
+- **Alle Ligen eingerichtet, soweit es eine lesbare Quelle gibt** (Wunsch des Nutzers vom 03.12.2026). Neue **Länderquellen**
+  (offizielle Listen, zählen als Beleg): Portugal Liga NOS – offizielle Fantasy-Liste der Liga Portugal; Spanien Segunda –
+  FútbolFantasy (LaLiga 2); Schweden Allsvenskan und Norwegen Eliteserien – offizielle Fantasy-Listen; Saudi Pro League –
+  offizielle Fantasy-Liste; Brasilien Serie A – Cartola FC; Champions League und Europa League – FútbolFantasy (war im Werkzeug,
+  jetzt an die Spielsuche angeschlossen). Neu nur mit **Sammelseite** (kein Beleg, nur Hinweis): Conference League, Österreich
+  Bundesliga, Belgien, Dänemark, Schweiz, Italien Serie B, Mexiko, Argentinien, MLS, Irland Premier Division. Neue
+  **ESPN-Stammelf**: Champions/Europa/Conference/Nations League, Schweden, Dänemark, Mexiko, Argentinien, MLS, Chile, Ecuador,
+  Paraguay, Bolivien, USL. **Geprüft und nicht verwendet:** LigaInsider für die 2. Bundesliga (führt dort nur Erstligisten),
+  FútbolFantasy für Portugal (Stand 2017/18), MLS-Fantasy (Daten von 2025), Rotowire (Bezahlschranke), FC Update und zerozero
+  (Abruf gesperrt), ESPN-Verletztenlisten (leer), DFB-Sperrenseite der 3. Liga (ohne lesbare Liste). **Weiter ohne jede
+  Ausfallquelle:** Ligue 2, Eerste Divisie, Griechenland, Japan, 3. Liga, Österreich 2. Liga, Portugal LigaPro, Türkei 1. Lig,
+  Polen (beide), Serbien, Bulgarien, Litauen, Irland First Division, Nations League, Chile, Ecuador, Paraguay (beide), Bolivien,
+  USL. Ohne **Länderquelle** (nur Sammelseite): Ligue 1, 2. Bundesliga, Eredivisie, Süper Lig.
 - **Bedienung:** Formart „Heim / Auswärts“ oder „Gesamt“ · Schnellfilter · jeder Filter einzeln ein- und ausschaltbar mit „von“
   und „bis“ · sortieren nach jeder Kennzahl · Team oder Liga suchen · Stern heftet ein Team oben an (merkt sich nur das Gerät).
 - **Ablauf** (Auslöser: der Nutzer schreibt „Spielsuche <Datum>“): `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>`

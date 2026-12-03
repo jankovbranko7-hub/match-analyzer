@@ -186,8 +186,10 @@ def fantacalcio(_):
     return out, "kein Stand auf der Seite (Datum steht meist im Wortlaut)"
 
 
-def fpl(_):
-    d = json.loads(hole("https://fantasy.premierleague.com/api/bootstrap-static/"))
+def fpl(basis=None):
+    """Offizielle Fantasy-Liste der Premier League; mit `basis` dieselbe Bauart bei anderen Ligen (nur Spielsuche, 03.12.2026:
+    Liga Portugal, Allsvenskan, Eliteserien, Saudi Pro League)."""
+    d = json.loads(hole(f"https://{basis or 'fantasy.premierleague.com'}/api/bootstrap-static/"))
     teams = {t["id"]: t["name"] for t in d["teams"]}
     pos = {t["id"]: t["singular_name"] for t in d["element_types"]}
     art = {"i": "fehlt (injured)", "d": "fraglich (doubtful)", "s": "gesperrt (suspended)", "n": "unklar (not available)"}
@@ -195,6 +197,8 @@ def fpl(_):
     for e in d["elements"]:
         if e["status"] not in art:
             continue  # a = verfügbar, u = nicht mehr im Kader (Leihe/Wechsel)
+        if basis and e["status"] == "n" and re.search(r"loan|emprestado|transfer|utl[åa]n|left the club", e.get("news") or "", re.I):
+            continue  # andere Ligen führen verliehene Spieler als „not available“ – kein Ausfall
         ch = e.get("chance_of_playing_next_round")
         out[teams[e["team"]]].append(dict(
             spieler=e["web_name"], namen=[f"{e.get('first_name', '')} {e.get('second_name', '')}".strip()],
@@ -233,6 +237,27 @@ def efl(wettbewerb):
     return out, "Liste ohne Zeitstempel – je Spieler Beginn des Ausfalls"
 
 
+def cartola(_):
+    """Cartola FC (Globo) – offizielles Fantasy-Spiel der brasilianischen Serie A. Nur Spielsuche (Wunsch des Nutzers vom 03.12.2026)."""
+    d = json.loads(hole("https://api.cartola.globo.com/atletas/mercado"))
+    # „apelido“ ist der Spitzname (Galo, Furacão …), „nome“ das Kürzel – der Vereinsname steckt im slug
+    teams = {int(k): (v.get("slug") or v.get("nome") or "?").replace("-", " ").title() for k, v in d["clubes"].items()}
+    alias = {"Atletico Mg": "Atlético Mineiro", "Atletico Pr": "Athletico Paranaense", "Bragantino": "RB Bragantino"}
+    teams = {k: alias.get(v, v) for k, v in teams.items()}
+    pos = {int(k): v["nome"] for k, v in d["posicoes"].items()}
+    art = {5: "fehlt (Contundido – verletzt)", 3: "gesperrt (Suspenso)", 2: "fraglich (Dúvida)"}
+    out = {n: [] for n in teams.values()}
+    runde = None
+    for e in d["atletas"]:
+        runde = runde or e.get("rodada_id")
+        if e.get("status_id") not in art or e.get("clube_id") not in teams or e.get("posicao_id") == 6:
+            continue  # 7 = Provável (verfügbar), 6 = Nulo (nicht im Aufgebot, ohne Grund); Position 6 = Trainer
+        out[teams[e["clube_id"]]].append(dict(
+            spieler=e.get("apelido") or e.get("nome") or "?", namen=[e.get("nome") or ""], status=art[e["status_id"]], wortlaut="",
+            seit="", pos=pos.get(e.get("posicao_id"), ""), mehr=f"{e.get('jogos_num', 0)} Liga-Einsätze"))
+    return out, f"Stand zur Runde {runde}, Liste ohne Zeitstempel"
+
+
 def sportsgambler(slug):
     h = hole(f"https://www.sportsgambler.com/injuries/football/{slug}/")
     stand = re.search(r"Last Updated:\s*([^<]+)<", h)
@@ -268,9 +293,25 @@ LIGEN = [
     (("league-one", "league one"), [("offizielle Fantasy-Liste der EFL", efl, "League One", True)]),
     (("league-two", "league two"), [("offizielle Fantasy-Liste der EFL", efl, "League Two", True)]),
     (("eredivisie",), [(SG, sportsgambler, "netherlands-eredivisie", False)]),
-    (("primeira-liga", "primeira liga", "liga portugal"), [(SG, sportsgambler, "portugal-primeira-liga", False)]),
+    (("primeira-liga", "primeira liga", "liga portugal"), [("offizielle Fantasy-Liste der Liga Portugal", fpl, "fantasy.ligaportugal.pt", True), (SG, sportsgambler, "portugal-primeira-liga", False)]),
     (("super-lig", "super lig", "süper lig", "turkish"), [(SG, sportsgambler, "turkey-super-lig", False)]),
     (("scottish-premiership", "scottish premiership"), [(SG, sportsgambler, "scotland-premiership", False)]),
+    # Nur Spielsuche (Branch `spielsuche`, Wunsch des Nutzers vom 03.12.2026) – nicht Teil des Sports-Mole-Checks:
+    (("la-liga-2",), [("FútbolFantasy (LaLiga 2)", futbolfantasy, "laliga2", True), (SG, sportsgambler, "spain-la-liga-2", False)]),
+    (("allsvenskan",), [("offizielle Fantasy-Liste der Allsvenskan", fpl, "fantasy.allsvenskan.se", True), (SG, sportsgambler, "sweden-allsvenskan", False)]),
+    (("eliteserien",), [("offizielle Fantasy-Liste der Eliteserien", fpl, "fantasy.eliteserien.no", True), (SG, sportsgambler, "norway-eliteserien", False)]),
+    (("saudi-pro-league",), [("offizielle Fantasy-Liste der Saudi Pro League", fpl, "en.fantasy.spl.com.sa", True)]),
+    (("brazil-serie-a",), [("Cartola FC (offizielles Fantasy-Spiel)", cartola, None, True), (SG, sportsgambler, "brazil-serie-a", False)]),
+    (("conference-league",), [(SG, sportsgambler, "uefa-europa-conference-league", False)]),
+    (("austria-bundesliga",), [(SG, sportsgambler, "austria-bundesliga", False)]),
+    (("belgium-pro-league",), [(SG, sportsgambler, "belgium-first-division-a", False)]),
+    (("denmark-superliga",), [(SG, sportsgambler, "denmark-superliga", False)]),
+    (("switzerland-super-league",), [(SG, sportsgambler, "switzerland-super-league", False)]),
+    (("serie-b",), [(SG, sportsgambler, "italy-serie-b", False)]),
+    (("liga-mx",), [(SG, sportsgambler, "mexico-liga-mx", False)]),
+    (("argentina-primera",), [(SG, sportsgambler, "argentine-primera-division", False)]),
+    (("mls",), [(SG, sportsgambler, "usa-mls", False)]),
+    (("ireland-premier",), [(SG, sportsgambler, "ireland-premier-division", False)]),
 ]
 
 

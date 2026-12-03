@@ -34,20 +34,29 @@ import teamnews2 as t2  # noqa: E402
 
 P = print
 # FootyStats-Liga → (Liga-Name für teamnews2, ESPN-Kürzel)
-LIGA = {"England Premier League": ("premier-league", "eng.1"), "England Championship": ("championship", "eng.2"), "England EFL League One": ("league-one", "eng.3"), "England EFL League Two": ("league-two", "eng.4"),
-        "Scotland Premiership": ("scottish-premiership", "sco.1"), "Germany Bundesliga": ("bundesliga", "ger.1"), "Germany 2. Bundesliga": ("2-bundesliga", "ger.2"),
-        "Spain La Liga": ("la-liga", "esp.1"), "Spain Segunda División": (None, "esp.2"), "Italy Serie A": ("serie-a", "ita.1"), "Italy Serie B": (None, "ita.2"),
+LIGA = {"England Premier League": ("premier-league", "eng.1"), "England Championship": ("championship", "eng.2"), "England EFL League One": ("league-one", "eng.3"),
+        "England EFL League Two": ("league-two", "eng.4"), "Scotland Premiership": ("scottish-premiership", "sco.1"),
+        "Germany Bundesliga": ("bundesliga", "ger.1"), "Germany 2. Bundesliga": ("2-bundesliga", "ger.2"),
+        "Spain La Liga": ("la-liga", "esp.1"), "Spain Segunda División": ("la-liga-2", "esp.2"), "Italy Serie A": ("serie-a", "ita.1"), "Italy Serie B": ("serie-b", "ita.2"),
         "France Ligue 1": ("ligue-1", "fra.1"), "France Ligue 2": (None, "fra.2"), "Netherlands Eredivisie": ("eredivisie", "ned.1"),
         "Netherlands Eerste Divisie": (None, "ned.2"), "Portugal Liga NOS": ("primeira-liga", "por.1"), "Turkey Süper Lig": ("super-lig", "tur.1"),
-        "Belgium Pro League": (None, "bel.1"), "Austria Bundesliga": (None, "aut.1"), "Switzerland Super League": (None, "sui.1"),
-        "Greece Super League": (None, "gre.1"), "Brazil Serie A": (None, "bra.1"), "Japan J1 League": (None, "jpn.1"),
-        "Saudi Arabia Professional League": (None, "ksa.1"), "Norway Eliteserien": (None, "nor.1")}
+        "Belgium Pro League": ("belgium-pro-league", "bel.1"), "Austria Bundesliga": ("austria-bundesliga", "aut.1"),
+        "Switzerland Super League": ("switzerland-super-league", "sui.1"), "Greece Super League": (None, "gre.1"), "Brazil Serie A": ("brazil-serie-a", "bra.1"),
+        "Japan J1 League": (None, "jpn.1"), "Saudi Arabia Professional League": ("saudi-pro-league", "ksa.1"), "Norway Eliteserien": ("eliteserien", "nor.1"),
+        # ergänzt am 03.12.2026 (Wunsch des Nutzers: alle Ligen einrichten, soweit es eine lesbare Quelle gibt)
+        "Sweden Allsvenskan": ("allsvenskan", "swe.1"), "Denmark Superliga": ("denmark-superliga", "den.1"), "Mexico Liga MX": ("liga-mx", "mex.1"),
+        "Argentina Primera División": ("argentina-primera", "arg.1"), "USA MLS": ("mls", "usa.1"), "Republic of Ireland Premier Division": ("ireland-premier", None),
+        "Europe UEFA Champions League": ("champions-league", "uefa.champions"), "Europe UEFA Europa League": ("europa-league", "uefa.europa"),
+        "Europe UEFA Europa Conference League": ("conference-league", "uefa.europa.conf"), "International UEFA Nations League": (None, "uefa.nations"),
+        "Chile Primera División": (None, "chi.1"), "Ecuador Primera Categoría Serie A": (None, "ecu.1"), "Paraguay Division Profesional": (None, "par.1"),
+        "Bolivia LFPB": (None, "bol.1"), "USA USL Championship": (None, "usa.usl.1")}
 FUELL = {"fc", "cf", "afc", "sc", "sv", "ac", "as", "cd", "ud", "club", "de", "the", "1", "fk", "sk", "bk", "if"}
 
 
 def norm(s):
     s = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
     s = s.replace("munchen", "munich").replace("monchengladbach", "gladbach").replace("m'gladbach", "gladbach")
+    s = s.replace("kbenhavn", "copenhagen").replace("kobenhavn", "copenhagen")
     s = s.replace("heart of midlothian", "hearts").replace("wolverhampton wanderers", "wolves").replace("internazionale", "inter")
     return {w for w in re.split(r"[^a-z0-9]+", s) if w and w not in FUELL}
 
