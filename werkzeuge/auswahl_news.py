@@ -194,8 +194,10 @@ def main():
           + ", ".join(p["art"] for p in z["pick"]))
         liga, code = LIGA.get(z["liga"], (None, None))
         P("### Sports Mole")
-        P("\n".join(sm_teamnews(z["h"], z["a"], liste)))
+        smz = sm_teamnews(z["h"], z["a"], liste)
+        P("\n".join(smz))
         P("### Länderquelle")
+        zeilen = []
         if liga:
             try:
                 zeilen = [x for x in t2.bericht(liga, z["h"], z["a"], [], []) if x.strip()]
@@ -204,12 +206,22 @@ def main():
                 P(f"- nicht abrufbar ({type(e).__name__}: {str(e)[:80]})")
         else:
             P("- für diese Liga ist keine Länderquelle eingerichtet")
+        bbc = []
         if z["liga"] in BBC_LIGEN:
             P("### BBC Sport")
-            P("\n".join(bbc_teamnews(z["h"], z["a"], z["t"])))
+            bbc = bbc_teamnews(z["h"], z["a"], z["t"])
+            P("\n".join(bbc))
         P("### ESPN")
         P("\n".join(espn_stamm(code, z["h"], z["a"])) if code else "- für diese Liga ist kein ESPN-Kürzel hinterlegt")
-
+        # Beleglage (Wunsch des Nutzers vom 03.12.2026, Wahl „A“): Spiele ohne belegte Teamnews bleiben in der Auswahl,
+        # werden aber als „nicht belegt“ gekennzeichnet und getrennt ausgewertet.
+        beleg = [n for n, ok in (("Sports-Mole-Vorschau", smz[0].startswith("- Vorschau:")),
+                                 ("Länderquelle", any("Team dort" in x and "Sammelseite" not in x for x in zeilen)),
+                                 ("BBC-Beitrag", bool(bbc) and "veröffentlicht" in bbc[0])) if ok]
+        rest = [n for n, ok in (("Sammelseite", any("Team dort" in x and "Sammelseite" in x for x in zeilen)), ("ESPN-Stammelf", bool(code))) if ok]
+        P("### Beleglage")
+        P(f"- belegt möglich durch: {', '.join(beleg)}" if beleg
+          else f"- **nicht belegt** – {'nur ' + ' und '.join(rest) if rest else 'keine Quelle'} → Urteil „nicht belegt“")
 
 if __name__ == "__main__":
     main()

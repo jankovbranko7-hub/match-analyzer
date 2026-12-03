@@ -29,7 +29,11 @@ Branch `system-h`).
   `spielsuche/news-JJJJ-MM-TT.json`: **gestrichen** ab drei fehlenden Stammspielern des gewählten Teams (Heimsieg: Heimteam;
   Beide treffen: jedes Team) – der Tipp fällt dann aus der Auswahl; **Vorsicht**, wenn der beste
   Torschütze fehlt oder nur auf der Bank sitzt oder eine Rotation angekündigt ist; **in Ordnung** bei höchstens zwei fehlenden
-  Stammspielern (mit Namen); **nicht geprüft**, wenn es keine lesbare Quelle gibt. Die Regel ist eine Setzung von Claude, nicht
+  Stammspielern (mit Namen); **nicht belegt**, wenn weder Sports-Mole-Vorschau noch Länderquelle noch BBC-Beitrag Teamnews
+  liefern – also nur Sammelseite, nur ESPN-Stammelf oder gar nichts (die Mappe nennt das je Spiel unter „Beleglage“; bis
+  02.12.2026 hieß das „nicht geprüft“). **Spiele mit „nicht belegt“ bleiben in der Auswahl**, werden im Chat und auf der Seite
+  so gekennzeichnet (mit dem Hinweis, was die Sammelseite nennt) und in der Auswertung **getrennt gezählt** – Wahl des Nutzers
+  vom 03.12.2026 („A“); nach etwa 30 solchen Spielen legt Claude dem Nutzer die Zahlen vor. Die Regel ist eine Setzung von Claude, nicht
   an alten Spielen geprüft. Mappe: `spielsuche/mappe-JJJJ-MM-TT.md`. Teamnews gibt es erst
   rund einen Tag vor dem Anstoß; liegt der gewünschte Tag weiter weg, steht „nicht geprüft“ dabei.
 - **Mehr Teamnews für Ligen ohne Länderquelle** (Wunsch des Nutzers vom 03.12.2026, nach der Beobachtung, dass Spiele mit

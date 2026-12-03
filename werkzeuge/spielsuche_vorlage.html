@@ -88,6 +88,7 @@ details.filter[open] > summary::after { content: "schließen"; }
 .news { margin: 0; padding: 8px 10px; border-radius: 6px; font-size: 14px; background: var(--bg); }
 .news.gut b { color: var(--good); } .news.vorsicht { background: var(--mid-bg); } .news.vorsicht b { color: var(--mid); }
 .news.raus { background: var(--low-bg); } .news.raus b { color: var(--low); }
+.news.offen { border: 1px dashed var(--line, currentColor); }
 .chip.haupt { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .chip.haupt[aria-pressed="true"] { color: var(--accent-ink); }
 .leer { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); padding: 22px 16px; text-align: center; color: var(--muted); }
@@ -273,7 +274,7 @@ function spielHtml(m, spalten) {
     </div>
     <div class="quoten" aria-label="Quoten">${q("1", m.q.q1)}${q("X", m.q.qx)}${q("2", m.q.q2)}${q("+2,5", m.q.qo25)}${q("BTTS", m.q.qbtts)}</div>
     ${m.pick && m.pick.length ? `<ul class="auswahl">${m.pick.map(p => `<li><b>${esc(p.art)}</b> – ${esc(p.text)}</li>`).join("")}</ul>` : ""}
-    ${m.news ? `<p class="news ${m.news.urteil === "in Ordnung" ? "gut" : m.news.urteil === "gestrichen" ? "raus" : m.news.urteil === "Vorsicht" ? "vorsicht" : ""}"><b>Teamnews: ${esc(m.news.urteil)}</b> – ${esc(m.news.text)}</p>` : ""}
+    ${m.news ? `<p class="news ${m.news.urteil === "in Ordnung" ? "gut" : m.news.urteil === "gestrichen" ? "raus" : m.news.urteil === "Vorsicht" ? "vorsicht" : m.news.urteil === "nicht belegt" ? "offen" : ""}"><b>Teamnews: ${esc(m.news.urteil)}</b> – ${esc(m.news.text)}</p>` : ""}
     <div class="werte">${spalten.map(k => { const v = wert(m, k); return `<span class="wert ${farbe(k, v)}"><small>${esc(BY[k].s)}</small><b>${zeige(k, v)}</b></span>`; }).join("")}</div>
   </article>`;
 }
