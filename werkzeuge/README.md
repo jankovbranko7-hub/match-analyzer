@@ -159,3 +159,4 @@ Pro League (BEL) 198, Süper Lig 414, Allsvenskan 255, Admiral Bundesliga (AUT) 
 - `z_modell.py test --cache DIR` – Rechenmodell für die sechs Märkte; Prüfung an alten Spielen mit Nachprüf-Teil.
 - `z_ausfall.py --cache DIR` – Verlässlichkeit und Beitrag der Sportmonks-Ausfälle, gemessen an den echten Aufstellungen.
 - `z_tag.py liste|startelf|auswertung --cache DIR [--tag JJJJ-MM-TT] [--tage N] [--eintragen] [--fenster 90]` – Tagesliste, Neuberechnung mit der echten Startelf, Tippbuch mit Probelauf-Zähler.
+- `z_pruefung.py --cache DIR [--tag JJJJ-MM-TT] [--tage N]` – Faktenblatt für den Prüfer (`z-pruefer`); Veto eintragen mit `z_tag.py veto --id … --grund 1–5 --text "…"`.

@@ -96,3 +96,24 @@ Fehlenden (Obergrenze), je Liga Bundesliga / 2. Bundesliga / La Liga / Serie A /
 +3,9 / +1,1 %, eigene Tore +2,1 / +0,7 / −0,3 / −4,1 / −3,1 % (je ±4 %). Mittel über alle fünf: Gegner +2,1 % (±1,7 %), eigene
 −0,9 % (±1,8 %). **Der Startelf-Lauf rechnet deshalb seit diesem Nachtrag mit ×1,02 (Gegner) und ×0,99 (eigene Tore)** statt
 ×1,056 – der Bundesliga-Wert allein war zu hoch.
+
+## Prüfer (seit 04.12.2026, Wunsch des Nutzers: „Prüfer einbauen“)
+
+- **Genau ein Prüfer** (Projekt-Agent `z-pruefer`, `.claude/agents/z-pruefer.md`), nie mehrere gleichzeitig, auf dem stärksten
+  verfügbaren Modell. Er sieht nur die Spiele mit „Spielen: ja“ und nutzt nur Sportmonks und FootyStats.
+- Er ändert **weder Tipp noch Wahrscheinlichkeiten**. Er darf nur ein **Veto** geben, und nur aus dieser festen Liste:
+  1. Datenfehler (Spiel fehlt, Anstoß um mehr als 12 Stunden verschoben, Quote fehlt, falsche Zuordnung bei Sportmonks);
+  2. Europapokal-Spiel eines Teams höchstens 3,5 Tage vor dem Anstoß;
+  3. erstes Ligaspiel eines neuen Trainers höchstens 7 Tage vor dem Anstoß;
+  4. ein Team mit weniger als 6 Ligaspielen im Bestand dieser Liga;
+  5. bestätigte Startelf: bei einem Team fehlen mindestens 3 Stammspieler, die nicht in der Ausfallliste standen.
+- Ablauf: nach `z_tag.py liste --eintragen` startet Claude den Prüfer mit Cache-Ordner, Tag und Zahl der Tage; der Prüfer ruft
+  `werkzeuge/z_pruefung.py` selbst ab und berichtet je Spiel „kein Veto“ oder „VETO Grund n“. Claude liest jedes Veto gegen das
+  Faktenblatt nach und trägt es mit `z_tag.py veto --id <id> --grund <n> --text "…"` ein. Nach dem Startelf-Lauf geht Punkt 5 per
+  Weiterführung an denselben Prüfer. Im Chat je Spiel: „Prüfer: kein Veto“ oder „Prüfer: Veto – <Grund>“.
+- Ein Spiel mit Veto heißt im Chat „Spielen: nein – Veto des Prüfers“; Tipp und Zahlen bleiben im Tippbuch und werden ausgewertet.
+  Für den Probelauf zählen nur Tipps mit „Spielen: ja“ ohne Veto.
+- **Messung:** `z_tag.py auswertung` zeigt die gestrichenen Tipps getrennt, je Veto-Grund. Laufen sie nach 50 gespielten Tipps
+  nicht schlechter als die gespielten, wird der Prüfer wieder abgeschafft.
+- Grenzen der zwei Quellen: nationale Pokalspiele sind nicht enthalten; ein Trainerwechsel ist erst nach dem ersten Spiel des
+  neuen Trainers sichtbar.

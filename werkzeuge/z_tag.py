@@ -153,6 +153,10 @@ def liste(arg):
         behalten = [z for z in alt if z["id"] not in neu_ids or "ergebnis" in z]
         fest = {z["id"] for z in behalten}
         with open(BUCH, "w") as f:
+            vetos = {z["id"]: z["veto"] for z in alt if "veto" in z}
+            for z in zeilen:
+                if z["id"] in vetos and z["spielen"]:
+                    z["veto"] = vetos[z["id"]]
             for z in behalten + [z for z in zeilen if z["id"] not in fest]:
                 f.write(json.dumps(z, ensure_ascii=False) + "\n")
         P(f"Tippbuch: {len([z for z in zeilen if z['id'] not in fest])} Spiele eingetragen/aktualisiert.")
@@ -235,6 +239,26 @@ def startelf(arg):
     P("\nHinweis: Rechenwerte, kein Gewinnversprechen.")
 
 
+VETO_GRUENDE = {1: "Datenfehler", 2: "Spiel direkt nach einem Europapokal-Abend", 3: "Trainerwechsel in dieser Woche",
+                4: "kaum Daten in dieser Liga", 5: "echte Startelf weicht deutlich von der Ausfallliste ab"}
+
+
+def veto(arg):
+    """Veto des Prüfers ins Tippbuch schreiben (Tipp und Wahrscheinlichkeiten bleiben unverändert)."""
+    if arg.grund not in VETO_GRUENDE:
+        sys.exit(f"Grund muss eine Nummer aus der festen Liste sein: {VETO_GRUENDE}")
+    buch = [json.loads(z) for z in open(BUCH)]
+    z = next((z for z in buch if z["id"] == arg.id), None)
+    if z is None or not z["spielen"] or "ergebnis" in z:
+        sys.exit("Kein offenes Spiel mit „Spielen: ja“ unter dieser id.")
+    z["veto"] = {"grund": arg.grund, "name": VETO_GRUENDE[arg.grund], "text": arg.text or "",
+                 "stand": datetime.datetime.now(BERLIN).isoformat(timespec="minutes")}
+    with open(BUCH, "w") as f:
+        for x in buch:
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    P(f"Veto eingetragen: {z['heim']} – {z['gast']} · Grund {arg.grund} ({VETO_GRUENDE[arg.grund]})")
+
+
 def auswertung(arg):
     if not os.path.exists(BUCH):
         sys.exit("Tippbuch ist leer.")
@@ -251,7 +275,8 @@ def auswertung(arg):
             f.write(json.dumps(z, ensure_ascii=False) + "\n")
     fertig = [z for z in buch if "ergebnis" in z]
     P(f"Tippbuch: {len(buch)} Spiele, davon ausgewertet {len(fertig)}, offen {len(buch) - len(fertig)}")
-    for titel, teil in (("Gespielt (Spielen: ja)", [z for z in fertig if z["spielen"]]),
+    for titel, teil in (("Gespielt (Spielen: ja, kein Veto)", [z for z in fertig if z["spielen"] and "veto" not in z]),
+                        ("Vom Prüfer gestrichen (Veto)", [z for z in fertig if z["spielen"] and "veto" in z]),
                         ("Nur beobachtet", [z for z in fertig if not z["spielen"]])):
         if not teil:
             P(f"{titel}: noch nichts")
@@ -264,7 +289,11 @@ def auswertung(arg):
             t = [z for z in teil if z["tipp"] == name]
             if t:
                 P(f"  {name}: {sum(z['treffer'] for z in t)} von {len(t)}")
-    gespielt = sum(1 for z in fertig if z["spielen"])
+    gespielt = sum(1 for z in fertig if z["spielen"] and "veto" not in z)
+    for nr, name in VETO_GRUENDE.items():
+        t = [z for z in fertig if z.get("veto", {}).get("grund") == nr]
+        if t:
+            P(f"  Veto-Grund {nr} ({name}): {sum(z['treffer'] for z in t)} Treffer von {len(t)} gestrichenen Tipps")
     P(f"Probelauf: {gespielt} von {PROBELAUF} gespielten Tipps ausgewertet"
       + (" – erst danach gibt es eine Aussage über das System." if gespielt < PROBELAUF else " – Probelauf erreicht."))
     se = [z for z in fertig if "startelf" in z]
@@ -282,11 +311,14 @@ def auswertung(arg):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("was", choices=("liste", "startelf", "auswertung"))
+    ap.add_argument("was", choices=("liste", "startelf", "veto", "auswertung"))
     ap.add_argument("--cache", required=True)
     ap.add_argument("--tag")
     ap.add_argument("--tage", type=int, default=1)
     ap.add_argument("--eintragen", action="store_true")
     ap.add_argument("--fenster", type=int, default=90, help="startelf: Spiele, die in so vielen Minuten beginnen")
+    ap.add_argument("--id", type=int, help="veto: Spiel-id aus dem Tippbuch")
+    ap.add_argument("--grund", type=int, help="veto: Nummer aus der festen Liste (1–5)")
+    ap.add_argument("--text", help="veto: ein Satz mit dem Beleg")
     a = ap.parse_args()
-    {"liste": liste, "startelf": startelf, "auswertung": auswertung}[a.was](a)
+    {"liste": liste, "startelf": startelf, "veto": veto, "auswertung": auswertung}[a.was](a)
