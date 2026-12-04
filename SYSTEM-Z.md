@@ -79,3 +79,20 @@ Sportmonks-Ausfälle (`z_ausfall.py`, Bundesliga 2023/24–2026/27, gemessen an 
    an denen er wirkt – ob er hilft, zeigt erst das Tippbuch.
 3. **Probelauf:** Eine Aussage über das System gibt es erst nach **50 gespielten und ausgewerteten Tipps**
    (`z_tag.py auswertung` zeigt den Zählerstand). Bis dahin bei jeder Liste: „Probelauf, kein Gewinnversprechen“.
+
+## Nachtrag 04.12.2026: Starter-Paket aktiv, alle fünf Ligen freigeschaltet
+
+Sportmonks „Starter“ (Probezeit bis 18.12.2026) mit Bundesliga, 2. Bundesliga, La Liga, Serie A, Ligue 1; Rückblick je Liga ab
+2024/25. Verlässlichkeit der Ausfallliste (neu fehlende Stammspieler, die gelistet waren; 2024/25 · 2025/26 · 2026/27 bisher):
+
+- Bundesliga 70 % · 6 % · 53 %
+- 2. Bundesliga 65 % · 37 % · 31 %
+- La Liga 22 % · 2 % · 42 %
+- Serie A 82 % · 5 % · 50 %
+- Ligue 1 26 % · 60 % · 27 %
+
+In der laufenden Saison erreicht **keine** Liga die 70 % des Nutzers. Beitrag zum Modell in keiner Liga messbar. Mit den wirklich
+Fehlenden (Obergrenze), je Liga Bundesliga / 2. Bundesliga / La Liga / Serie A / Ligue 1: Tore des Gegners +5,8 / −3,5 / +3,0 /
++3,9 / +1,1 %, eigene Tore +2,1 / +0,7 / −0,3 / −4,1 / −3,1 % (je ±4 %). Mittel über alle fünf: Gegner +2,1 % (±1,7 %), eigene
+−0,9 % (±1,8 %). **Der Startelf-Lauf rechnet deshalb seit diesem Nachtrag mit ×1,02 (Gegner) und ×0,99 (eigene Tore)** statt
+×1,056 – der Bundesliga-Wert allein war zu hoch.

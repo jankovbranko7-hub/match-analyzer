@@ -26,7 +26,8 @@ import z_sportmonks as zs  # noqa: E402
 BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
 BUCH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "system-z", "tipps.jsonl")
 PROBELAUF = 50            # erst nach so vielen gespielten Tipps gibt es eine Aussage über das System
-STARTELF_FAKTOR = 1.056   # je Stammspieler, der nicht im Kader steht: erwartete Tore des GEGNERS ×1,056 (gemessen: +5,6 % ±3,4 %)
+STARTELF_GEGNER = 1.02   # je Stammspieler, der nicht im Kader steht: erwartete Tore des GEGNERS ×1,02 …
+STARTELF_EIGEN = 0.99    # … und die eigenen ×0,99 (Mittel über fünf Ligen, 3.582 Spiele ab 2024/25: +2,1 % ±1,7 % bzw. −0,9 % ±1,8 %)
 NUR_BEOBACHTEN = {"Beide treffen – Ja"}   # in beiden Prüfteilen rund −8 bis −10 % je Einsatz
 P = print
 WT = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
@@ -214,8 +215,8 @@ def startelf(arg):
             bank_da = True
             fehlt[seite] = sorted(stamm - kader)
             namen[seite] = ([nm.get(p, str(p)) for p in fehlt[seite]], [nm.get(p, str(p)) for p in sorted((stamm & kader) - start[tid])], bank_da)
-        lh = z["lh"] * STARTELF_FAKTOR ** len(fehlt["a"])
-        la = z["la"] * STARTELF_FAKTOR ** len(fehlt["h"])
+        lh = z["lh"] * STARTELF_GEGNER ** len(fehlt["a"]) * STARTELF_EIGEN ** len(fehlt["h"])
+        la = z["la"] * STARTELF_GEGNER ** len(fehlt["h"]) * STARTELF_EIGEN ** len(fehlt["a"])
         p = zm.aus_toren(modell, np.array([lh]), np.array([la]))[0]
         k, urteil = urteil_fuer(p)
         z["startelf"] = {"stand": datetime.datetime.now(BERLIN).isoformat(timespec="minutes"), "fehlt": fehlt, "lh": round(lh, 3), "la": round(la, 3),
