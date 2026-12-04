@@ -291,12 +291,11 @@ mit Claudes Auswahl. **Nicht mit System H verwechseln** (Ecken-Modell, Branch `s
 - Mappe und Urteile committen und auf `spielsuche` pushen. „Analyse …“, „Vorprüfung …“, „Kontrolle“ bleiben der
   Sports-Mole-Check (dafür auf `forebet-system` arbeiten).
 
-## System Z („Zwei-Quellen-Rechner“) – neu seit 04.12.2026, vorläufig auf diesem Branch
+## System Z („Zwei-Quellen-Rechner“) – liegt nicht auf diesem Branch
 
-Eigenes System aus **nur Sportmonks und FootyStats** für Bundesliga, 2. Bundesliga, La Liga, Serie A, Ligue 1 (Wunsch des Nutzers
-vom 04.12.2026); Regeln, Rechenweg und Prüfzahlen in `SYSTEM-Z.md`, Werkzeuge `werkzeuge/z_*.py`, Tippbuch `system-z/tipps.jsonl`.
-Auslöser **„System Z <Datum>“**. Ändert nichts am Sports-Mole-Check, an System C und an der Spielsuche. Name und eigener Branch
-(`system-z`) sind dem Nutzer vorgeschlagen, aber noch nicht bestätigt – bis dahin liegt es hier. Kein Gewinnversprechen.
+System Z (Rechenprogramm aus nur Sportmonks und FootyStats für Bundesliga, 2. Bundesliga, La Liga, Serie A, Ligue 1; mit einem
+Prüfer) liegt auf Wunsch des Nutzers vom 04.12.2026 **nur auf dem Branch `system-z`** – Regeln, Werkzeuge und Tippbuch. Schreibt
+der Nutzer „System Z …“, auf den Branch `system-z` wechseln und dort arbeiten; nichts davon hierher zurückholen.
 
 ## System H („Schattenmarkt“), System F und System G – liegen nicht auf diesem Branch
 

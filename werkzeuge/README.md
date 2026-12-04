@@ -152,10 +152,3 @@ Saison-IDs FootyStats: `FOOTYSTATS-API.md`. Wettbewerbs-IDs Odd Alerts (Auswahl)
 2. Bundesliga 471, DFB-Pokal 417, Premier League 423, Championship 418, FA Cup 327, Carabao Cup 268,
 La Liga 419, Serie A 499, Coppa Italia 531, Serie B 545, Ligue 1 200, Ligue 2 256, Eredivisie 437,
 Pro League (BEL) 198, Süper Lig 414, Allsvenskan 255, Admiral Bundesliga (AUT) 411, Champions League 51.
-
-## System Z („Zwei-Quellen-Rechner“, seit 04.12.2026 – Regeln in `SYSTEM-Z.md`)
-
-- `z_sportmonks.py ligen` / `holen --cache DIR` – Sportmonks: freigeschaltete Ligen; Spiele mit Ausfällen/Sperren und Aufstellungen.
-- `z_modell.py test --cache DIR` – Rechenmodell für die sechs Märkte; Prüfung an alten Spielen mit Nachprüf-Teil.
-- `z_ausfall.py --cache DIR` – Verlässlichkeit und Beitrag der Sportmonks-Ausfälle, gemessen an den echten Aufstellungen.
-- `z_tag.py liste|startelf|auswertung --cache DIR [--tag JJJJ-MM-TT] [--tage N] [--eintragen] [--fenster 90]` – Tagesliste, Neuberechnung mit der echten Startelf, Tippbuch mit Probelauf-Zähler.
