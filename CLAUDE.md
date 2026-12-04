@@ -291,12 +291,24 @@ mit Claudes Auswahl. **Nicht mit System H verwechseln** (Ecken-Modell, Branch `s
 - Mappe und Urteile committen und auf `spielsuche` pushen. „Analyse …“, „Vorprüfung …“, „Kontrolle“ bleiben der
   Sports-Mole-Check (dafür auf `forebet-system` arbeiten).
 
-## System Z („Zwei-Quellen-Rechner“) – neu seit 04.12.2026, vorläufig auf diesem Branch
+## System Z („Zwei-Quellen-Rechner“) – eigener Branch `system-z` (seit 04.12.2026)
 
-Eigenes System aus **nur Sportmonks und FootyStats** für Bundesliga, 2. Bundesliga, La Liga, Serie A, Ligue 1 (Wunsch des Nutzers
-vom 04.12.2026); Regeln, Rechenweg und Prüfzahlen in `SYSTEM-Z.md`, Werkzeuge `werkzeuge/z_*.py`, Tippbuch `system-z/tipps.jsonl`.
-Auslöser **„System Z <Datum>“**. Ändert nichts am Sports-Mole-Check, an System C und an der Spielsuche. Name und eigener Branch
-(`system-z`) sind dem Nutzer vorgeschlagen, aber noch nicht bestätigt – bis dahin liegt es hier. Kein Gewinnversprechen.
+**Dies ist der Branch `system-z`.** Eigenes System aus **nur Sportmonks und FootyStats** für Bundesliga, 2. Bundesliga, La Liga,
+Serie A, Ligue 1 (Wunsch des Nutzers vom 04.12.2026; Name und Branch von ihm bestätigt: „Ja System Z eigener branch Prüfer
+einbauen“). Regeln, Rechenweg, Prüfzahlen und Ablauf in `SYSTEM-Z.md`; Werkzeuge `werkzeuge/z_*.py`; Tippbuch
+`system-z/tipps.jsonl`. Fragt der Nutzer hier nach „dem System“, ist System Z gemeint. Die Abschnitte oben zur Spielsuche und zum
+Sports-Mole-Check gelten auf ihren eigenen Branches (`spielsuche`, `forebet-system`), nicht hier.
+
+- **Auslöser:** „System Z <Datum>“ (Liste), „System Z Startelf“ (Neuberechnung rund eine Stunde vor Anstoß), „System Z Auswertung“.
+- **Vorbereiten je Sitzung:** `pip install scipy numpy`; `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>`;
+  `python3 -I werkzeuge/z_sportmonks.py holen --cache <Ordner>` (Cache außerhalb des Repos).
+- **Ablauf:** `z_tag.py liste … --eintragen`, dann **genau ein Prüfer** (`z-pruefer`) für die Spiele mit „Spielen: ja“ – nur Veto
+  aus der festen Liste, ändert weder Tipp noch Wahrscheinlichkeit; Veto mit `z_tag.py veto` eintragen. Im Chat je Spiel: Anstoß,
+  Paarung, Tipp mit Wahrscheinlichkeit, „Spielen: ja/nein“, Grund, gelistete Stammspieler, Urteil des Prüfers; dazu
+  „Probelauf, kein Gewinnversprechen“. Aussage über das System erst nach 50 gespielten Tipps.
+- Nur Sportmonks und FootyStats – keine anderen Quellen, auch nicht für den Prüfer. Token nur in der Umgebung
+  (`SPORTMONKS_API_TOKEN`, Abfrageparameter `api_token`), nie ausgeben oder speichern.
+- Tippbuch und Regeländerungen committen und auf `system-z` pushen.
 
 ## System H („Schattenmarkt“), System F und System G – liegen nicht auf diesem Branch
 
