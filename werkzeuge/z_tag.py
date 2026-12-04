@@ -109,7 +109,8 @@ def liste(arg):
     lh, la, Pm = zm.rechne(modell, F)
     tag = datetime.date.fromisoformat(arg.tag) if arg.tag else datetime.datetime.now(BERLIN).date()
     tage = {tag + datetime.timedelta(days=d) for d in range(arg.tage)}
-    idx = [i for i, m in enumerate(alle) if m["status"] != "complete"
+    jetzt = datetime.datetime.now(BERLIN).timestamp()
+    idx = [i for i, m in enumerate(alle) if m["status"] != "complete" and m["date_unix"] > jetzt  # nach Anstoß wird nichts mehr geändert
            and datetime.datetime.fromtimestamp(m["date_unix"], BERLIN).date() in tage]
     aus, ohne_sm = ausfaelle(arg.cache, [alle[i] for i in idx])
     P(f"System Z – {', '.join(sorted(t.strftime('%d.%m.%Y') for t in tage))} – {len(idx)} Spiele")
@@ -145,18 +146,21 @@ def liste(arg):
                        "spielen": urteil == "ja", "urteil": urteil, "quote": None if q[k, 0] != q[k, 0] else float(q[k, 0]),
                        "ausfaelle": None if e is None else {s: [x["player_id"] for x in e[s]] for s in "ha"},
                        "stand": datetime.datetime.now(BERLIN).isoformat(timespec="minutes")})
-    P("\nHinweis: Rechenwerte, kein Gewinnversprechen. In der Prüfung an alten Spielen lag die Tippregel bei etwa −3 % je Einsatz.")
+    P("\nHinweis: Rechenwerte, kein Gewinnversprechen. In der Prüfung an alten Spielen lagen die gespielten Märkte bei etwa −0,5 % je Einsatz (±3,8 %).")
     if arg.eintragen and zeilen:
         os.makedirs(os.path.dirname(BUCH), exist_ok=True)
         alt = [json.loads(z) for z in open(BUCH)] if os.path.exists(BUCH) else []
         neu_ids = {z["id"] for z in zeilen}
-        behalten = [z for z in alt if z["id"] not in neu_ids or "ergebnis" in z]
+        behalten = [z for z in alt if z["id"] not in neu_ids or "ergebnis" in z or z["anstoss"] <= jetzt]
         fest = {z["id"] for z in behalten}
         with open(BUCH, "w") as f:
             vetos = {z["id"]: z["veto"] for z in alt if "veto" in z}
+            starts = {z["id"]: z["startelf"] for z in alt if "startelf" in z}
             for z in zeilen:
                 if z["id"] in vetos and z["spielen"]:
                     z["veto"] = vetos[z["id"]]
+                if z["id"] in starts:
+                    z["startelf"] = starts[z["id"]]
             for z in behalten + [z for z in zeilen if z["id"] not in fest]:
                 f.write(json.dumps(z, ensure_ascii=False) + "\n")
         P(f"Tippbuch: {len([z for z in zeilen if z['id'] not in fest])} Spiele eingetragen/aktualisiert.")
@@ -178,7 +182,7 @@ def startelf(arg):
         sys.exit("Tippbuch ist leer – erst `liste --eintragen`.")
     buch = [json.loads(z) for z in open(BUCH)]
     jetzt = datetime.datetime.now(BERLIN).timestamp()
-    offen = [z for z in buch if "ergebnis" not in z and -30 * 60 <= z["anstoss"] - jetzt <= arg.fenster * 60]
+    offen = [z for z in buch if "ergebnis" not in z and 0 < z["anstoss"] - jetzt <= arg.fenster * 60]  # nach Anstoß wird nichts mehr geändert
     P(f"System Z – Startelf-Lauf {datetime.datetime.now(BERLIN):%d.%m.%Y %H:%M}: {len(offen)} Spiele im Fenster ({arg.fenster} Minuten)")
     if not offen:
         return
@@ -194,7 +198,7 @@ def startelf(arg):
             P(kopf + "\n  Startelf: Liga bei Sportmonks nicht freigeschaltet – Tipp bleibt: " + z["tipp"] + f" · Spielen: {z['urteil']}")
             continue
         tag = datetime.datetime.fromtimestamp(z["anstoss"], datetime.timezone.utc).date().isoformat()
-        j = zs.api(f"fixtures/between/{tag}/{tag}", filters=f"fixtureLeagues:{ligen[z['liga']][0]}", include="participants;lineups", per_page=50)
+        j = zs.api(f"fixtures/between/{tag}/{tag}", filters=f"fixtureLeagues:{ligen[z['liga']][0]}", include="participants;lineups;sidelined.sideline;sidelined.player", per_page=50)
         heute = [zs.kurz(x) for x in j.get("data", [])]
         fs = {"date_unix": z["anstoss"], "home_name": z["heim"], "away_name": z["gast"]}
         zu = za.zuordnen(heute, [fs])
@@ -223,6 +227,8 @@ def startelf(arg):
         la = z["la"] * STARTELF_GEGNER ** len(fehlt["h"]) * STARTELF_EIGEN ** len(fehlt["a"])
         p = zm.aus_toren(modell, np.array([lh]), np.array([la]))[0]
         k, urteil = urteil_fuer(p)
+        z["ausfaelle_spieltag"] = {s: [a["player_id"] for a in m["ausfaelle"] if a["pid"] == t and za.aktiv(a, m["datum"]) and not a["fertig"]]
+                                   for s, t in (("h", m["heim_id"]), ("a", m["gast_id"]))}
         z["startelf"] = {"stand": datetime.datetime.now(BERLIN).isoformat(timespec="minutes"), "fehlt": fehlt, "lh": round(lh, 3), "la": round(la, 3),
                          "p": [round(float(x), 4) for x in p], "tipp": zm.MAERKTE[k], "spielen": urteil == "ja", "urteil": urteil}
         P(kopf)
@@ -257,6 +263,28 @@ def veto(arg):
         for x in buch:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     P(f"Veto eingetragen: {z['heim']} – {z['gast']} · Grund {arg.grund} ({VETO_GRUENDE[arg.grund]})")
+
+
+def vorwaerts(cache, fertig):
+    """Vorwärts-Maß der Ausfalllisten: neu fehlende Stammspieler (echte Aufstellung), davon VOR dem Anstoß gelistet (Tippbuch)."""
+    sm = zs.lade(cache)
+    P("Verlässlichkeit der Sportmonks-Liste, vorwärts gemessen (Liste aus dem Tippbuch, vor dem Anstoß festgehalten):")
+    for liga, spiele in sm.items():
+        spiele = [m for m in spiele if m["aufstellung"]]
+        info = za.stamm_und_fehlende(spiele)
+        buch = [z for z in fertig if z["liga"] == liga and z.get("ausfaelle") is not None]
+        fs = [{"date_unix": z["anstoss"], "home_name": z["heim"], "away_name": z["gast"]} for z in buch]
+        zu = za.zuordnen([m for m in spiele if any(abs((m["zeit"] or 0) - f["date_unix"]) < 3 * 3600 for f in fs)], fs)
+        neu = gel = n = 0
+        for mid, i in zu.items():
+            for s in "ha":
+                v = info.get((mid, s))
+                if v:
+                    liste_vorher = set((buch[i].get("ausfaelle_spieltag") or buch[i]["ausfaelle"])[s])
+                    n += 1
+                    neu += len(v["neu"])
+                    gel += len(v["neu"] & liste_vorher)
+        P(f"  {liga}: {n // 2} Spiele, neu fehlende Stammspieler {neu}, davon vorher gelistet {gel}" + (f" = {gel / neu:.0%}" if neu else ""))
 
 
 def auswertung(arg):
@@ -296,6 +324,7 @@ def auswertung(arg):
             P(f"  Veto-Grund {nr} ({name}): {sum(z['treffer'] for z in t)} Treffer von {len(t)} gestrichenen Tipps")
     P(f"Probelauf: {gespielt} von {PROBELAUF} gespielten Tipps ausgewertet"
       + (" – erst danach gibt es eine Aussage über das System." if gespielt < PROBELAUF else " – Probelauf erreicht."))
+    vorwaerts(arg.cache, fertig)
     se = [z for z in fertig if "startelf" in z]
     if se:
         for z in se:

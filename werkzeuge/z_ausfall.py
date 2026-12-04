@@ -32,21 +32,34 @@ def aktiv(a, datum):
     return (not a["von"] or a["von"] <= datum) and (not a["bis"] or a["bis"] >= datum)
 
 
-def stamm_und_fehlende(spiele):
+def stamm_und_fehlende(spiele, abgaenge_raus=True):
     """Je Spiel und Seite: Stammspieler (≥5 Starts in den letzten 8), davon nicht im Kader / neu nicht im Kader / gelistet."""
-    hist = collections.defaultdict(list)   # team -> [(startelf, kader)]
+    hist = collections.defaultdict(list)   # (team, saison) -> [(startelf, kader)] – Vorgeschichte beginnt je Saison neu
     out = {}
+    jetzt = __import__("time").time()
+    # Spieler, die das Team verlassen haben (ab diesem Spiel in dieser Saison nie wieder im Kader), zählen nicht als „fehlend“
+    spaeter = collections.defaultdict(dict)   # (team, saison) -> {player_id: letzte Zeit im Kader}
     for m in spiele:
-        if not m["aufstellung"]:
+        if m["aufstellung"] and (m["zeit"] or 0) < jetzt:
+            for l in m["aufstellung"]:
+                spaeter[(l["pid"], m.get("saison"))][l["player_id"]] = m["zeit"]
+    for m in spiele:
+        if not m["aufstellung"] or (m["zeit"] or 0) >= jetzt:
             continue
-        for seite, tid in (("h", m["heim_id"]), ("a", m["gast_id"])):
+        for seite, tid0 in (("h", m["heim_id"]), ("a", m["gast_id"])):
+            tid = tid0
+            noch_da = {p for p, t in spaeter[(tid0, m.get("saison"))].items() if t > m["zeit"]}
+            letzte = max(spaeter[(tid0, m.get("saison"))].values(), default=0)
             start = {l["player_id"] for l in m["aufstellung"] if l["pid"] == tid and l["typ"] == zs.START}
             kader = {l["player_id"] for l in m["aufstellung"] if l["pid"] == tid}
             liste = {a["player_id"] for a in m["ausfaelle"] if a["pid"] == tid and aktiv(a, m["datum"])}
-            h = hist[tid]
+            h = hist[(tid, m.get("saison"))]
             if len(h) >= 5 and len(start) == 11:
                 z = collections.Counter(p for s, _ in h[-8:] for p in s)
                 stamm = {p for p, n in z.items() if n >= 5}
+                if abgaenge_raus and m["zeit"] < letzte:   # beim jüngsten Spiel ist „kommt nie wieder“ noch nicht erkennbar
+                    # nicht gelistet und nie wieder im Kader = vermutlich Abgang (kann auch eine lange, nie gemeldete Verletzung sein)
+                    stamm = {p for p in stamm if p in noch_da or p in kader or p in liste}
                 fehlt = stamm - kader
                 neu = {p for p in fehlt if p in h[-1][1]}
                 out[(m["id"], seite)] = {"stamm": stamm, "fehlt": fehlt, "neu": neu, "liste": liste, "kader": kader}
@@ -102,8 +115,20 @@ def main():
     for liga, spiele in zs.lade(arg.cache).items():
         spiele = [m for m in spiele if m["aufstellung"]]
         info = stamm_und_fehlende(spiele)
+        streng = stamm_und_fehlende(spiele, abgaenge_raus=False)
         P(f"\n===== {liga}: {len(spiele)} Spiele mit Aufstellung =====")
-        P("1) Verlässlichkeit je Saison")
+        P("1) Verlässlichkeit je Saison (Vorgeschichte je Saison neu; Spanne: untere Zahl zählt nie zurückgekehrte, nicht gelistete")
+        P("   Spieler als verpasst, obere nimmt sie als Abgänge heraus)")
+        for saison in sorted({m["saison"] for m in spiele}):
+            ids = {m["id"] for m in spiele if m["saison"] == saison}
+            def q(inf):
+                n = sum(len(v["neu"]) for (i, _), v in inf.items() if i in ids)
+                g = sum(len(v["neu"] & v["liste"]) for (i, _), v in inf.items() if i in ids)
+                return n, g
+            (n1, g1), (n2, g2) = q(streng), q(info)
+            gel = sum(len(v["liste"]) for (i, _), v in info.items() if i in ids)
+            P(f"  SPANNE {saison}: {g1} von {n1} = {g1 / max(n1, 1):.0%} bis {g2} von {n2} = {g2 / max(n2, 1):.0%}; Einträge im Archiv: {gel}")
+        P("   Einzelwerte (obere Lesart):")
         for saison in sorted({m["saison"] for m in spiele}):
             ids = {m["id"] for m in spiele if m["saison"] == saison}
             neu = sum(len(v["neu"]) for (i, _), v in info.items() if i in ids)

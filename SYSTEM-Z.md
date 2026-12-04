@@ -117,3 +117,36 @@ Fehlenden (Obergrenze), je Liga Bundesliga / 2. Bundesliga / La Liga / Serie A /
   nicht schlechter als die gespielten, wird der Prüfer wieder abgeschafft.
 - Grenzen der zwei Quellen: nationale Pokalspiele sind nicht enthalten; ein Trainerwechsel ist erst nach dem ersten Spiel des
   neuen Trainers sichtbar.
+
+## Berichtigungen 04.12.2026 (nach Gegenprüfung durch einen zweiten Chat, vom Nutzer gewünscht)
+
+Gegenprüfung bestätigt: Prüfzahlen des Modells nachgerechnet und gleich; kein Blick in die Zukunft; Tippbuch stimmig. Berichtigt:
+
+1. **Was wirklich gespielt wird** (ab 60 %, ohne „Beide treffen – Ja“), Nachprüf-Teil: **1.188 Tipps, 70,0 % Treffer, −0,5 % je
+   Einsatz (±3,8 %)**; 2024/25 +0,7 %, 2025/26 −4,0 %, 2026/27 bisher +5,2 % (197 Tipps, ±8,8 %). Kein belegter Vorteil.
+2. **Verlässlichkeit der Ausfalllisten – die früheren Werte oben sind überholt.** Zwei Fehler im Maß: (a) 2025/26 hat das
+   Sportmonks-Archiv kaum Einträge (z. B. La Liga 170 statt 915, Serie A 263 statt 2.486) – die 2–7 % dort sind ein **Loch im
+   Archiv, kein Qualitätsmaß**; (b) die Vorgeschichte lief über die Saisongrenze, sodass im Sommer abgegebene Stammspieler als
+   „neu fehlend, nicht gelistet“ zählten. Jetzt beginnt die Vorgeschichte je Saison neu, und das Maß wird als Spanne gezeigt
+   (untere Zahl: nie zurückgekehrte, nicht gelistete Spieler zählen als verpasst; obere: als Abgänge herausgenommen).
+   Neu fehlende Stammspieler, die gelistet waren (2024/25 · 2026/27 bisher):
+   - Bundesliga 76–78 % · 92–94 % (46 von 50)
+   - 2. Bundesliga 65–66 % · 48–51 % (29 von 60)
+   - La Liga 22–23 % · 70–73 % (56 von 80)
+   - Serie A 82–84 % · 97 % (62 von 64)
+   - Ligue 1 26–28 % · 65–67 % (43 von 66); 2025/26 dort 68–69 %
+   **Vorbehalt bleibt:** Das ist Rückschau auf ein nachträglich bereinigtes Archiv (100 % der Gelisteten standen wirklich nicht im
+   Kader). Ob eine Liga die 70 % des Nutzers **vor dem Anstoß** erreicht, zeigt nur das Vorwärts-Maß.
+3. **Vorwärts-Maß eingebaut:** `z_tag.py auswertung` zeigt je Liga „neu fehlende Stammspieler, davon vorher gelistet“ – mit der
+   Liste, die vor dem Anstoß im Tippbuch stand (`ausfaelle`; der Startelf-Lauf hält sie als `ausfaelle_spieltag` noch einmal fest).
+   Am Spieltag `liste --eintragen` oder den Startelf-Lauf wiederholen, damit der Stand frisch ist. Probezeit Sportmonks bis
+   18.12.2026 – bis dahin diese Zahl dem Nutzer nennen.
+4. **Tippbuch friert mit dem Anstoß ein:** `liste` und `startelf` ändern keinen Eintrag mehr, dessen Anstoß vorbei ist; ein
+   vorhandener Startelf-Eintrag und ein Veto bleiben bei einem neuen Listenlauf erhalten.
+5. **Beitrag der Ausfälle mit dem berichtigten Stamm-Begriff:** weiter in keiner Liga messbar (wirklich Fehlende, Tore des Gegners:
+   +5,0 / −3,8 / +2,1 / +1,8 / +3,2 %, je ±5 %; eigene Tore +1,0 / −0,1 / −0,6 / −3,5 / −0,6 %). Der Startelf-Faktor ×1,02 / ×0,99
+   bleibt.
+6. **Veto-Grund 2 (Europapokal) an alten Spielen geprüft** (Nachprüf-Teil, gespielte Märkte): mit Europapokal-Spiel eines Teams
+   höchstens 3,5 Tage davor 160 Tipps, 73,1 % Treffer, +4,0 % (±10,0 %); ohne 1.028 Tipps, 69,6 %, −1,1 % (±4,1 %). **Kein Beleg,
+   dass diese Spiele schlechter laufen** – eher umgekehrt. Vorschlag an den Nutzer: Grund 2 streichen (offen). Grund 3
+   (Trainerwechsel) ist ungeprüft. Bei ein bis drei Vetos je 50 Tipps wird die Messung nach 50 Tipps nichts entscheiden können.
