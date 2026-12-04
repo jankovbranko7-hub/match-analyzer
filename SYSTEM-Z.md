@@ -1,4 +1,4 @@
-# System Z („Zwei-Quellen-Rechner“) – Version 1.0 (04.12.2026)
+# System Z („Zwei-Quellen-Rechner“) – Version 1.1 (04.12.2026)
 
 Wunsch des Nutzers vom 04.12.2026: ein neues System **nur aus Sportmonks und FootyStats**, für **fünf Ligen** (Bundesliga,
 2. Bundesliga, La Liga, Serie A, Ligue 1), mit einem **Rechenprogramm**, das die Tipps für die **sechs Märkte** ausgibt
@@ -59,3 +59,23 @@ Sportmonks-Ausfälle (`z_ausfall.py`, Bundesliga 2023/24–2026/27, gemessen an 
   als Abfrageparameter `api_token`, ohne „Bearer“), nie ausgeben oder speichern.
 - Änderungen an Version 1.0 nur nach Prüfung an alten Spielen mit getrenntem Nachprüf-Teil; der Nachprüf-Teil ab 2024/25 ist
   jetzt gesehen – künftige Änderungen zählen erst mit neuen Spielen (Tippbuch).
+
+## Version 1.1 (04.12.2026, Wunsch des Nutzers: „Alle 3 einbauen“)
+
+1. **Gegnerstärke herausgerechnet** (`GEGNER = 1.0` in `z_modell.py`): Jeder Wert eines alten Spiels wird durch das
+   xG-Stärkeverhältnis des damaligen Gegners (vor jenem Spiel, zum Ligaschnitt) geteilt. Gewählt nach der inneren Probe 2023/24
+   (Log-Verlust in drei von vier Märkten besser). Nachprüf-Teil ab 2024/25 mit 1.1 (bereits gesehen, daher nur zur Einordnung):
+   Tippregel ab 60 % 1.897 Tipps, 67,2 % Treffer, −1,9 % je Einsatz; Heimsieg 620 / 72,7 % / −0,1 %; Auswärtssieg 218 / 67,4 % /
+   +0,5 %; Beide treffen – Ja 709 / 62,3 % / −4,3 % (bleibt nur Beobachtung); Über 2,5 257 / 69,6 % / +2,7 %; Unter 2,5 93 / 59,1 % /
+   −13,9 %. Je Liga: Bundesliga −1,5 %, 2. Bundesliga −7,7 %, La Liga +0,3 %, Serie A −2,3 %, Ligue 1 +1,8 %. Weiter in jedem
+   Markt etwas schlechter als der Wettmarkt.
+2. **Startelf-Lauf** (`z_tag.py startelf --cache <Ordner> [--fenster 90]`, Auslöser „System Z Startelf“): für Spiele aus dem
+   Tippbuch, die in den nächsten 90 Minuten beginnen, die echte Aufstellung von Sportmonks holen (nur freigeschaltete Ligen) und
+   neu rechnen. Gilt erst, wenn auch die Bank gemeldet ist – Sportmonks zeigt Tage vorher eine Platzhalter-Elf ohne Bank.
+   Korrektur: je Stammspieler, der nicht im Kader steht, erwartete Tore des **Gegners** ×1,056 (gemessen an 682 Bundesliga-Spielen:
+   +5,6 % ±3,4 %; für die eigenen Tore war nichts messbar – auch nicht nach Position: Angreifer −0,7 % ±9,2 %, Mittelfeld +2,9 %
+   ±6,0 %; Verteidiger/Torwart des Gegners +7,0 % ±5,5 %). Die Fassung mit Startelf steht im Tippbuch neben der ersten und wird
+   getrennt ausgewertet; ändert sich Tipp oder „Spielen“, im Chat ausdrücklich sagen. Der Faktor ist an denselben Spielen gemessen,
+   an denen er wirkt – ob er hilft, zeigt erst das Tippbuch.
+3. **Probelauf:** Eine Aussage über das System gibt es erst nach **50 gespielten und ausgewerteten Tipps**
+   (`z_tag.py auswertung` zeigt den Zählerstand). Bis dahin bei jeder Liste: „Probelauf, kein Gewinnversprechen“.

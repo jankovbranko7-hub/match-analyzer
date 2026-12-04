@@ -25,6 +25,8 @@ import z_sportmonks as zs  # noqa: E402
 
 BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
 BUCH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "system-z", "tipps.jsonl")
+PROBELAUF = 50            # erst nach so vielen gespielten Tipps gibt es eine Aussage über das System
+STARTELF_FAKTOR = 1.056   # je Stammspieler, der nicht im Kader steht: erwartete Tore des GEGNERS ×1,056 (gemessen: +5,6 % ±3,4 %)
 NUR_BEOBACHTEN = {"Beide treffen – Ja"}   # in beiden Prüfteilen rund −8 bis −10 % je Einsatz
 P = print
 WT = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
@@ -52,6 +54,7 @@ def auffrischen(cache):
 def ausfaelle(cache, spiele_fs):
     """FootyStats-Spiel-ID -> {"h": [...], "a": [...]} aus Sportmonks (nur freigeschaltete Ligen)."""
     out, fehlend = {}, []
+    jetzt = datetime.datetime.now(BERLIN).timestamp()
     sm = zs.lade(cache)
     for kurz in zm.LIGEN.values():
         if kurz not in sm:
@@ -62,10 +65,10 @@ def ausfaelle(cache, spiele_fs):
         # Stammspieler aus den bisherigen Aufstellungen
         hist = collections.defaultdict(list)
         for m in spiele:
-            if m["aufstellung"]:
+            if m["aufstellung"] and (m["zeit"] or 0) < jetzt:
                 for tid in (m["heim_id"], m["gast_id"]):
                     st = {l["player_id"] for l in m["aufstellung"] if l["pid"] == tid and l["typ"] == zs.START}
-                    if len(st) == 11:
+                    if len(st) == 11 and sum(1 for l in m["aufstellung"] if l["pid"] == tid) > 11:  # ohne Bank = nur Platzhalter
                         hist[tid].append(st)
         for m in spiele:
             if m["id"] not in zu:
@@ -154,6 +157,83 @@ def liste(arg):
         P(f"Tippbuch: {len([z for z in zeilen if z['id'] not in fest])} Spiele eingetragen/aktualisiert.")
 
 
+def urteil_fuer(p):
+    k, spielen = zm.tipp(p)
+    name = zm.MAERKTE[k]
+    if not spielen:
+        return k, f"nein – unter {zm.P_MIN:.0%}"
+    if name in NUR_BEOBACHTEN:
+        return k, f"nein – nur Beobachtung ({name})"
+    return k, "ja"
+
+
+def startelf(arg):
+    """Rund eine Stunde vor dem Anstoß: echte Aufstellung von Sportmonks holen und neu rechnen (nur freigeschaltete Ligen)."""
+    if not os.path.exists(BUCH):
+        sys.exit("Tippbuch ist leer – erst `liste --eintragen`.")
+    buch = [json.loads(z) for z in open(BUCH)]
+    jetzt = datetime.datetime.now(BERLIN).timestamp()
+    offen = [z for z in buch if "ergebnis" not in z and -30 * 60 <= z["anstoss"] - jetzt <= arg.fenster * 60]
+    P(f"System Z – Startelf-Lauf {datetime.datetime.now(BERLIN):%d.%m.%Y %H:%M}: {len(offen)} Spiele im Fenster ({arg.fenster} Minuten)")
+    if not offen:
+        return
+    ligen = json.load(open(os.path.join(arg.cache, "sm_ligen.json")))
+    alle = zm.lade5(arg.cache, mit_offenen=True)
+    F = zm.merkmale(alle)
+    t0 = min(m["date_unix"] for m in alle) + 70 * 86400
+    modell = zm.lerne(alle, F, [m["status"] == "complete" and m["date_unix"] >= t0 for m in alle])
+    sm_alt = zs.lade(arg.cache)
+    for z in offen:
+        kopf = f"\n{datetime.datetime.fromtimestamp(z['anstoss'], BERLIN):%H:%M} · {z['liga']} · {z['heim']} – {z['gast']}"
+        if z["liga"] not in ligen:
+            P(kopf + "\n  Startelf: Liga bei Sportmonks nicht freigeschaltet – Tipp bleibt: " + z["tipp"] + f" · Spielen: {z['urteil']}")
+            continue
+        tag = datetime.datetime.fromtimestamp(z["anstoss"], datetime.timezone.utc).date().isoformat()
+        j = zs.api(f"fixtures/between/{tag}/{tag}", filters=f"fixtureLeagues:{ligen[z['liga']][0]}", include="participants;lineups", per_page=50)
+        heute = [zs.kurz(x) for x in j.get("data", [])]
+        fs = {"date_unix": z["anstoss"], "home_name": z["heim"], "away_name": z["gast"]}
+        zu = za.zuordnen(heute, [fs])
+        m = next((x for x in heute if x["id"] in zu), None)
+        start = {t: {l["player_id"] for l in m["aufstellung"] if l["pid"] == t and l["typ"] == zs.START} for t in (m["heim_id"], m["gast_id"])} if m else {}
+        bank = all(sum(1 for l in m["aufstellung"] if l["pid"] == t) > 11 for t in start) if m else False
+        if not m or not bank or any(len(s) != 11 for s in start.values()):  # ohne Bank: nur Platzhalter von Sportmonks
+            P(kopf + "\n  Startelf: bei Sportmonks noch nicht bestätigt (kommt meist rund eine Stunde vor Anstoß) – Tipp bleibt: " + z["tipp"] + f" · Spielen: {z['urteil']}")
+            continue
+        fehlt, namen = {}, {}
+        for seite, tid in (("h", m["heim_id"]), ("a", m["gast_id"])):
+            hist, nm = [], {}
+            for x in sm_alt.get(z["liga"], []):
+                if x["aufstellung"] and (x["zeit"] or 0) < z["anstoss"] - 3600 and tid in (x["heim_id"], x["gast_id"]):
+                    st = {l["player_id"] for l in x["aufstellung"] if l["pid"] == tid and l["typ"] == zs.START}
+                    nm.update({l["player_id"]: l["name"] for l in x["aufstellung"] if l["pid"] == tid})
+                    if len(st) == 11 and sum(1 for l in x["aufstellung"] if l["pid"] == tid) > 11:
+                        hist.append(st)
+            c = collections.Counter(p for s in hist[-8:] for p in s)
+            stamm = {p for p, n in c.items() if n >= 5}
+            kader = {l["player_id"] for l in m["aufstellung"] if l["pid"] == tid}
+            bank_da = True
+            fehlt[seite] = sorted(stamm - kader)
+            namen[seite] = ([nm.get(p, str(p)) for p in fehlt[seite]], [nm.get(p, str(p)) for p in sorted((stamm & kader) - start[tid])], bank_da)
+        lh = z["lh"] * STARTELF_FAKTOR ** len(fehlt["a"])
+        la = z["la"] * STARTELF_FAKTOR ** len(fehlt["h"])
+        p = zm.aus_toren(modell, np.array([lh]), np.array([la]))[0]
+        k, urteil = urteil_fuer(p)
+        z["startelf"] = {"stand": datetime.datetime.now(BERLIN).isoformat(timespec="minutes"), "fehlt": fehlt, "lh": round(lh, 3), "la": round(la, 3),
+                         "p": [round(float(x), 4) for x in p], "tipp": zm.MAERKTE[k], "spielen": urteil == "ja", "urteil": urteil}
+        P(kopf)
+        for seite, tn in (("h", z["heim"]), ("a", z["gast"])):
+            raus, bank, da = namen[seite]
+            P(f"  {tn}: Stammspieler nicht im Kader: {', '.join(raus) or 'keiner'}{'' if da else ' (Bank noch nicht gemeldet)'}; auf der Bank: {', '.join(bank) or 'keiner'}")
+        P(f"  Erwartete Tore vorher {z['lh']:.2f} : {z['la']:.2f} -> jetzt {lh:.2f} : {la:.2f}")
+        P("  " + " | ".join(f"{n} {proz(p[i])}" for i, n in enumerate(zm.MAERKTE)))
+        wechsel = "" if (zm.MAERKTE[k], urteil) == (z["tipp"], z["urteil"]) else f"  <-- GEÄNDERT (vorher: {z['tipp']} · Spielen: {z['urteil']})"
+        P(f"  Tipp mit Startelf: {zm.MAERKTE[k]} ({proz(p[k])}) · Spielen: {urteil}{wechsel}")
+    with open(BUCH, "w") as f:
+        for z in buch:
+            f.write(json.dumps(z, ensure_ascii=False) + "\n")
+    P("\nHinweis: Rechenwerte, kein Gewinnversprechen.")
+
+
 def auswertung(arg):
     if not os.path.exists(BUCH):
         sys.exit("Tippbuch ist leer.")
@@ -183,6 +263,16 @@ def auswertung(arg):
             t = [z for z in teil if z["tipp"] == name]
             if t:
                 P(f"  {name}: {sum(z['treffer'] for z in t)} von {len(t)}")
+    gespielt = sum(1 for z in fertig if z["spielen"])
+    P(f"Probelauf: {gespielt} von {PROBELAUF} gespielten Tipps ausgewertet"
+      + (" – erst danach gibt es eine Aussage über das System." if gespielt < PROBELAUF else " – Probelauf erreicht."))
+    se = [z for z in fertig if "startelf" in z]
+    if se:
+        for z in se:
+            z["startelf"]["treffer"] = bool(zm.ausgang({"homeGoalCount": z["ergebnis"][0], "awayGoalCount": z["ergebnis"][1]})[zm.MAERKTE.index(z["startelf"]["tipp"])])
+        g = [z for z in se if z["startelf"]["spielen"]]
+        P(f"Mit Startelf neu gerechnet: {len(se)} Spiele; Tipp oder „Spielen“ geändert bei {sum(1 for z in se if (z['startelf']['tipp'], z['startelf']['spielen']) != (z['tipp'], z['spielen']))};"
+          f" gespielt {len(g)}, Treffer {sum(z['startelf']['treffer'] for z in g)}")
     for z in fertig[-30:]:
         zeit = datetime.datetime.fromtimestamp(z["anstoss"], BERLIN)
         P(f"  {zeit:%d.%m.} {z['heim']} – {z['gast']} {z['ergebnis'][0]}:{z['ergebnis'][1]} · {z['tipp']} · "
@@ -191,10 +281,11 @@ def auswertung(arg):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("was", choices=("liste", "auswertung"))
+    ap.add_argument("was", choices=("liste", "startelf", "auswertung"))
     ap.add_argument("--cache", required=True)
     ap.add_argument("--tag")
     ap.add_argument("--tage", type=int, default=1)
     ap.add_argument("--eintragen", action="store_true")
+    ap.add_argument("--fenster", type=int, default=90, help="startelf: Spiele, die in so vielen Minuten beginnen")
     a = ap.parse_args()
-    liste(a) if a.was == "liste" else auswertung(a)
+    {"liste": liste, "startelf": startelf, "auswertung": auswertung}[a.was](a)

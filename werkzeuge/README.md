@@ -158,4 +158,4 @@ Pro League (BEL) 198, Süper Lig 414, Allsvenskan 255, Admiral Bundesliga (AUT) 
 - `z_sportmonks.py ligen` / `holen --cache DIR` – Sportmonks: freigeschaltete Ligen; Spiele mit Ausfällen/Sperren und Aufstellungen.
 - `z_modell.py test --cache DIR` – Rechenmodell für die sechs Märkte; Prüfung an alten Spielen mit Nachprüf-Teil.
 - `z_ausfall.py --cache DIR` – Verlässlichkeit und Beitrag der Sportmonks-Ausfälle, gemessen an den echten Aufstellungen.
-- `z_tag.py liste|auswertung --cache DIR [--tag JJJJ-MM-TT] [--tage N] [--eintragen]` – Tagesliste und Tippbuch.
+- `z_tag.py liste|startelf|auswertung --cache DIR [--tag JJJJ-MM-TT] [--tage N] [--eintragen] [--fenster 90]` – Tagesliste, Neuberechnung mit der echten Startelf, Tippbuch mit Probelauf-Zähler.

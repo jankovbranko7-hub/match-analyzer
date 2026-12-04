@@ -28,6 +28,7 @@ QUOTE = {"Heimsieg": "odds_ft_1", "Auswärtssieg": "odds_ft_2", "Beide treffen �
 GEGEN = {"Heimsieg": ("odds_ft_x", "odds_ft_2"), "Auswärtssieg": ("odds_ft_1", "odds_ft_x"), "Beide treffen – Ja": ("odds_btts_no",),
          "Beide treffen – Nein": ("odds_btts_yes",), "Über 2,5": ("odds_ft_under25",), "Unter 2,5": ("odds_ft_over25",)}
 HALB, FENSTER, K, NEU_AN, NEU_AB = 12.0, 40, 4.0, 0.85, 1.15  # Halbwertszeit (Spiele), Rückblick, Vorwissen (Spiele), Aufsteiger
+GEGNER = 1.0  # Gegnerstärke herausrechnen: 0 = aus, 1 = voll (Hochzahl auf das Stärkeverhältnis des Gegners)
 LERN_BIS = 3  # Saison-Index (0 = 2020/21): Lernteil bis einschließlich 2023/24
 
 
@@ -63,11 +64,12 @@ def _mittel(liste, vor, halb=HALB):
     return np.array(out), float(w.sum())
 
 
-def merkmale(spiele, halb=HALB):
+def merkmale(spiele, halb=HALB, gegner=None):
     """Je Spiel die Merkmale aus allem, was VOR dem Anstoß bekannt war. Gibt Liste von dicts (gleiche Reihenfolge)."""
     team = collections.defaultdict(lambda: {"alle": [], "ort": []})          # (liga, team_id)
     liga = collections.defaultdict(lambda: collections.deque(maxlen=400))    # liga -> (hg, ag, hxg, axg, hsot, asot)
     out = []
+    gegner = GEGNER if gegner is None else gegner
     for m in spiele:
         L = m["liga"]
         if len(liga[L]) >= 30:
@@ -101,10 +103,18 @@ def merkmale(spiele, halb=HALB):
         out.append(f)
         if m["status"] == "complete":
             wh, wa = _werte(m, True), _werte(m, False)
-            h["alle"].append(wh)
-            a["alle"].append(wa)
-            h["ort"].append(wh + (1,))
-            a["ort"].append(wa + (0,))
+            if gegner:
+                # Werte um die Stärke des Gegners bereinigen (dessen xG-Verhältnis zum Ligaschnitt VOR diesem Spiel)
+                an_h, ab_h = np.clip([ha[2] / x_all, ha[3] / x_all], 0.6, 1.7) ** gegner
+                an_a, ab_a = np.clip([aa[2] / x_all, aa[3] / x_all], 0.6, 1.7) ** gegner
+                bh_ = tuple(v / (ab_a if j % 2 == 0 else an_a) for j, v in enumerate(wh))
+                ba_ = tuple(v / (ab_h if j % 2 == 0 else an_h) for j, v in enumerate(wa))
+            else:
+                bh_, ba_ = wh, wa
+            h["alle"].append(bh_)
+            a["alle"].append(ba_)
+            h["ort"].append(bh_ + (1,))
+            a["ort"].append(ba_ + (0,))
             liga[L].append((wh[0], wh[1], wh[2], wh[3], wh[4], wa[4]))
     return out
 
@@ -220,16 +230,21 @@ def lerne(spiele, F, maske):
     return {"bh": bh.tolist(), "ba": ba.tolist(), "rho": rho, "kal": [k.tolist() for k in kal]}
 
 
-def rechne(modell, F):
-    """-> (lh, la, P[n,6]) ; P kalibriert, die Paare (Ja/Nein, Über/Unter) wieder auf 1 gebracht."""
-    lh, la = np.exp(matrix(F, SP_H) @ np.array(modell["bh"])), np.exp(matrix(F, SP_A) @ np.array(modell["ba"]))
+def aus_toren(modell, lh, la):
+    """Erwartete Tore -> P[n,6], kalibriert, die Paare (Ja/Nein, Über/Unter) wieder auf 1 gebracht."""
     P = np.array([maerkte(x, y, modell["rho"]) for x, y in zip(lh, la)])
     for k in range(6):
         P[:, k] = kalib(P[:, k], modell["kal"][k])
     for a, b in ((2, 3), (4, 5)):
         s = P[:, a] + P[:, b]
         P[:, a], P[:, b] = P[:, a] / s, P[:, b] / s
-    return lh, la, P
+    return P
+
+
+def rechne(modell, F):
+    """-> (lh, la, P[n,6])"""
+    lh, la = np.exp(matrix(F, SP_H) @ np.array(modell["bh"])), np.exp(matrix(F, SP_A) @ np.array(modell["ba"]))
+    return lh, la, aus_toren(modell, lh, la)
 
 
 def quoten(m):
