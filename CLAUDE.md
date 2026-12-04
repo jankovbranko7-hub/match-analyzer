@@ -302,7 +302,7 @@ Sports-Mole-Check gelten auf ihren eigenen Branches (`spielsuche`, `forebet-syst
 - **Nur der genannte Tag** (Wunsch des Nutzers vom 04.12.2026: „Er soll nicht immer alle Spiele prüfen ich schreibe ihm heutige
   Spiel prüfen mit Datum“): Liste und Prüfer nur für den einen Tag, den der Nutzer nennt, und erst auf seinen Auftrag (`--tage 1`);
   keine Mehrtages-Vorschau, kein Lauf von selbst.
-- **Auslöser:** „System Z <Datum>“ oder „heutige Spiele prüfen <Datum>“ (Liste mit Prüfer), „System Z Startelf“ (Neuberechnung rund eine Stunde vor Anstoß), „System Z Auswertung“.
+- **Auslöser:** **„heutige Spiele Analyse starten“** (Wortlaut des Nutzers vom 04.12.2026: „Er soll auf das hören wenn ich sage heutige Spiele Analyse starten“; mit oder ohne Datum, ohne Datum = heute; auf diesem Branch ist damit System Z gemeint, nicht der Sports-Mole-Check), ebenso „System Z <Datum>“ oder „heutige Spiele prüfen <Datum>“ (Liste mit Prüfer, nur dieser Tag), „System Z Startelf“ (Neuberechnung rund eine Stunde vor Anstoß), „System Z Auswertung“.
 - **Vorbereiten je Sitzung:** `pip install scipy numpy`; `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>`;
   `python3 -I werkzeuge/z_sportmonks.py holen --cache <Ordner>` (Cache außerhalb des Repos).
 - **Ablauf:** `z_tag.py liste … --eintragen`, dann **genau ein Prüfer** (`z-pruefer`) für die Spiele mit „Spielen: ja“ – nur Veto

@@ -158,3 +158,7 @@ Wortlaut: „Er soll nicht immer alle Spiele prüfen ich schreibe ihm heutige Sp
 Prüfer mit `--tage 1`, keine Vorschau auf weitere Tage, kein Lauf von selbst. (Lesart des übermittelnden Chats; im Zweifel beim
 Nutzer nachfragen. Die am 04.12. vorab eingetragenen Spiele vom 05.–07.12. bleiben im Tippbuch und werden am jeweiligen Tag
 auf seinen Auftrag neu gerechnet.)
+
+**Auslöser (Wunsch des Nutzers vom 04.12.2026, Wortlaut: „Er soll auf das hören wenn ich sage heutige Spiele Analyse starten“):**
+Schreibt der Nutzer „heutige Spiele Analyse starten“ (mit oder ohne Datum; ohne = heute), laufen Liste und Prüfer für genau
+diesen Tag, und die Tipps dieses Tages kommen in den Chat. Auf dem Branch `system-z` ist damit System Z gemeint.
