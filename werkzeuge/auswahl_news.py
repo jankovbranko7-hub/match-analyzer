@@ -6,6 +6,8 @@ Trägt für jedes Spiel der Auswahl (Heimsieg, Beide treffen) zusammen, was den 
   2. Länderquelle – Ausfall- und Sperrenlisten (`teamnews2.py`: LigaInsider, FútbolFantasy, Fantacalcio, Fantasy-Liste der
      Premier League, seit 03.12.2026 die offizielle Fantasy-Liste der EFL für Championship, League One und League Two; sonst die
      Sammelseite). Für Schottland seit 03.12.2026 zusätzlich der Beitrag „<Heim> v <Gast>: Team news“ von BBC Sport.
+     Seit 04.12.2026 zusätzlich Sportmonks (Ausfälle und Sperren je Spiel) für Bundesliga, 2. Bundesliga, La Liga, Serie A,
+     Ligue 1 (Wunsch des Nutzers).
   3. ESPN – die Startelf der letzten 5 Ligaspiele je Team: Wer dort mindestens 3-mal begann, gilt als Stammspieler; dazu die
      Tore in diesen Spielen.
 Das Werkzeug bewertet nichts. Das Urteil je Spiel schreibt Claude nach dem Lesen in eine JSON-Datei
@@ -204,7 +206,7 @@ def main():
         if liga:
             try:
                 zeilen = [x for x in t2.bericht(liga, T2_NAME.get(z["h"], z["h"]), T2_NAME.get(z["a"], z["a"]), [], []) if x.strip()]
-                P("\n".join(x[:400] for x in zeilen[:60]))
+                P("\n".join(x[:400] for x in zeilen[:160]))   # 04.12.2026: 60 Zeilen schnitten bei langen Listen den Gast ab
             except Exception as e:                           # noqa: BLE001
                 P(f"- nicht abrufbar ({type(e).__name__}: {str(e)[:80]})")
         else:

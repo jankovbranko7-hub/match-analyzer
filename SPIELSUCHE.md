@@ -56,7 +56,8 @@ Branch `system-h`).
   (Abruf gesperrt), ESPN-Verletztenlisten (leer), DFB-Sperrenseite der 3. Liga (ohne lesbare Liste). **Weiter ohne jede
   Ausfallquelle:** Ligue 2, Eerste Divisie, Griechenland, Japan, 3. Liga, Österreich 2. Liga, Portugal LigaPro, Türkei 1. Lig,
   Polen (beide), Serbien, Bulgarien, Litauen, Irland First Division, Nations League, Chile, Ecuador, Paraguay (beide), Bolivien,
-  USL. Ohne **Länderquelle** (nur Sammelseite): Ligue 1, 2. Bundesliga, Eredivisie, Süper Lig.
+  USL. Ohne **Länderquelle** (nur Sammelseite): Ligue 1, 2. Bundesliga, Eredivisie, Süper Lig. (Stand 03.12.2026 vormittags – seither API-Football
+  und Sportmonks, siehe unten.)
 - **API-Football als Länderquelle** (Wunsch des Nutzers vom 03.12.2026; der Nutzer hat dafür das Paket „Pro“ gebucht, 7.500
   Abrufe am Tag, zunächst bis 03.01.2027): Abfrage „injuries“ für **Ligue 1, Eredivisie, Süper Lig, Dänemark Superliga und MLS**
   (`teamnews2.py`, `apifootball`) – zählt in der Spielsuche als Beleg. Geprüft am 03.12.2026: Fulham 4 von 4 Namen wie in der
@@ -67,8 +68,23 @@ Branch `system-h`).
   Griechenland, Polen, Serbien, Bulgarien, Türkei 1. Lig, Portugal, Segunda, Schottland, Saudi-Arabien, League Two, Mexiko,
   Argentinien, Chile, Ecuador, Paraguay, Bolivien, Japan, Irland, Litauen, USL, Conference League, Nations League. Aufstellungen
   führt der Anbieter für fast alle Ligen (erst kurz vor dem Anstoß) – nicht eingebaut. **Schlüssel:** nicht im Projekt; er ist in
-  der Umgebung des Nutzers für `v3.football.api-sports.io` hinterlegt und wird beim Abruf eingesetzt. Sports Monks (29 € für 5
-  Ligen) und TheStatsAPI (ab 50 $) hat der Nutzer nicht gewählt. Nur für die Spielsuche.
+  der Umgebung des Nutzers für `v3.football.api-sports.io` hinterlegt und wird beim Abruf eingesetzt. TheStatsAPI (ab 50 $) hat der Nutzer nicht gewählt; Sportmonks kam am 04.12.2026 dazu
+  (nächster Punkt). Nur für die Spielsuche.
+- **Sportmonks als weitere Teamnews-Quelle** (Wunsch des Nutzers vom 04.12.2026: „Sportmonks zusätzlich als News nutzen“):
+  Abfrage der Ausfälle und Sperren je Spiel („sidelined“) für **Bundesliga, 2. Bundesliga, La Liga, Serie A und Ligue 1**
+  (`teamnews2.py`, `sportmonks`) – je Spieler Art der Verletzung oder Sperre, Beginn, erwartete Rückkehr, verpasste Spiele und
+  Position. Sie steht **zusätzlich** neben LigaInsider, FútbolFantasy, Fantacalcio und API-Football und zählt in der Spielsuche
+  als Beleg; für die **2. Bundesliga ist es die erste Quelle, die als Beleg zählt** (bisher nur Sammelseite). Grenzen: Der
+  Anbieter kennt kein „fraglich“; **Vorberichte („News“) und voraussichtliche Aufstellungen sind im Paket nicht enthalten**
+  (Abfrage am 04.12.2026 abgelehnt); Tage vor dem Spiel zeigt er nur eine Platzhalter-Elf. Verlässlichkeit laut Rückschau auf
+  dem Branch `system-z` (neu fehlende Stammspieler, die gelistet waren, Saison 2026/27 bisher): Serie A 97 %, Bundesliga
+  92–94 %, La Liga 70–73 %, Ligue 1 65–67 %, 2. Bundesliga 48–51 % – Rückschau auf ein nachträglich bereinigtes Archiv, das
+  Vorwärts-Maß steht aus. Erster Abgleich am 04.12.2026 (Bayern – Paderborn): dieselben neun Namen wie LigaInsider, die Meldung
+  vom Spieltag (Upamecano) fehlte dort noch. Paket „Starter“, **Probezeit bis 18.12.2026** – danach liefert die Quelle nur
+  weiter, wenn der Nutzer das Paket behält; fällt sie aus, meldet die Mappe das und die übrigen Quellen gelten wie bisher.
+  **Schlüssel:** nur in der Umgebung (`SPORTMONKS_API_TOKEN`), nie im Projekt, in der Mappe oder im Chat. Nur für die
+  Spielsuche. Im Quellenvergleich läuft Sportmonks seit 04.12.2026 mit (dafür ist dort die 2. Bundesliga aufgenommen);
+  abgelegt: `spielsuche/quellenvergleich-2026-12-04.json` (232 Teams, Spiele 04.–08.12.).
 - **Quellenvergleich** (Wunsch des Nutzers vom 03.12.2026: „Prüfe die Quellen gegeneinander“): `werkzeuge/quellenvergleich.py`
   misst die Teamnews-Quellen an den echten Aufstellungen (API-Football). `rueckblick` prüft API-Football am letzten Spieltag
   (nur dort bleiben die Meldungen je Spiel nachlesbar); `stand --aus spielsuche/quellenvergleich-JJJJ-MM-TT.json` legt die

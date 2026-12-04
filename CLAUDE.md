@@ -283,6 +283,8 @@ mit Claudes Auswahl. **Nicht mit System H verwechseln** (Ecken-Modell, Branch `s
   für Brasilien, FútbolFantasy für Spaniens Segunda und den Europapokal sowie die Sammelseite für weitere Ligen (Liste dort).
   Seit 03.12.2026 außerdem **API-Football** (bezahltes Paket des Nutzers) für Ligue 1, Eredivisie, Süper Lig, Dänemark und MLS;
   der Schlüssel liegt nur in der Umgebung (für `v3.football.api-sports.io`), nie im Projekt oder im Chat.
+  Seit 04.12.2026 zusätzlich **Sportmonks** (Ausfälle und Sperren je Spiel) für Bundesliga, 2. Bundesliga, La Liga, Serie A und
+  Ligue 1 (Wunsch des Nutzers; Schlüssel nur in der Umgebung als `SPORTMONKS_API_TOKEN`; Probezeit des Pakets bis 18.12.2026).
   Nur für die Spielsuche; nicht in den Sports-Mole-Check übernehmen. Für `auswahl_news.py` zusätzlich
   `pip install lightgbm`.
 - **„Quellenvergleich auswerten“** (seit 03.12.2026): `werkzeuge/quellenvergleich.py auswertung` mit der abgelegten Datei in

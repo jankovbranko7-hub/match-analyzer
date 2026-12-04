@@ -27,6 +27,9 @@ Quellen (Stand 29.11.2026, alle von hier erreichbar getestet):
   England      offizielle Fantasy-Liste der Premier League (fantasy.premierleague.com) – Status, Position, Stand (keine Teamseite)
   alle Ligen   Sammelseite Sportsgambler (sportsgambler.com/injuries) – weniger verlässlich, nur als Ergänzung;
                einzige Quelle für Frankreich, Niederlande, Portugal, Türkei, Schottland, Championship, 2. Bundesliga.
+  Sportmonks   (nur Spielsuche, seit 04.12.2026) bezahlter Datenanbieter – Ausfälle und Sperren je Spiel mit Art, Beginn, erwarteter
+               Rückkehr, verpassten Spielen und Position; für Bundesliga, 2. Bundesliga, La Liga, Serie A, Ligue 1. Kein „fraglich“.
+               Der Schlüssel steht nur in der Umgebung (SPORTMONKS_API_TOKEN).
 Teamseiten (seit 29.11.2026): je Team ein eigener Block „Teamseite <Quelle>“ mit dem Stand der Seite. Ausfälle, Sperren und
 fragliche Spieler der Teamseite zählen im Abgleich mit (Fundstelle „Liste“ oder „Teamseite“). Schlagzeilen und Ereignisse sind
 Text, kein Status: Kommt ein Sports-Mole-Name nur dort vor, steht er unter „nur über Meldung“ – Status aus dem Wortlaut lesen.
@@ -289,6 +292,73 @@ def apifootball(liga_id):
     return out, "Meldungen je Spiel; sie erscheinen meist erst 1–2 Tage vorher – eine leere Liste kann auch „noch nicht gemeldet“ heißen"
 
 
+SM_CACHE = {}  # Liga-Nummer bei Sportmonks → Ergebnis; je Lauf nur ein Abruf je Liga
+
+
+def sportmonks(liga_id):
+    """Sportmonks (bezahlter Datenanbieter; Paket des Nutzers für Bundesliga, 2. Bundesliga, La Liga, Serie A, Ligue 1):
+    Ausfälle und Sperren je Spiel („sidelined“). Nur Spielsuche (Wunsch des Nutzers vom 04.12.2026).
+    Der Schlüssel liegt nicht im Projekt: Er steht nur in der Umgebung (SPORTMONKS_API_TOKEN) und wird nie ausgegeben –
+    deshalb ein eigener Abruf, dessen Fehlermeldungen die Adresse nicht enthalten."""
+    if liga_id in SM_CACHE:
+        return SM_CACHE[liga_id]
+    tok = os.environ.get("SPORTMONKS_API_TOKEN", "")
+    if not tok:
+        raise ValueError("Sportmonks: Schlüssel fehlt in der Umgebung")
+    heute = datetime.datetime.now(datetime.timezone.utc).date()
+    spiele, seite = [], 1
+    while True:
+        url = (f"https://api.sportmonks.com/v3/football/fixtures/between/{heute}/{heute + datetime.timedelta(days=10)}"
+               f"?filters=fixtureLeagues:{liga_id}&include=participants;sidelined.sideline;sidelined.player;sidelined.type"
+               f"&per_page=50&page={seite}&api_token={tok}")
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                j = json.load(r)
+        except urllib.error.HTTPError as e:
+            raise ValueError(f"Sportmonks: HTTP {e.code}") from None
+        except OSError as e:
+            raise ValueError(f"Sportmonks: Abruf fehlgeschlagen ({type(e).__name__})") from None
+        if "data" not in j:
+            # ohne Spiel im Zeitraum antwortet der Anbieter mit einer Meldung statt einer leeren Liste
+            if seite == 1 and "No result" not in str(j.get("message", "")):
+                raise ValueError(f"Sportmonks meldet: {str(j.get('message', ''))[:120]}")
+            break
+        spiele += j["data"]
+        if not (j.get("pagination") or {}).get("has_more"):
+            break
+        seite += 1
+    pos = {24: "Tor", 25: "Abwehr", 26: "Mittelfeld", 27: "Angriff"}
+    dm = lambda d: f"{d[8:10]}.{d[5:7]}.{d[:4]}"
+    out, naechstes = {}, {}
+    for f in sorted(spiele, key=lambda f: f.get("starting_at_timestamp") or 0):
+        if f.get("state_id") != 1:
+            continue  # nur Spiele, die noch nicht begonnen haben
+        tag = (f.get("starting_at") or "")[:10]
+        for t in f.get("participants") or []:
+            if t["id"] in naechstes:
+                continue  # nur das nächste Spiel des Teams
+            naechstes[t["id"]] = f["id"]
+            eintr = []
+            for x in f.get("sidelined") or []:
+                sl, sp, ty = x.get("sideline") or {}, x.get("player") or {}, x.get("type") or {}
+                if x.get("participant_id") != t["id"]:
+                    continue
+                if sl.get("completed") or (sl.get("end_date") and sl["end_date"] < tag):
+                    continue  # laut Anbieter beendet
+                gesperrt = sl.get("category") == "suspended" or re.search(r"suspen|card", ty.get("name") or "", re.I)
+                eintr.append(dict(
+                    spieler=sp.get("display_name") or sp.get("name") or "?", namen=[sp.get("name") or "", sp.get("common_name") or ""],
+                    status=("gesperrt" if gesperrt else "fehlt") + f" (Original: „{sl.get('category')}“)", wortlaut=ty.get("name") or "",
+                    seit=f"seit {dm(sl['start_date'])}" if sl.get("start_date") else "", pos=pos.get(sp.get("position_id"), ""),
+                    mehr=" · ".join(x for x in (f"Rückkehr laut Anbieter {dm(sl['end_date'])}" if sl.get("end_date") else "",
+                                                f"verpasste Spiele bisher: {sl.get('games_missed')}" if sl.get("games_missed") is not None else "",
+                                                f"Meldung zum Spiel am {tag[8:]}.{tag[5:7]}.") if x)))
+            out[t["name"]] = eintr
+    SM_CACHE[liga_id] = (out, "Ausfälle und Sperren je Spiel; den Status „fraglich“ kennt der Anbieter nicht – eine leere Liste kann auch "
+                              "„noch nicht gemeldet“ heißen")
+    return SM_CACHE[liga_id]
+
+
 def sportsgambler(slug):
     h = hole(f"https://www.sportsgambler.com/injuries/football/{slug}/")
     stand = re.search(r"Last Updated:\s*([^<]+)<", h)
@@ -310,16 +380,18 @@ def sportsgambler(slug):
 
 
 # Liga → [(Name der Quelle, Parser, Parameter, Länderquelle?)]
+# Sportmonks (seit 04.12.2026, Wunsch des Nutzers: „Sportmonks zusätzlich als News nutzen“) steht nur für die Spielsuche hier –
+# zusätzlich zu den bisherigen Quellen; für die 2. Bundesliga ist es die erste Quelle, die als Beleg zählt.
 SG = "Sammelseite Sportsgambler"
 LIGEN = [
-    (("bundesliga",), [("LigaInsider", ligainsider, "bundesliga", True), (SG, sportsgambler, "germany-bundesliga", False)]),
-    (("2-bundesliga", "2. bundesliga", "zweite"), [(SG, sportsgambler, "germany-2-bundesliga", False)]),
-    (("la-liga", "la liga", "laliga"), [("FútbolFantasy", futbolfantasy, "laliga", True), (SG, sportsgambler, "spain-la-liga", False)]),
-    (("serie-a", "serie a"), [("Fantacalcio", fantacalcio, None, True), (SG, sportsgambler, "italy-serie-a", False)]),
+    (("bundesliga",), [("LigaInsider", ligainsider, "bundesliga", True), ("Sportmonks (Datenanbieter)", sportmonks, 82, True), (SG, sportsgambler, "germany-bundesliga", False)]),
+    (("2-bundesliga", "2. bundesliga", "zweite"), [("Sportmonks (Datenanbieter)", sportmonks, 85, True), (SG, sportsgambler, "germany-2-bundesliga", False)]),
+    (("la-liga", "la liga", "laliga"), [("FútbolFantasy", futbolfantasy, "laliga", True), ("Sportmonks (Datenanbieter)", sportmonks, 564, True), (SG, sportsgambler, "spain-la-liga", False)]),
+    (("serie-a", "serie a"), [("Fantacalcio", fantacalcio, None, True), ("Sportmonks (Datenanbieter)", sportmonks, 384, True), (SG, sportsgambler, "italy-serie-a", False)]),
     (("premier-league", "premier league"), [("offizielle Fantasy-Liste der Premier League", fpl, None, True), (SG, sportsgambler, "england-premier-league", False)]),
     (("champions-league", "champions league"), [("FútbolFantasy (Champions League)", futbolfantasy, "champions", True), (SG, sportsgambler, "uefa-champions-league", False)]),
     (("europa-league", "europa league"), [("FútbolFantasy (Europa League)", futbolfantasy, "europa-league", True), (SG, sportsgambler, "uefa-europa-league", False)]),
-    (("ligue-1", "ligue 1"), [("API-Football (Datenanbieter)", apifootball, 61, True), (SG, sportsgambler, "france-ligue-1", False)]),
+    (("ligue-1", "ligue 1"), [("API-Football (Datenanbieter)", apifootball, 61, True), ("Sportmonks (Datenanbieter)", sportmonks, 301, True), (SG, sportsgambler, "france-ligue-1", False)]),
     (("championship",), [("offizielle Fantasy-Liste der EFL", efl, "Championship", True), (SG, sportsgambler, "england-championship", False)]),
     (("league-one", "league one"), [("offizielle Fantasy-Liste der EFL", efl, "League One", True)]),
     (("league-two", "league two"), [("offizielle Fantasy-Liste der EFL", efl, "League Two", True)]),

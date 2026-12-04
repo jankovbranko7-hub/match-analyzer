@@ -80,6 +80,8 @@ Sports-Mole-Check (seit 20.11.2026):
 - `auswahl_news.py --cache <Ordner> --tag <Datum>` (01.12.2026, Wunsch des Nutzers) – Teamnews-Mappe für Fables Auswahl: je Spiel
   Sports-Mole-Teamnews, Länderquelle (`teamnews2.py`) und Stammelf/Torschützen laut ESPN (`f_daten.py`); bewertet nichts – das Urteil
   schreibt Claude in `spielsuche/news-<Tag>.json`, `spielsuche.py --news` übernimmt es in die Seite.
+  Seit 04.12.2026 liest `teamnews2.py` hier zusätzlich **Sportmonks** (Ausfälle und Sperren je Spiel; Bundesliga, 2. Bundesliga,
+  La Liga, Serie A, Ligue 1; Schlüssel nur in der Umgebung als `SPORTMONKS_API_TOKEN`) – nur für die Spielsuche.
 - `btts_profil.py liste|rueckblick --cache <Ordner>` (01.12.2026, Wunsch des Nutzers) – Spiele finden, die so aufgebaut sind wie im
   FootyStats-Text „Betting on BTTS“: elf Prüfpunkte je Spiel (Gast auswärts, beide kassieren, Heim trifft, Form, BTTS- und
   Über-2,5-Rang, Quote); Listen in `btts-profil/`. Keine Regel eines Systems.

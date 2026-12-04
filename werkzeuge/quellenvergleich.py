@@ -9,6 +9,8 @@ wirklich nicht im Kader? Und wurde ein Stammspieler, der neu fehlte, vorher geme
   stand       --cache DIR --aus DATEI  heutige Listen aller Quellen nebeneinander; legt sie für die spätere Auswertung ab
   auswertung  --cache DIR --aus DATEI  abgelegte Listen gegen die Aufstellungen der inzwischen gespielten Spiele
 
+Seit 04.12.2026 läuft Sportmonks (teamnews2.py) als weitere Quelle mit; dafür ist die 2. Bundesliga aufgenommen (dort führt
+API-Football selbst keine Ausfälle, aber die Aufstellungen als Maßstab).
 Der Schlüssel für API-Football liegt nicht im Projekt (Umgebung, für v3.football.api-sports.io). Keine Quoten, keine Tipps.
 """
 import argparse
@@ -27,7 +29,7 @@ import teamnews2 as t2  # noqa: E402
 B = "https://v3.football.api-sports.io"
 # Schlüssel in teamnews2, Liga-Nummer bei API-Football, Name
 LIGEN = [("premier-league", 39, "Premier League"), ("championship", 40, "Championship"), ("league-one", 41, "League One"),
-         ("bundesliga", 78, "Bundesliga"), ("la-liga", 140, "La Liga"), ("serie-a", 135, "Serie A"),
+         ("bundesliga", 78, "Bundesliga"), ("2-bundesliga", 79, "2. Bundesliga"), ("la-liga", 140, "La Liga"), ("serie-a", 135, "Serie A"),
          ("brazil-serie-a", 71, "Brasilien Serie A"), ("eliteserien", 103, "Eliteserien"), ("allsvenskan", 113, "Allsvenskan"),
          ("champions-league", 2, "Champions League"), ("europa-league", 3, "Europa League"),
          ("ligue-1", 61, "Ligue 1"), ("eredivisie", 88, "Eredivisie"), ("super-lig", 203, "Süper Lig"),
