@@ -299,7 +299,10 @@ einbauen“). Regeln, Rechenweg, Prüfzahlen und Ablauf in `SYSTEM-Z.md`; Werkze
 `system-z/tipps.jsonl`. Fragt der Nutzer hier nach „dem System“, ist System Z gemeint. Die Abschnitte oben zur Spielsuche und zum
 Sports-Mole-Check gelten auf ihren eigenen Branches (`spielsuche`, `forebet-system`), nicht hier.
 
-- **Auslöser:** „System Z <Datum>“ (Liste), „System Z Startelf“ (Neuberechnung rund eine Stunde vor Anstoß), „System Z Auswertung“.
+- **Nur der genannte Tag** (Wunsch des Nutzers vom 04.12.2026: „Er soll nicht immer alle Spiele prüfen ich schreibe ihm heutige
+  Spiel prüfen mit Datum“): Liste und Prüfer nur für den einen Tag, den der Nutzer nennt, und erst auf seinen Auftrag (`--tage 1`);
+  keine Mehrtages-Vorschau, kein Lauf von selbst.
+- **Auslöser:** „System Z <Datum>“ oder „heutige Spiele prüfen <Datum>“ (Liste mit Prüfer), „System Z Startelf“ (Neuberechnung rund eine Stunde vor Anstoß), „System Z Auswertung“.
 - **Vorbereiten je Sitzung:** `pip install scipy numpy`; `python3 -I werkzeuge/h_daten.py holen --cache <Ordner>`;
   `python3 -I werkzeuge/z_sportmonks.py holen --cache <Ordner>` (Cache außerhalb des Repos).
 - **Ablauf:** `z_tag.py liste … --eintragen`, dann **genau ein Prüfer** (`z-pruefer`) für die Spiele mit „Spielen: ja“ – nur Veto

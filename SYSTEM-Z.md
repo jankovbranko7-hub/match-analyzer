@@ -150,3 +150,11 @@ Gegenprüfung bestätigt: Prüfzahlen des Modells nachgerechnet und gleich; kein
    höchstens 3,5 Tage davor 160 Tipps, 73,1 % Treffer, +4,0 % (±10,0 %); ohne 1.028 Tipps, 69,6 %, −1,1 % (±4,1 %). **Kein Beleg,
    dass diese Spiele schlechter laufen** – eher umgekehrt. Vorschlag an den Nutzer: Grund 2 streichen (offen). Grund 3
    (Trainerwechsel) ist ungeprüft. Bei ein bis drei Vetos je 50 Tipps wird die Messung nach 50 Tipps nichts entscheiden können.
+
+## Nur der genannte Tag (Wunsch des Nutzers vom 04.12.2026, über den Chat „Systemübersicht“ übermittelt)
+
+Wortlaut: „Er soll nicht immer alle Spiele prüfen ich schreibe ihm heutige Spiel prüfen mit Datum“. Claude rechnet und prüft
+**nur den einen Tag, den der Nutzer nennt, und erst, wenn er es schreibt** (z. B. „heutige Spiele prüfen 04.12.“): Liste und
+Prüfer mit `--tage 1`, keine Vorschau auf weitere Tage, kein Lauf von selbst. (Lesart des übermittelnden Chats; im Zweifel beim
+Nutzer nachfragen. Die am 04.12. vorab eingetragenen Spiele vom 05.–07.12. bleiben im Tippbuch und werden am jeweiligen Tag
+auf seinen Auftrag neu gerechnet.)
