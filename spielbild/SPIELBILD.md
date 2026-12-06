@@ -1,7 +1,9 @@
 # Spielbild – Daten, News, Bild, Gegenprüfung
 
-Zweites System neben `SYSTEM.md` (Nutzer 06.12.2026). Es gilt nur, wenn der Nutzer es für ein Spiel
-oder einen Batch verlangt („Spielbild-System“). `SYSTEM.md` bleibt unverändert, bis der Nutzer entscheidet.
+**Das ist das System – das einzige** (Nutzer 06.12.2026: „Spielbild soll komplett alles Alte definitiv
+ersetzen“). Das frühere System, seine Tabellen, Berichte und Auswertungen sind entfernt und werden
+nicht mehr herangezogen: keine alten Analysen, keine alten Trefferquoten, keine früheren Fassungen –
+auch nicht aus dem Verlauf des Repositorys. Jede Analyse entsteht neu aus dem Topf des Spiels.
 
 Aus zwei Töpfen – **Daten** (FootyStats) und **News** (API-Football, Sportmonks, Sports Mole,
 Länderquellen) – entsteht je Spiel ein Bild davon, wie das Spiel gespielt wird. Aus dem Bild werden die
@@ -11,7 +13,8 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
 ## Ablauf je Spiel (immer in dieser Reihenfolge)
 
 1. **Spiel exakt zuordnen.** `python3 spielbild/topf.py --liste DATUM [Liga oder Team]` zeigt die Spiele
-   mit ihrer FootyStats-Kennung. Ein ähnlicher Name ist das falsche Spiel.
+   mit ihrer FootyStats-Kennung; fehlt eines, `--suche SAISON-ID Teil-Heim Teil-Gast`. Ein ähnlicher Name
+   ist das falsche Spiel; eine Namensvariante desselben Klubs (`api_hinweise.md`) ist dasselbe Spiel.
 2. **Topf bauen.** `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py ID [ID …] --ordner ausgabe/DATUM`
    schreibt je Spiel eine `.md` (zum Lesen) und eine `.json` (für die Gegenprüfung).
    Zuerst die Abschnitte „Zuordnung“ und „Gegenproben“ lesen:
@@ -45,7 +48,9 @@ Aufstellungen gibt es erst rund eine Stunde vor Anpfiff – steht in der Analyse
 - **Gesamt, zu Hause, auswärts, L10, L6, L5 sind Spalten**, keine eigene Regel. Die passende Spalte ist
   für das Heimteam „zu Hause“, für den Gast „auswärts“.
 - **Keine Schwellen, keine festen Grenzwerte.** Die Gewichtung bleibt qualitativ und begründet.
-- **Keine Backtests.** Aus alten Spielen werden keine Regeln abgeleitet.
+- **Keine Backtests.** Aus alten Spielen werden keine Regeln, Grenzwerte oder Systemänderungen abgeleitet.
+- **Nichts Altes.** Frühere Analysen, Berichte und Daten werden nicht aufgerufen. Was über ein Team
+  zählt, steht im heute gebauten Topf.
 - **Quoten und Vorhersagen Dritter** (FootyStats-Potentiale, API-Football, „We say“ von Sports Mole)
   sind Gegenprobe, nie Grundlage. Weicht die Wette deutlich vom Markt ab, steht in der Analyse, warum.
 
@@ -68,7 +73,7 @@ und Ballbesitz; alle Heim- und alle Auswärtsspiele der Saison mit Gegnerplatz u
 Saison und Vorsaison) mit Ligaschnitt der Schüsse aufs Tor und der xG; die Tabelle; der direkte
 Vergleich (nur Kontext).
 
-Lesart, wie in `SYSTEM.md`: xG und Schüsse aufs Tor gehen Toren und Gegentoren vor. Der Angriff zeigt
+Lesart: xG und Schüsse aufs Tor gehen Toren und Gegentoren vor. Der Angriff zeigt
 sich schneller und beständiger als die Abwehr. Das Torniveau der Liga ist der Ausgangspunkt für
 Over/Under. Punkte und Platz sind früh in der Saison stark vom Glück geprägt. Liegen Tore und xG eines
 Teams deutlich auseinander, gleicht sich ein Teil davon eher aus. Werte auf wenigen Spielen sind unsicher.
@@ -165,15 +170,48 @@ anderen gewählt wird.
 
 ## Warnsignal ⚠️
 
-Die ⚠️-Regel aus `CLAUDE.md` gilt hier unverändert, mit derselben Reihenfolge: erst die Wette, dann
-das ⚠️; nie eine Wette wählen, weil sie kein ⚠️ hat. BTTS Nein sinngemäß wie Under 2.5: ⚠️, wenn die
-Seite, die nicht treffen soll, in ihrer Spalte genug Schüsse aufs Tor und xG hat. Dazu kommt ⚠️, wenn
-- die Wette an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
-- ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der die Wette steht;
-- ein Teil des Topfs fehlt, den die Wette braucht (z. B. keine Ausfalldaten für ein Team);
-- der Prüf-Agent das Spielbild nicht bestätigt.
+Reihenfolge: erst die Wette nur aus dem Spielbild wählen, dann das ⚠️ setzen. Nie eine Wette wählen,
+weil sie kein ⚠️ hat. Das ⚠️ ändert nichts an der Wahl der Wette.
 
-Freigegeben ist eine Wette ohne ⚠️ (und nicht „keine“).
+Die Zeile `⚠️ **Gefahr:** …` steht direkt unter der Wette, mit Feld und Zahl – aber **nur**, wenn ein
+echtes Warnsignal vorliegt, qualitativ gelesen, ohne feste Grenzwerte. Schwerpunkt ist die
+Heim-Anfälligkeit.
+
+- **Heimsieg** → ⚠️, wenn das Gastteam defensiv sehr stabil ist oder die Heim-Stärke nicht extrem ist.
+- **Auswärtssieg** → ⚠️, wenn das Heimteam zu Hause klar anfällig ist (hohe Gegentore oder hohe xG
+  dagegen zu Hause).
+- **BTTS Ja / Over 2.5** → ⚠️, wenn eine Seite defensiv zu stabil ist oder das Torprofil
+  widersprüchlich ist.
+- **Under 2.5 / BTTS Nein** → ⚠️, wenn eine Seite offensiv zu stark ist oder das Torprofil
+  widersprüchlich ist; bei BTTS Nein auch, wenn die Seite, die nicht treffen soll, in ihrer Spalte
+  genug Schüsse aufs Tor und xG hat.
+- **BTTS Ja** zusätzlich → ⚠️, wenn eine Seite in der passenden Spalte (oder zuletzt) wenige Schüsse
+  aufs Tor hat oder der Gegner in seiner passenden Spalte wenige zulässt – gemessen am Ligaschnitt.
+- **Seltener:** sehr enge xG-Differenz trotz leichtem Vorteil; widersprüchliche Form bei sonst klarem
+  Bild; beide Teams sehr stark und das Spiel eng (Top-Spiel).
+- **Für jede Wettart** → ⚠️, wenn
+  - die Stärke eines Teams vor allem aus der anderen Spalte kommt (Gast stark nur zu Hause, Heimteam
+    stark nur auswärts) – bei Torwetten sinngemäß: die torreichen oder torarmen Spiele eines Teams
+    liegen vor allem in der anderen Spalte;
+  - die Wette auf der Seite steht, die nur die Tore und nicht die xG tragen (Siegwette gegen ein
+    Team, das deutlich unter seinen xG trifft; Under oder BTTS Nein, obwohl ein Team unter seinen xG
+    trifft; Over oder BTTS Ja, obwohl ein Team deutlich über seinen xG trifft oder unter seinen xG
+    dagegen kassiert). Bei Over und BTTS Ja je Team in der passenden Spalte:
+    - trifft es deutlich über seinen xG → ⚠️ nur, wenn die xG-Summen die Wette ohne diesen
+      Überschuss nicht tragen;
+    - kassiert es deutlich unter seinen xG dagegen → die Schüsse aufs Tor gegen entscheiden, am
+      Ligaschnitt: lässt es wenige zu, ist die Abwehr echt stabil → ⚠️; lässt es durchschnittlich
+      viele oder mehr zu, war es Glück → kein ⚠️;
+  - die tragenden Werte nur auf wenigen Spielen stehen;
+  - die Wette an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
+  - ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der die Wette steht;
+  - ein Teil des Topfs fehlt, den die Wette braucht (z. B. keine Ausfalldaten für ein Team);
+  - der Prüf-Agent das Spielbild nicht bestätigt.
+
+Kein ⚠️ bei klarer, sauberer Stärke-Differenz ohne Heim-Anfälligkeit, bei solider Heim-Abwehr des
+Gegners und wenn weder die Teamfelder noch die News ein Risiko zeigen; dann steht in der Übersicht „–“.
+
+**Freigegeben** ist eine Wette ohne ⚠️ (und nicht „keine“).
 
 ## Gegenprüfung
 
@@ -194,6 +232,9 @@ Hilfsmittel: `python3 spielbild/zahlencheck.py ANALYSE.md ORDNER` listet je Spie
 Analyse, die im Topf nicht vorkommen.
 
 ## Ausgabe
+
+**Spiele kommen als Batch:** Batches zu je 5 Spielen, nummeriert, oft mehrere auf einmal (bis 20–30
+Spiele). Jedes Spiel heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen.
 
 **Im Chat:** oben die Übersicht je Nummer – Spiel | Wette | ⚠️ Gefahr | Prüfung –, danach die Liste der
 freigegebenen Wetten. Bei „keine“ steht der Grund.
@@ -216,6 +257,13 @@ Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund
 Prüfvermerk: Urteil des Prüf-Agenten und was korrigiert wurde
 ```
 
+## Auswerten
+
+Sagt der Nutzer „auswerten“, sind nur die freigegebenen Wetten gemeint – die ohne ⚠️ (und nicht
+„keine“) –, aus dem Zeitraum, den er nennt, und nur Analysen dieses Systems. Sie werden gegen die
+echten Ergebnisse geprüft. Andere Wetten nur, wenn er es ausdrücklich sagt. Aus dem Ergebnis werden
+keine Regeln abgeleitet.
+
 ## Grenzen
 
 - **Präzise heißt hier:** das richtige Spiel, jede Zahl belegt, jede Meldung an der Quelle geprüft,
@@ -226,3 +274,7 @@ Prüfvermerk: Urteil des Prüf-Agenten und was korrigiert wurde
 - **Länderquellen:** Manche Seiten sperren den direkten Abruf (kicker, L'Équipe, Transfermarkt);
   dann bleibt die Websuche. Was nicht gelesen werden konnte, steht als „fehlt“ in der Analyse.
 - **L10/L6/L5** aus `/lastx` zählen alle Wettbewerbe; die gezählten Zeilen und die Spielliste nur die Liga.
+- **Europapokal und Pokal:** Die Saisonspalten enthalten dort nur die Spiele dieses Wettbewerbs, oft
+  nur wenige. Spalten ohne Spiele sind „fehlt“; das Bild steht dann auf wenigen Spielen.
+- **Spiel nicht in der Tagesliste:** `/todays-matches` ist unvollständig. Dann
+  `topf.py --suche SAISON-ID Teil-Heim Teil-Gast`; Saison-IDs und Namensvarianten in `api_hinweise.md`.

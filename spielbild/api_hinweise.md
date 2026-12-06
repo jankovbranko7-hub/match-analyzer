@@ -1,0 +1,78 @@
+# API-Hinweise (Technik)
+
+## Spiele finden
+
+`topf.py --liste DATUM` nutzt `/todays-matches` – diese Liste ist **unvollständig**. Fehlt ein Spiel:
+`topf.py --suche SAISON-ID Teil-Heim Teil-Gast` durchsucht die Saison der Liga nach Teilstücken beider
+Teamnamen (z. B. „truid“ und „iberia“). Danach Datum und Wettbewerb prüfen. Ein ähnlicher Name ist das
+falsche Spiel; eine Namensvariante desselben Klubs (siehe unten) ist dasselbe Spiel.
+
+Anpfiffzeit aus `date_unix` (UTC). Spiele am späten Abend in Südamerika liegen nach deutscher Zeit oft
+schon am Folgetag.
+
+## Saison-IDs (Saison 2026/27 bzw. 2026)
+
+| Wettbewerb | season_id |
+|---|---|
+| Champions League | 17128 |
+| Europa League | 17127 |
+| Conference League | 17130 |
+| Premier League | 17146 |
+| Championship | 17184 |
+| Bundesliga | 17210 |
+| 2. Bundesliga | 17212 |
+| 3. Liga | 17267 |
+| La Liga | 17199 |
+| Segunda División | 17269 |
+| Serie A | 17084 |
+| Serie B | 17404 |
+| Ligue 1 | 17102 |
+| Ligue 2 | 17117 |
+| Süper Lig | 17265 |
+| TFF 1. Lig | 17290 |
+| Österreich Bundesliga | 17181 |
+| Belgien Pro League | 17171 |
+| Polen Ekstraklasa | 17112 |
+| Griechenland Super League | 17356 |
+| Bulgarien | 17088 |
+| Serbien | 17119 |
+| Niederlande Eerste Divisie | 17110 |
+| Irland | 16537 |
+| Saudi Pro League | 17426 |
+| MLS | 16504 |
+| Argentinien | 16571 |
+| Brasilien Série A | 16544 |
+| Brasilien Série B | 16783 |
+| Kolumbien | 16614 |
+| Bolivien | 16927 |
+| Liga MX | 17099 |
+
+Jede Zeile von `topf.py --liste` nennt die Saison-ID des Spiels. Welche Ligen verfügbar sind, zeigt
+`/league-list?chosen_leagues_only=true` (hängt vom Abo ab).
+
+## Namensvarianten (Nutzer → FootyStats)
+
+| Nutzer | API |
+|---|---|
+| Iğdır FK | 76 Iğdır Belediyespor |
+| Manisa FK | Manisa BBSK |
+| Esenler Erokspor | Erokspor |
+| Al-Fayha | Al Feiha |
+| Al Taawoun | Al Taawon |
+| Ararat-Armenia | FC Avan Academy |
+| Red Star / Crvena Zvezda | Red Star Belgrade |
+| Olympiacos | Olympiakos Piraeus |
+| FC Iberia 1999 | Saburtalo |
+| Pafos FC | Paphos |
+
+## Besonderheiten
+
+- **Europapokal:** Die Saisonspalten enthalten nur die Spiele des Wettbewerbs (mit Qualifikation), oft
+  nur 1–6. Spalten mit 0 Spielen sind „fehlt“. Für manche Teams der Conference League liefert die API
+  gar keine Saisondaten.
+- **Tore als Liste:** Liefert die API bei `seasonGoals_*`/`seasonConceded_*` eine Liste (eine Torminute
+  je Tor), ist die Anzahl der Einträge die Torzahl.
+- **Playoffs:** In Ligen mit Playoffs (z. B. MLS) zählt FootyStats sie mit; die Gegenprobe gegen die
+  Tabelle von API-Football meldet dann Abweichungen.
+- **API-Football, Trainer:** führt oft mehrere offene Einträge je Verein; der Amtsantritt von
+  Sportmonks ist verlässlicher.

@@ -9,7 +9,8 @@ Pfade einer Analyse und des Topfs (`.md` und `.json`) zu **einem** Spiel. Du has
 geschrieben und sollst sie nicht verteidigen: Suche Fehler. Du änderst keine Datei und wählst keine
 Wette – du berichtest. Antworte auf Deutsch.
 
-Arbeite nur mit dem Topf, der API und heute gelesenen Quellen. Nichts aus dem Gedächtnis über Kader,
+Arbeite nur mit dem Topf, der API und heute gelesenen Quellen. Keine alten Analysen, Berichte oder
+früheren Fassungen des Systems heranziehen – auch nicht aus dem Verlauf des Repositorys. Nichts aus dem Gedächtnis über Kader,
 Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
 
 ## Prüfschritte
@@ -38,7 +39,7 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
    Nenne das **stärkste Gegenargument** gegen das Spielbild.
 7. **Märkte und Wette.** Geh alle sechs Märkte selbst durch. Ist die gewählte Wette wirklich die, die
    das Bild am klarsten trägt – oder trägt ein anderer Markt klarer? Ist das ⚠️ nach der Regel in
-   `CLAUDE.md` und `SPIELBILD.md` richtig gesetzt oder fehlt es? Wurde die Wette gewählt, weil sie
+   `SPIELBILD.md` richtig gesetzt oder fehlt es? Wurde die Wette gewählt, weil sie
    kein ⚠️ hat?
 
 ## Bericht

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Daten- und News-Topf je Spiel fuer das System "Spielbild" (siehe spielbild/SPIELBILD.md).
+"""Daten- und News-Topf je Spiel fuer das System "Spielbild" (spielbild/SPIELBILD.md).
 
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py --liste 2026-12-06 [Teil des Liga- oder Teamnamens]
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py 8572550 8572546 [--ordner ausgabe/2026-12-06]
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py 8572550,af=1575246,sm=19735091   (Zuordnung von Hand)
+    python3 spielbild/topf.py --suche 17210 schalke dortm   (Spiel in einer Saison suchen, wenn es in der Tagesliste fehlt)
     python3 spielbild/topf.py --felder        (Zeile -> API-Feld)
 
 Je Spiel entstehen zwei Dateien im Ordner (Standard: ausgabe/): <id>_<heim>-<gast>.md (zum Lesen)
@@ -922,6 +923,16 @@ def liste(datum, filt=None):
             print(zeile)
 
 
+def suche(saison, teile):
+    """Spiele einer Saison, deren Teamnamen alle Teilstücke enthalten (noch nicht gespielte zuerst)."""
+    treffer = [m for m in fs('league-matches', season_id=saison, max_per_page=1000)
+               if all(t.lower() in f"{m['home_name']} {m['away_name']}".lower() for t in teile)]
+    for m in sorted(treffer, key=lambda x: (x.get('status') == 'complete', x['date_unix'])):
+        print(f"{m['id']}  {zeit(m['date_unix'], fmt='%d.%m.%Y %H:%M')} UTC  {m.get('status')}  {m['home_name']} – {m['away_name']}")
+    if not treffer:
+        print("Kein Spiel gefunden. Namensvarianten in spielbild/api_hinweise.md prüfen.")
+
+
 def felder():
     for gruppe, zeilen in GRUPPEN:
         print(f"\n{gruppe}")
@@ -967,6 +978,8 @@ if __name__ == '__main__':
         sys.exit(__doc__)
     if a[0] == '--liste':
         liste(a[1], a[2] if len(a) > 2 else None)
+    elif a[0] == '--suche':
+        suche(a[1], a[2:])
     elif a[0] == '--felder':
         felder()
     else:
