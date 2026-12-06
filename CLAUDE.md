@@ -28,6 +28,14 @@ und gegen (vor Toren/Gegentoren), Tore pro Spiel, Torniveau der Liga (Ausgangspu
 Over/Under), Punkte und Tabellenplatz, erstes Tor erzielt und Führung zur Pause. Weiter
 ohne Schwellen, ohne Backtests; die ⚠️-Regel vom 11.10. bleibt unverändert.
 
+**Zweites System „Spielbild“** (Nutzer 06.12.: System aus FootyStats-Daten und News-Topf mit
+Gegenprüfung durch einen Agenten). Es liegt in `spielbild/` (`SPIELBILD.md`, `topf.py`,
+`quellen.md`, `zahlencheck.py`) und `.claude/agents/spielbild-pruefer.md` und steht **neben**
+`SYSTEM.md`: Es gilt nur, wenn der Nutzer es für ein Spiel oder einen Batch verlangt
+(„Spielbild-System“, „mit News“, „mit Prüf-Agent“). Sonst gilt weiter `SYSTEM.md`. Ob es
+`SYSTEM.md` ersetzt, entscheidet der Nutzer. Die Regeln oben (keine Backtests, keine Schwellen,
+⚠️, Auswerten, Batch-Format) gelten auch dort.
+
 **Spiele kommen als Batch:** Der Nutzer schickt Batches zu je 5 Spielen, nummeriert, oft
 mehrere Batches auf einmal (bis 20–30 Spiele). Jedes Spiel heißt „Batch X · Nr. Y“ – jede
 Nummer genau ihr Spiel, nichts vertauschen. Im Chat: Übersicht aller Spiele und die Liste
@@ -97,5 +105,9 @@ Ein `HTTP 417` ist das Stundenlimit der API – dann warten.
 Tabellen kommen aus `system/tabellen.py` mit den Feldern aus `SYSTEM.md`. Dazu die Zeilen Schüsse aufs Tor für/gegen (gegen aus `/league-matches` gezählt, L6 „fehlt“), Punkte pro Spiel, Tabellenplatz (nur Saison), erstes Tor %, Führung zur Pause % und die Zeile „Torniveau der Liga“ (mit Ø Schüsse aufs Tor je Team als Ligaschnitt). Liefert die API
 bei `seasonGoals_*`/`seasonConceded_*` eine Liste (eine Torminute je Tor), ist die Anzahl
 der Einträge die Torzahl. Fehlt das Feld (z. B. letzte 6 zu Hause/auswärts), steht „fehlt".
+
+Für das System „Spielbild“: `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py ID … --ordner ausgabe/DATUM`.
+API-Football (`v3.football.api-sports.io`) braucht hier keinen Schlüssel (der Proxy setzt ihn); Sportmonks
+nimmt `SPORTMONKS_API_TOKEN` aus der Umgebung. Auch diese nie ausgeben. `ausgabe/` wird nicht committet.
 
 Antworten auf Deutsch.

@@ -72,3 +72,10 @@
 - Torniveau der Liga mit Ø Schüsse aufs Tor je Team (`system/tabellen.py`, `SYSTEM.md` Schritt 2).
 - Reihenfolge festgehalten: erst die Wette aus Bild und Verlauf, dann ⚠️ (Fehler Twente – Utrecht).
 - Analyse-Datei: je Spiel Prüfung je Feldgruppe, dafür/dagegen.
+
+## 2026-12-06 (zweites System „Spielbild“)
+- Neu, neben `SYSTEM.md` (Nutzer 06.12.: System aus FootyStats-Statistiken, News von Sportmonks, Sports Mole und Länderquellen, Spielbild für Over 2.5, Under 2.5, Heimsieg, Auswärtssieg, BTTS Ja, BTTS Nein, Gegenprüfung durch einen Agenten). `SYSTEM.md`, `system/tabellen.py` und die ⚠️-Regel bleiben unverändert; das neue System gilt nur auf Verlangen.
+- `spielbild/topf.py`: baut je Spiel den Daten- und News-Topf (`.md` und `.json`). FootyStats: rund 55 Zeilen je Team in sechs Gruppen (Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Härte) mit gesamt / zu Hause / auswärts / L10 / L6 / L5, Tore nach Minuten, letzte zehn Ligaspiele mit Gegnerplatz, Bilanz gegen obere/untere Tabellenhälfte, Liga-Torniveau, Tabelle, direkter Vergleich, Quoten. API-Football: Ausfälle, Kader mit Einsatzminuten und Toren (Gewicht jedes Ausfalls), Aufstellung, Trainer, Ruhetage und Spielplan. Sportmonks: Ausfälle mit Art und Dauer, Aufstellung, Wetter, Schiedsrichter. Sports Mole: Vorschau im Wortlaut. Zuordnung des Spiels über Anstoßzeit und Namen; zwei Gegenproben (FootyStats zweimal gelesen; FootyStats gegen die Tabelle von API-Football).
+- `spielbild/SPIELBILD.md`: Ablauf, Regeln der Präzision, News-Liste mit Status, sieben Fragen zum Spielbild, sechs Märkte mit dafür/dagegen, ⚠️, Gegenprüfung, Ausgabe, Grenzen. Ohne Schwellen, ohne Backtests.
+- `spielbild/quellen.md`: Länderquellen je Land. `spielbild/zahlencheck.py`: listet Zahlen der Analyse, die im Topf nicht vorkommen. `.claude/agents/spielbild-pruefer.md`: Auftrag des Prüf-Agenten.
+
