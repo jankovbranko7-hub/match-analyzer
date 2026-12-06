@@ -34,7 +34,8 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
 5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
 6. **Tipp abgeben, dann ⚠️ setzen.** Jedes Spielbild bekommt genau einen Tipp aus den sechs Wettarten
    – erst der Tipp nur aus dem Bild, dann das Warnsignal.
-7. **Gegenprüfung** durch den Prüf-Agenten. Sein Vermerk steht in der Analyse.
+7. **Gegenprüfung** durch den Prüf-Agenten: Er bestätigt den Tipp nicht einfach, er prüft, ob der Tipp
+   dem gerecht wird, was aus Analyse und Spielbild entsteht. Sein Vermerk steht in der Analyse.
 8. **Ausgabe** – Übersicht im Chat, vollständige Analyse als Datei.
 
 Der Topf ist eine Momentaufnahme. Er wird am Spieltag gebaut; liegt zwischen Topf und Analyse mehr als
@@ -237,14 +238,28 @@ frischem Blick eingesetzt – ein Agent je Spiel, bei einem Batch alle gleichzei
 der Sitzung nicht geladen, bekommt ein allgemeiner Agent den Auftrag, diese Datei zu lesen und zu befolgen.
 Er bekommt die Pfade von Analyse, Topf (`.md` und `.json`) und nicht die Begründung im Chat.
 
-Er prüft: die Identität des Spiels, jede Zahl gegen den Topf und die tragenden Zahlen frisch gegen die
-API, jede Meldung gegen ihre Quelle, ob etwas Wichtiges fehlt, und ob das Spielbild und der Tipp aus
-den Daten folgen. Sein Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestätigt**.
+**Der Agent ist kein Bestätiger des Tipps (Nutzer 06.12.).** Er prüft gegen, ob der abgegebene Tipp
+dem gerecht wird, was aus Analyse und Spielbild entsteht:
+
+1. **Blind zuerst.** Er liest nur den Topf, schreibt sein eigenes Spielbild und seine eigene Rangfolge
+   der sechs Märkte auf – und öffnet erst dann die Analyse.
+2. **Richtigkeit.** Identität des Spiels, jede Zahl gegen den Topf, die tragenden Zahlen frisch gegen
+   die API, jede Meldung gegen ihre Quelle, und ob etwas Wichtiges fehlt.
+3. **Ist der Tipp gerecht?** Passt der Tipp zu den Sätzen des Spielbilds? Ist er in der Tabelle der
+   sechs Märkte der stärkste, und stimmt die Tabelle mit der Prüfung je Feldgruppe überein? Steht er
+   auch in der eigenen Rangfolge des Agenten vorn? Nennt die Begründung die Zahlen, auf denen er
+   wirklich steht? Passt das ⚠️?
+
+Sein Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestätigt** – dazu ausdrücklich
+**Tipp gerecht: ja / nein** und bei „nein“ der Markt, der aus Analyse und Spielbild folgt.
 
 - Korrekturen werden eingearbeitet; ändert eine davon das Bild, wird der Tipp neu gewählt.
-- „Nicht bestätigt“ und der Einwand hält: Der Tipp wird geändert oder bekommt ⚠️ mit dem Einwand –
-  ein Tipp steht am Ende immer da.
-- Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse. Der Prüfer wählt nie selbst den Tipp.
+- **Tipp nicht gerecht:** Die sechs Märkte werden neu durchgegangen. Hält der Einwand, wird der Tipp
+  auf den Markt geändert, der aus Bild und Analyse folgt, und ein Prüf-Agent prüft den neuen Tipp noch
+  einmal. Hält der Einwand nicht, steht in der Analyse, warum, und der Tipp bekommt ⚠️ mit dem Einwand.
+  Ein Tipp steht am Ende immer da.
+- Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse, mit seiner eigenen Rangfolge der
+  Märkte. Der Prüfer ändert keine Datei; den Tipp setzt die Analyse, nicht der Prüfer.
 
 Hilfsmittel: `python3 spielbild/zahlencheck.py ANALYSE.md ORDNER` listet je Spiel die Zahlen der
 Analyse, die im Topf nicht vorkommen.
@@ -275,7 +290,8 @@ Die sechs Märkte (Tabelle: Markt | dafür | dagegen | Einstufung)
 **Tipp:** Wettart (bei Siegwetten mit Team) – ein Satz mit den tragenden Zahlen
 ⚠️ **Gefahr:** … (nur bei echtem Warnsignal, mit Feld und Zahl)
 Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund
-Prüfvermerk: Urteil des Prüf-Agenten und was korrigiert wurde
+Prüfvermerk: Urteil des Prüf-Agenten · Tipp gerecht: ja / nein · seine eigene Rangfolge der Märkte ·
+  was korrigiert wurde
 ```
 
 ## Auswerten

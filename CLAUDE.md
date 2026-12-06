@@ -18,6 +18,10 @@ Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ �
 **Zu jedem Spielbild ein präziser Tipp** (Nutzer 06.12.): immer genau eine der sechs Wettarten, nie
 „keine Wette“. Ist das Bild knapp oder hat der Topf Lücken, wird trotzdem getippt – mit ⚠️ und Grund.
 
+**Der Prüf-Agent bestätigt nicht nur** (Nutzer 06.12.): Er bildet erst blind sein eigenes Bild aus dem
+Topf und prüft dann gegen, ob der abgegebene Tipp dem gerecht wird, was aus Analyse und Spielbild
+entsteht. Ist er es nicht, wird der Tipp neu gewählt und noch einmal geprüft.
+
 **Fest:** keine Schwellen, keine Backtests, keine Zahl und kein Wissen über Kader, Trainer oder
 Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“. Am System wird nur etwas geändert,
 wenn der Nutzer es verlangt.
