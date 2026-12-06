@@ -8,7 +8,9 @@ und es soll keine alten Analyse-Berichte oder Daten mehr aufrufen.“
 `evals/`, `reports/`, `research_notes/`, der alte Änderungsverlauf) ist entfernt. Es wird nicht
 wiederhergestellt, nicht aus dem Git-Verlauf gelesen und nicht als Vergleich, Maßstab oder Quelle
 benutzt – keine alten Analysen, keine alten Trefferquoten, keine früheren Lesarten. Jede Analyse
-entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen.
+entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen. Tipp-Protokoll und
+Lernliste dieses Systems werden nur beim Auswerten gelesen und für den Abgleich mit den Lehren auf
+Probe, wenn Tipp und Prüfung feststehen – nie, um Spielbild oder Tipp zu bilden.
 
 **Immer der ganze Ablauf** aus `SPIELBILD.md`, für jedes Spiel: Spiel zuordnen → Topf bauen
 (`spielbild/topf.py`) → News vervollständigen (der eine Agent des Batches) → Spielbild → sechs Märkte (Heimsieg,
@@ -36,8 +38,20 @@ wenn der Nutzer es verlangt.
 „Batch X · Nr. Y“ – nichts vertauschen. Im Chat: Übersicht (Spiel | Tipp | ⚠️ Gefahr | Prüfung) mit
 fünf Tipps und die Liste der freigegebenen Tipps; die vollständige Analyse je Spiel als Datei.
 
-**Auswerten** heißt: nur die freigegebenen Tipps (ohne ⚠️) des genannten Zeitraums
-gegen die echten Ergebnisse prüfen – nur Analysen dieses Systems.
+**Auswerten – je Batch, sofort** (Nutzer 06.12.): Jeder Tipp kommt nach der Ausgabe in
+`spielbild/protokoll.md`. Sobald alle Spiele eines Batches beendet sind – spätestens vor dem nächsten
+Batch –, wird er ausgewertet (`spielbild/ergebnis.py`), ohne dass der Nutzer es sagen muss. „Auswerten“
+mit Zeitraum fasst das Protokoll zusammen – nur Tipps dieses Systems. Die Trefferquote gilt den
+freigegebenen Tipps (ohne ⚠️); die Tipps mit ⚠️ stehen getrennt daneben.
+
+**Lernen aus Fehlern** (Nutzer 06.12.: „je Batch die falschen Tipps sofort erforschen, um zu sehen, ob
+es beim nächsten Mal richtig lag“): Jeder falsche Tipp wird in der Auswertung sofort erforscht – was
+zeigte das Spiel, welcher Satz des Bildes traf nicht zu, was stand im Topf dagegen – und eingeordnet:
+Bild richtig (Pech) · Bild falsch · News. Aus „Bild falsch“ und „News“ entsteht eine **Lehre auf
+Probe** in `spielbild/lernliste.md`. Liegt ihre Lage in einem späteren Spiel wieder vor, steht das als
+Zeile neben dem Tipp (der Tipp bleibt, wie er aus dem Bild entsteht), und die nächste Auswertung
+trägt ein, ob die Lehre richtig lag. Am System geändert wird nur mit dem Ja des Nutzers, auf einen
+Vorschlag hin. Die Lernliste ist keine Regel: Spielbild, Tipp und ⚠️ entstehen ohne sie.
 
 ## Technik (nicht Teil des Systems)
 
@@ -48,6 +62,10 @@ gegen die echten Ergebnisse prüfen – nur Analysen dieses Systems.
   Sportmonks nimmt `SPORTMONKS_API_TOKEN` aus der Umgebung.
 - Schlüssel **nie** im Chat erfragen, ausgeben, loggen, in eine Datei schreiben oder committen.
 - Ein `HTTP 417` ist das Stundenlimit von FootyStats – dann warten.
-- `ausgabe/` wird nicht committet. Saison-IDs und Namensvarianten: `spielbild/api_hinweise.md`.
+- `ausgabe/` wird nicht committet; `spielbild/protokoll.md` und `spielbild/lernliste.md` schon – nach
+  jeder Ausgabe und jeder Auswertung. Saison-IDs und Namensvarianten: `spielbild/api_hinweise.md`.
+- Mergen: Einträge, die nur `spielbild/protokoll.md` und `spielbild/lernliste.md` betreffen, dürfen ohne
+  Rückfrage nach `main` gemergt werden (Nutzer 06.12.: „Ja darfst du“). Jede andere Änderung – am
+  System, an Skripten, an diesen Regeln – wird nur auf das Ja des Nutzers hin gemergt.
 
 Antworten auf Deutsch.
