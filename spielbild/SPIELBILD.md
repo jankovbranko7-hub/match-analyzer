@@ -1,0 +1,280 @@
+# Spielbild – Daten, News, Bild, Gegenprüfung
+
+**Das ist das System – das einzige** (Nutzer 06.12.2026: „Spielbild soll komplett alles Alte definitiv
+ersetzen“). Das frühere System, seine Tabellen, Berichte und Auswertungen sind entfernt und werden
+nicht mehr herangezogen: keine alten Analysen, keine alten Trefferquoten, keine früheren Fassungen –
+auch nicht aus dem Verlauf des Repositorys. Jede Analyse entsteht neu aus dem Topf des Spiels.
+
+Aus zwei Töpfen – **Daten** (FootyStats) und **News** (API-Football, Sportmonks, Sports Mole,
+Länderquellen) – entsteht je Spiel ein Bild davon, wie das Spiel gespielt wird. Aus dem Bild werden die
+sechs Märkte bewertet: **Heimsieg, Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein**. Ein
+Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
+
+## Ablauf je Spiel (immer in dieser Reihenfolge)
+
+1. **Spiel exakt zuordnen.** `python3 spielbild/topf.py --liste DATUM [Liga oder Team]` zeigt die Spiele
+   mit ihrer FootyStats-Kennung; fehlt eines, `--suche SAISON-ID Teil-Heim Teil-Gast`. Ein ähnlicher Name
+   ist das falsche Spiel; eine Namensvariante desselben Klubs (`api_hinweise.md`) ist dasselbe Spiel.
+2. **Topf bauen.** `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py ID [ID …] --ordner ausgabe/DATUM`
+   schreibt je Spiel eine `.md` (zum Lesen) und eine `.json` (für die Gegenprüfung).
+   Zuerst die Abschnitte „Zuordnung“ und „Gegenproben“ lesen:
+   - Weichen die zwei FootyStats-Lesungen voneinander ab → **keine Wette**.
+   - Weicht FootyStats von der Tabelle bei API-Football ab → erst klären, welche Quelle stimmt, und es in
+     der Analyse nennen. Meist ist ein Spiel in einer Quelle noch nicht verbucht.
+   - Ist API-Football oder Sportmonks nicht zugeordnet, fehlt dieser Teil des News-Topfs. Dann steht in
+     der Analyse „fehlt“, und die Länderquellen tragen die News allein. Nie raten.
+3. **News vervollständigen.** Sports Mole und die Ausfälle beider Datenanbieter stehen schon im Topf.
+   Dazu je Team mindestens eine Quelle aus dem Land des Wettbewerbs lesen (Tabelle am Ende des Topfs,
+   aus `quellen.md`), in der Landessprache, per Websuche oder direktem Abruf – **mit dem Stand des
+   Spieltags**: die neueste Fassung der voraussichtlichen Aufstellungen und, wo es sie gibt, die
+   amtliche Kaderliste des Vereins. Ergebnis ist die **News-Liste** (siehe unten).
+4. **Spielbild schreiben** – die sieben Fragen unten, jede mit Feld und Zahl aus dem Topf.
+5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
+6. **Wette wählen, dann ⚠️ setzen.** Erst die Wette nur aus dem Bild, dann das Warnsignal.
+7. **Gegenprüfung** durch den Prüf-Agenten. Sein Vermerk steht in der Analyse.
+8. **Ausgabe** – Übersicht im Chat, vollständige Analyse als Datei.
+
+Der Topf ist eine Momentaufnahme. Er wird am Spieltag gebaut; liegt zwischen Topf und Analyse mehr als
+ein halber Tag, oder ist inzwischen ein Spiel eines der Teams gespielt, wird er neu gebaut. Amtliche
+Aufstellungen gibt es erst rund eine Stunde vor Anpfiff – steht in der Analyse, ob sie schon da waren.
+
+## Regeln der Präzision
+
+- **Jede Zahl stammt aus dem Topf** und wird mit Zeile und Spalte genannt (z. B. „xG für zu Hause 1,13“).
+  Keine Zahl aus dem Gedächtnis. Eigene Rechnungen (Summen, Differenzen) heißen „berechnet“.
+- **Kein Wissen aus dem Gedächtnis** über Kader, Trainer, Transfers, Verletzungen, Tabellenstände.
+  Es zählt nur, was im Topf steht oder was eine heute gelesene Quelle sagt.
+- **Fehlt ein Feld, steht „fehlt“.** Nichts wird geschätzt.
+- **Gesamt, zu Hause, auswärts, L10, L6, L5 sind Spalten**, keine eigene Regel. Die passende Spalte ist
+  für das Heimteam „zu Hause“, für den Gast „auswärts“.
+- **Keine Schwellen, keine festen Grenzwerte.** Die Gewichtung bleibt qualitativ und begründet.
+- **Keine Backtests.** Aus alten Spielen werden keine Regeln, Grenzwerte oder Systemänderungen abgeleitet.
+- **Nichts Altes.** Frühere Analysen, Berichte und Daten werden nicht aufgerufen. Was über ein Team
+  zählt, steht im heute gebauten Topf.
+- **Quoten und Vorhersagen Dritter** (FootyStats-Potentiale, API-Football, „We say“ von Sports Mole)
+  sind Gegenprobe, nie Grundlage. Weicht die Wette deutlich vom Markt ab, steht in der Analyse, warum.
+
+## Der Daten-Topf: was gelesen wird
+
+Je Team in den Spalten gesamt / zu Hause / auswärts / L10 / L6 / L5 (`topf.py --felder` zeigt die
+API-Felder dazu):
+
+| Gruppe | Was sie über das Spiel sagt |
+|---|---|
+| Stärke und Ergebnisse | Punkte pro Spiel, Platz, Sieg-/Remis-/Niederlagenquote, Punkte je Halbzeit – wer ist stärker, und wie nah liegt das Remis |
+| Angriff | Tore, xG, Schüsse, Schüsse aufs Tor, Spiele ohne eigenes Tor, Tore je Halbzeit, Angriffe, Ballbesitz, Ecken – wie viele und wie gute Chancen entstehen |
+| Abwehr | Gegentore, xG dagegen, zugelassene Schüsse und Schüsse aufs Tor, Zu-null-Quote, Gegentore je Halbzeit |
+| Torprofil der Spiele | Tore beider Teams, Over 1.5/2.5/3.5, Under 2.5, BTTS, Tore je Halbzeit |
+| Spielverlauf | Erstes Tor, Stand zur Pause, BTTS und Sieg/Remis/Niederlage, zweite Halbzeit gewonnen, Tore nach Minuten |
+| Härte | Karten, Fouls |
+
+Dazu: die letzten zehn Ligaspiele je Team mit Gegner, Tabellenplatz des Gegners, Ergebnis, xG, Schüssen
+und Ballbesitz; alle Heim- und alle Auswärtsspiele der Saison mit Gegnerplatz und Ergebnis; die Bilanz gegen die obere und untere Tabellenhälfte; das Torniveau der Liga (laufende
+Saison und Vorsaison) mit Ligaschnitt der Schüsse aufs Tor und der xG; die Tabelle; der direkte
+Vergleich (nur Kontext).
+
+Lesart: xG und Schüsse aufs Tor gehen Toren und Gegentoren vor. Der Angriff zeigt
+sich schneller und beständiger als die Abwehr. Das Torniveau der Liga ist der Ausgangspunkt für
+Over/Under. Punkte und Platz sind früh in der Saison stark vom Glück geprägt. Liegen Tore und xG eines
+Teams deutlich auseinander, gleicht sich ein Teil davon eher aus. Werte auf wenigen Spielen sind unsicher.
+
+## Der News-Topf: was gelesen wird
+
+Im Topf stehen je Team: Ausfälle laut API-Football und Sportmonks nebeneinander, das **Gewicht** jedes
+Spielers (Position, Einsätze, Startelf, Ligaminuten und ihr Anteil, Tore, Vorlagen, Rang nach Minuten),
+die 16 meistgenutzten Spieler, die Aufstellung (sobald vorhanden) mit den fehlenden Stammkräften, der
+Trainer mit Amtsantritt, Ruhetage, Spiele der letzten 14 und 30 Tage, die nächsten Spiele, Wetter,
+Stadion, Schiedsrichter und die Sports-Mole-Vorschau im Wortlaut.
+
+### News-Liste
+
+Jede Meldung, die ins Bild einfließt, steht in der Analyse als Zeile:
+
+| Team | Spieler / Thema | Aussage | Quelle, Datum, Adresse | Status | Gewicht |
+|---|---|---|---|---|---|
+
+**Status:**
+- **bestätigt** – vom Verein, Trainer oder der Liga selbst, oder von zwei unabhängigen Quellen, davon
+  mindestens eine Presse- oder Vereinsquelle. Zwei Datenanbieter allein sind nicht unabhängig.
+- **gemeldet** – eine Quelle oder nur die Datenanbieter.
+- **fraglich** – die Quelle selbst ist unsicher („doubtful“, „Questionable“, „Einsatz offen“).
+- **widersprüchlich** – Quellen sagen Verschiedenes; beide nennen.
+
+**Gewicht** kommt aus dem Kader-Teil des Topfs, nie aus dem Ruf eines Spielers.
+
+### Wie News das Bild verschieben
+
+- **Schon in den Daten oder neu?** Fehlt ein Spieler seit Wochen, haben die Teamfelder seinen Ausfall
+  schon erlebt – er verschiebt das Bild nicht mehr. Es zählt der Ausfall, der **neu** ist: Der Spieler
+  stand in den Spielen, aus denen die Zahlen stammen, auf dem Platz. „Seit“-Datum und Minuten vergleichen.
+- **Wen trifft es?** Ein Stammspieler mit hohem Minutenanteil wiegt mehr als ein Ergänzungsspieler.
+  Der Torschütze mit großem Anteil an den Toren trifft den Angriff, Torwart und Innenverteidiger die
+  Abwehr, mehrere Ausfälle in derselben Reihe wiegen zusammen mehr.
+- **Rückkehrer** zählen genauso wie Ausfälle.
+- **Voraussichtliche Aufstellung:** Jede offene Position („A oder B“) ist eine eigene Meldung. Ein
+  Stammspieler, der laut Quelle auf der Bank beginnt, zählt wie ein Ausfall mit Status „fraglich“.
+  Nie schreiben, die Stammelf spiele, solange eine Quelle einen Zweikampf nennt.
+- **Trainerwechsel:** Die Saisonfelder beschreiben dann zum Teil eine andere Mannschaft. Der Topf nennt
+  den Amtsantritt (Sportmonks) und die Zahl der Ligaspiele seitdem; diese Spiele in der Spielliste
+  gesondert lesen (Ergebnisse, Tore, xG – als „berechnet“). Es sind wenige Spiele.
+- **Belastung und Rotation:** wenige Ruhetage, viele Spiele in 14 Tagen, ein wichtiges Spiel in den
+  nächsten Tagen (Europapokal, Pokal). Rotation ist eine Vermutung, solange keine Quelle sie nennt.
+- **Lage in der Tabelle:** was für beide Teams auf dem Spiel steht – nur aus Tabelle und Quellen.
+- **Wetter und Platz** nur bei Auffälligem (starker Wind, Dauerregen, Kunstrasen).
+- Eine Meldung mit Status „gemeldet“ oder „fraglich“ darf das Bild färben, aber keine Wette allein tragen.
+
+## Das Spielbild: sieben Fragen
+
+Jede Antwort mit Feld, Spalte und Zahl; zuerst die passende Spalte, dann das Gesamtbild als Gegenprobe.
+
+1. **Wer hat das Spiel in der Hand?** Ballbesitz, Angriffe, Schüsse, xG für und dagegen, Punkte pro
+   Spiel, Platz. Kommt die Stärke eines Teams vor allem aus der anderen Spalte, wiegt sie hier weniger.
+2. **Woher kommen die Tore – und wie viele Chancen sind zu erwarten?** Angriff des Heimteams zu Hause
+   gegen Abwehr des Gastes auswärts, und umgekehrt: xG, Schüsse aufs Tor (am Ligaschnitt), Tore gegen
+   xG, Spiele ohne eigenes Tor, Zu-null-Quote.
+3. **Wie laufen die Spiele der beiden ab?** Erstes Tor, Stand zur Pause, Tore nach Minuten, erste und
+   zweite Halbzeit, BTTS und Sieg/Niederlage. Wer trifft früh, wer bricht spät ein, wer kommt zurück?
+4. **Welches Torprofil haben ihre Spiele?** Over-, Under- und BTTS-Quoten beider Teams in der passenden
+   Spalte, gemessen am Torniveau der Liga.
+5. **Was zeigt die Form – und gegen wen?** L10, L6, L5 und die Spielliste mit der Stärke der Gegner;
+   Bilanz gegen obere und untere Tabellenhälfte. Ein Lauf gegen schwache Gegner ist kein Lauf.
+6. **Was ändern die News?** Nach den Regeln oben: Welche der Antworten 1–5 verschiebt sich, in welche
+   Richtung, und wie sicher ist die Meldung?
+7. **Wie belastbar ist das alles?** Wenige Spiele je Spalte, Widersprüche zwischen Saison und Form,
+   zwischen Toren und xG, fehlende Quellen, offene Aufstellung.
+
+Daraus das **Spielbild in drei bis fünf Sätzen**: wer den Ball hat, wo die Chancen entstehen, wie das
+Spiel am ehesten verläuft – und der wichtigste andere Verlauf, wenn es anders kommt.
+
+## Die sechs Märkte
+
+Drei Fragen mit je zwei Seiten. Jeder Markt bekommt **dafür**, **dagegen** und eine Einstufung:
+**trägt** · **trägt mit Vorbehalt** · **trägt nicht**.
+
+- **Heimsieg / Auswärtssieg:** Ist ein Team klar stärker – in der passenden Spalte, in xG und Schüssen
+  und nicht nur in den Toren, auch gegen stärkere Gegner, und nach den News immer noch? Wie nah liegt
+  das Remis (Remisquote, Punkte je Halbzeit, enge xG)?
+- **Over 2.5 / Under 2.5:** Wie viele Chancen sind auf beiden Seiten zu erwarten (xG für des einen mit
+  xG dagegen des anderen, je in der passenden Spalte)? Was sagt das Torprofil beider Teams, was das
+  Torniveau der Liga? Stützt der Verlauf (frühe Tore, offene zweite Halbzeit) oder bremst er? Fehlt
+  ein Torschütze oder ein Abwehrstamm?
+- **BTTS Ja / BTTS Nein:** Trifft die schwächere Seite – xG, Schüsse aufs Tor und Spiele ohne eigenes
+  Tor in ihrer Spalte gegen Zu-null-Quote und zugelassene Schüsse aufs Tor des Gegners? Hält die
+  stärkere Seite die Null? BTTS Nein trägt, wenn eine Seite kaum zu Chancen kommt oder beide wenig
+  zulassen; BTTS Ja, wenn beide Seiten in ihrer Spalte Chancen herausspielen und zulassen.
+
+Ausgegeben wird **die eine stärkste Wette** – die, die das Spielbild am klarsten trägt – oder
+**keine**, wenn nichts klar dominiert, die Signale sich widersprechen oder der Topf Lücken hat, an
+denen die Wette hängt. Stehen zwei Märkte gleich, steht in der Analyse, warum der eine vor dem
+anderen gewählt wird.
+
+## Warnsignal ⚠️
+
+Reihenfolge: erst die Wette nur aus dem Spielbild wählen, dann das ⚠️ setzen. Nie eine Wette wählen,
+weil sie kein ⚠️ hat. Das ⚠️ ändert nichts an der Wahl der Wette.
+
+Die Zeile `⚠️ **Gefahr:** …` steht direkt unter der Wette, mit Feld und Zahl – aber **nur**, wenn ein
+echtes Warnsignal vorliegt, qualitativ gelesen, ohne feste Grenzwerte. Schwerpunkt ist die
+Heim-Anfälligkeit.
+
+- **Heimsieg** → ⚠️, wenn das Gastteam defensiv sehr stabil ist oder die Heim-Stärke nicht extrem ist.
+- **Auswärtssieg** → ⚠️, wenn das Heimteam zu Hause klar anfällig ist (hohe Gegentore oder hohe xG
+  dagegen zu Hause).
+- **BTTS Ja / Over 2.5** → ⚠️, wenn eine Seite defensiv zu stabil ist oder das Torprofil
+  widersprüchlich ist.
+- **Under 2.5 / BTTS Nein** → ⚠️, wenn eine Seite offensiv zu stark ist oder das Torprofil
+  widersprüchlich ist; bei BTTS Nein auch, wenn die Seite, die nicht treffen soll, in ihrer Spalte
+  genug Schüsse aufs Tor und xG hat.
+- **BTTS Ja** zusätzlich → ⚠️, wenn eine Seite in der passenden Spalte (oder zuletzt) wenige Schüsse
+  aufs Tor hat oder der Gegner in seiner passenden Spalte wenige zulässt – gemessen am Ligaschnitt.
+- **Seltener:** sehr enge xG-Differenz trotz leichtem Vorteil; widersprüchliche Form bei sonst klarem
+  Bild; beide Teams sehr stark und das Spiel eng (Top-Spiel).
+- **Für jede Wettart** → ⚠️, wenn
+  - die Stärke eines Teams vor allem aus der anderen Spalte kommt (Gast stark nur zu Hause, Heimteam
+    stark nur auswärts) – bei Torwetten sinngemäß: die torreichen oder torarmen Spiele eines Teams
+    liegen vor allem in der anderen Spalte;
+  - die Wette auf der Seite steht, die nur die Tore und nicht die xG tragen (Siegwette gegen ein
+    Team, das deutlich unter seinen xG trifft; Under oder BTTS Nein, obwohl ein Team unter seinen xG
+    trifft; Over oder BTTS Ja, obwohl ein Team deutlich über seinen xG trifft oder unter seinen xG
+    dagegen kassiert). Bei Over und BTTS Ja je Team in der passenden Spalte:
+    - trifft es deutlich über seinen xG → ⚠️ nur, wenn die xG-Summen die Wette ohne diesen
+      Überschuss nicht tragen;
+    - kassiert es deutlich unter seinen xG dagegen → die Schüsse aufs Tor gegen entscheiden, am
+      Ligaschnitt: lässt es wenige zu, ist die Abwehr echt stabil → ⚠️; lässt es durchschnittlich
+      viele oder mehr zu, war es Glück → kein ⚠️;
+  - die tragenden Werte nur auf wenigen Spielen stehen;
+  - die Wette an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
+  - ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der die Wette steht;
+  - ein Teil des Topfs fehlt, den die Wette braucht (z. B. keine Ausfalldaten für ein Team);
+  - der Prüf-Agent das Spielbild nicht bestätigt.
+
+Kein ⚠️ bei klarer, sauberer Stärke-Differenz ohne Heim-Anfälligkeit, bei solider Heim-Abwehr des
+Gegners und wenn weder die Teamfelder noch die News ein Risiko zeigen; dann steht in der Übersicht „–“.
+
+**Freigegeben** ist eine Wette ohne ⚠️ (und nicht „keine“).
+
+## Gegenprüfung
+
+Für jedes Spiel wird der Agent `spielbild-pruefer` (`.claude/agents/spielbild-pruefer.md`) mit eigenem,
+frischem Blick eingesetzt – ein Agent je Spiel, bei einem Batch alle gleichzeitig. Ist der Agententyp in
+der Sitzung nicht geladen, bekommt ein allgemeiner Agent den Auftrag, diese Datei zu lesen und zu befolgen.
+Er bekommt die Pfade von Analyse, Topf (`.md` und `.json`) und nicht die Begründung im Chat.
+
+Er prüft: die Identität des Spiels, jede Zahl gegen den Topf und die tragenden Zahlen frisch gegen die
+API, jede Meldung gegen ihre Quelle, ob etwas Wichtiges fehlt, und ob das Spielbild und die Wette aus
+den Daten folgen. Sein Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestätigt**.
+
+- Korrekturen werden eingearbeitet; ändert eine davon das Bild, wird die Wette neu gewählt.
+- „Nicht bestätigt“ und der Einwand hält: Die Wette wird geändert oder bekommt ⚠️ mit dem Einwand.
+- Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse. Der Prüfer wählt nie selbst die Wette.
+
+Hilfsmittel: `python3 spielbild/zahlencheck.py ANALYSE.md ORDNER` listet je Spiel die Zahlen der
+Analyse, die im Topf nicht vorkommen.
+
+## Ausgabe
+
+**Spiele kommen als Batch:** Batches zu je 5 Spielen, nummeriert, oft mehrere auf einmal (bis 20–30
+Spiele). Jedes Spiel heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen.
+
+**Im Chat:** oben die Übersicht je Nummer – Spiel | Wette | ⚠️ Gefahr | Prüfung –, danach die Liste der
+freigegebenen Wetten. Bei „keine“ steht der Grund.
+
+**Als Datei** (`ausgabe/DATUM/Analyse.md`), je Spiel:
+
+```
+## Batch X · Nr. Y – Heim – Gast (Spiel FOOTYSTATS-ID)
+Liga · Anpfiff · Stand des Topfs · Aufstellungen: amtlich / noch offen
+Quellen: FootyStats ✓ · API-Football ✓/fehlt · Sportmonks ✓/fehlt · Sports Mole ✓/fehlt · Länderquellen: …
+
+News-Liste (Tabelle)
+Prüfung je Feldgruppe – Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Form und Gegner, News,
+  Belastbarkeit – jeweils dafür / dagegen mit Feld und Zahl
+Spielbild (drei bis fünf Sätze)
+Die sechs Märkte (Tabelle: Markt | dafür | dagegen | Einstufung)
+**Wette:** …
+⚠️ **Gefahr:** … (nur bei echtem Warnsignal, mit Feld und Zahl)
+Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund
+Prüfvermerk: Urteil des Prüf-Agenten und was korrigiert wurde
+```
+
+## Auswerten
+
+Sagt der Nutzer „auswerten“, sind nur die freigegebenen Wetten gemeint – die ohne ⚠️ (und nicht
+„keine“) –, aus dem Zeitraum, den er nennt, und nur Analysen dieses Systems. Sie werden gegen die
+echten Ergebnisse geprüft. Andere Wetten nur, wenn er es ausdrücklich sagt. Aus dem Ergebnis werden
+keine Regeln abgeleitet.
+
+## Grenzen
+
+- **Präzise heißt hier:** das richtige Spiel, jede Zahl belegt, jede Meldung an der Quelle geprüft,
+  das Bild von einem zweiten Blick gegengelesen. Es heißt nicht, dass das Ergebnis sicher ist.
+- **Sportmonks** deckt nur die Ligen des gebuchten Pakets ab (am 06.12.2026: Testphase bis 18.12.2026,
+  u. a. Bundesliga, 2. Bundesliga, Serie A, La Liga, Ligue 1 – nicht die Premier League).
+- **API-Football** meldet Ausfälle in kleinen Ligen lückenhaft. „Keine gemeldet“ heißt nicht „alle fit“.
+- **Länderquellen:** Manche Seiten sperren den direkten Abruf (kicker, L'Équipe, Transfermarkt);
+  dann bleibt die Websuche. Was nicht gelesen werden konnte, steht als „fehlt“ in der Analyse.
+- **L10/L6/L5** aus `/lastx` zählen alle Wettbewerbe; die gezählten Zeilen und die Spielliste nur die Liga.
+- **Europapokal und Pokal:** Die Saisonspalten enthalten dort nur die Spiele dieses Wettbewerbs, oft
+  nur wenige. Spalten ohne Spiele sind „fehlt“; das Bild steht dann auf wenigen Spielen.
+- **Spiel nicht in der Tagesliste:** `/todays-matches` ist unvollständig. Dann
+  `topf.py --suche SAISON-ID Teil-Heim Teil-Gast`; Saison-IDs und Namensvarianten in `api_hinweise.md`.
