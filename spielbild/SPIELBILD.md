@@ -38,7 +38,8 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
    – erst der Tipp nur aus dem Bild, dann das Warnsignal.
 7. **Gegenprüfung** durch den Prüf-Agenten: Er bestätigt den Tipp nicht einfach, er prüft, ob der Tipp
    dem gerecht wird, was aus Analyse und Spielbild entsteht. Sein Vermerk steht in der Analyse.
-8. **Ausgabe** – Übersicht im Chat, vollständige Analyse als Datei.
+8. **Ausgabe** – Übersicht im Chat, vollständige Analyse als Datei, jeder Tipp als Zeile ins
+   Tipp-Protokoll (`spielbild/protokoll.md`).
 
 Der Topf ist eine Momentaufnahme. Er wird am Spieltag gebaut; liegt zwischen Topf und Analyse mehr als
 ein halber Tag, oder ist inzwischen ein Spiel eines der Teams gespielt, wird er neu gebaut. Amtliche
@@ -54,9 +55,12 @@ Aufstellungen gibt es erst rund eine Stunde vor Anpfiff – steht in der Analyse
 - **Gesamt, zu Hause, auswärts, L10, L6, L5 sind Spalten**, keine eigene Regel. Die passende Spalte ist
   für das Heimteam „zu Hause“, für den Gast „auswärts“.
 - **Keine Schwellen, keine festen Grenzwerte.** Die Gewichtung bleibt qualitativ und begründet.
-- **Keine Backtests.** Aus alten Spielen werden keine Regeln, Grenzwerte oder Systemänderungen abgeleitet.
+- **Keine Backtests.** Es werden keine alten Spiele durchgerechnet, um Regeln oder Grenzwerte zu
+  finden. Gelernt wird nur aus den eigenen Tipps dieses Systems, auf dem Weg im Abschnitt „Auswerten
+  und Lernen“ – und am System geändert wird erst mit dem Ja des Nutzers.
 - **Nichts Altes.** Frühere Analysen, Berichte und Daten werden nicht aufgerufen. Was über ein Team
-  zählt, steht im heute gebauten Topf.
+  zählt, steht im heute gebauten Topf. Tipp-Protokoll und Lernliste gehören zum System, werden aber
+  nur beim Auswerten gelesen – nie für eine Analyse.
 - **Quoten und Vorhersagen Dritter** (FootyStats-Potentiale, API-Football, „We say“ von Sports Mole)
   sind Gegenprobe, nie Grundlage. Weicht der Tipp deutlich vom Markt ab, steht in der Analyse, warum.
 
@@ -312,12 +316,54 @@ Prüfvermerk: Urteil des Prüf-Agenten · Tipp gerecht: ja / nein · seine eigen
   was korrigiert wurde
 ```
 
-## Auswerten
+## Auswerten und Lernen
 
-Sagt der Nutzer „auswerten“, sind nur die freigegebenen Tipps gemeint – die ohne ⚠️ –, aus dem
-Zeitraum, den er nennt, und nur Analysen dieses Systems. Sie werden gegen die echten Ergebnisse
-geprüft. Tipps mit ⚠️ nur, wenn er es ausdrücklich sagt. Aus dem Ergebnis werden
-keine Regeln abgeleitet.
+Der Nutzer hat am 06.12. entschieden, dass das System aus seinen Fehlern lernt – nicht aus einem
+einzelnen Fehltipp, sondern aus Mustern, und nur mit seiner Freigabe.
+
+**Tipp-Protokoll.** Nach der Ausgabe eines Batches steht jeder Tipp in `spielbild/protokoll.md`:
+Datum, Batch · Nr., Spiel mit FootyStats-ID, Tipp, ⚠️ mit Grund (oder „–“), Prüfung, dazu das Bild in
+einem Satz und die tragenden Zahlen mit dem wichtigsten Dagegen. Das Protokoll wird committet; der
+Ordner `ausgabe/` bleibt nicht erhalten.
+
+**Auswerten.** Sagt der Nutzer „auswerten“, wird der Zeitraum, den er nennt, aus dem Protokoll geprüft
+– nur Tipps dieses Systems. `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py ID="Tipp" …` holt
+je Spiel Endstand, Tore nach Minuten, xG, Schüsse, Schüsse aufs Tor, Ballbesitz, Elfmetertore und
+Platzverweise und sagt, ob der Tipp richtig war. Die Trefferquote gilt den **freigegebenen Tipps**
+(ohne ⚠️). Die Tipps mit ⚠️ werden getrennt daneben ausgewiesen – sie zeigen, ob die Warnzeichen
+richtig sitzen. Ergebnis, „Tipp richtig“ und Einordnung werden ins Protokoll eingetragen.
+
+**Fehlerprüfung.** Jeder ausgewertete Tipp wird mit den Spieldaten gegen sein Bild gelesen – xG und
+Schüsse aufs Tor gehen dem Endstand vor, wie in der Analyse. Jeder **falsche** Tipp bekommt genau eine
+Einordnung, mit Feld und Zahl:
+
+- **Bild richtig – Ergebnis gegen die Chancen.** Das Spiel lief, wie das Bild sagte (z. B. Under
+  getippt, wenige xG und wenige Schüsse aufs Tor, trotzdem drei Tore; Elfmeter, früher Platzverweis,
+  Eigentor). Daraus wird nichts gelernt.
+- **Bild falsch.** Das Spiel war ein anderes als das beschriebene (z. B. Under getippt, aber viele xG
+  und viele Schüsse aufs Tor auf beiden Seiten). Dann wird festgehalten, welche Zahl im Topf das
+  gezeigt hat und in der Analyse zu leicht wog – oder dass der Topf es nicht zeigen konnte.
+- **News.** Eine Meldung war falsch, fehlte oder kam zu spät (z. B. ein Ausfall erst mit der amtlichen
+  Aufstellung), und sie hat das Spiel geprägt.
+
+Ein **richtiger** Tipp bekommt „Bild traf zu“ oder „Glück“ (Tipp gewonnen, obwohl das Spiel anders lief
+als das Bild). Die Einordnung ist qualitativ und begründet, ohne feste Grenzwerte; ist sie nicht klar
+zu treffen, steht „unklar“ und es wird nichts daraus gelernt. Die Fehlerprüfung macht die Sitzung
+selbst, ohne Agenten.
+
+**Lernliste.** Jeder Fall „Bild falsch“, „News“ und „Glück“ steht in `spielbild/lernliste.md`: was das
+Bild sagte, was das Spiel zeigte, was im Topf dagegen stand oder fehlte, und die mögliche Lehre als
+**Muster** in einem Satz (z. B. „Under auf Toren statt auf xG“). Zu jedem Muster werden die Fälle
+gezählt – und die Gegenbeispiele aus dem Protokoll: dieselbe Lage, Tipp trotzdem richtig.
+**Die Lernliste ist keine Regel.** Analysen und der Agent des Batches lesen sie nicht.
+
+**Vorschlag an den Nutzer.** Erst wenn ein Muster mehrfach auftritt – in mindestens drei Spielen aus
+verschiedenen Batches – und die Gegenbeispiele es nicht aufwiegen, wird daraus ein Vorschlag: welche
+Stelle in `SPIELBILD.md` sich ändern soll (Lesart, Spielbild-Frage, ⚠️-Regel), mit altem und neuem
+Wortlaut und allen Fällen und Gegenbeispielen. **Geändert wird nur mit dem Ja des Nutzers**; die
+Änderung steht dann mit den Fällen im Änderungsverlauf. Lehnt er ab, steht das beim Muster, und es
+wird nicht erneut vorgeschlagen, solange keine neuen Fälle dazukommen. Aus einem Vorschlag wird nie
+ein fester Grenzwert.
 
 ## Grenzen
 

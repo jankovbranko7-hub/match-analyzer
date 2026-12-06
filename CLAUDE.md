@@ -8,7 +8,8 @@ und es soll keine alten Analyse-Berichte oder Daten mehr aufrufen.“
 `evals/`, `reports/`, `research_notes/`, der alte Änderungsverlauf) ist entfernt. Es wird nicht
 wiederhergestellt, nicht aus dem Git-Verlauf gelesen und nicht als Vergleich, Maßstab oder Quelle
 benutzt – keine alten Analysen, keine alten Trefferquoten, keine früheren Lesarten. Jede Analyse
-entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen.
+entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen. Tipp-Protokoll und
+Lernliste dieses Systems werden nur beim Auswerten gelesen, nie für eine Analyse.
 
 **Immer der ganze Ablauf** aus `SPIELBILD.md`, für jedes Spiel: Spiel zuordnen → Topf bauen
 (`spielbild/topf.py`) → News vervollständigen (der eine Agent des Batches) → Spielbild → sechs Märkte (Heimsieg,
@@ -36,8 +37,15 @@ wenn der Nutzer es verlangt.
 „Batch X · Nr. Y“ – nichts vertauschen. Im Chat: Übersicht (Spiel | Tipp | ⚠️ Gefahr | Prüfung) mit
 fünf Tipps und die Liste der freigegebenen Tipps; die vollständige Analyse je Spiel als Datei.
 
-**Auswerten** heißt: nur die freigegebenen Tipps (ohne ⚠️) des genannten Zeitraums
-gegen die echten Ergebnisse prüfen – nur Analysen dieses Systems.
+**Auswerten** heißt: die Tipps des genannten Zeitraums aus `spielbild/protokoll.md` gegen die echten
+Ergebnisse prüfen (`spielbild/ergebnis.py`) – nur Tipps dieses Systems. Die Trefferquote gilt den
+freigegebenen Tipps (ohne ⚠️); die Tipps mit ⚠️ stehen getrennt daneben.
+
+**Lernen aus Fehlern** (Nutzer 06.12.): Nach jeder Ausgabe kommt jeder Tipp ins Tipp-Protokoll. Beim
+Auswerten bekommt jeder falsche Tipp eine Einordnung – Bild richtig (Pech) · Bild falsch · News –;
+„Bild falsch“ und „News“ kommen in `spielbild/lernliste.md`. Aus einem einzelnen Fehltipp wird nichts
+geändert. Erst ein Muster, das mehrfach auftritt, wird ein Vorschlag an den Nutzer – und am System
+geändert wird nur mit seinem Ja. Die Lernliste ist keine Regel und wird für Analysen nicht gelesen.
 
 ## Technik (nicht Teil des Systems)
 
@@ -48,6 +56,7 @@ gegen die echten Ergebnisse prüfen – nur Analysen dieses Systems.
   Sportmonks nimmt `SPORTMONKS_API_TOKEN` aus der Umgebung.
 - Schlüssel **nie** im Chat erfragen, ausgeben, loggen, in eine Datei schreiben oder committen.
 - Ein `HTTP 417` ist das Stundenlimit von FootyStats – dann warten.
-- `ausgabe/` wird nicht committet. Saison-IDs und Namensvarianten: `spielbild/api_hinweise.md`.
+- `ausgabe/` wird nicht committet; `spielbild/protokoll.md` und `spielbild/lernliste.md` schon – nach
+  jeder Ausgabe und jeder Auswertung. Saison-IDs und Namensvarianten: `spielbild/api_hinweise.md`.
 
 Antworten auf Deutsch.
