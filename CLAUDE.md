@@ -12,18 +12,25 @@ entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen.
 
 **Immer der ganze Ablauf** aus `SPIELBILD.md`, für jedes Spiel: Spiel zuordnen → Topf bauen
 (`spielbild/topf.py`) → News vervollständigen → Spielbild → sechs Märkte (Heimsieg,
-Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Wette, dann ⚠️ → Prüf-Agent
+Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ → Prüf-Agent
 (`spielbild-pruefer`, ein Agent je Spiel) → Ausgabe.
+
+**Zu jedem Spielbild ein präziser Tipp** (Nutzer 06.12.): immer genau eine der sechs Wettarten, nie
+„keine Wette“. Ist das Bild knapp oder hat der Topf Lücken, wird trotzdem getippt – mit ⚠️ und Grund.
+
+**Der Prüf-Agent bestätigt nicht nur** (Nutzer 06.12.): Er bildet erst blind sein eigenes Bild aus dem
+Topf und prüft dann gegen, ob der abgegebene Tipp dem gerecht wird, was aus Analyse und Spielbild
+entsteht. Ist er es nicht, wird der Tipp neu gewählt und noch einmal geprüft.
 
 **Fest:** keine Schwellen, keine Backtests, keine Zahl und kein Wissen über Kader, Trainer oder
 Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“. Am System wird nur etwas geändert,
 wenn der Nutzer es verlangt.
 
-**Spiele kommen als Batch** zu je 5 Spielen, nummeriert, oft mehrere Batches auf einmal. Jedes
-Spiel heißt „Batch X · Nr. Y“ – nichts vertauschen. Im Chat: Übersicht (Spiel | Wette | ⚠️ Gefahr |
-Prüfung) und die Liste der freigegebenen Wetten; die vollständige Analyse je Spiel als Datei.
+**Spiele kommen als Batch:** je Analyse ein Batch mit 5 Spielen, nummeriert. Jedes Spiel heißt
+„Batch X · Nr. Y“ – nichts vertauschen. Im Chat: Übersicht (Spiel | Tipp | ⚠️ Gefahr | Prüfung) mit
+fünf Tipps und die Liste der freigegebenen Tipps; die vollständige Analyse je Spiel als Datei.
 
-**Auswerten** heißt: nur die freigegebenen Wetten (ohne ⚠️, nicht „keine“) des genannten Zeitraums
+**Auswerten** heißt: nur die freigegebenen Tipps (ohne ⚠️) des genannten Zeitraums
 gegen die echten Ergebnisse prüfen – nur Analysen dieses Systems.
 
 ## Technik (nicht Teil des Systems)

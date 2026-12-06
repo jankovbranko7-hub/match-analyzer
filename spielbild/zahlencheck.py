@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Listet je Spiel die Zahlen einer Spielbild-Analyse, die im Topf des Spiels nicht vorkommen.
 
-    python3 spielbild/zahlencheck.py ausgabe/2026-12-06/Analyse.md ausgabe/2026-12-06
+    python3 spielbild/zahlencheck.py ausgabe/2026-12-06/Batch-1.md ausgabe/2026-12-06
 
 Die Analyse hat je Spiel eine Ueberschrift mit "(Spiel FOOTYSTATS-ID)"; der Topf liegt im Ordner als
 <ID>_....md (dazu die .json). Ein Treffer heisst nur: Die Zahl steht irgendwo im Topf - ob in der richtigen Zeile und
