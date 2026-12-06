@@ -39,6 +39,8 @@ def main(analyse, ordner):
             vorhanden |= zahlen(open(topf[0][:-3] + '.json', encoding='utf-8').read())
         fehlend = []
         for nr, zeile in enumerate(inhalt.split('\n'), 1):
+            if zeile.lstrip('#* ').startswith('Prüfvermerk'):
+                break  # der Vermerk nennt Zählwerte des Prüfers, keine Werte aus dem Topf
             if 'berechnet' in zeile.lower():
                 continue
             nicht = sorted(zahlen(zeile) - vorhanden, key=float)

@@ -299,6 +299,9 @@ def teamwerte(teams, lastx, spiele, tid, vor):
             'tore': sum(s['tore'] for s in teil), 'gegentore': sum(s['gegentore'] for s in teil),
             'xg': schnitt([s['xg'] for s in teil]), 'xg_gegen': schnitt([s['xg_gegen'] for s in teil])}
     return {'name': (t or {}).get('name'), 'werte': w, 'minuten': minuten, 'spiele': eigene[-10:], 'bilanz': bilanz,
+            'termine': [x['datum'] for x in eigene],
+            'alle': [{'datum': x['datum'], 'heim': x['heim'], 'gegner': x['gegner'], 'gegner_platz': x['gegner_platz'],
+                      'tore': x['tore'], 'gegentore': x['gegentore']} for x in eigene],
             'spiele_mit_schussdaten': sum(s['aufstor_gegen'] is not None for s in eigene)}
 
 
@@ -309,15 +312,22 @@ def torniveau(spiele, vor=None):
     n = len(fertig)
     tore = [m['homeGoalCount'] + m['awayGoalCount'] for m in fertig]
 
-    def beide(feld):
-        return [x for m in fertig for x in (m.get(f'team_a_{feld}'), m.get(f'team_b_{feld}'))
-                if isinstance(x, (int, float)) and x > 0]
+    def beide(feld, null_zaehlt=False):
+        """Werte beider Teams. Bei Schuessen zaehlt eine echte 0 mit, wenn das Spiel Schussdaten hat."""
+        aus = []
+        for m in fertig:
+            x, y = m.get(f'team_a_{feld}'), m.get(f'team_b_{feld}')
+            if not all(isinstance(v, (int, float)) and v >= 0 for v in (x, y)):
+                continue
+            hat_daten = x + y > 0 or (m.get('team_a_shots') or 0) + (m.get('team_b_shots') or 0) > 0
+            aus += [v for v in (x, y) if v > 0 or (null_zaehlt and hat_daten)]
+        return aus
     return {'spiele': n, 'tore': round(sum(tore) / n, 2), 'over25': round(100 * sum(x >= 3 for x in tore) / n),
             'btts': round(100 * sum(m['homeGoalCount'] > 0 and m['awayGoalCount'] > 0 for m in fertig) / n),
             'heimsieg': round(100 * sum(m['homeGoalCount'] > m['awayGoalCount'] for m in fertig) / n),
             'remis': round(100 * sum(m['homeGoalCount'] == m['awayGoalCount'] for m in fertig) / n),
             'auswaertssieg': round(100 * sum(m['homeGoalCount'] < m['awayGoalCount'] for m in fertig) / n),
-            'aufstor_je_team': schnitt(beide('shotsOnTarget')), 'xg_je_team': schnitt(beide('xg'))}
+            'aufstor_je_team': schnitt(beide('shotsOnTarget', True)), 'xg_je_team': schnitt(beide('xg'))}
 
 
 def saisons():
@@ -500,6 +510,17 @@ def api_football(k, land, von_hand=None):
 
 # ---------- Sportmonks ----------
 
+def sm_trainer_seit(coach, team):
+    """Beginn der laufenden Amtszeit des Trainers bei diesem Team (YYYY-MM-DD) oder None."""
+    if not coach or not team:
+        return None
+    try:
+        zeiten = sm(f'coaches/{coach}', include='teams')['data'].get('teams') or []
+    except Quelle:
+        return None
+    return next((z.get('start') for z in zeiten if z.get('team_id') == team and z.get('active')), None)
+
+
 def sportmonks(k, von_hand=None):
     aus = {'status': 'fehlt', 'hinweise': []}
     try:
@@ -548,6 +569,8 @@ def sportmonks(k, von_hand=None):
         aus[schluessel] = {
             'id': tid, 'name': (teil.get(ort) or {}).get('name'),
             'trainer': next((c.get('name') for c in d.get('coaches') or [] if (c.get('meta') or {}).get('participant_id') == tid), None),
+            'trainer_seit': sm_trainer_seit(next((c.get('id') for c in d.get('coaches') or []
+                                                  if (c.get('meta') or {}).get('participant_id') == tid), None), tid),
             'formation': next((x.get('formation') for x in d.get('formations') or [] if x.get('participant_id') == tid), None),
             'ausfaelle': [{'name': ((s.get('sideline') or {}).get('player') or {}).get('display_name'),
                            'kategorie': (s.get('sideline') or {}).get('category'),
@@ -663,6 +686,9 @@ def team_md(name, t):
         z.append(f"| {zeit(s['datum'], fmt='%d.%m.')} | {'H' if s['heim'] else 'A'} | {s['gegner']} ({f(s['gegner_platz'])}) | "
                  f"{s['tore']}:{s['gegentore']} {erg} | {f(s['hz_tore'])}:{f(s['hz_gegentore'])} | {f(s['xg'])} : {f(s['xg_gegen'])} | "
                  f"{f(s['aufstor'])} : {f(s['aufstor_gegen'])} | {f(s['schuesse'])} : {f(s['schuesse_gegen'])} | {f(s['ballbesitz'])} |")
+    for label, ort in (('Alle Heimspiele der Saison', True), ('Alle Auswärtsspiele der Saison', False)):
+        z.append(f"\n{label} (älteste zuerst): " + (' · '.join(f"{x['gegner']} ({f(x['gegner_platz'])}) {x['tore']}:{x['gegentore']}"
+                                                            for x in t['alle'] if x['heim'] == ort) or 'fehlt'))
     z += ["\n**Bilanz nach Gegnerstärke** (berechnet aus den Ligaspielen, heutiger Tabellenplatz des Gegners)\n",
           "| gegen | Spiele | S-U-N | Tore | xG für / dagegen pro Spiel |", "|---|---|---|---|---|"]
     for label, b in t['bilanz'].items():
@@ -671,7 +697,7 @@ def team_md(name, t):
     return '\n'.join(z)
 
 
-def kader_md(titel, a, s, spiele_saison):
+def kader_md(titel, a, s, spiele_saison, termine=()):
     """a = API-Football-Team, s = Sportmonks-Team (jeweils oder None)."""
     z = [f"### {titel} – Kader, Ausfälle, Aufstellung"]
     kader = (a or {}).get('kader') or []
@@ -734,9 +760,17 @@ def kader_md(titel, a, s, spiele_saison):
     smtr = (s or {}).get('trainer')
     z.append("\nTrainer laut API-Football: " + (' / '.join(f"{t['name']} (seit {t['seit'] or 'fehlt'})" for t in tr) if tr else 'fehlt')
              + (" – mehrere offene Einträge, Amtsantritt unsicher" if tr and len(tr) > 1 else '')
-             + (f" · laut Sportmonks: {smtr}" if smtr else '')
+             + (f" · laut Sportmonks: {smtr} (seit {s.get('trainer_seit') or 'fehlt'})" if smtr else '')
              + (" – **die Quellen nennen verschiedene Trainer: Trainerwechsel prüfen**"
                 if tr and smtr and not any(nachname(t['name']) == nachname(smtr) for t in tr) else ''))
+    if s and s.get('trainer_seit') and termine:
+        seit = datetime.fromisoformat(s['trainer_seit']).replace(tzinfo=timezone.utc).timestamp()
+        n = sum(t >= seit for t in termine)
+        if n < len(termine):
+            z.append(f"**Trainerwechsel in dieser Saison:** {n} von {len(termine)} Ligaspielen seit dem Amtsantritt ({s['trainer_seit']}, Sportmonks). "
+                     "Die Saisonfelder stammen überwiegend aus der Zeit davor – die Spiele seit dem Wechsel in der Spielliste gesondert lesen."
+                     if n < len(termine) / 2 else
+                     f"**Trainerwechsel in dieser Saison:** {n} von {len(termine)} Ligaspielen seit dem Amtsantritt ({s['trainer_seit']}, Sportmonks).")
     sp = (a or {}).get('spielplan')
     if sp:
         z.append(f"\n**Belastung (API-Football, alle Wettbewerbe):** Ruhetage seit dem letzten Spiel {f(sp['ruhetage'])} · "
@@ -757,6 +791,10 @@ def gegenprobe_tabelle(d, a):
         t = (a.get(schluessel) or {}).get('tabelle')
         if not t:
             return None, 0
+        anzahl += 1
+        if d[seite]['werte']['Tabellenplatz|overall'] != t['platz']:
+            zeilen.append(f"{d['kopf']['home_name' if seite == 'heim' else 'away_name']} Tabellenplatz: FootyStats "
+                          f"{f(d[seite]['werte']['Tabellenplatz|overall'])}, API-Football {f(t['platz'])} (bei Punktgleichheit ordnen die Quellen verschieden)")
         for sp in SAISON:
             for fsname, afname in (('Spiele', 'spiele'), ('Siege', 'siege'), ('Remis', 'remis'), ('Niederlagen', 'niederlagen'),
                                    ('Tore', 'tore'), ('Gegentore', 'gegentore')):
@@ -791,10 +829,10 @@ def topf_md(d, a, s, mole, quellen, abweichungen, verglichen):
     if diff is None:
         z.append("- FootyStats gegen API-Football (Tabelle): nicht möglich – Quelle fehlt.")
     elif diff:
-        z.append(f"- FootyStats gegen API-Football (Spiele, Siege, Remis, Niederlagen, Tore, Gegentore je Spalte): {n} Werte verglichen, "
+        z.append(f"- FootyStats gegen API-Football (Tabellenplatz; Spiele, Siege, Remis, Niederlagen, Tore, Gegentore je Spalte): {n} Werte verglichen, "
                  f"**{len(diff)} Abweichungen** – vor der Analyse klären: " + '; '.join(diff))
     else:
-        z.append(f"- FootyStats gegen API-Football (Spiele, Siege, Remis, Niederlagen, Tore, Gegentore je Spalte): {n} Werte verglichen, alle gleich.")
+        z.append(f"- FootyStats gegen API-Football (Tabellenplatz; Spiele, Siege, Remis, Niederlagen, Tore, Gegentore je Spalte): {n} Werte verglichen, alle gleich.")
 
     z += ["\n## Teil 1 – Daten (FootyStats)\n", team_md(k['home_name'], d['heim']), '', team_md(k['away_name'], d['gast'])]
     z += ["\n### Liga\n", "| | Spiele | Ø Tore | Over 2.5 % | BTTS % | Heimsieg % | Remis % | Auswärtssieg % | Ø Schüsse aufs Tor je Team | Ø xG je Team |",
@@ -841,8 +879,8 @@ def topf_md(d, a, s, mole, quellen, abweichungen, verglichen):
         z.append(f"- Sports Mole: „{mole['tipp']}“")
 
     z += ["\n## Teil 2 – News-Topf\n",
-          kader_md(k['home_name'], a.get('heimteam'), s.get('heimteam'), d['heim']['werte']['Spiele|overall']), '',
-          kader_md(k['away_name'], a.get('gastteam'), s.get('gastteam'), d['gast']['werte']['Spiele|overall'])]
+          kader_md(k['home_name'], a.get('heimteam'), s.get('heimteam'), d['heim']['werte']['Spiele|overall'], d['heim']['termine']), '',
+          kader_md(k['away_name'], a.get('gastteam'), s.get('gastteam'), d['gast']['werte']['Spiele|overall'], d['gast']['termine'])]
     z.append("\n### Rahmen\n")
     w = s.get('wetter')
     z.append("- Wetter (Sportmonks): " + (f"{w['beschreibung']}, tagsüber {f(w['temperatur_tag'])} °C, abends {f(w['temperatur_abend'])} °C, Wind {f(w['wind'])} m/s, "

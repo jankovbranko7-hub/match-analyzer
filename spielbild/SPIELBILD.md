@@ -22,8 +22,9 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
      der Analyse „fehlt“, und die Länderquellen tragen die News allein. Nie raten.
 3. **News vervollständigen.** Sports Mole und die Ausfälle beider Datenanbieter stehen schon im Topf.
    Dazu je Team mindestens eine Quelle aus dem Land des Wettbewerbs lesen (Tabelle am Ende des Topfs,
-   aus `quellen.md`), in der Landessprache, per Websuche oder direktem Abruf. Ergebnis ist die
-   **News-Liste** (siehe unten).
+   aus `quellen.md`), in der Landessprache, per Websuche oder direktem Abruf – **mit dem Stand des
+   Spieltags**: die neueste Fassung der voraussichtlichen Aufstellungen und, wo es sie gibt, die
+   amtliche Kaderliste des Vereins. Ergebnis ist die **News-Liste** (siehe unten).
 4. **Spielbild schreiben** – die sieben Fragen unten, jede mit Feld und Zahl aus dem Topf.
 5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
 6. **Wette wählen, dann ⚠️ setzen.** Erst die Wette nur aus dem Bild, dann das Warnsignal.
@@ -63,7 +64,7 @@ API-Felder dazu):
 | Härte | Karten, Fouls |
 
 Dazu: die letzten zehn Ligaspiele je Team mit Gegner, Tabellenplatz des Gegners, Ergebnis, xG, Schüssen
-und Ballbesitz; die Bilanz gegen die obere und untere Tabellenhälfte; das Torniveau der Liga (laufende
+und Ballbesitz; alle Heim- und alle Auswärtsspiele der Saison mit Gegnerplatz und Ergebnis; die Bilanz gegen die obere und untere Tabellenhälfte; das Torniveau der Liga (laufende
 Saison und Vorsaison) mit Ligaschnitt der Schüsse aufs Tor und der xG; die Tabelle; der direkte
 Vergleich (nur Kontext).
 
@@ -105,8 +106,12 @@ Jede Meldung, die ins Bild einfließt, steht in der Analyse als Zeile:
   Der Torschütze mit großem Anteil an den Toren trifft den Angriff, Torwart und Innenverteidiger die
   Abwehr, mehrere Ausfälle in derselben Reihe wiegen zusammen mehr.
 - **Rückkehrer** zählen genauso wie Ausfälle.
-- **Trainerwechsel:** Die Saisonfelder beschreiben dann zum Teil eine andere Mannschaft; die Spiele seit
-  dem Wechsel in der Spielliste gesondert lesen. Es sind wenige Spiele.
+- **Voraussichtliche Aufstellung:** Jede offene Position („A oder B“) ist eine eigene Meldung. Ein
+  Stammspieler, der laut Quelle auf der Bank beginnt, zählt wie ein Ausfall mit Status „fraglich“.
+  Nie schreiben, die Stammelf spiele, solange eine Quelle einen Zweikampf nennt.
+- **Trainerwechsel:** Die Saisonfelder beschreiben dann zum Teil eine andere Mannschaft. Der Topf nennt
+  den Amtsantritt (Sportmonks) und die Zahl der Ligaspiele seitdem; diese Spiele in der Spielliste
+  gesondert lesen (Ergebnisse, Tore, xG – als „berechnet“). Es sind wenige Spiele.
 - **Belastung und Rotation:** wenige Ruhetage, viele Spiele in 14 Tagen, ein wichtiges Spiel in den
   nächsten Tagen (Europapokal, Pokal). Rotation ist eine Vermutung, solange keine Quelle sie nennt.
 - **Lage in der Tabelle:** was für beide Teams auf dem Spiel steht – nur aus Tabelle und Quellen.
@@ -155,7 +160,8 @@ Drei Fragen mit je zwei Seiten. Jeder Markt bekommt **dafür**, **dagegen** und 
 
 Ausgegeben wird **die eine stärkste Wette** – die, die das Spielbild am klarsten trägt – oder
 **keine**, wenn nichts klar dominiert, die Signale sich widersprechen oder der Topf Lücken hat, an
-denen die Wette hängt.
+denen die Wette hängt. Stehen zwei Märkte gleich, steht in der Analyse, warum der eine vor dem
+anderen gewählt wird.
 
 ## Warnsignal ⚠️
 
