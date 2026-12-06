@@ -18,7 +18,9 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
 2. **Topf bauen.** `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py ID [ID …] --ordner ausgabe/DATUM`
    schreibt je Spiel eine `.md` (zum Lesen) und eine `.json` (für die Gegenprüfung).
    Zuerst die Abschnitte „Zuordnung“ und „Gegenproben“ lesen:
-   - Weichen die zwei FootyStats-Lesungen voneinander ab → **keine Wette**.
+   - Weichen die zwei FootyStats-Lesungen voneinander ab → Topf neu bauen, bis beide gleich sind; erst
+     dann wird analysiert. Bleibt eine Abweichung, steht sie mit Feld und beiden Werten in der Analyse,
+     und der Tipp bekommt ⚠️.
    - Weicht FootyStats von der Tabelle bei API-Football ab → erst klären, welche Quelle stimmt, und es in
      der Analyse nennen. Meist ist ein Spiel in einer Quelle noch nicht verbucht.
    - Ist API-Football oder Sportmonks nicht zugeordnet, fehlt dieser Teil des News-Topfs. Dann steht in
@@ -30,7 +32,8 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
    amtliche Kaderliste des Vereins. Ergebnis ist die **News-Liste** (siehe unten).
 4. **Spielbild schreiben** – die sieben Fragen unten, jede mit Feld und Zahl aus dem Topf.
 5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
-6. **Wette wählen, dann ⚠️ setzen.** Erst die Wette nur aus dem Bild, dann das Warnsignal.
+6. **Tipp abgeben, dann ⚠️ setzen.** Jedes Spielbild bekommt genau einen Tipp aus den sechs Wettarten
+   – erst der Tipp nur aus dem Bild, dann das Warnsignal.
 7. **Gegenprüfung** durch den Prüf-Agenten. Sein Vermerk steht in der Analyse.
 8. **Ausgabe** – Übersicht im Chat, vollständige Analyse als Datei.
 
@@ -52,7 +55,7 @@ Aufstellungen gibt es erst rund eine Stunde vor Anpfiff – steht in der Analyse
 - **Nichts Altes.** Frühere Analysen, Berichte und Daten werden nicht aufgerufen. Was über ein Team
   zählt, steht im heute gebauten Topf.
 - **Quoten und Vorhersagen Dritter** (FootyStats-Potentiale, API-Football, „We say“ von Sports Mole)
-  sind Gegenprobe, nie Grundlage. Weicht die Wette deutlich vom Markt ab, steht in der Analyse, warum.
+  sind Gegenprobe, nie Grundlage. Weicht der Tipp deutlich vom Markt ab, steht in der Analyse, warum.
 
 ## Der Daten-Topf: was gelesen wird
 
@@ -121,7 +124,7 @@ Jede Meldung, die ins Bild einfließt, steht in der Analyse als Zeile:
   nächsten Tagen (Europapokal, Pokal). Rotation ist eine Vermutung, solange keine Quelle sie nennt.
 - **Lage in der Tabelle:** was für beide Teams auf dem Spiel steht – nur aus Tabelle und Quellen.
 - **Wetter und Platz** nur bei Auffälligem (starker Wind, Dauerregen, Kunstrasen).
-- Eine Meldung mit Status „gemeldet“ oder „fraglich“ darf das Bild färben, aber keine Wette allein tragen.
+- Eine Meldung mit Status „gemeldet“ oder „fraglich“ darf das Bild färben, aber keinen Tipp allein tragen.
 
 ## Das Spielbild: sieben Fragen
 
@@ -163,17 +166,28 @@ Drei Fragen mit je zwei Seiten. Jeder Markt bekommt **dafür**, **dagegen** und 
   stärkere Seite die Null? BTTS Nein trägt, wenn eine Seite kaum zu Chancen kommt oder beide wenig
   zulassen; BTTS Ja, wenn beide Seiten in ihrer Spalte Chancen herausspielen und zulassen.
 
-Ausgegeben wird **die eine stärkste Wette** – die, die das Spielbild am klarsten trägt – oder
-**keine**, wenn nichts klar dominiert, die Signale sich widersprechen oder der Topf Lücken hat, an
-denen die Wette hängt. Stehen zwei Märkte gleich, steht in der Analyse, warum der eine vor dem
-anderen gewählt wird.
+### Der Tipp
+
+**Zu jedem Spielbild wird ein Tipp abgegeben – immer genau einer, immer eine der sechs Wettarten**
+(Heimsieg, Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein). „Keine Wette“ gibt es nicht
+(Nutzer 06.12.). Der Tipp ist die Wette des Spiels: der Markt, den das Spielbild am klarsten trägt.
+
+- **Präzise** heißt: Der Tipp nennt die Wettart eindeutig (bei Siegwetten mit dem Namen des Teams) und
+  in einem Satz, worauf er steht – die zwei bis vier tragenden Zahlen mit Feld und Spalte und, wenn
+  sie den Tipp berührt, die tragende Meldung. Kein „eher“, kein „oder“, keine zweite Wette daneben.
+- Dominiert kein Markt klar oder widersprechen sich die Signale, wird trotzdem getippt: der Markt mit
+  dem meisten Dafür und dem wenigsten Dagegen. Dann steht in der Analyse, welcher Markt knapp dahinter
+  liegt und warum, und der Tipp bekommt ⚠️.
+- Stehen zwei Märkte gleich, steht in der Analyse, warum der eine vor dem anderen gewählt wird.
+- Hat der Topf Lücken, an denen der Tipp hängt, wird trotzdem getippt – mit ⚠️ und der Lücke als Grund.
+- Das ⚠️ ändert den Tipp nie: erst der Tipp aus dem Bild, dann das Warnsignal.
 
 ## Warnsignal ⚠️
 
-Reihenfolge: erst die Wette nur aus dem Spielbild wählen, dann das ⚠️ setzen. Nie eine Wette wählen,
-weil sie kein ⚠️ hat. Das ⚠️ ändert nichts an der Wahl der Wette.
+Reihenfolge: erst den Tipp nur aus dem Spielbild wählen, dann das ⚠️ setzen. Nie einen Tipp wählen,
+weil er kein ⚠️ hat. Das ⚠️ ändert nichts an der Wahl des Tipps.
 
-Die Zeile `⚠️ **Gefahr:** …` steht direkt unter der Wette, mit Feld und Zahl – aber **nur**, wenn ein
+Die Zeile `⚠️ **Gefahr:** …` steht direkt unter dem Tipp, mit Feld und Zahl – aber **nur**, wenn ein
 echtes Warnsignal vorliegt, qualitativ gelesen, ohne feste Grenzwerte. Schwerpunkt ist die
 Heim-Anfälligkeit.
 
@@ -193,25 +207,28 @@ Heim-Anfälligkeit.
   - die Stärke eines Teams vor allem aus der anderen Spalte kommt (Gast stark nur zu Hause, Heimteam
     stark nur auswärts) – bei Torwetten sinngemäß: die torreichen oder torarmen Spiele eines Teams
     liegen vor allem in der anderen Spalte;
-  - die Wette auf der Seite steht, die nur die Tore und nicht die xG tragen (Siegwette gegen ein
+  - der Tipp auf der Seite steht, die nur die Tore und nicht die xG tragen (Siegwette gegen ein
     Team, das deutlich unter seinen xG trifft; Under oder BTTS Nein, obwohl ein Team unter seinen xG
     trifft; Over oder BTTS Ja, obwohl ein Team deutlich über seinen xG trifft oder unter seinen xG
     dagegen kassiert). Bei Over und BTTS Ja je Team in der passenden Spalte:
-    - trifft es deutlich über seinen xG → ⚠️ nur, wenn die xG-Summen die Wette ohne diesen
+    - trifft es deutlich über seinen xG → ⚠️ nur, wenn die xG-Summen den Tipp ohne diesen
       Überschuss nicht tragen;
     - kassiert es deutlich unter seinen xG dagegen → die Schüsse aufs Tor gegen entscheiden, am
       Ligaschnitt: lässt es wenige zu, ist die Abwehr echt stabil → ⚠️; lässt es durchschnittlich
       viele oder mehr zu, war es Glück → kein ⚠️;
+  - kein Markt klar dominiert oder die Signale sich widersprechen (knapper Tipp);
+  - die zwei FootyStats-Lesungen in einem Feld abweichen, auf dem der Tipp steht;
   - die tragenden Werte nur auf wenigen Spielen stehen;
-  - die Wette an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
-  - ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der die Wette steht;
-  - ein Teil des Topfs fehlt, den die Wette braucht (z. B. keine Ausfalldaten für ein Team);
+  - der Tipp an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
+  - ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der der Tipp steht;
+  - ein Teil des Topfs fehlt, den der Tipp braucht (z. B. keine Ausfalldaten für ein Team);
   - der Prüf-Agent das Spielbild nicht bestätigt.
 
 Kein ⚠️ bei klarer, sauberer Stärke-Differenz ohne Heim-Anfälligkeit, bei solider Heim-Abwehr des
 Gegners und wenn weder die Teamfelder noch die News ein Risiko zeigen; dann steht in der Übersicht „–“.
 
-**Freigegeben** ist eine Wette ohne ⚠️ (und nicht „keine“).
+**Freigegeben** ist ein Tipp ohne ⚠️. Ein Tipp mit ⚠️ bleibt der Tipp des Spiels – er ist nur nicht
+freigegeben.
 
 ## Gegenprüfung
 
@@ -221,25 +238,29 @@ der Sitzung nicht geladen, bekommt ein allgemeiner Agent den Auftrag, diese Date
 Er bekommt die Pfade von Analyse, Topf (`.md` und `.json`) und nicht die Begründung im Chat.
 
 Er prüft: die Identität des Spiels, jede Zahl gegen den Topf und die tragenden Zahlen frisch gegen die
-API, jede Meldung gegen ihre Quelle, ob etwas Wichtiges fehlt, und ob das Spielbild und die Wette aus
+API, jede Meldung gegen ihre Quelle, ob etwas Wichtiges fehlt, und ob das Spielbild und der Tipp aus
 den Daten folgen. Sein Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestätigt**.
 
-- Korrekturen werden eingearbeitet; ändert eine davon das Bild, wird die Wette neu gewählt.
-- „Nicht bestätigt“ und der Einwand hält: Die Wette wird geändert oder bekommt ⚠️ mit dem Einwand.
-- Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse. Der Prüfer wählt nie selbst die Wette.
+- Korrekturen werden eingearbeitet; ändert eine davon das Bild, wird der Tipp neu gewählt.
+- „Nicht bestätigt“ und der Einwand hält: Der Tipp wird geändert oder bekommt ⚠️ mit dem Einwand –
+  ein Tipp steht am Ende immer da.
+- Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse. Der Prüfer wählt nie selbst den Tipp.
 
 Hilfsmittel: `python3 spielbild/zahlencheck.py ANALYSE.md ORDNER` listet je Spiel die Zahlen der
 Analyse, die im Topf nicht vorkommen.
 
 ## Ausgabe
 
-**Spiele kommen als Batch:** Batches zu je 5 Spielen, nummeriert, oft mehrere auf einmal (bis 20–30
-Spiele). Jedes Spiel heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen.
+**Spiele kommen als Batch:** je Analyse ein Batch mit 5 Spielen, nummeriert 1 bis 5 (Nutzer 06.12.).
+Jedes Spiel heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen. Ein Batch
+ergibt fünf Spielbilder und fünf Tipps.
 
-**Im Chat:** oben die Übersicht je Nummer – Spiel | Wette | ⚠️ Gefahr | Prüfung –, danach die Liste der
-freigegebenen Wetten. Bei „keine“ steht der Grund.
+**Im Chat:** oben die Übersicht je Nummer – Spiel | Tipp | ⚠️ Gefahr | Prüfung –, in jeder Zeile ein
+Tipp; danach die Liste der freigegebenen Tipps (ohne ⚠️). Lässt sich ein Spiel nicht zuordnen oder
+kein Topf bauen, gibt es kein Spielbild und damit keinen Tipp – das steht mit Grund in der Zeile, es
+wird nichts geraten.
 
-**Als Datei** (`ausgabe/DATUM/Analyse.md`), je Spiel:
+**Als Datei** (`ausgabe/DATUM/Batch-X.md`), je Spiel:
 
 ```
 ## Batch X · Nr. Y – Heim – Gast (Spiel FOOTYSTATS-ID)
@@ -251,7 +272,7 @@ Prüfung je Feldgruppe – Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Fo
   Belastbarkeit – jeweils dafür / dagegen mit Feld und Zahl
 Spielbild (drei bis fünf Sätze)
 Die sechs Märkte (Tabelle: Markt | dafür | dagegen | Einstufung)
-**Wette:** …
+**Tipp:** Wettart (bei Siegwetten mit Team) – ein Satz mit den tragenden Zahlen
 ⚠️ **Gefahr:** … (nur bei echtem Warnsignal, mit Feld und Zahl)
 Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund
 Prüfvermerk: Urteil des Prüf-Agenten und was korrigiert wurde
@@ -259,9 +280,9 @@ Prüfvermerk: Urteil des Prüf-Agenten und was korrigiert wurde
 
 ## Auswerten
 
-Sagt der Nutzer „auswerten“, sind nur die freigegebenen Wetten gemeint – die ohne ⚠️ (und nicht
-„keine“) –, aus dem Zeitraum, den er nennt, und nur Analysen dieses Systems. Sie werden gegen die
-echten Ergebnisse geprüft. Andere Wetten nur, wenn er es ausdrücklich sagt. Aus dem Ergebnis werden
+Sagt der Nutzer „auswerten“, sind nur die freigegebenen Tipps gemeint – die ohne ⚠️ –, aus dem
+Zeitraum, den er nennt, und nur Analysen dieses Systems. Sie werden gegen die echten Ergebnisse
+geprüft. Tipps mit ⚠️ nur, wenn er es ausdrücklich sagt. Aus dem Ergebnis werden
 keine Regeln abgeleitet.
 
 ## Grenzen

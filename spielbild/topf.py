@@ -18,7 +18,7 @@ und .json (dieselben Werte fuer die Gegenpruefung). Der Topf enthaelt nur, was d
   Sportmonks    Ausfaelle mit Art und Dauer, Aufstellung, Wetter, Schiedsrichter (nur Ligen im Paket).
   Sports Mole   Vorschau mit Team News und moeglichen Aufstellungen.
 
-Bild, Maerkte und Wette schreibt das Skript NICHT. Fehlt etwas, steht dort "fehlt" - nichts wird
+Bild, Maerkte und Tipp schreibt das Skript NICHT. Fehlt etwas, steht dort "fehlt" - nichts wird
 geschaetzt. Zeilen mit "(gezaehlt)" oder "(berechnet)" sind aus Einzelspielen der Quelle gerechnet.
 Die Schluessel kommen aus der Umgebung und werden nie ausgegeben.
 """
@@ -825,7 +825,7 @@ def topf_md(d, a, s, mole, quellen, abweichungen, verglichen):
 
     z += ["\n## Gegenproben\n",
           f"- FootyStats zweimal gelesen: {verglichen} Werte verglichen, "
-          + ("beide Lesungen identisch." if not abweichungen else f"**ABWEICHUNG – keine Wette:** {abweichungen[:12]}")]
+          + ("beide Lesungen identisch." if not abweichungen else f"**ABWEICHUNG – Topf neu bauen; bleibt sie, Tipp mit ⚠️:** {abweichungen[:12]}")]
     diff, n = gegenprobe_tabelle(d, a) if a['status'] == 'zugeordnet' else (None, 0)
     if diff is None:
         z.append("- FootyStats gegen API-Football (Tabelle): nicht möglich – Quelle fehlt.")
