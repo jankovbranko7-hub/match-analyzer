@@ -13,7 +13,7 @@ entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen.
 **Immer der ganze Ablauf** aus `SPIELBILD.md`, für jedes Spiel: Spiel zuordnen → Topf bauen
 (`spielbild/topf.py`) → News vervollständigen → Spielbild → sechs Märkte (Heimsieg,
 Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ → Prüf-Agent
-(`spielbild-pruefer`, ein Agent je Spiel) → Ausgabe.
+(`spielbild-pruefer`, ein einziger Agent je Batch für alle fünf Spiele) → Ausgabe.
 
 **Zu jedem Spielbild ein präziser Tipp** (Nutzer 06.12.): immer genau eine der sechs Wettarten, nie
 „keine Wette“. Ist das Bild knapp oder hat der Topf Lücken, wird trotzdem getippt – mit ⚠️ und Grund.
@@ -21,6 +21,10 @@ Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ �
 **Der Prüf-Agent bestätigt nicht nur** (Nutzer 06.12.): Er bildet erst blind sein eigenes Bild aus dem
 Topf und prüft dann gegen, ob der abgegebene Tipp dem gerecht wird, was aus Analyse und Spielbild
 entsteht. Ist er es nicht, wird der Tipp neu gewählt und noch einmal geprüft.
+
+**Ein Prüf-Agent je Batch, nicht fünf** (Nutzer 06.12.: „je Batch der 5 Spiele ein einziger Prüf-Agent –
+es soll das Limit nicht extrem auslasten“). Er prüft die fünf Spiele nacheinander und wird erst
+gestartet, wenn alle fünf Analysen fertig sind. Überhaupt sparsam mit Agenten: keine Agenten je Spiel.
 
 **Fest:** keine Schwellen, keine Backtests, keine Zahl und kein Wissen über Kader, Trainer oder
 Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“. Am System wird nur etwas geändert,

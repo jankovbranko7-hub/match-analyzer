@@ -233,16 +233,20 @@ freigegeben.
 
 ## Gegenprüfung
 
-Für jedes Spiel wird der Agent `spielbild-pruefer` (`.claude/agents/spielbild-pruefer.md`) mit eigenem,
-frischem Blick eingesetzt – ein Agent je Spiel, bei einem Batch alle gleichzeitig. Ist der Agententyp in
-der Sitzung nicht geladen, bekommt ein allgemeiner Agent den Auftrag, diese Datei zu lesen und zu befolgen.
-Er bekommt die Pfade von Analyse, Topf (`.md` und `.json`) und nicht die Begründung im Chat.
+Für jeden Batch wird der Agent `spielbild-pruefer` (`.claude/agents/spielbild-pruefer.md`) mit eigenem,
+frischem Blick eingesetzt – **ein einziger Agent je Batch, nicht einer je Spiel** (Nutzer 06.12.: das
+Limit soll nicht stark belastet werden). Er prüft die fünf Spiele nacheinander, jedes für sich und
+vollständig, und gibt je Spiel einen eigenen Bericht. Er wird erst gestartet, wenn alle fünf Analysen
+des Batches fertig sind. Ist der Agententyp in der Sitzung nicht geladen, bekommt ein allgemeiner Agent
+den Auftrag, diese Datei zu lesen und zu befolgen. Er bekommt die Pfade der Batch-Datei und der fünf
+Töpfe (`.md` und `.json`) und nicht die Begründung im Chat.
 
 **Der Agent ist kein Bestätiger des Tipps (Nutzer 06.12.).** Er prüft gegen, ob der abgegebene Tipp
 dem gerecht wird, was aus Analyse und Spielbild entsteht:
 
-1. **Blind zuerst.** Er liest nur den Topf, schreibt sein eigenes Spielbild und seine eigene Rangfolge
-   der sechs Märkte auf – und öffnet erst dann die Analyse.
+1. **Blind zuerst.** Er liest je Spiel nur den Topf, schreibt sein eigenes Spielbild und seine eigene
+   Rangfolge der sechs Märkte auf – und öffnet erst dann den Abschnitt dieses Spiels in der Analyse
+   (nie die ganze Batch-Datei auf einmal).
 2. **Richtigkeit.** Identität des Spiels, jede Zahl gegen den Topf, die tragenden Zahlen frisch gegen
    die API, jede Meldung gegen ihre Quelle, und ob etwas Wichtiges fehlt.
 3. **Ist der Tipp gerecht?** Passt der Tipp zu den Sätzen des Spielbilds? Ist er in der Tabelle der
@@ -255,8 +259,8 @@ Sein Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestät
 
 - Korrekturen werden eingearbeitet; ändert eine davon das Bild, wird der Tipp neu gewählt.
 - **Tipp nicht gerecht:** Die sechs Märkte werden neu durchgegangen. Hält der Einwand, wird der Tipp
-  auf den Markt geändert, der aus Bild und Analyse folgt, und ein Prüf-Agent prüft den neuen Tipp noch
-  einmal. Hält der Einwand nicht, steht in der Analyse, warum, und der Tipp bekommt ⚠️ mit dem Einwand.
+  auf den Markt geändert, der aus Bild und Analyse folgt, und der neue Tipp wird noch einmal geprüft –
+  alle neu gewählten Tipps eines Batches zusammen von einem einzigen weiteren Prüf-Agenten. Hält der Einwand nicht, steht in der Analyse, warum, und der Tipp bekommt ⚠️ mit dem Einwand.
   Ein Tipp steht am Ende immer da.
 - Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse, mit seiner eigenen Rangfolge der
   Märkte. Der Prüfer ändert keine Datei; den Tipp setzt die Analyse, nicht der Prüfer.
