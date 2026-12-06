@@ -64,5 +64,8 @@ Vorschlag hin. Die Lernliste ist keine Regel: Spielbild, Tipp und ⚠️ entsteh
 - Ein `HTTP 417` ist das Stundenlimit von FootyStats – dann warten.
 - `ausgabe/` wird nicht committet; `spielbild/protokoll.md` und `spielbild/lernliste.md` schon – nach
   jeder Ausgabe und jeder Auswertung. Saison-IDs und Namensvarianten: `spielbild/api_hinweise.md`.
+- Mergen: Einträge, die nur `spielbild/protokoll.md` und `spielbild/lernliste.md` betreffen, dürfen ohne
+  Rückfrage nach `main` gemergt werden (Nutzer 06.12.: „Ja darfst du“). Jede andere Änderung – am
+  System, an Skripten, an diesen Regeln – wird nur auf das Ja des Nutzers hin gemergt.
 
 Antworten auf Deutsch.
