@@ -1,29 +1,31 @@
 # Lernliste
 
-Hier steht, was die Auswertung über Fehler des Systems „Spielbild“ ergibt (Abschnitt „Auswerten und
-Lernen“ in `SPIELBILD.md`). **Die Lernliste ist keine Regel.** Analysen und der Agent des Batches lesen
-sie nicht. Wirksam wird eine Lehre erst, wenn der Nutzer einem Vorschlag zugestimmt hat und sie in
-`SPIELBILD.md` steht.
+Hier steht, was die Fehlerforschung nach jedem Batch ergibt (Abschnitt „Auswerten und Lernen“ in
+`SPIELBILD.md`). **Die Lernliste ist keine Regel.** Spielbild, Märkte, Tipp und ⚠️ entstehen ohne sie;
+der Agent des Batches liest sie nicht. Erst wenn Tipp und Prüfung feststehen, wird jedes Spiel mit den
+Lehren auf Probe abgeglichen. Wirksam wird eine Lehre erst, wenn der Nutzer einem Vorschlag zugestimmt
+hat und sie in `SPIELBILD.md` steht.
 
 ## Fälle
 
-Ein Eintrag je Tipp mit der Einordnung „Bild falsch“ oder „News“ (nicht bei „Bild richtig“ – Pech
-lehrt nichts) und je richtigem Tipp mit der Einordnung „Glück“.
+Ein Eintrag je Tipp mit der Einordnung „Bild falsch“, „News“ oder „Glück“ (nicht bei „Bild richtig“ –
+Pech lehrt nichts).
 
-| Datum | Batch · Nr. | Spiel (ID) | Tipp | Ergebnis | Was das Bild sagte | Was das Spiel zeigte (xG, SoT) | Was im Topf dagegen stand oder fehlte | Muster |
+| Datum | Batch · Nr. | Spiel (ID) | Tipp | Ergebnis | Was das Bild sagte | Was das Spiel zeigte (xG, SoT) | Was im Topf dagegen stand oder fehlte | Lehre auf Probe |
 |---|---|---|---|---|---|---|---|---|
 
 Noch keine Fälle.
 
-## Muster
+## Lehren auf Probe
 
-Ein Muster ist eine Lehre, die in mehreren Fällen gleich lautet. Je Muster: die Fälle dafür und die
-Gegenbeispiele aus dem Tipp-Protokoll (dieselbe Lage, Tipp trotzdem richtig).
+Je Lehre: die Lage (Feld, Spalte, Zahl oder Art der Meldung) und was dann richtig gewesen wäre.
+„Wieder vorgelegen“ = spätere Spiele, in denen die Lage wieder vorlag, mit dem Ausgang: Tipp richtig
+oder falsch, und hätte die Lehre richtig gelegen.
 
-| Muster | Fälle dafür | Gegenbeispiele | Stand |
-|---|---|---|---|
+| Nr. | Lehre (Lage → was richtig gewesen wäre) | entstanden aus | wieder vorgelegen in – Tipp – Lehre | Bilanz der Lehre | Stand |
+|---|---|---|---|---|---|
 
-Noch keine Muster.
+Noch keine Lehren.
 
 ## Vorschläge an den Nutzer
 

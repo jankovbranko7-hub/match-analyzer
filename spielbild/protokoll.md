@@ -1,13 +1,14 @@
 # Tipp-Protokoll
 
 Hier steht jeder Tipp des Systems „Spielbild“ – eine Zeile je Spiel, eingetragen direkt nach der
-Ausgabe des Batches, ergänzt beim Auswerten (Abschnitt „Auswerten und Lernen“ in `SPIELBILD.md`).
+Ausgabe des Batches, ergänzt bei der Auswertung des Batches (Abschnitt „Auswerten und Lernen“ in
+`SPIELBILD.md`) – sie folgt, sobald alle Spiele beendet sind, spätestens vor dem nächsten Batch.
 Das Protokoll ist die einzige Grundlage der Auswertung; der Ordner `ausgabe/` bleibt nicht erhalten.
 Analysen lesen diese Datei nicht.
 
 Spalten: **⚠️** = Grund des Warnzeichens oder „–“ (freigegeben). **Ergebnis** = Endstand, xG, Schüsse
 aufs Tor (aus `spielbild/ergebnis.py`). **Einordnung** bei falschem Tipp: Bild richtig · Bild falsch ·
-News; bei richtigem Tipp: Bild traf zu · Glück. „offen“ = noch nicht ausgewertet.
+News · unklar; bei richtigem Tipp: Bild traf zu · Glück. „offen“ = noch nicht ausgewertet.
 
 ## 2026-12-06 · Batch 1
 
