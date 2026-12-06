@@ -29,7 +29,9 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
    Dazu je Team mindestens eine Quelle aus dem Land des Wettbewerbs lesen (Tabelle am Ende des Topfs,
    aus `quellen.md`), in der Landessprache, per Websuche oder direktem Abruf – **mit dem Stand des
    Spieltags**: die neueste Fassung der voraussichtlichen Aufstellungen und, wo es sie gibt, die
-   amtliche Kaderliste des Vereins. Ergebnis ist die **News-Liste** (siehe unten).
+   amtliche Kaderliste des Vereins. Ergebnis ist die **News-Liste** (siehe unten). Wird dafür ein Agent
+   eingesetzt, dann **der eine Agent des Batches** für alle fünf Spiele – derselbe, der später prüft
+   (siehe „Gegenprüfung“); nie ein Agent je Spiel.
 4. **Spielbild schreiben** – die sieben Fragen unten, jede mit Feld und Zahl aus dem Topf.
 5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
 6. **Tipp abgeben, dann ⚠️ setzen.** Jedes Spielbild bekommt genau einen Tipp aus den sechs Wettarten
@@ -233,18 +235,34 @@ freigegeben.
 
 ## Gegenprüfung
 
-Für jedes Spiel wird der Agent `spielbild-pruefer` (`.claude/agents/spielbild-pruefer.md`) mit eigenem,
-frischem Blick eingesetzt – ein Agent je Spiel, bei einem Batch alle gleichzeitig. Ist der Agententyp in
-der Sitzung nicht geladen, bekommt ein allgemeiner Agent den Auftrag, diese Datei zu lesen und zu befolgen.
-Er bekommt die Pfade von Analyse, Topf (`.md` und `.json`) und nicht die Begründung im Chat.
+**Je Batch arbeitet ein einziger Agent – für News und Prüfung derselbe** (Nutzer 06.12.: „je Batch der
+5 Spiele ein einziger Prüf-Agent“, „News soll auch nur derselbe 1 Agent je Batch“ – das Limit soll
+nicht stark belastet werden). Es ist der Agent `spielbild-pruefer` (`.claude/agents/spielbild-pruefer.md`);
+nie ein Agent je Spiel, nie ein zweiter daneben. Er hat zwei Aufträge nacheinander:
+
+- **Auftrag A – News (Schritt 3), vor der Analyse.** Er bekommt die Pfade der fünf Töpfe, liest für
+  alle fünf Spiele nacheinander die Länderquellen und schreibt je Spiel die Datei `news_<ID>.md` in den
+  Ordner des Batches. Zurück gibt er je Spiel nur eine Kurzfassung.
+- **Auftrag B – Gegenprüfung (Schritt 7), nach der Analyse.** Derselbe Agent wird fortgesetzt, sobald
+  alle fünf Analysen fertig sind. Er bekommt den Pfad der Batch-Datei und nicht die Begründung im Chat,
+  prüft die fünf Spiele nacheinander, jedes für sich und vollständig, und gibt je Spiel einen eigenen
+  Bericht. Die Analysen hat er bis dahin nicht gesehen. Die Quellen der News hat er selbst gelesen; in
+  der Prüfung sucht er je Team nur noch nach neueren Meldungen und den amtlichen Aufstellungen und
+  prüft, ob die Analyse seine News-Liste richtig übernommen hat.
+
+Lässt sich der Agent nach Auftrag A nicht fortsetzen (z. B. nach einem Neustart der Sitzung), übernimmt
+ein einziger neuer Agent den Auftrag B für den ganzen Batch. Ist der Agententyp in der Sitzung nicht
+geladen, bekommt ein allgemeiner Agent den Auftrag, die Agenten-Datei zu lesen und zu befolgen.
 
 **Der Agent ist kein Bestätiger des Tipps (Nutzer 06.12.).** Er prüft gegen, ob der abgegebene Tipp
 dem gerecht wird, was aus Analyse und Spielbild entsteht:
 
-1. **Blind zuerst.** Er liest nur den Topf, schreibt sein eigenes Spielbild und seine eigene Rangfolge
-   der sechs Märkte auf – und öffnet erst dann die Analyse.
+1. **Blind zuerst.** Er liest je Spiel nur den Topf, schreibt sein eigenes Spielbild und seine eigene
+   Rangfolge der sechs Märkte auf – und öffnet erst dann den Abschnitt dieses Spiels in der Analyse
+   (nie die ganze Batch-Datei auf einmal).
 2. **Richtigkeit.** Identität des Spiels, jede Zahl gegen den Topf, die tragenden Zahlen frisch gegen
-   die API, jede Meldung gegen ihre Quelle, und ob etwas Wichtiges fehlt.
+   die API, jede Meldung der Analyse gegen seine News-Liste und den neuesten Stand, und ob etwas
+   Wichtiges fehlt.
 3. **Ist der Tipp gerecht?** Passt der Tipp zu den Sätzen des Spielbilds? Ist er in der Tabelle der
    sechs Märkte der stärkste, und stimmt die Tabelle mit der Prüfung je Feldgruppe überein? Steht er
    auch in der eigenen Rangfolge des Agenten vorn? Nennt die Begründung die Zahlen, auf denen er
@@ -255,8 +273,8 @@ Sein Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestät
 
 - Korrekturen werden eingearbeitet; ändert eine davon das Bild, wird der Tipp neu gewählt.
 - **Tipp nicht gerecht:** Die sechs Märkte werden neu durchgegangen. Hält der Einwand, wird der Tipp
-  auf den Markt geändert, der aus Bild und Analyse folgt, und ein Prüf-Agent prüft den neuen Tipp noch
-  einmal. Hält der Einwand nicht, steht in der Analyse, warum, und der Tipp bekommt ⚠️ mit dem Einwand.
+  auf den Markt geändert, der aus Bild und Analyse folgt, und der neue Tipp wird noch einmal geprüft –
+  alle neu gewählten Tipps eines Batches zusammen, vom selben Agenten des Batches. Hält der Einwand nicht, steht in der Analyse, warum, und der Tipp bekommt ⚠️ mit dem Einwand.
   Ein Tipp steht am Ende immer da.
 - Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse, mit seiner eigenen Rangfolge der
   Märkte. Der Prüfer ändert keine Datei; den Tipp setzt die Analyse, nicht der Prüfer.

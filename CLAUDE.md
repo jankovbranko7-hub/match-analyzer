@@ -11,9 +11,9 @@ benutzt – keine alten Analysen, keine alten Trefferquoten, keine früheren Les
 entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen.
 
 **Immer der ganze Ablauf** aus `SPIELBILD.md`, für jedes Spiel: Spiel zuordnen → Topf bauen
-(`spielbild/topf.py`) → News vervollständigen → Spielbild → sechs Märkte (Heimsieg,
+(`spielbild/topf.py`) → News vervollständigen (der eine Agent des Batches) → Spielbild → sechs Märkte (Heimsieg,
 Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ → Prüf-Agent
-(`spielbild-pruefer`, ein Agent je Spiel) → Ausgabe.
+(`spielbild-pruefer`, derselbe eine Agent des Batches) → Ausgabe.
 
 **Zu jedem Spielbild ein präziser Tipp** (Nutzer 06.12.): immer genau eine der sechs Wettarten, nie
 „keine Wette“. Ist das Bild knapp oder hat der Topf Lücken, wird trotzdem getippt – mit ⚠️ und Grund.
@@ -21,6 +21,12 @@ Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ �
 **Der Prüf-Agent bestätigt nicht nur** (Nutzer 06.12.): Er bildet erst blind sein eigenes Bild aus dem
 Topf und prüft dann gegen, ob der abgegebene Tipp dem gerecht wird, was aus Analyse und Spielbild
 entsteht. Ist er es nicht, wird der Tipp neu gewählt und noch einmal geprüft.
+
+**Ein einziger Agent je Batch – für News und Prüfung derselbe** (Nutzer 06.12.: „je Batch der 5 Spiele
+ein einziger Prüf-Agent – es soll das Limit nicht extrem auslasten“; „News soll auch nur derselbe
+1 Agent je Batch arbeiten“). `spielbild-pruefer` recherchiert erst die News für alle fünf Spiele
+(Auftrag A, vor der Analyse) und wird nach den fünf Analysen fortgesetzt und prüft sie nacheinander
+(Auftrag B). Nie ein Agent je Spiel, nie ein zweiter Agent daneben.
 
 **Fest:** keine Schwellen, keine Backtests, keine Zahl und kein Wissen über Kader, Trainer oder
 Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“. Am System wird nur etwas geändert,
