@@ -1,13 +1,18 @@
 # Spielbild für ChatGPT und Codex
 
-Antworte auf Deutsch. Verwende [Spielbild](spielbild/SPIELBILD.md) als vollständige Grundlage für Analyse, Tipp, Warnsignal, Ausgabe und Auswertung. Für die dort beschriebene Prüferrolle gilt der Ablauf in dieser Datei.
+Antworte auf Deutsch. Verwende [Spielbild](spielbild/SPIELBILD.md) als Grundlage für Analyse, Tipp, Warnsignal, Ausgabe und Auswertung. Für ChatGPT gelten die Prüferrolle und die Dateipfade in dieser Datei.
+
+## ChatGPT-Batches
+
+- Verwende für die Lernhistorie ausschließlich das [ChatGPT-Tipp-Protokoll](spielbild/chatgpt/protokoll.md) und die [ChatGPT-Lernliste](spielbild/chatgpt/lernliste.md). Diese beiden Dateien übernehmen für ChatGPT die Rollen, die `SPIELBILD.md` den Pfaden `spielbild/protokoll.md` und `spielbild/lernliste.md` zuweist. Beginne die Nummerierung der eigenen Batches bei 1. Kennzeichne den Batch im Chat als „ChatGPT · Batch X“.
+- Speichere Datentöpfe, News und Analysen in `ausgabe/chatgpt/DATUM/`. Übergib diesen Ordner an `spielbild/topf.py --ordner` und verwende ihn bei der Gegenprüfung mit `spielbild/zahlencheck.py`.
 
 ## Analyse und Auswertung
 
 - Bearbeite fünf Spiele je Batch in fester Reihenfolge. Ordne jedes Spiel eindeutig zu und baue am Spieltag mit `spielbild/topf.py` seinen Datentopf. Prüfe Zuordnung und Gegenproben vor der Analyse. Kennzeichne fehlende Daten als „fehlt“ und eigene Rechnungen als „berechnet“.
 - Vervollständige zuerst die News für den ganzen Batch. Beantworte für jedes Spiel die sieben Spielbild-Fragen, bewerte alle sechs Märkte und leite genau einen Tipp aus dem Spielbild ab. Setze das Warnsignal gemäß Spielbild erst nach der Tippwahl. Kennzeichne ein Spiel ohne eindeutige Zuordnung oder ohne Datentopf entsprechend in der Übersicht.
 - Verwende aktuelle Datentöpfe und gelesene Quellen. Ziehe keine alten Analysen, früheren Systemstände, Backtests oder festen Grenzwerte heran. Lies das Tipp-Protokoll und die Lernliste bei der Auswertung sowie für den Abgleich mit den Lehren auf Probe, sobald Tipp und Prüfung feststehen.
-- Gib die Übersicht im Chat aus und speichere die vollständige Analyse unter `ausgabe/DATUM/Batch-X.md`. Trage die ausgegebenen Tipps in `spielbild/protokoll.md` ein. Werte einen Batch mit `spielbild/ergebnis.py` aus, sobald alle Spiele beendet sind und spätestens vor dem nächsten Batch. Erforsche die falschen Tipps und halte Lehren auf Probe in `spielbild/lernliste.md` fest. Änderungen an den Systemregeln brauchen die Zustimmung des Nutzers.
+- Gib die Übersicht im Chat aus und speichere die vollständige Analyse unter `ausgabe/chatgpt/DATUM/Batch-X.md`. Trage die ausgegebenen Tipps in das ChatGPT-Tipp-Protokoll ein. Werte einen Batch mit `spielbild/ergebnis.py` aus, sobald alle Spiele beendet sind und spätestens vor dem nächsten Batch. Erforsche die falschen Tipps und halte Lehren auf Probe in der ChatGPT-Lernliste fest. Änderungen an den Systemregeln brauchen die Zustimmung des Nutzers.
 
 ## News und Gegenprüfung
 
@@ -30,4 +35,4 @@ Setze für den gesamten Batch einen Prüf-Agenten ein. Nutze in Codex einen allg
 ## Umgebung und Git
 
 - `spielbild/topf.py` und `spielbild/ergebnis.py` verwenden `FOOTYSTATS_KEY` oder `APIKEY` aus der Umgebung. Nutze für die übrigen Anbieter die in der Sitzung eingerichteten Zugänge. Gib Zugangsschlüssel weder im Chat noch in Dateien oder Logs aus. Beachte bei HTTP 417 das FootyStats-Stundenlimit.
-- Halte ChatGPT-Änderungen auf `chatgpt/spielbild`. Bewahre `CLAUDE.md` und `.claude/` unverändert. Committe das Tipp-Protokoll und die Lernliste bei Änderungen auf diesem Branch. Der Ordner `ausgabe/` bleibt lokal. Ein Merge nach `main` erfordert einen ausdrücklichen Auftrag.
+- Halte ChatGPT-Änderungen auf `chatgpt/spielbild`. Bewahre `CLAUDE.md` und `.claude/` unverändert. Committe Änderungen am ChatGPT-Tipp-Protokoll und an der ChatGPT-Lernliste auf diesem Branch. Der Ordner `ausgabe/` bleibt lokal. Ein Merge nach `main` erfordert einen ausdrücklichen Auftrag.
