@@ -33,6 +33,13 @@ Vier Partien nach Nutzerauswahl. Öffentliche Vorabdaten und Gegenprüfung vor A
 - **Nr. 3.** Fiorentina dürfte öfter im letzten Drittel sein, Cagliari sollte Chancen im Umschaltspiel finden. Fiorentina daheim 1,42 xG für und 1,48 xG dagegen, Cagliari auswärts 1,07 xG für und 1,97 xG dagegen (FUTLO). Dagegen spricht die Torflaute beider Teams in den jeweils letzten zwei Ligaspielen. [xG-Teamvergleich](https://futlo.io/match/fiorentina-vs-cagliari-2026-12-07-243050) · [Liga- und Torprofil](https://prematchstats.com/italy/serie-a/fiorentina-vs-cagliari-stats/887239365)
 - **Nr. 4.** Enges Spiel mit mehr Chancen für Alverca. Alverca daheim 1,26 xG, 2,17 Gesamttore pro Spiel und 67 % Under, Moreirense auswärts 0,72 xG und 50 % Under. Dagegen sprechen Moreirenses hohe Auswärts-xG dagegen und die frischen Sperren von Bojang und Gilberto Batista. [Liga- und Torprofil](https://prematchstats.com/portugal/liga-portugal-betclic/fc-alverca-vs-moreirense-stats/723903519) · [Ligaspielbogen](https://www.ligaportugal.pt/backoffice/assets/FC_Alverca_Moreirense_FC_Jornada_13_09761d5766.pdf)
 
+### Abgleich mit den Lehren auf Probe
+
+Der Abgleich erfolgte nach Tippwahl und Gegenprüfung. Für diesen Batch ergeben sich null Folgeproben aus den beiden übernommenen Lehren. [ChatGPT-Lernliste](lernliste.md#lehren-auf-probe)
+
+- **Lehre 1 zu Under 2.5.** Beim Under-Tipp für Alverca–Moreirense lagen die addierten Angriffs-xG bei 1,98 gegenüber 2,68 Liga-Toren pro Spiel. Auch bei Sevilla–Málaga (2,66 gegenüber 3,01) und Fiorentina–Cagliari (2,49 gegenüber 3,09) lag die Summe unter dem Ligaschnitt. Hibernian–Rangers lag mit 3,79 gegenüber 3,15 darüber. Dort sprach für ein Under neben der niedrigen Heimtorausbeute Hibernians auch Rangers’ Auswärtswert von 1,18 xG dagegen. Die Analyse verwarf Under 2.5 anhand des Chancenprofils.
+- **Lehre 2 zu Over 2.5.** Bei Hibernian–Rangers, Sevilla–Málaga und Fiorentina–Cagliari lagen die tatsächlichen Tore pro Spiel für beide Teams in der passenden Spalte unter den jeweiligen Angriffs-xG. Moreirense traf auswärts im Schnitt 1,00-mal bei 0,72 xG. Bei dieser Partie lagen die addierten Angriffs-xG mit 1,98 deutlich unter den 2,68 Liga-Toren pro Spiel.
+
 ### Auswertung
 
 Vier Tipps offen. Alle vier trugen ein ⚠️.
