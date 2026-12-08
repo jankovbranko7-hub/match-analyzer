@@ -14,7 +14,7 @@ Pech lehrt nichts).
 | Datum | Batch · Nr. | Spiel (ID) | Tipp | Ergebnis | Was das Bild sagte | Was das Spiel zeigte (xG, SoT) | Was im Topf dagegen stand oder fehlte | Lehre auf Probe |
 |---|---|---|---|---|---|---|---|---|
 | 06.12.2026 | Batch 1 · Nr. 1 | Troyes – Lyon (8548713) | Under 2.5 (mit ⚠️) | 1:2 – falsch | „Wenige Tore“: Lyon trifft auswärts kaum (0,67 Tore pro Spiel, Under 83 % in 6 Auswärtsspielen), Troyes verwertet schlecht | xG 1,8 : 1,22 (zusammen 3,02, berechnet), SoT 5 : 4 – drei Tore aus rund drei xG; beide Teams kamen etwa auf die xG ihrer passenden Spalte (1,77 und 1,12) | Stand im Topf und war als Dagegen und im ⚠️ genannt, wog zu leicht: xG beider in den passenden Spalten zusammen 2,89 am Ligaschnitt von 2,94 Toren; Troyes zu Hause 3,33 Tore beider Teams pro Spiel; Lyon kassiert auswärts unter den xG dagegen (1 bei 1,58, SoT gegen 5,67) und trifft unter den xG | Lehre 1 |
-| 06.12.2026 | Batch 1 · Nr. 3 | Marseille – Nice (8548747) | Over 2.5 (mit ⚠️) | 1:0 – falsch | „Offenes Spiel in beide Richtungen“: Marseille zu Hause Over 2.5 83 %, 4,33 Tore beider Teams pro Spiel, lässt zu Hause viel zu (xG dagegen 2,01, SoT gegen 7); Nice auswärts xG 1,56 | xG 1,96 : 0,88 (zusammen 2,84, berechnet; API-Football), SoT 5 : 4 – Nice kam kaum zu Chancen, Marseille machte 1 Tor aus xG 1,96 | Stand im Topf und war im ⚠️ genannt: Marseille traf zu Hause weit über seinen xG (2,5 Tore bei xG 1,5); xG der passenden Spalten zusammen 3,06 nur am Ligaschnitt von 2,94 Toren; Marseille L10 Over 40 %; xG dagegen 2,01 auf nur 6 Heimspielen; Nice ohne Diop | Lehre 2 |
+| 06.12.2026 | Batch 1 · Nr. 3 | Marseille – Nice (8548747) | Over 2.5 (mit ⚠️) | 1:0 – falsch | ~~Fall gestrichen am 07.12.2026~~ | FootyStats: xG 1,97 : 1,27 (zusammen 3,24, berechnet), SoT 5 : 4 – die Chancen waren da, ein Tor in der 90+4. Minute | Einordnung berichtigt auf „Bild richtig – Ergebnis gegen die Chancen“; die erste Einordnung stand auf den xG von API-Football (anderes Modell) | – (Lehre 2 gestrichen) |
 
 ## Lehren auf Probe
 
@@ -25,11 +25,9 @@ oder falsch, und hätte die Lehre richtig gelegen.
 | Nr. | Lehre (Lage → was richtig gewesen wäre) | entstanden aus | wieder vorgelegen in – Tipp – Lehre | Bilanz der Lehre | Stand |
 |---|---|---|---|---|---|
 | 1 | **Lage:** Die xG beider Teams in den passenden Spalten (Heim „zu Hause“, Gast „auswärts“) liegen zusammen am Ligaschnitt der Tore oder darüber, und für Under 2.5 sprechen nur Torquoten (Under-Quote, Tore pro Spiel, Zu-null-Quote) eines Teams, das unter seinen xG trifft oder unter seinen xG dagegen kassiert. **→** Under 2.5 trägt dann nicht; richtig wäre der Markt gewesen, den die xG tragen (im Ausgangsfall Over 2.5 oder BTTS Ja). | Batch 1 · Nr. 1, 06.12.2026 | noch nicht | 1 Fall, 0 Proben | auf Probe |
-| 2 | **Lage:** Für Over 2.5 sprechen vor allem Torquoten (Over-Quote, Tore beider Teams pro Spiel) eines Teams, das in der passenden Spalte deutlich über seinen xG trifft, und die xG beider Teams in den passenden Spalten liegen zusammen nur am Ligaschnitt der Tore; ein hoher Wert „xG dagegen“ steht nur auf wenigen Spielen. **→** Over 2.5 trägt dann nicht. | Batch 1 · Nr. 3, 06.12.2026 | noch nicht | 1 Fall, 0 Proben | auf Probe |
+| 2 | ~~Over 2.5 auf Torquoten eines Teams, das über seinen xG trifft, bei xG-Summe nur am Ligaschnitt → Over trägt nicht.~~ | Batch 1 · Nr. 3, 06.12.2026 | – | – | **gestrichen am 07.12.2026:** Der Ausgangsfall war nach den FootyStats-Daten Pech, kein falsches Bild. |
 
-Lehre 1 und Lehre 2 sind zwei Seiten derselben Beobachtung: Liegen die xG der passenden Spalten
-zusammen am Ligaschnitt, trägt weder ein Under noch ein Over, das nur auf Torquoten steht. Sie bleiben
-getrennt, bis die Proben zeigen, ob beide tragen.
+Auf Probe läuft damit nur Lehre 1.
 
 Verwandt, aber nicht dieselbe Lage (zählt nicht als Probe): Batch 1 · Nr. 4, BTTS Nein richtig, obwohl
 Schalke unter seinen xG trifft – dort lagen die xG der passenden Spalten zusammen unter dem Ligaschnitt,
