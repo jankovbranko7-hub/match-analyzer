@@ -43,3 +43,24 @@ Auswertung (06.12.2026, 21:50 UTC; Nr. 3 war bei FootyStats noch nicht als beend
 Keine Tipps abgegeben. Die Analyse (Hibernian – Rangers, Sevilla FC – Málaga CF, Venezia – Sassuolo,
 Fiorentina – Cagliari, Alverca – Moreirense FC) brach am Nutzungslimit ab, bevor Spielbild, Tipp und
 Prüfung feststanden. Es wird nichts nachgetragen und nichts ausgewertet.
+
+## 2026-12-08 · Batch 3
+
+UEFA Champions League, alle Spiele 20:00 UTC. Die Töpfe enthalten nur die Champions-League-Spiele der
+Saison (je Team 5 bis 7, je passender Spalte 2 bis 3); L10/L6/L5 stammen aus allen Wettbewerben.
+
+| Nr. | Spiel (ID) | Tipp | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
+|---|---|---|---|---|---|---|---|
+| 1 | Aston Villa – PSG (8700153) | Over 2.5 | Kader und Einsatzdaten fehlen im Topf; nur 2 Spiele je Spalte; PSG L5 Over 40 % | bestätigt mit Korrekturen · gerecht: ja | offen | offen | offen |
+| 2 | AEK Athens – Galatasaray (8700774) | BTTS Ja | knapper Tipp; Galatasaray wenige SoT (3,5 auswärts) und Tore über xG; Koita gesperrt, Varga fraglich | bestätigt mit Korrekturen · gerecht: ja | offen | offen | offen |
+| 3 | Napoli – Club Brugge (8700610) | Over 2.5 | Torprofil widersprüchlich (Napoli L5 Under 80 %); nur 2 Spiele je Spalte; Innenverteidigung offen | bestätigt · gerecht: ja | offen | offen | offen |
+| 4 | Roma – Sporting CP (8700614) | Over 2.5 | Sporting auswärts Over 0 %, zu null 100 % (2 Spiele); Trainerwechsel Sporting; Wesley fehlt neu; Tore über xG | bestätigt mit Korrekturen · gerecht: ja · Lehre 1 liegt vor (spräche für Over 2.5) | offen | offen | offen |
+| 5 | Manchester United – RB Leipzig (8700187) | Over 2.5 | – | bestätigt mit Korrekturen · gerecht: ja · kein ⚠️ regelgerecht | offen | offen | offen |
+
+Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff; amtliche Aufstellungen noch offen):
+
+- **Nr. 1:** PSG hat den Ball und trifft immer, lässt auswärts viel zu; Villa zu Hause gefährlich, aber nur gegen Fenerbahçe und Viking. PSG Over 2.5 gesamt 100 %, ohne eigenes Tor 0 %, auswärts xG 2,21 bei xG dagegen 2,03; Villa zu Hause Over 100 %, xG 2,39. Dagegen: PSG L5 Over 40 %, Tore über xG (4,4 bei 2,51), Kvaratskhelia und Doué fehlen (Gewicht fehlt).
+- **Nr. 2:** Kein Team hat das Spiel in der Hand; Galatasaray trifft aus wenig in jedem Spiel, AEK trifft zu Hause. Galatasaray ohne eigenes Tor 0 % (auch L10), auswärts zu null 0 %, Gegentore 2,5; AEK zu Hause ohne eigenes Tor 0 %, xG 1,64. Dagegen: Galatasaray xG 1,05 bei 1,8 Toren, SoT auswärts 3,5; AEK zu Hause zu null 67 %.
+- **Nr. 3:** Zwei Teams ohne viel Ball, beide lassen viel zu. Brugge Over 2.5 gesamt 100 % (L10 80 %), auswärts xG dagegen 3, SoT gegen 10,5; Napoli gesamt Over 80 %, zu null 0 %, zu Hause xG dagegen 2,42. Dagegen: Napoli L5 Under 80 %, 0,8 Tore pro Spiel.
+- **Nr. 4:** Roma hat zu Hause Ball und Chancen und gibt Führungen her; Sporting trifft in jedem Spiel. Roma Over 2.5 gesamt 80 %, L10 90 %, xG zu Hause 2,33; Sporting auswärts xG dagegen 1,89, ohne eigenes Tor 0 %. Dagegen: Sporting auswärts zweimal zu null (vor dem Trainerwechsel), Tore beider über xG.
+- **Nr. 5:** Torreiche Spiele in allen Spalten beider Teams, offenes Spiel. Beide Over 2.5 gesamt 80 %, L10 90 %, L6 100 %; L10 Gegentore 2,8 (United) und 2,2 (Leipzig); Leipzig auswärts SoT gegen 8,5, ohne eigenes Tor 0 %; United neu ohne Yoro, Martínez, Tielemans. Dagegen: Gegentore beider über xG dagegen – nach xG rund 3,3 bis 3,6 Tore.

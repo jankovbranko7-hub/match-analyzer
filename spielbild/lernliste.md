@@ -24,7 +24,7 @@ oder falsch, und hätte die Lehre richtig gelegen.
 
 | Nr. | Lehre (Lage → was richtig gewesen wäre) | entstanden aus | wieder vorgelegen in – Tipp – Lehre | Bilanz der Lehre | Stand |
 |---|---|---|---|---|---|
-| 1 | **Lage:** Die xG beider Teams in den passenden Spalten (Heim „zu Hause“, Gast „auswärts“) liegen zusammen am Ligaschnitt der Tore oder darüber, und für Under 2.5 sprechen nur Torquoten (Under-Quote, Tore pro Spiel, Zu-null-Quote) eines Teams, das unter seinen xG trifft oder unter seinen xG dagegen kassiert. **→** Under 2.5 trägt dann nicht; richtig wäre der Markt gewesen, den die xG tragen (im Ausgangsfall Over 2.5 oder BTTS Ja). | Batch 1 · Nr. 1, 06.12.2026 | noch nicht | 1 Fall, 0 Proben | auf Probe |
+| 1 | **Lage:** Die xG beider Teams in den passenden Spalten (Heim „zu Hause“, Gast „auswärts“) liegen zusammen am Ligaschnitt der Tore oder darüber, und für Under 2.5 sprechen nur Torquoten (Under-Quote, Tore pro Spiel, Zu-null-Quote) eines Teams, das unter seinen xG trifft oder unter seinen xG dagegen kassiert. **→** Under 2.5 trägt dann nicht; richtig wäre der Markt gewesen, den die xG tragen (im Ausgangsfall Over 2.5 oder BTTS Ja). | Batch 1 · Nr. 1, 06.12.2026 | Batch 3 · Nr. 4, Roma – Sporting CP (8700614), 08.12.2026 – Tipp Over 2.5 (mit ⚠️) – Lehre spräche für Over 2.5, wie der Tipp – Ergebnis offen | 1 Fall, 0 Proben (1 offen) | auf Probe |
 | 2 | ~~Over 2.5 auf Torquoten eines Teams, das über seinen xG trifft, bei xG-Summe nur am Ligaschnitt → Over trägt nicht.~~ | Batch 1 · Nr. 3, 06.12.2026 | – | – | **gestrichen am 07.12.2026:** Der Ausgangsfall war nach den FootyStats-Daten Pech, kein falsches Bild. |
 
 Auf Probe läuft damit nur Lehre 1.
