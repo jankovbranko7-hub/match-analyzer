@@ -64,3 +64,28 @@ Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff; amtliche Aufst
 - **Nr. 3:** Zwei Teams ohne viel Ball, beide lassen viel zu. Brugge Over 2.5 gesamt 100 % (L10 80 %), auswärts xG dagegen 3, SoT gegen 10,5; Napoli gesamt Over 80 %, zu null 0 %, zu Hause xG dagegen 2,42. Dagegen: Napoli L5 Under 80 %, 0,8 Tore pro Spiel.
 - **Nr. 4:** Roma hat zu Hause Ball und Chancen und gibt Führungen her; Sporting trifft in jedem Spiel. Roma Over 2.5 gesamt 80 %, L10 90 %, xG zu Hause 2,33; Sporting auswärts xG dagegen 1,89, ohne eigenes Tor 0 %. Dagegen: Sporting auswärts zweimal zu null (vor dem Trainerwechsel), Tore beider über xG.
 - **Nr. 5:** Torreiche Spiele in allen Spalten beider Teams, offenes Spiel. Beide Over 2.5 gesamt 80 %, L10 90 %, L6 100 %; L10 Gegentore 2,8 (United) und 2,2 (Leipzig); Leipzig auswärts SoT gegen 8,5, ohne eigenes Tor 0 %; United neu ohne Yoro, Martínez, Tielemans. Dagegen: Gegentore beider über xG dagegen – nach xG rund 3,3 bis 3,6 Tore.
+
+## 2026-12-08 · Batch 4
+
+Nr. 1 bis Nr. 4 England Championship (19:45 UTC), Nr. 5 UEFA Champions League (20:00 UTC). Sportmonks bei
+keinem Spiel zugeordnet. Nr. 3: API-Football im ersten Topf nicht zugeordnet (Kurznamen), Topf mit Zuordnung
+von Hand neu gebaut. Nr. 5: Teamfelder nur Champions League (2 Spiele je passender Spalte).
+
+| Nr. | Spiel (ID) | Tipp | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
+|---|---|---|---|---|---|---|---|
+| 1 | Blackburn Rovers – Norwich City (8566612) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Blackburn zu Hause Gegentore unter xG dagegen (1,11 bei 1,59) bei SoT gegen 3,33, Over 3.5 zu Hause 11 %; Norwich L5 Over 40 %; Trainerbänke und Aufstellungen offen | bestätigt mit Korrekturen · gerecht: ja (knapp) | offen | offen | offen |
+| 2 | Millwall – Sheffield United (8566306) | BTTS Ja | knapper Tipp; Millwall zu Hause BTTS 33 %, ohne eigenes Tor 44 % (L5 60 %); Sheffield United auswärts SoT 3,78; Kitching und McGuinness nur fraglich | bestätigt mit Korrekturen · gerecht: ja | offen | offen | offen |
+| 3 | Queens Park Rangers – Wolverhampton Wanderers (8566305) | BTTS Ja | QPR zu Hause Gegentore unter xG dagegen (0,89 bei 1,14), SoT gegen 3,11; Wolves L10 Gegentore 0,6, zu null 40 %; QPR L5 1 Tor pro Spiel bei xG 1,76, gegen die obere Hälfte xG 1,28; Wolves-Angriff offen | bestätigt mit Korrekturen · gerecht: ja (auch blind Rang 1) · Lehre 1 liegt vor (spräche für Over 2.5 oder BTTS Ja) | offen | offen | offen |
+| 4 | Swansea City – Bolton Wanderers (8566608) | Over 2.5 | knapper Tipp (Heimsieg Swansea dicht dahinter); Swansea zu Hause zu null 56 %, Gegentore 0,56, Over zu Hause 56 % gegen 90 % auswärts; Dalby (7 Tore) und Sheehan fehlen Bolton neu; neuer Trainer bei Swansea; xG nur am Ligaschnitt | bestätigt mit Korrekturen · gerecht: ja (knapp) · Lehre 1 liegt vor (spräche für Over 2.5) | offen | offen | offen |
+| 5 | FC Barcelona – Manchester City (8700177) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Top-Spiel; City L5 Over 40 %, 4 Remis; Lamine Yamal und Pedri fehlen neu; nur 2 Spiele je Spalte; Barcelona Tore über xG (3,6 bei 2,32) | bestätigt mit Korrekturen · gerecht: ja (knapp) | offen | offen | offen |
+
+Kein Tipp freigegeben (alle fünf mit ⚠️).
+
+Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff; amtliche Aufstellungen noch offen):
+
+- **Nr. 1:** Norwich hat auswärts Ball und bessere xG (1,77 bei 1,35 dagegen), Blackburn gewinnt zu Hause trotzdem meist (6 von 9) und trifft dort immer. Over 2.5 in beiden passenden Spalten 78 %; xG für 1,57 und 1,77. Dagegen: Blackburns Heimspiele meist genau drei Tore (Tore beider Teams 2,78, Over 3.5 11 %), Norwich dreimal 1:1 in Folge; Norwich ohne Cheftrainer und Mattsson, Blackburn mit Interimstrainern.
+- **Nr. 2:** Kein Team hat das Spiel in der Hand; Millwall in der Krise (L10 7 Niederlagen), zu Hause aber mit Chancen (xG 1,55, SoT 4,78); Sheffield United trifft seit zehn Spielen immer. Sheffield United BTTS auswärts 78 %, Millwall L10 zu null 0 %; Tanganga (Rang 2) fehlt Sheffields Abwehr gesperrt. Dagegen: Millwall zu Hause BTTS 33 %, in 6 von 9 Heimspielen traf nur ein Team.
+- **Nr. 3:** Zwei Ballbesitz-Teams; BTTS in beiden passenden Spalten 67 %, ohne eigenes Tor und zu null je 22 %, xG für 1,92 und 1,73; QPR fehlen vier Verteidiger (drei bestätigt). Dagegen: beide lassen wenige SoT zu, Wolves' Abwehr in Form, QPR gegen die obere Hälfte 2-4-4.
+- **Nr. 4:** Swansea zu Hause dicht (5 Gegentore in 9, aber xG dagegen 1,31), Bolton auswärts offen (Tore beider Teams 3,44); seit Swanseas Trainerwechsel 4 Spiele, alle Over. Over 2.5 Bolton auswärts 67 %, L10 70 % und 80 %, Bolton auswärts Gegentore 1,78. Dagegen: Swansea zu Hause Tore beider Teams 2,33; News sprechen eher für den Heimsieg.
+- **Nr. 5:** Barcelona hat Ball und Spiel, Over 2.5 100 % in allen Spalten, L10 3,2 Tore pro Spiel; City trifft in der Champions League immer, Over gesamt 80 %. Dagegen: gepaart mit den xG dagegen (1,05 und 0,76) nur Torniveau der Liga; City zuletzt 1:1, 2:0, 2:2, 2:2, 1:1.
+
