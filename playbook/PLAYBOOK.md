@@ -19,7 +19,8 @@ Behauptungen, statt sie zu übernehmen. **Stand des Tests** (`ergebnisse/BACKTES
 - Kombiwetten sind durchweg schlechter als die Einzelwetten, aus denen sie bestehen: Der Abzug vervielfacht sich.
 - Mehrere Live-Aussagen stimmen schon der Richtung nach nicht: Nach einem 0:0 zur Pause fallen **weniger**
   Tore in der 2. Halbzeit als im Schnitt aller Spiele, nicht mehr; ein Favorit, der nach 60 Minuten
-  zurückliegt, gewinnt in rund 9 % der Fälle – das PDF nennt dafür Quoten von 2,50 bis 5,00, nötig wären über 10.
+  zurückliegt, gewinnt in rund 9 % der Fälle (starke Favoriten in rund 20 %) – das PDF nennt dafür Quoten von
+  2,50 bis 5,00, nötig wären über 10 (bei starken Favoriten knapp 5).
 - 14 Strategien lassen sich mit den Daten gar nicht prüfen (Live-Statistik, Live-Quoten, Derbys).
 
 Das Programm ist deshalb **kein Tippgeber**. Es ist ein Werkzeug, das zeigt, wo eine Regel des PDF auslöst,
