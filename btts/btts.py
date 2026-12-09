@@ -12,7 +12,7 @@ in btts/protokoll.csv, "auswerten" traegt Ergebnisse nach und rechnet Trefferquo
 Das Programm entscheidet nur, was sich aus Zahlen pruefen laesst; die Handpruefung (Ausfaelle, Spielweise)
 steht in jedem Tipp als offene Liste.
 """
-import csv, json, os, sys
+import csv, json, os, sys, time
 from datetime import datetime
 
 import daten, regeln
@@ -39,6 +39,8 @@ def optionen(args):
         elif a == '--quote':
             mid, q = args[i + 1].split('=')
             opt['quote'][int(mid)] = float(q.replace(',', '.'))
+            if opt['quote'][int(mid)] <= 1:
+                sys.exit(f"Quote {q} für {mid} ist keine gültige Quote (muss über 1 liegen).")
             i += 1
         else:
             frei.append(a)
@@ -50,7 +52,7 @@ def pruefe_zeitraum(von_tag, bis_tag, filt, quoten):
     von, bis = daten.tag_grenzen(von_tag)[0], daten.tag_grenzen(bis_tag)[1]
     aus, ligen_mit = [], 0
     for liga in daten.ligen():
-        spiele, verl, laufend, sid = daten.liga_laden(liga, von, bis)
+        spiele, verl, laufend, sid, ko = daten.liga_laden(liga, von, bis)
         if not spiele:
             continue
         ligen_mit += 1
@@ -60,7 +62,7 @@ def pruefe_zeitraum(von_tag, bis_tag, filt, quoten):
             text = f"{liga['name']} {s['home_name']} {s['away_name']}".lower()
             if filt and not all(f.lower() in text for f in filt):
                 continue
-            erg = daten.pruefe_spiel(s, verl, quoten.get(s['id']), mit_h2h=True)
+            erg = daten.pruefe_spiel(s, verl, quoten.get(s['id']), mit_h2h=True, ko=s.get('roundID') in ko)
             b, n = daten.liga_rate(laufend, s['date_unix'])
             fertig = s.get('status') == 'complete'
             aus.append({'id': s['id'], 'saison_id': sid, 'liga': liga['name'], 'heim': s['home_name'],
@@ -135,6 +137,17 @@ def bericht(spiele, ligen_mit, von_tag, bis_tag):
         if s['stufe'] in (regeln.TIPP, regeln.TIPP_WARN, regeln.QUOTE_FEHLT):
             z += ['**Handprüfung vor der Abgabe (aus heutigen Quellen, nie aus dem Gedächtnis):**']
             z += [f"- [ ] {h}" for h in HANDPRUEFUNG] + ['']
+    live = [s for s in spiele if s['stufe'] == regeln.LIVE]
+    if live:
+        z += ['## Nur live beobachten', '',
+              f"Statistik passt, Quote vor dem Spiel unter {regeln.QUOTE_VON:.2f}. Kein Tipp vor dem Spiel; live nur nach "
+              f"der Live-Karte in `btts/BTTS.md` und erst ab Quote {regeln.LIVE_AB_QUOTE:.2f}.", '',
+              '| Spiel | Liga | Anpfiff | Quote | Warnzeichen | Ergebnis |', '|---|---|---|---|---|---|']
+        for s in live:
+            erg = f"{s['ergebnis']} {'✓' if s['btts'] else '✗'}" if s['ergebnis'] else ''
+            z.append(f"| {s['heim']} – {s['gast']} | {s['liga']} | {daten.zeit(s['ts'])} | {s['quote']:.2f} | "
+                     f"{'; '.join(s['warn']) or '–'} | {erg} |")
+        z.append('')
     rest = [s for s in spiele if s['stufe'] == regeln.KEIN]
     if rest:
         z += ['## Kein Tipp', '', '| Spiel | Liga | Anpfiff | Quote | Grund | Ergebnis |', '|---|---|---|---|---|---|']
@@ -204,8 +217,8 @@ def eintragen(args):
             sys.exit(f"{mid} steht nicht in diesem Bericht.")
         if s['stufe'] not in (regeln.TIPP, regeln.TIPP_WARN):
             sys.exit(f"{mid} ({s['heim']} – {s['gast']}) ist kein Tipp, sondern „{regeln.STUFE_TEXT[s['stufe']]}“ – nicht eingetragen.")
-        if s['status'] == 'complete':
-            sys.exit(f"{mid} ist schon gespielt – nachträglich wird nichts eingetragen.")
+        if s['status'] == 'complete' or s['ts'] <= time.time():
+            sys.exit(f"{mid} ({s['heim']} – {s['gast']}) ist schon angepfiffen oder gespielt – nachträglich wird nichts eingetragen.")
         if str(s['id']) in schon:
             print(f"{mid} steht schon im Protokoll – übersprungen.")
             continue

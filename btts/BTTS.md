@@ -36,6 +36,8 @@ festen Schwellen (das Buch besteht aus Schwellen), tippt nur BTTS Ja und sagt be
 ## 2. Regeln, die das Programm rechnet
 
 Gezählt wird aus beendeten **Ligaspielen desselben Wettbewerbs vor dem Anpfiff** (`regeln.py`, `daten.py`).
+Playoff- und K.-o.-Runden einer Liga (Runden, in denen kein Team mehr als drei Spiele hat) zählen nicht mit
+und werden nie getippt; Meisterrunden und geteilte Ligen bleiben Ligaspiele.
 
 **Pflicht** – die „Pre-Match Checklist“ des Kapitels „The High-Probability BTTS System“ (S. 21, ebenso S. 19/20):
 
@@ -54,9 +56,12 @@ Gezählt wird aus beendeten **Ligaspielen desselben Wettbewerbs vor dem Anpfiff*
 | W2 | Gastteam: BTTS in den letzten 10 Auswärtsspielen unter 60 % | S. 10 |
 | W3 | Gastteam trifft in weniger als 70 % seiner Auswärtsspiele | S. 7 |
 | W4 | Gastteam seit 3 oder mehr Auswärtsspielen ohne Tor | S. 7 |
-| W5 | Heimteam kassiert zu Hause weniger als 1.0 Tore pro Spiel („rarely concedes at home“) | S. 21, 29 |
+| W5 | Heimteam kassiert zu Hause weniger als 1.0 Tore pro Spiel | „rarely concedes at home“ (S. 11, 21) steht ohne Zahl im Buch; die 1.0 gilt dort für Gegentore insgesamt (S. 21, 29) – auf Heimspiele übertragen: Festlegung |
 | W6 | ein Team mit xG unter 1.0 oder zugelassenen xG unter 1.0 pro Spiel | S. 6 |
 | W7 | weniger als 5 Heim- bzw. Auswärtsspiele in der Liga: Ortswerte nicht prüfbar | Festlegung |
+| W8 | xG-Werte eines Teams fehlen: W6 nicht prüfbar | Festlegung |
+
+Fehlende Daten gelten nie als erfüllt: Sie machen aus einem Tipp höchstens einen Tipp mit Warnzeichen.
 
 **Pluspunkte und Einordnung** – nur Anzeige, ändern die Stufe nicht: beide Teams xG ≥ 1.5 und zugelassene xG
 ≥ 1.3 (S. 11); BTTS in mindestens 4 der letzten 5 direkten Duelle (S. 10); BTTS-Anteil der Liga in dieser
@@ -86,7 +91,7 @@ Für Spiele der Stufe „Nur live beobachten“ und als Bestätigung eines Tipps
 |---|---|---|
 | bis Minute 20 | 0:0, je Team 5+ Schüsse | S. 15 |
 | bis Minute 30 | je Team 5+ Schüsse, davon 2+ aufs Tor (S. 15, 19) – an anderer Stelle 4+ aufs Tor (S. 22) | |
-| bis zur Pause | je Team xG ab 0.5 (S. 22) bzw. 0.8 (S. 15); gefährliche Angriffe je Team 20+ (S. 22) bzw. 30+ (S. 15) | |
+| bis zur Pause | je Team xG ab 0.5 (S. 22) bzw. 0.8 (S. 15); gefährliche Angriffe je Team 20+ vor der Pause (S. 22) bzw. 30+ bis Minute 30–40 (S. 15, ohne „je Team“) | |
 | 2. Halbzeit | 0:0 zur Pause bei xG 1.5+ (das Buch sagt nicht, ob je Team oder zusammen); ein Team muss aufholen; offensive Wechsel | S. 16 |
 | ab Minute 75 | 1:0/2:0, der Zurückliegende drückt; beide 10+ Schüsse, 5+ aufs Tor | S. 16/17 |
 
@@ -102,11 +107,16 @@ Finger weg: ein Team steht nur hinten, kaum Schüsse, Platzverweis (S. 14).
 | Ligen | Serie A ist „Low BTTS“ (S. 8) und „Best BTTS League“ (S. 19); S. 28 warnt davor, nach Liga zu wetten | Liga-Anteil wird gemessen und gezeigt, ist kein Kriterium |
 | Einsatz | 1/2/3 % nach Sicherheit (S. 22) · immer gleich (S. 31) | immer 1 Einheit |
 | Rechenbeispiele S. 23 | „Winning Run“ setzt den ganzen Gewinn neu ein (10 → 104.98) – das Gegenteil der 1-%-Regel; „5 Bets“ zeigen 4 Schritte | nicht übernommen |
-| Live-Schwellen | 2+ oder 4+ Schüsse aufs Tor, xG 0.5 / 0.8 / 1.0, gefährliche Angriffe 20+ / 30+ | beide Angaben stehen in der Live-Karte |
+| Live-Schwellen | 2+ oder 4+ Schüsse aufs Tor, xG 0.5 / 0.8 / 1.0, gefährliche Angriffe 20+ / 30+; das Beispiel PSV–AZ (S. 22) hat je 2 Schüsse aufs Tor direkt unter der Liste, die 4+ verlangt | beide Angaben stehen in der Live-Karte |
+| Live-Einstiegsquote | „Good time to bet“ bei 1.85 (S. 16) · erst ab 2.00 (S. 19, 22) | ab 2.00 |
+| Quoten zwischen Fenster und roter Flagge | für 1.50–1.59 und 2.21–2.50 legt das Buch nichts fest; unter 1.50 sagt es „no value“ | unter 1.60: „nur live beobachten“ (auch unter 1.50, dann mit Hinweis auf die rote Flagge); über 2.20: kein Tipp – Festlegung |
+| La Liga | „meiden“ (S. 19) – das Musterbeispiel für einen unterschätzten Tipp (S. 26, Celta–Osasuna) ist La Liga | ohne Wirkung, Ligen sind kein Kriterium |
 | Beispiel S. 24 | Leverkusen kassiert 1.4 – der Filter daneben verlangt 1.5+ | Filter gilt |
 | Zeitraum der Torschnitte | nicht genannt | dieselben letzten 10 Ligaspiele wie bei P1 |
 | „Letzte 10 Spiele“ | nicht genannt, welche | Ligaspiele desselben Wettbewerbs; reicht die laufende Saison nicht, zählt die Vorsaison derselben Liga mit. Weniger als 10 (Aufsteiger): nicht prüfbar, kein Tipp |
 | Heim/Auswärts | „last 10 home/away games“ (S. 8, 18, 28) | letzte 10 Heim- bzw. Auswärtsspiele, mindestens 5 |
+| Alter der Spiele | nicht genannt | keine Altersgrenze: Die letzten 10 Heim- oder Auswärtsspiele können bis in die Vorsaison zurückreichen |
+| Playoffs | nicht genannt; S. 5 warnt vor Entscheidungsspielen | Playoff- und K.-o.-Runden zählen nicht und werden nicht getippt |
 | Trainer und Formationen (S. 12/13) | Namen und Klubs vom Stand des Buchs (Tabelle S. 32: März 2025) | nicht verwendet; Spielweise nur in der Handprüfung aus heutigen Quellen |
 
 **Nicht übernommen:** Kombi- und Bet-Builder-Wetten (S. 24–25), „wahre Quote“ aus KI-Werkzeugen (S. 18),
@@ -114,10 +124,12 @@ Werkzeug-Empfehlungen, Tippgeber und Telegram-Gruppe (S. 32–38), Pokal- und Eu
 
 ## 7. Prüfungen des Programms
 
-- `python3 btts/selbsttest.py` – jede Schwelle an ihrer Grenze, die Beispiele des Buchs (Dortmund–Union,
+- `python3 btts/selbsttest.py` – die Schwellen an ihren Grenzen, die Beispiele des Buchs (Dortmund–Union,
   Atlético–Getafe, Bayern–Augsburg, Man City–Burnley, Fulham–Brentford), Zählen, Fenster („nur Spiele vor dem
-  Anpfiff“), Rechnen der Bilanz. Nach jeder Änderung am Programm laufen lassen.
-- `selbsttest.py --api` – eigene Zählung gegen die Teamwerte, die FootyStats selbst ausweist.
+  Anpfiff“, Heim und Auswärts nicht vertauscht, Playoffs ausgeschlossen), Rechnen der Bilanz. Nach jeder
+  Änderung am Programm laufen lassen.
+- `selbsttest.py --api` – eigene Zählung gegen die Teamwerte, die FootyStats selbst ausweist (dort mit Playoffs,
+  weil FootyStats sie mitzählt).
 - `rueckpruefung.py` – bewertet alle beendeten Ligaspiele seit 2023 mit denselben Regeln und misst Trefferquote
   und ROI. Hier wird gemessen, nicht angepasst: Die Schwellen bleiben die des Buchs.
 - Stand und Ergebnisse: `btts/pruefbericht.md`.

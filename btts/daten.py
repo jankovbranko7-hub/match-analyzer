@@ -18,6 +18,7 @@ SPEICHER = os.path.join(AUSGABE, 'speicher')
 BERLIN = ZoneInfo('Europe/Berlin')
 KEINE_LIGA = {'europe', 'international', 'world', 'south america', 'north america', 'asia', 'africa', 'oceania'}
 FRISCH_H = 3            # laufende Saison: hoechstens so alt (Stunden)
+KO_HOECHSTENS = 3       # Festlegung: Runde mit hoechstens 3 Spielen je Team = Playoff/K.-o., kein Ligaspiel
 ALT_H = 24 * 30         # abgeschlossene Saison
 abrufe = 0
 
@@ -97,7 +98,24 @@ def liga_zu_saison(saison_id):
 
 
 def saison_spiele(saison_id, hoechstalter_h=FRISCH_H):
-    return fs('league-matches', hoechstalter_h=hoechstalter_h, season_id=saison_id, max_per_page=1000)
+    sp = fs('league-matches', hoechstalter_h=hoechstalter_h, season_id=saison_id, max_per_page=1000)
+    if hoechstalter_h > FRISCH_H and any(x.get('status') == 'incomplete' for x in sp):
+        # Der Speicher stammt aus der Zeit, als die Saison noch lief: nicht als abgeschlossen behandeln.
+        sp = fs('league-matches', hoechstalter_h=FRISCH_H, season_id=saison_id, max_per_page=1000)
+    return sp
+
+
+def ko_runden(spiele):
+    """roundIDs von Playoff- und K.-o.-Runden: Runden, in denen kein Team mehr als KO_HOECHSTENS Spiele hat.
+    Meisterrunden und geteilte Ligen (Belgien, Schottland, Schweiz ...) bleiben Ligaspiele."""
+    je_runde = {}
+    for x in spiele:
+        if x.get('status') in ('canceled', 'cancelled'):
+            continue
+        z = je_runde.setdefault(x.get('roundID'), {})
+        for t in (x['homeID'], x['awayID']):
+            z[t] = z.get(t, 0) + 1
+    return {rid for rid, z in je_runde.items() if rid is not None and max(z.values()) <= KO_HOECHSTENS}
 
 
 def quote_btts(spiel):
@@ -109,11 +127,11 @@ def _xg(v):
     return float(v) if isinstance(v, (int, float)) and v > 0 else None
 
 
-def verlauf(spiele):
-    """Beendete Spiele -> je Team die eigenen Spiele, nach Anpfiff aufsteigend."""
-    aus = {}
+def verlauf(spiele, mit_ko=False):
+    """Beendete Ligaspiele (ohne Playoff-/K.-o.-Runden) -> je Team die eigenen Spiele, nach Anpfiff aufsteigend."""
+    aus, ko = {}, (set() if mit_ko else ko_runden(spiele))     # mit_ko nur fuer den Abgleich im Selbsttest
     for s in sorted(spiele, key=lambda x: (x['date_unix'], x['id'])):
-        if s.get('status') != 'complete':
+        if s.get('status') != 'complete' or s.get('roundID') in ko:
             continue
         h, a = s.get('homeGoalCount'), s.get('awayGoalCount')
         if not isinstance(h, int) or not isinstance(a, int) or h < 0 or a < 0:
@@ -172,8 +190,9 @@ def liga_rate(spiele, vor_ts):
     return sum(s['homeGoalCount'] > 0 and s['awayGoalCount'] > 0 for s in f), len(f)
 
 
-def pruefe_spiel(spiel, verl, quote=None, mit_h2h=False):
-    """Ein Spiel bewerten. verl: verlauf() ueber laufende und vorige Saison derselben Liga."""
+def pruefe_spiel(spiel, verl, quote=None, mit_h2h=False, ko=False):
+    """Ein Spiel bewerten. verl: verlauf() ueber laufende und vorige Saison derselben Liga.
+    ko=True: Playoff-/K.-o.-Spiel - wird gezeigt, aber nie getippt."""
     ts = spiel['date_unix']
     hh, ga = verl.get(spiel['homeID']), verl.get(spiel['awayID'])
     heim, gast = werte(fenster(hh, ts)), werte(fenster(ga, ts))
@@ -184,6 +203,9 @@ def pruefe_spiel(spiel, verl, quote=None, mit_h2h=False):
         h2h = h2h_aus_match(spiel['id'], ts)
         erg = regeln.bewerten(heim, gast, heim_ort, gast_ort, q, h2h)
         erg['h2h'] = h2h
+    if ko:
+        erg.update(stufe=regeln.KEIN, gruende=['Playoff- oder K.-o.-Spiel – das Programm tippt nur Ligaspiele '
+                                               '(Buch S. 5: Vorsicht bei Entscheidungsspielen)'])
     erg.update(heim_werte=heim, gast_werte=gast, heim_ort=heim_ort, gast_ort=gast_ort, quote=q,
                quote_quelle='von Hand' if quote else ('FootyStats' if q else None))
     return erg
@@ -203,7 +225,7 @@ def zeit(ts, fmt='%a %d.%m. %H:%M'):
 
 def liga_laden(liga, von, bis):
     """Spiele der Liga im Zeitraum und der Verlauf dazu (laufende + vorige Saison).
-    Liefert (spiele_im_zeitraum, verlauf, alle_spiele_der_laufenden_saison, saison_id) oder (None, ...)."""
+    Liefert (spiele_im_zeitraum, verlauf, alle_spiele_der_laufenden_saison, saison_id, ko_runden) oder (None, ...)."""
     s = liga['saisons']
     for i in (len(s) - 1, len(s) - 2):
         if i < 0:
@@ -212,7 +234,7 @@ def liga_laden(liga, von, bis):
         treffer = [x for x in laufend if von <= x['date_unix'] < bis]
         if treffer:
             davor = saison_spiele(s[i - 1][1], ALT_H) if i > 0 else []
-            return treffer, verlauf(davor + laufend), laufend, s[i][1]
+            return treffer, verlauf(davor + laufend), laufend, s[i][1], ko_runden(laufend)
         if any(x.get('status') == 'complete' for x in laufend):
             break       # die juengste Saison laeuft schon: kein Spiel an diesem Tag
-    return None, None, None, None
+    return None, None, None, None, set()

@@ -52,7 +52,7 @@ def main(args):
         else:
             filt.append(args[i].lower())
         i += 1
-    zeilen, ohne_quote, ligen_n = [], 0, 0
+    zeilen, ohne_quote, ligen_n, playoff = [], 0, 0, 0
     for liga in daten.ligen():
         if filt and not any(f in liga['name'].lower() for f in filt):
             continue
@@ -64,12 +64,17 @@ def main(args):
         lade = s[max(erste - 1, 0):]        # eine Saison davor nur zum Fuellen der Fenster
         je_saison = [(jahr, daten.saison_spiele(sid, daten.FRISCH_H if (jahr, sid) == s[-1] else daten.ALT_H))
                      for jahr, sid in lade]
-        verl = daten.verlauf([x for _, sp in je_saison for x in sp])
-        for jahr, sp in je_saison:
+        for nr, (jahr, sp) in enumerate(je_saison):
             if jahr < ab:
                 continue
+            # wie im Tagesbetrieb: Fenster nur aus dieser und der vorigen Saison, ohne Playoff-/K.-o.-Runden
+            verl = daten.verlauf((je_saison[nr - 1][1] if nr else []) + sp)
+            ko = daten.ko_runden(sp)
             for x in sp:
                 if x.get('status') != 'complete' or not isinstance(x.get('homeGoalCount'), int):
+                    continue
+                if x.get('roundID') in ko:
+                    playoff += 1
                     continue
                 if daten.quote_btts(x) is None:
                     ohne_quote += 1
@@ -88,7 +93,7 @@ def main(args):
     warn = [z for z in zeilen if z['stufe'] == regeln.TIPP_WARN]
     live = [z for z in zeilen if z['stufe'] == regeln.LIVE]
     out = [f"# Rückprüfung BTTS-Check – Saisons ab {ab}", '',
-           f"{len(zeilen)} beendete Ligaspiele mit Quote aus {ligen_n} Ligen ({ohne_quote} ohne Quote ausgelassen). "
+           f"{len(zeilen)} beendete Ligaspiele mit Quote aus {ligen_n} Ligen ({ohne_quote} ohne Quote und {playoff} Playoff-/K.-o.-Spiele ausgelassen). "
            f"Stand {daten.zeit(int(__import__('time').time()), '%d.%m.%Y %H:%M')}. Einsatz 1 Einheit je Spiel auf BTTS Ja, "
            "Quote aus FootyStats. „nötig“ = Trefferquote, ab der die Quote sich trägt.", '',
            '## Ergebnis', ''] + KOPF + [

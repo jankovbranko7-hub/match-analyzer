@@ -101,9 +101,11 @@ def team_text(name, spieler, ausfaelle):
         sorted((p for p in spieler if p['pos'] == 'Goalkeeper'), key=lambda p: -p['minuten'])[:1]
     for p in stamm:
         a = art.get(p['id'])
-        if a and a['art'] == 'Missing Fixture':
+        if a:
+            fehlt_sicher = a['art'] == 'Missing Fixture'
             z.append(f"- Abwehr: {p['name']} ({'Torwart' if p['pos'] == 'Goalkeeper' else 'Verteidiger'}, "
-                     f"{p['minuten']} Minuten) FEHLT ({a['grund']}) – spricht laut Buch für BTTS (S. 12)")
+                     f"{p['minuten']} Minuten) {'FEHLT' if fehlt_sicher else 'fraglich'} ({a['grund']})"
+                     + (" – spricht laut Buch für BTTS (S. 12)" if fehlt_sicher else ''))
     sonst = [a for a in ausfaelle if a['id'] not in {p['id'] for p in tore[:3] + vorl[:3] + stamm}]
     if sonst:
         z.append("- weitere gemeldete Ausfälle: " + ', '.join(
@@ -137,8 +139,6 @@ def main(args):
                     f"({fx['league']['name']}, Spiel {fx['fixture']['id']})", '']
             verletzt = af('injuries', fixture=fx['fixture']['id'])['response']
             urteil = []
-            if not verletzt:
-                out += ["API-Football meldet zu diesem Spiel keinen einzigen Ausfall – das heißt oft nur: keine Daten. Von Hand prüfen.", '']
             for seite, name in (('home', s['heim']), ('away', s['gast'])):
                 tid = fx['teams'][seite]['id']
                 aus = [{'id': x['player']['id'], 'name': x['player']['name'], 'art': x['player'].get('type'),
@@ -148,6 +148,9 @@ def main(args):
                 urteil += [f"🚩 {name}: {n} fehlt – bester Torschütze/Vorbereiter. Buch: rote Flagge, kein Tipp (S. 21)."
                            for n in fehlt]
                 urteil += [f"❔ {name}: {n} ist fraglich – vor der Abgabe klären." for n in fraglich]
+            if not verletzt:
+                urteil = ["Ergebnis: NICHT GEKLÄRT – API-Football meldet zu diesem Spiel keinen einzigen Ausfall; das heißt "
+                          "meist nur, dass noch keine Daten da sind. Angreifer von Hand prüfen."]
             out += (urteil or ["Ergebnis: Kein bester Torschütze oder Vorbereiter als Ausfall gemeldet."]) + ['']
         except RuntimeError as e:
             out += [f"{e} – Ausfälle von Hand prüfen.", '']

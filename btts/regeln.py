@@ -20,7 +20,9 @@ GEGENTORE_ZEHNTEL = 10  # jedes Team kassiert mindestens 1.0 Tore pro Spiel (dar
 QUOTE_VON, QUOTE_BIS = 1.60, 2.20       # S. 20/21
 QUOTE_ROT_UNTER, QUOTE_ROT_UEBER = 1.50, 2.50   # rote Flagge, S. 21
 
-# Warnzeichen - Heim/Auswaerts (S. 7, 10), Abwehr (S. 21, 29), xG (S. 6)
+# Warnzeichen - Heim/Auswaerts (S. 7, 10), Abwehr (S. 11, 21, 29), xG (S. 6)
+# W5 (Heimteam kassiert zu Hause unter 1.0): Das Buch nennt "rarely concedes at home" ohne Zahl; die 1.0 ist
+# die Schwelle fuer Gegentore insgesamt (S. 21, 29), hier auf Heimspiele uebertragen - Festlegung des Programms.
 HEIM_BTTS_HEIM_PROZENT = 70     # S. 10
 GAST_BTTS_AUSW_PROZENT = 60     # S. 10
 GAST_TRIFFT_AUSW_PROZENT = 70   # S. 7
@@ -95,7 +97,7 @@ def bewerten(heim, gast, heim_ort, gast_ort, quote, h2h=None):
          'seite': 'S. 21',
          'ok': _beide(heim, gast, lambda t: schnitt(t['gegentore'], t['n'], GEGENTORE_ZEHNTEL))},
     ]
-    q = round(quote, 2) if quote else None
+    q = quote if quote else None
     pflicht.append({'id': 'P4', 'text': 'Quote BTTS Ja', 'soll': f'{QUOTE_VON:.2f} bis {QUOTE_BIS:.2f}',
                     'heim': f'{q:.2f}' if q else 'fehlt', 'gast': '', 'seite': 'S. 21',
                     'ok': None if q is None else QUOTE_VON <= q <= QUOTE_BIS})
@@ -109,7 +111,7 @@ def bewerten(heim, gast, heim_ort, gast_ort, quote, h2h=None):
                         f"{HEIM_BTTS_HEIM_PROZENT} % (S. 10)")
         if not schnitt(heim_ort['gegentore'], heim_ort['n'], GEGENTORE_ZEHNTEL):
             warn.append(f"Heimteam kassiert zu Hause nur {pro_spiel(heim_ort['gegentore'], heim_ort['n'])} pro Spiel, "
-                        f"zu null {pz(heim_ort['zu_null'], heim_ort['n'])} – „rarely concedes at home“ (S. 21, 29)")
+                        f"zu null {pz(heim_ort['zu_null'], heim_ort['n'])} – „rarely concedes at home“ (S. 11, 21; Schwelle 1.0 von S. 21/29 übertragen)")
     if gast_ort['n'] < ORT_MINDESTENS:
         warn.append(f"Auswärtswerte nicht prüfbar: nur {gast_ort['n']} Auswärtsspiele in der Liga")
     else:
@@ -122,6 +124,9 @@ def bewerten(heim, gast, heim_ort, gast_ort, quote, h2h=None):
         if gast_ort['torlos_serie'] >= GAST_TORLOS_SERIE:
             warn.append(f"Gastteam seit {gast_ort['torlos_serie']} Auswärtsspielen ohne Tor (S. 7)")
     for name, t in (('Heimteam', heim), ('Gastteam', gast)):
+        if t.get('xg') is None or t.get('xga') is None:
+            warn.append(f"{name}: xG-Werte fehlen – „xG unter 1.0 meiden“ (S. 6) nicht prüfbar")
+            continue
         if t.get('xg') is not None and not xg_ab(t['xg'], XG_MEIDEN_ZEHNTEL):
             warn.append(f"{name}: xG nur {t['xg']:.2f} pro Spiel – unter 1.0 meiden (S. 6)")
         if t.get('xga') is not None and not xg_ab(t['xga'], XG_MEIDEN_ZEHNTEL):
