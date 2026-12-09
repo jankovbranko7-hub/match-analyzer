@@ -98,3 +98,22 @@ Vorschlag hin. Die Lernliste ist keine Regel: Spielbild, Tipp und ⚠️ entsteh
   System, an Skripten, an diesen Regeln – wird nur auf das Ja des Nutzers hin gemergt.
 
 Antworten auf Deutsch.
+
+## BTTS-Check (eigenes Programm neben Spielbild – Branch `btts-check`)
+
+Der Nutzer hat am 09.12.2026 ein Buch über BTTS-Wetten übergeben und daraus ein eigenes System verlangt
+(„Daraus sollte dann ein System entstehen was funktioniert … es soll auf einem eigenen Branch liegen“).
+Es heißt **BTTS-Check**, liegt in `btts/` und ist in `btts/BTTS.md` beschrieben – genau so, wie es dort steht.
+
+- Der BTTS-Check **ändert Spielbild nicht** und wird nicht mit ihm vermischt: kein Spielbild-Tipp stützt sich
+  auf den BTTS-Check, kein BTTS-Tipp auf ein Spielbild. Die Spielbild-Regeln oben gelten unverändert für
+  Spielbild.
+- Für den BTTS-Check gilt abweichend: Er arbeitet mit den **Schwellen des Buchs**, tippt nur BTTS Ja, sagt
+  bei den meisten Spielen „kein Tipp“ und wird mit `btts/rueckpruefung.py` an vergangenen Spielen gemessen.
+- Auslöser: Der Nutzer schreibt „BTTS-Check“ mit Tag, Zeitraum, Liga oder Spielen. Dann der ganze Ablauf aus
+  `BTTS.md`: `btts.py tag` → `ausfaelle.py` und Handprüfung der Tipps → Übersicht im Chat → `btts.py
+  eintragen` → nach den Spielen `btts.py auswerten`, ohne dass der Nutzer es sagen muss.
+- Auch hier: kein Wissen über Kader, Trainer oder Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“
+  oder „nicht geklärt“. Schwellen und Regeln werden nur auf das Ja des Nutzers geändert; nach jeder Änderung
+  am Programm läuft `python3 btts/selbsttest.py`.
+- `btts/protokoll.csv` wird nach jedem Eintragen und Auswerten committet.
