@@ -75,6 +75,9 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
    viele Chancen auf welcher Seite, trifft die schwächere Seite) und deine eigene Rangfolge der sechs
    Märkte von 1 bis 6, je mit der tragenden Zahl aus dem Topf (Feld und Spalte). Diese Rangfolge
    änderst du später nur, wenn eine geprüfte Meldung oder eine Zahl es verlangt – und sagst dann, warum.
+   Wende dabei die vier Lesarten aus `spielbild/SPIELBILD.md` an (Abschnitt „Vier Lesarten aus den
+   eigenen Tipps“: jüngste Form der Abwehr in L5, beide Abwehrreihen zuletzt dicht, Quoten auf zwei,
+   drei Spielen, gepaarte xG am Ligaschnitt).
    Sie steht unverändert im Bericht.
 1. **Identität.** Stimmen Heim, Gast, Datum, Anpfiff und Wettbewerb in Analyse und Topf überein? Sind
    API-Football und Sportmonks im Topf demselben Spiel zugeordnet (gleiche Teams, gleiche Anstoßzeit)?
@@ -122,6 +125,10 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
      nicht: Welche Zahl oder Meldung erklärt den Unterschied – und wer hat recht?
    - **d) Begründung des Tipps.** Nennt der Satz am Tipp die Zahlen, auf denen er wirklich steht, mit
      richtigem Feld und richtiger Spalte? Trägt er auch ohne die schwächste davon?
+   - **Lesarten.** Sind die vier Lesarten in der Analyse angewandt – steht die Zeile „Lesarten“ mit
+     richtigen Zahlen da, und folgen die Tabelle der sechs Märkte und das ⚠️ daraus (Over 2.5 oder
+     BTTS Ja höchstens „mit Vorbehalt“ und ⚠️ bei einer zuletzt dichten Abwehr; Quoten auf zwei, drei
+     Spielen nicht als Dafür; Over oder Under mit ⚠️, wenn die gepaarten xG nah am Ligaschnitt liegen)?
    - **e) Stärke und ⚠️.** Passt die Sicherheit, mit der der Tipp dasteht, zu Einstufung und Dagegen?
      Ist das ⚠️ nach der Regel in `SPIELBILD.md` richtig gesetzt oder fehlt es (auch: knapper Tipp
      ohne ⚠️, Tipp „trägt mit Vorbehalt“ ohne ⚠️)? Wurde der Tipp gewählt, weil er kein ⚠️ hat?
