@@ -5,17 +5,24 @@
 Umgebung, gleiches Repo). Das System „Spielbild“ liegt auf `main` und hat mit diesem Branch nichts zu tun:
 Hier wird nichts von dort gelesen, benutzt oder verglichen, und dieser Branch wird nicht nach `main` gemergt.
 
-**Der Grundsatz:** Gewettet wird nur, was gegen echte Ergebnisse gerechnet wurde und bestanden hat
-(`wertwette/PRUEFBERICHT.md`). Die Ampel in `analyse.py` folgt allein `pruefung.json` – nie einem Eindruck,
-nie dem Gedächtnis. „KEINE WETTE“ ist ein gültiges Ergebnis; es wird nicht durch einen Tipp ersetzt.
+**Der Grundsatz** (Nutzer 09.12.2026: „Picke nur das Positive aus den Büchern raus“): Als Tipp kommt nur
+heraus, was gegen echte Ergebnisse gerechnet wurde und dabei in Entwicklungs- **und** Prüf-Saisons im Plus lag
+(`wertwette/PRUEFBERICHT.md`, Abschnitt „Das Positive“). Die Stufe in `analyse.py` folgt allein `pruefung.json` –
+nie einem Eindruck, nie dem Gedächtnis. Ein Spiel ohne Tipp bleibt ohne Tipp.
 
-**Ablauf, wenn der Nutzer Spiele oder ein Datum schickt:**
-1. `FOOTYSTATS_KEY="$APIKEY" python3 wertwette/analyse.py --datum DATUM [Filter]` oder `--suche heim gast` – IDs finden.
-2. `… analyse.py ID … --ordner ausgabe/DATUM --eintragen` – Datenblatt je Spiel, Ampel, Protokoll.
-3. Im Chat: Tabelle Spiel | Anstoß | Ampel | Regel → Markt @Quote, darunter in einem Satz, was das heißt
-   (WETTE = 1 Einheit; BEOBACHTUNG = nur Papier, kein Einsatz; KEINE WETTE = kein Einsatz). Das Datenblatt
-   je Spiel als Datei.
-4. Vor der nächsten Analyse und sobald Spiele beendet sind: `… protokoll.py` – abrechnen, Bilanz nennen.
+**Stufen:** WETTE (bestanden, gesichert – zurzeit keine) · PLUS (im Plus, genug Wetten, nicht gesichert) ·
+PLUS (dünn) (im Plus auf zu wenigen Wetten) · KEINE WETTE. Bei jedem PLUS-Tipp stehen Ertrag und Unsicherheit
+der Rückrechnung dabei; dass das Plus nicht gesichert ist, wird nie weggelassen. Ob der Nutzer PLUS-Tipps mit
+Geld spielt, entscheidet er.
+
+**Ablauf, wenn der Nutzer einen Tag, Zeitraum oder Spiele schickt:**
+1. Vorher abrechnen, sobald Spiele beendet sind: `FOOTYSTATS_KEY="$APIKEY" python3 wertwette/protokoll.py` – Bilanz nennen.
+2. Tag oder Zeitraum: `… analyse.py --plus DATUM [bis DATUM] [Filter] --eintragen` – nur das Positive, über alle Ligen.
+3. Einzelne Spiele: `… analyse.py --suche heim gast` (ID finden), dann `… analyse.py ID … --ordner ausgabe/DATUM
+   --eintragen` – Datenblatt je Spiel als Datei.
+4. Im Chat: Tabelle Spiel | Liga | Anstoß | Tipp | Quote | nötig | Stufe | Grundlage | Rückrechnung, darunter in
+   einem Satz, was die Stufen heißen. Liegt eine PLUS-Variante im Protokoll nach 100 abgerechneten Tipps im
+   Minus, wird das gesagt.
 
 **Fest:**
 - Keine Zahl und kein Wissen über Kader, Trainer, Verletzungen oder Form aus dem Gedächtnis. Fehlt etwas in
@@ -27,7 +34,7 @@ nie dem Gedächtnis. „KEINE WETTE“ ist ein gültiges Ergebnis; es wird nicht
 **Neue Regeln und Änderungen** nur, wenn der Nutzer es verlangt. Eine neue Idee kommt als neue Regel mit
 eigener Nummer in `regeln.py`, danach `backtest.py` und `selbsttest.py`. An einer Regel wird nicht gedreht,
 bis sie in den Prüf-Saisons gut aussieht; eine geänderte Regel ist eine neue Regel. Der Prüfbericht nennt
-immer alle geprüften Regeln. Eine Regel, die neu besteht, läuft zuerst 50 Wetten auf dem Papier.
+immer alle geprüften Regeln.
 
 **Neu rechnen** einmal im Monat oder auf Zuruf: `daten.py --frisch`, `backtest.py`, `selbsttest.py`. Ändert
 sich ein Urteil, wird es dem Nutzer gesagt. Scheitert der Selbsttest, wird nichts ausgegeben, bis der Fehler

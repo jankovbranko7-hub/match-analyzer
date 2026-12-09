@@ -5,13 +5,17 @@
     FOOTYSTATS_KEY="$APIKEY" python3 wertwette/analyse.py --suche koeln leipzig
     FOOTYSTATS_KEY="$APIKEY" python3 wertwette/analyse.py 8572411 8572468 [--ordner ausgabe/2026-12-12] [--eintragen]
 
---datum listet die Spiele eines Tages (deutsche Zeit) mit ID und Ampel. Mit IDs entsteht je Spiel eine Datei
-<id>_<heim>-<gast>.md im Ordner (Standard: ausgabe/). --eintragen schreibt Wetten und Beobachtungen ins
-Protokoll (wertwette/protokoll.csv).
+    FOOTYSTATS_KEY="$APIKEY" python3 wertwette/analyse.py --plus 2026-12-12 [bis 2026-12-14] [Filter] [--eintragen]
 
-Die Ampel folgt allein dem Pruefbericht (pruefung.json aus backtest.py):
-  WETTE         eine Regel gilt, die die Rueckrechnung BESTANDEN hat
-  BEOBACHTUNG   eine Regel gilt, die im Plus liegt, aber nicht gesichert ist - nur auf dem Papier, kein Einsatz
+--plus zeigt NUR DAS POSITIVE: die Spiele eines Tages oder Zeitraums, in denen eine Variante gilt, die in der
+Rueckrechnung in beiden Zeitraeumen im Plus lag. --datum listet alle Spiele eines Tages (deutsche Zeit) mit ID
+und Ampel. Mit IDs entsteht je Spiel eine Datei <id>_<heim>-<gast>.md im Ordner (Standard: ausgabe/).
+--eintragen schreibt die Tipps ins Protokoll (wertwette/protokoll.csv).
+
+Die Ampel folgt allein dem Pruefbericht (pruefung.json aus backtest.py, Abschnitt "Das Positive"):
+  WETTE         es gilt eine Variante, die die Rueckrechnung BESTANDEN hat (gesichert)
+  PLUS          es gilt eine Variante, die in beiden Zeitraeumen im Plus lag, mit genug Wetten - nicht gesichert
+  PLUS (dünn)   wie PLUS, aber auf zu wenigen Wetten
   KEINE WETTE   alles andere
 Fehlt etwas in den Daten, steht "fehlt". Nichts wird geschaetzt oder aus dem Gedaechtnis ergaenzt.
 """
@@ -136,10 +140,32 @@ def _haelften(t, platz, teams):
     return f(oben), f(unten)
 
 
+STUFEN = ['KEINE WETTE', 'PLUS (dünn)', 'PLUS', 'WETTE']                       # aufsteigend
+STUFE_ZU = {'duenn': 'PLUS (dünn)', 'genug': 'PLUS', 'bestanden': 'WETTE'}
+ART_ZU = {'PLUS (dünn)': 'Plus dünn', 'PLUS': 'Plus', 'WETTE': 'Wette'}
+
+
 def ampel(m, st, wk, pr, europa):
     """(Stufe, [Zeilen zu den Regeln], [Protokollzeilen])."""
     reif = st['heim'].n() >= MIN_MODELL and st['gast'].n() >= MIN_MODELL
     stufe, text, je_markt = 'KEINE WETTE', [], {}
+    klasse = {(x['art'], x['id']): x['klasse'] for x in pr['plus']}
+
+    def merken(art, pid, sid, markt, q):
+        """Traegt eine geltende Plus-Variante ein. Je Markt nur EINE Protokollzeile - die mit der hoechsten Stufe."""
+        nonlocal stufe
+        neu = STUFE_ZU.get(klasse.get((art, pid)))
+        if not neu or not q:
+            return
+        if STUFEN.index(neu) > STUFEN.index(stufe):
+            stufe = neu
+        d = pr[art][pid]['gesamt']
+        p = je_markt.setdefault(markt, {'stufe': neu, 'strategie': [], 'markt': markt, 'quote': q, 'modell': round(wk[markt], 4),
+                                        'markt_wk': modell.markt_wk(m, markt), 'ertrag': d['ertrag'], 'fehler': d['fehler'], 'n': d['n']})
+        if STUFEN.index(neu) > STUFEN.index(p['stufe']):
+            p.update(stufe=neu, strategie=[], ertrag=d['ertrag'], fehler=d['fehler'], n=d['n'])
+        if neu == p['stufe']:
+            p['strategie'].append(sid)
     for rid, markt in regeln.feuern(m, st, europa):
         q = modell.quote(m, markt)
         name = modell.MAERKTE[markt][0]
@@ -154,19 +180,19 @@ def ampel(m, st, wk, pr, europa):
             faelle.append(('kombi', rid + '+Modell', k))
         text.append(zeile)
         for art, sid, d in faelle:
-            neu = {'BESTEHT': 'WETTE', 'im Plus, aber nicht gesichert': 'BEOBACHTUNG'}.get(d['urteil'])
-            if neu and q:
-                if neu == 'WETTE' or stufe == 'KEINE WETTE':
-                    stufe = neu
-                # je Markt nur EINE Protokollzeile: eine Wette ist eine Wette, auch wenn mehrere Regeln sie tragen
-                art = 'Wette' if neu == 'WETTE' else 'Papier'
-                p = je_markt.setdefault(markt, {'art': art, 'strategie': [], 'markt': markt, 'quote': q,
-                                                'modell': round(wk[markt], 4), 'markt_wk': modell.markt_wk(m, markt)})
-                if art == 'Wette' and p['art'] == 'Papier':
-                    p.update(art='Wette', strategie=[])
-                if art == p['art']:
-                    p['strategie'].append(sid)
-    proto = [dict(p, strategie=' | '.join(p['strategie'])) for p in je_markt.values()]
+            merken(art, rid, sid, markt, q)
+    if reif:      # Wertwetten des Modells, soweit sie zum Positiven gehoeren
+        for (art, pid), kl in klasse.items():
+            if art == 'wert':
+                markt, sch = pid.split('|')
+                q = modell.quote(m, markt)
+                if q and wk[markt] * q - 1 >= float(sch):
+                    d = pr['wert'][pid]
+                    text.append(f"- **Modell** → {modell.MAERKTE[markt][0]} (Quote {zl(q)}): Das Modell sieht {vz(wk[markt] * q - 1)} Wert "
+                                f"(Schwelle {vz(float(sch))}). Rückrechnung: {d['urteil']} (Ertrag {vz(d['gesamt']['ertrag'])} bei "
+                                f"{d['gesamt']['n']} Wetten).")
+                    merken('wert', pid, f"Modell ab {100 * float(sch):.0f} %", markt, q)
+    proto = [dict(p, art=ART_ZU[p['stufe']], strategie=' | '.join(p['strategie'])) for p in je_markt.values()]
     return stufe, text, proto
 
 
@@ -176,14 +202,20 @@ def blatt(liga, saison, m, st, wk, pr, europa, treffen, geladen):
     z = [f"# {m['home_name']} – {m['away_name']}\n",
          f"{liga['name']} {saison['titel']}, Spieltag {m.get('game_week') or 'fehlt'} · Anstoß {wann(m):%d.%m.%Y %H:%M} Uhr (deutsche Zeit) · "
          f"FootyStats-ID {m['id']} · Daten geladen {datetime.fromtimestamp(geladen, BERLIN):%d.%m.%Y %H:%M}\n",
-         f"## Ampel: {stufe}\n"]
+         f"## Stufe: {stufe}\n"]
+    for p in proto:
+        z.append(f"**Tipp: {modell.MAERKTE[p['markt']][0]}** zur Quote {zl(p['quote'])} (nötige Trefferquote {pz(1 / p['quote'], 1)}) – "
+                 f"{p['strategie']}. In der Rückrechnung: {vz(p['ertrag'])} je Wette bei {p['n']} Wetten, Unsicherheit ± {pz(2 * p['fehler'], 1)}.\n")
     if stufe == 'WETTE':
-        z.append("Eine Regel gilt, die die Rückrechnung bestanden hat. Einsatz: 1 Einheit (siehe WERTWETTE.md).\n")
-    elif stufe == 'BEOBACHTUNG':
-        z.append("Es gilt nur eine Regel, die im Plus liegt, aber nicht gesichert ist. **Kein Einsatz** – sie läuft auf dem "
-                 "Papier mit, bis genug Wetten zusammen sind.\n")
+        z.append("Diese Variante hat die Rückrechnung bestanden. Einsatz: 1 Einheit (siehe WERTWETTE.md).\n")
+    elif stufe == 'PLUS':
+        z.append("Diese Variante lag in beiden Zeiträumen im Plus, mit genug Wetten – **gesichert ist das Plus nicht** (die "
+                 "Unsicherheit ist größer als der Ertrag). Wenn gespielt, dann 1 Einheit.\n")
+    elif stufe == 'PLUS (dünn)':
+        z.append("Diese Variante lag in beiden Zeiträumen im Plus, aber auf **zu wenigen Wetten** – das kann leicht Zufall sein. "
+                 "Wenn gespielt, dann höchstens 1 Einheit.\n")
     else:
-        z.append("Für dieses Spiel gilt keine Regel, die die Rückrechnung bestanden hat oder im Plus liegt. **Kein Einsatz.**\n")
+        z.append("Für dieses Spiel gilt nichts, was in der Rückrechnung im Plus lag. **Kein Einsatz.**\n")
     z += ["## Regeln des Buchs, die für dieses Spiel gelten\n"] + (regeltext or ["Keine.\n"])
     reif = h.n() >= MIN_MODELL and g.n() >= MIN_MODELL
     z += ["\n## Quoten, Markt und Modell\n",
@@ -255,6 +287,7 @@ def blatt(liga, saison, m, st, wk, pr, europa, treffen, geladen):
           "was erst im Spiel entsteht (P26–50). Das Modell kennt nichts davon; die Quoten schon.\n"]
     kurz = {'id': m['id'], 'spiel': f"{m['home_name']} – {m['away_name']}", 'liga': liga['name'], 'anstoss': f"{wann(m):%d.%m. %H:%M}",
             'stufe': stufe, 'regeln': [f"{p['strategie']}→{modell.MAERKTE[p['markt']][0]} @{zl(p['quote'])}" for p in proto],
+            'tipps': proto,
             'proto': [dict(p, spiel_id=m['id'], saison_id=saison['id'], liga=liga['name'], heim=m['home_name'],
                            gast=m['away_name'], anstoss=wann(m).strftime('%Y-%m-%d %H:%M')) for p in proto]}
     return "\n".join(z) + "\n", kurz
@@ -303,10 +336,15 @@ def main():
     lauf = laufende()
     europa = europa_plan()
 
-    if arg[0] in ('--datum', '--suche'):
-        if arg[0] == '--datum':
-            tag, filt = arg[1], [glatt(x) for x in arg[2:]]
-            passt = lambda l, m: (wann(m).strftime('%Y-%m-%d') == tag
+    if arg[0] in ('--datum', '--suche', '--plus'):
+        if arg[0] in ('--datum', '--plus'):
+            rest = [x for x in arg[1:] if not x.startswith('--')]
+            tag = bis = rest.pop(0)
+            if len(rest) >= 2 and rest[0] == 'bis':
+                bis = rest[1]
+                rest = rest[2:]
+            filt = [glatt(x) for x in rest]
+            passt = lambda l, m: (tag <= wann(m).strftime('%Y-%m-%d') <= bis
                                   and all(f in glatt(l['name'] + ' ' + m['home_name'] + ' ' + m['away_name']) for f in filt))
         else:
             teile = [glatt(x) for x in arg[1:]]
@@ -318,7 +356,23 @@ def main():
             ids = {m['id'] for m in daten.saison(s['id']) if m.get('date_unix') and passt(l, m)}
             if ids:
                 zeilen += [(m['date_unix'], l['name'], k) for m, _, k in stand_fuer(l, s, vs, ids, pr, europa)]
-        for _, liga, k in sorted(zeilen, key=lambda x: (x[0], x[1])):
+        zeilen.sort(key=lambda x: (x[0], x[1]))
+        if arg[0] == '--plus':
+            offen = [(liga, k) for _, liga, k in zeilen if k['stufe'] != 'KEINE WETTE']
+            print(f"Nur das Positive, {tag}" + (f" bis {bis}" if bis != tag else "") + f": {len(offen)} von {len(zeilen)} Spielen.\n")
+            print("| Spiel | Liga | Anstoß | Tipp | Quote | nötig | Stufe | Grundlage | Rückrechnung | ID |\n|---|---|---|---|---|---|---|---|---|---|")
+            for liga, k in offen:
+                for p in k['tipps']:
+                    print(f"| {k['spiel']} | {liga} | {k['anstoss']} | {modell.MAERKTE[p['markt']][0]} | {zl(p['quote'])} | "
+                          f"{pz(1 / p['quote'], 1)} | {p['stufe']} | {p['strategie']} | {vz(p['ertrag'])} ± {pz(2 * p['fehler'], 1)} "
+                          f"({p['n']} Wetten) | {k['id']} |")
+            if '--eintragen' in arg:
+                import protokoll
+                proto = [p for _, k in offen for p in k['proto']]
+                neu = protokoll.eintragen(proto)
+                print(f"\nProtokoll: {neu} neue Zeilen ({len(proto) - neu} waren schon da).")
+            return
+        for _, liga, k in zeilen:
             print(f"{k['id']:>9}  {k['anstoss']}  {liga[:28]:28}  {k['spiel'][:44]:44}  {k['stufe']:11}  {', '.join(k['regeln'])}")
         print(f"\n{len(zeilen)} Spiele." + ("" if zeilen else " (Die Liga ist nicht im Abo, oder FootyStats führt das Spiel an einem anderen Tag.)"))
         return
@@ -330,7 +384,7 @@ def main():
         if treffer:
             gefunden += [(l, x) for x in stand_fuer(l, s, vs, treffer, pr, europa)]
     os.makedirs(ordner, exist_ok=True)
-    print("| Spiel | Anstoß | Ampel | Regel → Markt @Quote | Datei |\n|---|---|---|---|---|")
+    print("| Spiel | Anstoß | Stufe | Regel → Markt @Quote | Datei |\n|---|---|---|---|---|")
     for l, (m, text, k) in sorted(gefunden, key=lambda x: x[1][0]['date_unix']):
         datei = os.path.join(ordner, f"{m['id']}_{glatt(m['home_name']).replace(' ', '')}-{glatt(m['away_name']).replace(' ', '')}.md")
         with open(datei, 'w', encoding='utf-8') as f:

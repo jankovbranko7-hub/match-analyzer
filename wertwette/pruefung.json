@@ -3581,6 +3581,32 @@
  "beobachtung": [
   "kombi:B4"
  ],
+ "plus": [
+  {
+   "art": "kombi",
+   "id": "B4",
+   "name": "B4 + Modell: Beide Teams trafen in mind. 80 % ihrer letzten 10 Spiele -> BTTS Ja – und das Modell sieht Wert",
+   "klasse": "genug"
+  },
+  {
+   "art": "kombi",
+   "id": "B5",
+   "name": "B5 + Modell: Beide Teams trafen in jedem ihrer letzten 5 Spiele -> BTTS Ja – und das Modell sieht Wert",
+   "klasse": "duenn"
+  },
+  {
+   "art": "wert",
+   "id": "BJ|0.2",
+   "name": "BTTS Ja, wenn das Modell mindestens 20 % Wert sieht",
+   "klasse": "duenn"
+  },
+  {
+   "art": "wert",
+   "id": "O15|0.2",
+   "name": "Over 1.5, wenn das Modell mindestens 20 % Wert sieht",
+   "klasse": "duenn"
+  }
+ ],
  "escalator": {
   "45": {
    "n": 19563,

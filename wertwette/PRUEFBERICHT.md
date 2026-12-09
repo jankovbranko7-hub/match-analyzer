@@ -7,9 +7,22 @@ Stand 2026-12-09. Erzeugt von `backtest.py` – diese Datei wird nicht von Hand 
 - **Regeln des Buchs:** 14 von 14 liegen über alle Spiele im Minus; bestanden haben 0.
 - **Modell (Wahrscheinlichkeit gegen Quote):** trifft in 6 von 6 Vergleichen schlechter als der Markt; von 65 geprüften Wertwetten-Varianten liegen 3 über alle Spiele im Plus, bestanden haben 0.
 - **Bestanden (echte Wette möglich):** nichts.
-- **Auf Beobachtung (nur Papier):** kombi:B4
+- **Im Plus in beiden Zeiträumen:** 4 Varianten, davon 1 mit genug Wetten – siehe „Das Positive“.
 - **Nach Höhe der Quote:** unter 1,30 kostet eine blinde Wette im Schnitt -4,3 %, ab 5,00 sind es -19,7 %.
 - **Kombiwetten:** dieselben Wetten einzeln -4,0 %, als Dreier-Kombi -11,1 %.
+
+## Das Positive
+
+Von 93 geprüften Varianten lagen 4 in Entwicklung **und** Prüfung im Plus. Nur diese gibt `analyse.py --plus` als Tipp aus.
+
+| Was | Wetten | Treffer | nötig | Ertrag Entwicklung (n) | Ertrag Prüfung (n) | Ertrag gesamt | Unsicherheit | Einordnung |
+|---|---|---|---|---|---|---|---|---|
+| B4 + Modell: Beide Teams trafen in mind. 80 % ihrer letzten 10 Spiele -> BTTS Ja – und das Modell sieht Wert | 2137 | 56,6 % | 55,4 % | +3,3 % (1263) | +0,4 % (874) | +2,1 % | ± 3,9 % | genug Wetten, nicht gesichert |
+| B5 + Modell: Beide Teams trafen in jedem ihrer letzten 5 Spiele -> BTTS Ja – und das Modell sieht Wert | 591 | 57,0 % | 55,9 % | +3,3 % (348) | +0,4 % (243) | +2,1 % | ± 7,4 % | zu wenige Wetten – dünn |
+| BTTS Ja, wenn das Modell mindestens 20 % Wert sieht | 353 | 43,1 % | 43,4 % | +0,4 % (154) | +0,7 % (199) | +0,6 % | ± 12,6 % | zu wenige Wetten – dünn |
+| Over 1.5, wenn das Modell mindestens 20 % Wert sieht | 214 | 51,4 % | 48,6 % | +3,8 % (134) | +3,3 % (80) | +3,6 % | ± 15,1 % | zu wenige Wetten – dünn |
+
+**Wie das zu lesen ist:** „Unsicherheit“ ist die Spanne, in der der wahre Ertrag ebenso gut liegen kann. Ist sie größer als der Ertrag, kann das Plus auch Zufall sein – und bei 93 Versuchen sind ein paar Zeilen im Plus auch dann zu erwarten, wenn nichts dahintersteckt. Ob das Plus hält, zeigt nur das Protokoll der kommenden Spiele.
 
 ## Grundlage
 

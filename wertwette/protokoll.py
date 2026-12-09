@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Protokoll von "Wertwette": jede Wette und jede Beobachtung, spaeter mit Ergebnis (Buch: Prompts 71-100).
+"""Protokoll von "Wertwette": jeder Tipp, spaeter mit Ergebnis (Buch: Prompts 71-100).
 
     FOOTYSTATS_KEY="$APIKEY" python3 wertwette/protokoll.py           # offene Zeilen abrechnen, dann Bilanz
     python3 wertwette/protokoll.py --stand                            # nur Bilanz, ohne Abruf
     python3 wertwette/protokoll.py --stand --bank 1000                # dazu die Einheit in Euro (2 % der Bank)
 
-Eingetragen wird ueber analyse.py --eintragen. "Wette" = echte Wette (Regel hat die Rueckrechnung bestanden),
-"Papier" = Beobachtung ohne Einsatz. Jede Zeile zaehlt 1 Einheit zur Quote vom Tag der Analyse.
+Eingetragen wird ueber analyse.py --eintragen. Arten: "Wette" (Variante hat die Rueckrechnung bestanden),
+"Plus" (in beiden Zeitraeumen im Plus, genug Wetten, nicht gesichert), "Plus dünn" (im Plus auf zu wenigen
+Wetten). Jede Zeile zaehlt 1 Einheit zur Quote vom Tag der Analyse - das Protokoll zeigt, ob das Plus haelt.
 """
 import csv, os, sys
 from datetime import datetime
@@ -112,7 +113,8 @@ def bilanz_text(zeilen, bank=None):
     p = lambda x: f"{100 * x:.1f} %".replace('.', ',')
     aus = [f"Protokoll: {len(zeilen)} Zeilen, davon {sum(1 for z in zeilen if z['stand'] == 'offen')} offen.\n",
            "| | Zeilen | Treffer | nötig | Einheiten | Ertrag | größter Rückgang | längste Verlustserie |\n|---|---|---|---|---|---|---|---|"]
-    gruppen = [('Wette (echt)', lambda z: z['art'] == 'Wette'), ('Papier (Beobachtung)', lambda z: z['art'] == 'Papier')]
+    gruppen = [('Wette (bestanden)', lambda z: z['art'] == 'Wette'), ('Plus (nicht gesichert)', lambda z: z['art'] == 'Plus'),
+               ('Plus dünn (zu wenige Wetten)', lambda z: z['art'] == 'Plus dünn'), ('**alles zusammen**', lambda z: True)]
     gruppen += [(f"– {s}", lambda z, s=s: z['strategie'] == s) for s in sorted({z['strategie'] for z in zeilen})]
     for name, test in gruppen:
         k = kennzahlen([z for z in zeilen if test(z)])
@@ -120,7 +122,7 @@ def bilanz_text(zeilen, bank=None):
                    f"| {name} | {k['n']} | {p(k['treffer'])} | {p(k['noetig'])} | {k['einheiten']:+.2f} | "
                    f"{100 * k['ertrag']:+.1f} % | {k['rueckgang']:.2f} | {k['serie']} |".replace('.', ','))
     if bank:
-        aus.append(f"\nBank {bank:.2f} → 1 Einheit = {bank * ANTEIL_BANK:.2f} (2 % der Bank). Nur für „Wette“, nie für „Papier“.")
+        aus.append(f"\nBank {bank:.2f} → 1 Einheit = {bank * ANTEIL_BANK:.2f} (2 % der Bank).")
     return "\n".join(aus)
 
 

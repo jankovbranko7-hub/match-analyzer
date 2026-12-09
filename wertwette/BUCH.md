@@ -125,5 +125,10 @@ Alle 22 Fragen bitten um fertige Kombis. **Geprüft** (Prüfbericht 8): Dieselbe
 1. Die **Fragen** sind brauchbar – als Datenblatt je Spiel, mit echten Zahlen statt Gedächtnis.
 2. Der **Grundgedanke aus Kapitel 6** stimmt: Eine Wette lohnt nur, wenn die Quote höher ist, als es der wahren
    Wahrscheinlichkeit entspricht.
-3. Die **Regeln** des Buchs erfüllen diesen Gedanken nicht. Jede einzelne liegt im Minus.
-4. **Kombis** und **hohe Quoten** – beides empfiehlt das Buch – sind genau die teuersten Wetten.
+3. Die **Regeln** des Buchs erfüllen diesen Gedanken für sich allein nicht. Jede einzelne liegt im Minus.
+4. **Das Positive:** Im Plus lag nur, was das Buch in Kapitel 6 „Prompts kombinieren“ nennt – eine BTTS-Regel
+   (Kap. 5 und 7: beide Teams treffen regelmäßig) **zusammen** mit dem Wertgedanken (Kap. 6: die Quote muss
+   höher sein, als es der Wahrscheinlichkeit entspricht). Das ist B4 + Modell und B5 + Modell; dazu zwei dünne
+   Zeilen des Modells allein (BTTS Ja und Over 1.5 bei mindestens 20 % Wert). Gesichert ist keine davon –
+   Zahlen im Prüfbericht, Abschnitt „Das Positive“.
+5. **Kombis** und **hohe Quoten** – beides empfiehlt das Buch – sind genau die teuersten Wetten.

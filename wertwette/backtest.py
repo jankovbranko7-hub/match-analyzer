@@ -198,11 +198,35 @@ def auswerten(saetze):
     erg['bestanden'] = [f"{art}:{k}" for art in ('buch', 'kombi') for k, v in erg[art].items() if v['urteil'] == 'BESTEHT']
     erg['beobachtung'] = [f"{art}:{k}" for art in ('buch', 'kombi') for k, v in erg[art].items()
                           if v['urteil'] == 'im Plus, aber nicht gesichert']
+    erg['plus'] = _plus(erg)
     erg['escalator'] = _escalator(saetze)
     erg['xg'] = _xg_befund(saetze)
     erg['ligen'] = _ligen(saetze)
     erg['akku'] = _akku(saetze)
     return erg
+
+
+def plus_name(art, k):
+    if art == 'buch':
+        return f"{k}: {regeln.REGELN[k][0]}"
+    if art == 'kombi':
+        return f"{k} + Modell: {regeln.REGELN[k][0]} – und das Modell sieht Wert"
+    markt, sch = k.split('|')
+    return f"{modell.MAERKTE[markt][0]}, wenn das Modell mindestens {100 * float(sch):.0f} % Wert sieht"
+
+
+def _plus(erg):
+    """Das Positive: alles, was in Entwicklung UND Pruefung im Plus lag - mit ehrlicher Einordnung.
+
+    klasse: 'bestanden' (gesichert), 'genug' (genug Wetten, nicht gesichert), 'duenn' (zu wenige Wetten)."""
+    aus = []
+    for art in ('buch', 'kombi', 'wert'):
+        for k, v in erg[art].items():
+            e, p = v['entwicklung'], v['pruefung']
+            if e.get('n') and p.get('n') and e['ertrag'] > 0 and p['ertrag'] > 0:
+                klasse = {'BESTEHT': 'bestanden', 'im Plus, aber nicht gesichert': 'genug'}.get(v['urteil'], 'duenn')
+                aus.append({'art': art, 'id': k, 'name': plus_name(art, k), 'klasse': klasse})
+    return sorted(aus, key=lambda x: (('bestanden', 'genug', 'duenn').index(x['klasse']), -erg[x['art']][x['id']]['gesamt']['n']))
 
 
 BAENDER = ((1.0, 1.3), (1.3, 1.6), (1.6, 2.0), (2.0, 2.5), (2.5, 3.5), (3.5, 5.0), (5.0, 1000.0))
@@ -343,18 +367,39 @@ def kurz(erg):
         f"Markt; von {len(erg['wert'])} geprüften Wertwetten-Varianten liegen {wert_im_plus} über alle Spiele im Plus, "
         f"bestanden haben {len(wert_plus)}.",
         "- **Bestanden (echte Wette möglich):** " + (', '.join(best) if best else 'nichts.'),
-        "- **Auf Beobachtung (nur Papier):** " + (', '.join(beob) if beob else 'nichts.'),
+        f"- **Im Plus in beiden Zeiträumen:** {len(erg['plus'])} Varianten, davon "
+        f"{sum(1 for x in erg['plus'] if x['klasse'] == 'genug')} mit genug Wetten – siehe „Das Positive“.",
         f"- **Nach Höhe der Quote:** unter {zl(BAENDER[0][1])} kostet eine blinde Wette im Schnitt {vz(kurz_['ertrag'])}, "
         f"ab {zl(BAENDER[-1][0])} sind es {vz(lang['ertrag'])}.",
         f"- **Kombiwetten:** dieselben Wetten einzeln {vz(ak['einzel']['ertrag'])}, als Dreier-Kombi {vz(ak['dreier']['ertrag'])}.",
     ]
 
 
+def positiv(erg):
+    alle = len(erg['buch']) + len(erg['kombi']) + len(erg['wert'])
+    wort = {'bestanden': 'bestanden – gesichert', 'genug': 'genug Wetten, nicht gesichert', 'duenn': 'zu wenige Wetten – dünn'}
+    z = [f"Von {alle} geprüften Varianten lagen {len(erg['plus'])} in Entwicklung **und** Prüfung im Plus. Nur diese gibt "
+         "`analyse.py --plus` als Tipp aus.\n",
+         "| Was | Wetten | Treffer | nötig | Ertrag Entwicklung (n) | Ertrag Prüfung (n) | Ertrag gesamt | Unsicherheit | Einordnung |\n"
+         "|---|---|---|---|---|---|---|---|---|"]
+    for x in erg['plus']:
+        d = erg[x['art']][x['id']]
+        e, p, g = d['entwicklung'], d['pruefung'], d['gesamt']
+        z.append(f"| {x['name']} | {g['n']} | {pz(g['treffer'])} | {pz(g['noetig'])} | {vz(e['ertrag'])} ({e['n']}) | "
+                 f"{vz(p['ertrag'])} ({p['n']}) | {vz(g['ertrag'])} | ± {pz(2 * g['fehler'])} | {wort[x['klasse']]} |")
+    if not erg['plus']:
+        z.append("| nichts | – | – | – | – | – | – | – | – |")
+    z.append(f"\n**Wie das zu lesen ist:** „Unsicherheit“ ist die Spanne, in der der wahre Ertrag ebenso gut liegen kann. Ist sie "
+             f"größer als der Ertrag, kann das Plus auch Zufall sein – und bei {alle} Versuchen sind ein paar Zeilen im Plus auch "
+             "dann zu erwarten, wenn nichts dahintersteckt. Ob das Plus hält, zeigt nur das Protokoll der kommenden Spiele.")
+    return z
+
+
 def bericht(erg):
     name = lambda k: modell.MAERKTE[k][0]
     z = [f"# Prüfbericht „Wertwette“\n",
          f"Stand {erg['stand']}. Erzeugt von `backtest.py` – diese Datei wird nicht von Hand geschrieben.\n",
-         "## Ergebnis in Kürze\n", *kurz(erg), "\n## Grundlage\n",
+         "## Ergebnis in Kürze\n", *kurz(erg), "\n## Das Positive\n", *positiv(erg), "\n## Grundlage\n",
          f"- {erg['spiele']} beendete Ligaspiele aus {erg['ligen_zahl']} Ligen (FootyStats), Saisons ab 2022. Europapokal und Nations "
          "League zählen nicht mit (kein Ligabetrieb).",
          f"- **Entwicklung:** Saisons mit Beginn {', '.join(map(str, erg['entwicklung']))} "

@@ -247,6 +247,13 @@ def test_bericht(saetze):
                  for k in backtest.WETT_MAERKTE)
     pruefe("Prüfbericht passt zum Zwischenspeicher (Blind-Zeilen neu gerechnet, gleiches Ergebnis)", gleich,
            '' if gleich else 'Daten haben sich geändert: backtest.py neu laufen lassen')
+    echt = all(alt[x['art']][x['id']]['entwicklung']['ertrag'] > 0 and alt[x['art']][x['id']]['pruefung']['ertrag'] > 0 for x in alt['plus'])
+    alle = sum(1 for art in ('buch', 'kombi', 'wert') for v in alt[art].values()
+               if v['entwicklung'].get('n') and v['pruefung'].get('n') and v['entwicklung']['ertrag'] > 0 and v['pruefung']['ertrag'] > 0)
+    pruefe("„Das Positive“: jede Zeile lag wirklich in beiden Zeiträumen im Plus, und keine fehlt", echt and alle == len(alt['plus']),
+           f"{len(alt['plus'])} Varianten")
+    pruefe("„Das Positive“: Einordnung folgt dem Urteil (bestanden / genug / dünn)",
+           all({'BESTEHT': 'bestanden', 'im Plus, aber nicht gesichert': 'genug'}.get(alt[x['art']][x['id']]['urteil'], 'duenn') == x['klasse'] for x in alt['plus']))
     gewinner = [k for art in ('buch', 'kombi') for k, v in alt[art].items() if v['urteil'] == 'BESTEHT']
     pruefe("Liste „bestanden“ in pruefung.json stimmt mit den Urteilen überein",
            sorted(alt['bestanden']) == sorted(f"{a}:{k}" for a in ('buch', 'kombi') for k, v in alt[a].items() if v['urteil'] == 'BESTEHT'),
@@ -258,7 +265,7 @@ def test_protokoll():
     with tempfile.TemporaryDirectory() as d:
         protokoll.DATEI = os.path.join(d, 'p.csv')
         try:
-            p = {'spiel_id': 5, 'saison_id': 1, 'liga': 'L', 'heim': 'A', 'gast': 'B', 'anstoss': '2026-01-01 15:30', 'art': 'Papier',
+            p = {'spiel_id': 5, 'saison_id': 1, 'liga': 'L', 'heim': 'A', 'gast': 'B', 'anstoss': '2026-01-01 15:30', 'art': 'Plus',
                  'strategie': 'B4+Modell', 'markt': 'BJ', 'quote': 1.8, 'modell': 0.6, 'markt_wk': 0.52}
             pruefe("Protokoll: Eintrag wird geschrieben", protokoll.eintragen([p, dict(p, spiel_id=6, quote=2.0)]) == 2)
             pruefe("Protokoll: derselbe Eintrag kommt kein zweites Mal hinein", protokoll.eintragen([p]) == 0)
