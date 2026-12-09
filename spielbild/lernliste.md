@@ -37,14 +37,16 @@ Schalke unter seinen xG trifft – dort lagen die xG der passenden Spalten zusam
 und die Schüsse aufs Tor stützten den Tipp. Batch 1 · Nr. 5, Over 2.5 richtig auf den xG gegen die
 jüngsten Torquoten – die Gegenrichtung derselben Lesart.
 
-## Muster auf Probe
+## Muster – am 09.12.2026 als Lesarten eingeführt
 
 Am 09.12.2026 auf Wunsch des Nutzers gesucht: wiederkehrende Andeutungen in den Töpfen aller 15 Tipps
-(Batch 1, 3, 4), gegen die Ergebnisse gehalten. **Keine Regel und keine Lehre** – bei 15 Spielen und
-rund zehn geprüften Merkmalen entsteht ein solcher Unterschied auch durch Zufall. Die Muster werden nur
-in der Auswertung mitgezählt (liegt die Lage vor: ja oder nein, und wie ging das Spiel aus); sie stehen
-nicht neben dem Tipp und ändern weder Tipp noch ⚠️. Trägt eines über mehrere Batches, wird daraus ein
-Vorschlag an den Nutzer; trägt es nicht, wird es mit Vermerk gestrichen.
+(Batch 1, 3, 4), gegen die Ergebnisse gehalten. Zuerst als „Muster auf Probe“ notiert; der Nutzer hat
+am selben Tag verlangt: „Nicht auf Probe sondern einführen jetzt.“ M1 bis M4 stehen seitdem als die
+vier Lesarten in `SPIELBILD.md` (Abschnitt „Vier Lesarten aus den eigenen Tipps“) und wirken auf die
+Bewertung der Märkte und das ⚠️. Bei 15 Spielen und rund zehn geprüften Merkmalen kann ein solcher
+Unterschied auch Zufall sein – deshalb zählt jede Auswertung in der Spalte „seither“ weiter mit: Lag
+die Lage vor, und wie ging das Spiel aus. Liegt eine Lesart über mehrere Batches falsch, wird dem
+Nutzer vorgeschlagen, sie zu streichen.
 
 | Nr. | Lage | Stand nach 15 Tipps | seither |
 |---|---|---|---|

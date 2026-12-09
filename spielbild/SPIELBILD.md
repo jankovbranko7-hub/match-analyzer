@@ -182,6 +182,35 @@ Drei Fragen mit je zwei Seiten. Jeder Markt bekommt **dafür**, **dagegen** und 
   stärkere Seite die Null? BTTS Nein trägt, wenn eine Seite kaum zu Chancen kommt oder beide wenig
   zulassen; BTTS Ja, wenn beide Seiten in ihrer Spalte Chancen herausspielen und zulassen.
 
+### Vier Lesarten aus den eigenen Tipps
+
+Der Nutzer hat am 09.12.2026 verlangt, die vier Muster aus den ersten 15 Tipps (Batch 1, 3, 4) nicht
+auf Probe zu führen, sondern einzuführen. Sie gelten bei der Bewertung der sechs Märkte, also **vor**
+dem Tipp, und werden qualitativ gelesen – am Ligaschnitt gemessen, ohne festen Grenzwert.
+
+1. **Jüngste Form der Abwehr.** Kassierte eine der beiden Abwehrreihen in den letzten fünf Spielen
+   kaum (Spalte L5, Gegentore pro Spiel – klar unter dem, was ein Team der Liga im Schnitt kassiert:
+   Liga Ø Tore geteilt durch 2, berechnet), steht das im Dagegen von Over 2.5 und BTTS Ja und wiegt
+   so viel wie die Saisonspalte. Over 2.5 und BTTS Ja sind dann höchstens „trägt mit Vorbehalt“; wird
+   einer von beiden trotzdem getippt, bekommt er ⚠️.
+2. **Beide Abwehrreihen zuletzt dicht.** Kassierten beide Teams in den letzten fünf Spielen zusammen
+   klar weniger als der Ligaschnitt der Tore (L5 Gegentore pro Spiel beider Teams addiert, berechnet,
+   gegen Liga Ø Tore), ist das ein Dafür für Under 2.5 und BTTS Nein – auch wenn die Saisonspalten
+   torreich sind –, und Over 2.5 trägt höchstens mit Vorbehalt.
+3. **Quoten auf zwei, drei Spielen.** Steht eine Over-, BTTS-, Zu-null- oder Ohne-eigenes-Tor-Quote
+   der passenden Spalte auf so wenigen Spielen, dass ein einziges Spiel sie kippt (im Europapokal
+   meist 2 bis 3), ist sie kein Dafür – auch nicht bei 100 % oder 0 %. Dann tragen die gepaarten xG,
+   die Spalte „gesamt“ und L10; stützt den Tipp sonst nichts, bekommt er ⚠️.
+4. **Gepaarte xG am Ligaschnitt.** Die xG tragen Over 2.5 oder Under 2.5 nur, wenn die gepaarten xG
+   der passenden Spalten **klar** über oder klar unter dem Ligaschnitt liegen. Liegen sie nah am
+   Ligaschnitt, tragen die xG keinen der beiden Märkte: Over 2.5 und Under 2.5 sind dann höchstens
+   „trägt mit Vorbehalt“; wird einer von beiden getippt, bekommt er ⚠️.
+
+Die Fälle, aus denen die Lesarten stammen, stehen in `spielbild/lernliste.md` (Abschnitt „Muster“).
+Sie standen bei der Einführung auf 15 Spielen – deshalb zählt jede Auswertung je Lesart weiter mit, ob
+sie vorlag und wie das Spiel ausging. Liegt eine Lesart über mehrere Batches falsch, wird dem Nutzer
+vorgeschlagen, sie zu streichen; gestrichen wird nur mit seinem Ja.
+
 ### Der Tipp
 
 **Zu jedem Spielbild wird ein Tipp abgegeben – immer genau einer, immer eine der sechs Wettarten**
@@ -211,7 +240,10 @@ Heim-Anfälligkeit.
 - **Auswärtssieg** → ⚠️, wenn das Heimteam zu Hause klar anfällig ist (hohe Gegentore oder hohe xG
   dagegen zu Hause).
 - **BTTS Ja / Over 2.5** → ⚠️, wenn eine Seite defensiv zu stabil ist oder das Torprofil
-  widersprüchlich ist.
+  widersprüchlich ist – und immer, wenn eine der beiden Abwehrreihen in den letzten fünf Spielen kaum
+  kassierte (Lesart 1).
+- **Over 2.5 / Under 2.5** → ⚠️, wenn die gepaarten xG der passenden Spalten nah am Ligaschnitt
+  liegen (Lesart 4).
 - **Under 2.5 / BTTS Nein** → ⚠️, wenn eine Seite offensiv zu stark ist oder das Torprofil
   widersprüchlich ist; bei BTTS Nein auch, wenn die Seite, die nicht treffen soll, in ihrer Spalte
   genug Schüsse aufs Tor und xG hat.
@@ -234,7 +266,8 @@ Heim-Anfälligkeit.
       viele oder mehr zu, war es Glück → kein ⚠️;
   - kein Markt klar dominiert oder die Signale sich widersprechen (knapper Tipp);
   - die zwei FootyStats-Lesungen in einem Feld abweichen, auf dem der Tipp steht;
-  - die tragenden Werte nur auf wenigen Spielen stehen;
+  - die tragenden Werte nur auf wenigen Spielen stehen – auch: der Tipp wird sonst nur von einer
+    Quote auf zwei, drei Spielen gestützt (Lesart 3);
   - der Tipp an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
   - ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der der Tipp steht;
   - ein Teil des Topfs fehlt, den der Tipp braucht (z. B. keine Ausfalldaten für ein Team);
@@ -248,8 +281,8 @@ freigegeben.
 
 ## Abgabe-Liste
 
-Vier Punkte, die der Prüf-Agent in den ersten Batches wiederholt korrigieren musste (Nutzer 09.12.).
-Sie werden je Spiel durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Gegenprüfung beginnt:
+Vier Punkte, die der Prüf-Agent in den ersten Batches wiederholt korrigieren musste, und die vier
+Lesarten (Nutzer 09.12.). Sie werden je Spiel durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Gegenprüfung beginnt:
 
 1. **xG gepaart.** Over/Under und BTTS sind mit den xG für des einen und den xG dagegen des anderen
    begründet, je in der passenden Spalte, und gegen Liga Ø xG je Team gelesen – nie nur die xG für
@@ -261,6 +294,10 @@ Sie werden je Spiel durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Geg
    Zahl, warum der Tipp davor liegt.
 4. **„Knapper Tipp“ im ⚠️.** Heißt es in der Wahl „knapp“, „fast gleich“ oder „kein Markt dominiert“,
    steht „knapper Tipp“ im ⚠️.
+5. **Vier Lesarten angewandt.** In der Analyse steht die Zeile „Lesarten“: L5 Gegentore pro Spiel
+   beider Teams gegen den Ligaschnitt; welche Quoten der passenden Spalten nur auf zwei, drei Spielen
+   stehen; die gepaarten xG gegen den Ligaschnitt (klar darüber · nah · klar darunter). Was daraus
+   folgt, steht in der Tabelle der sechs Märkte und, wo verlangt, im ⚠️.
 
 Die Liste ändert keinen Tipp und ist keine Schwelle. Sie stellt sicher, dass geschrieben steht, was
 die Abschnitte oben schon verlangen.
@@ -340,6 +377,8 @@ News-Liste (Tabelle)
 Prüfung je Feldgruppe – Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Form und Gegner, News,
   Belastbarkeit – jeweils dafür / dagegen mit Feld und Zahl
 Spielbild (drei bis fünf Sätze)
+Lesarten: L5 Gegentore pro Spiel Heim / Gast gegen Ligaschnitt · Quoten auf wenigen Spielen: … ·
+  gepaarte xG … gegen Liga Ø … (klar darüber / nah / klar darunter) – Rechnungen heißen „berechnet“
 Die sechs Märkte (Tabelle: Markt | dafür | dagegen | Einstufung)
 **Tipp:** Wettart (bei Siegwetten mit Team) – ein Satz mit den tragenden Zahlen
 ⚠️ **Gefahr:** … (nur bei echtem Warnsignal, mit Feld und Zahl)

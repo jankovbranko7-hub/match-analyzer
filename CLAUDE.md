@@ -45,6 +45,12 @@ Prüfung wird die Abgabe-Liste aus `SPIELBILD.md` durchgegangen (xG gepaart, Tor
 Vorrang begründet, „knapper Tipp“ im ⚠️). Der Prüf-Agent rechnet nicht mehr jede Zahl nach: Das macht
 `zahlencheck.py`; er prüft die tragenden Zahlen auf Zeile, Spalte und Team.
 
+**Vier Lesarten – eingeführt, nicht auf Probe** (Nutzer 09.12.: „Nicht auf Probe sondern einführen
+jetzt“): Bei den sechs Märkten gelten die vier Lesarten aus `SPIELBILD.md` – jüngste Form der Abwehr
+(L5), beide Abwehrreihen zuletzt dicht, Quoten auf zwei, drei Spielen sind kein Dafür, gepaarte xG
+tragen Over oder Under nur klar ab vom Ligaschnitt. Qualitativ gelesen, ohne Grenzwert. Jede
+Auswertung zählt je Lesart weiter mit; gestrichen wird nur mit dem Ja des Nutzers.
+
 **Auswerten – je Batch, sofort** (Nutzer 06.12.): Jeder Tipp kommt nach der Ausgabe in
 `spielbild/protokoll.md`. Sobald alle Spiele eines Batches beendet sind – spätestens vor dem nächsten
 Batch –, wird er ausgewertet (`spielbild/ergebnis.py`), ohne dass der Nutzer es sagen muss. „Auswerten“
