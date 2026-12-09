@@ -51,11 +51,11 @@ Saison (je Team 5 bis 7, je passender Spalte 2 bis 3); L10/L6/L5 stammen aus all
 
 | Nr. | Spiel (ID) | Tipp | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
 |---|---|---|---|---|---|---|---|
-| 1 | Aston Villa – PSG (8700153) | Over 2.5 | Kader und Einsatzdaten fehlen im Topf; nur 2 Spiele je Spalte; PSG L5 Over 40 % | bestätigt mit Korrekturen · gerecht: ja | 1:1 (API-Football) | **falsch** | offen (FootyStats-Spieldaten fehlen) |
-| 2 | AEK Athens – Galatasaray (8700774) | BTTS Ja | knapper Tipp; Galatasaray wenige SoT (3,5 auswärts) und Tore über xG; Koita gesperrt, Varga fraglich | bestätigt mit Korrekturen · gerecht: ja | 3:3 (API-Football) | richtig | offen (FootyStats-Spieldaten fehlen) |
-| 3 | Napoli – Club Brugge (8700610) | Over 2.5 | Torprofil widersprüchlich (Napoli L5 Under 80 %); nur 2 Spiele je Spalte; Innenverteidigung offen | bestätigt · gerecht: ja | 2:1 (API-Football) | richtig | offen (FootyStats-Spieldaten fehlen) |
-| 4 | Roma – Sporting CP (8700614) | Over 2.5 | Sporting auswärts Over 0 %, zu null 100 % (2 Spiele); Trainerwechsel Sporting; Wesley fehlt neu; Tore über xG | bestätigt mit Korrekturen · gerecht: ja · Lehre 1 liegt vor (spräche für Over 2.5) | 0:0 (API-Football) | **falsch** | offen (FootyStats-Spieldaten fehlen) |
-| 5 | Manchester United – RB Leipzig (8700187) | Over 2.5 | – | bestätigt mit Korrekturen · gerecht: ja · kein ⚠️ regelgerecht | 1:1 (API-Football) | **falsch** | offen (FootyStats-Spieldaten fehlen) |
+| 1 | Aston Villa – PSG (8700153) | Over 2.5 | Kader und Einsatzdaten fehlen im Topf; nur 2 Spiele je Spalte; PSG L5 Over 40 % | bestätigt mit Korrekturen · gerecht: ja | 1:1 · xG 2,25 : 1,26 · SoT 7 : 1 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
+| 2 | AEK Athens – Galatasaray (8700774) | BTTS Ja | knapper Tipp; Galatasaray wenige SoT (3,5 auswärts) und Tore über xG; Koita gesperrt, Varga fraglich | bestätigt mit Korrekturen · gerecht: ja | 3:3 · xG 1,5 : 2,29 · SoT 5 : 6 | richtig | Bild traf zu |
+| 3 | Napoli – Club Brugge (8700610) | Over 2.5 | Torprofil widersprüchlich (Napoli L5 Under 80 %); nur 2 Spiele je Spalte; Innenverteidigung offen | bestätigt · gerecht: ja | 2:1 · xG 1,9 : 2,15 · SoT 7 : 7 | richtig | Bild traf zu |
+| 4 | Roma – Sporting CP (8700614) | Over 2.5 | Sporting auswärts Over 0 %, zu null 100 % (2 Spiele); Trainerwechsel Sporting; Wesley fehlt neu; Tore über xG | bestätigt mit Korrekturen · gerecht: ja · Lehre 1 liegt vor (spräche für Over 2.5) | 0:0 · xG 1,42 : 1,35 · SoT 3 : 4 | **falsch** | Bild falsch → Lehre 3 |
+| 5 | Manchester United – RB Leipzig (8700187) | Over 2.5 | – | bestätigt mit Korrekturen · gerecht: ja · kein ⚠️ regelgerecht | 1:1 · xG 1,08 : 2,75 · SoT 5 : 7 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
 
 Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff; amtliche Aufstellungen noch offen):
 
@@ -65,16 +65,35 @@ Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff; amtliche Aufst
 - **Nr. 4:** Roma hat zu Hause Ball und Chancen und gibt Führungen her; Sporting trifft in jedem Spiel. Roma Over 2.5 gesamt 80 %, L10 90 %, xG zu Hause 2,33; Sporting auswärts xG dagegen 1,89, ohne eigenes Tor 0 %. Dagegen: Sporting auswärts zweimal zu null (vor dem Trainerwechsel), Tore beider über xG.
 - **Nr. 5:** Torreiche Spiele in allen Spalten beider Teams, offenes Spiel. Beide Over 2.5 gesamt 80 %, L10 90 %, L6 100 %; L10 Gegentore 2,8 (United) und 2,2 (Leipzig); Leipzig auswärts SoT gegen 8,5, ohne eigenes Tor 0 %; United neu ohne Yoro, Martínez, Tielemans. Dagegen: Gegentore beider über xG dagegen – nach xG rund 3,3 bis 3,6 Tore.
 
-Auswertung (08.12.2026, 22:30 UTC, vorläufig): FootyStats führte alle fünf Spiele noch ohne Endstand und
-ohne Spieldaten. Endstände deshalb von API-Football (alle „FT“); die Einordnung bleibt offen, bis die
-FootyStats-Spieldaten da sind (Spieldaten zur Einordnung nur von FootyStats).
+Auswertung (09.12.2026, 06:05 UTC, mit den Spieldaten von FootyStats; die Endstände stimmen mit den am
+08.12. von API-Football übernommenen überein):
 
-- **Stand:** 5 von 5 mit Endstand – 2 richtig, 3 falsch. Freigegebene Tipps (ohne ⚠️): 0 von 1 richtig
-  (Nr. 5). Tipps mit ⚠️: 2 von 4 richtig.
-- **Nr. 1 – falsch** (1:1; Tore 35. und 88. Minute). **Nr. 4 – falsch** (0:0). **Nr. 5 – falsch** (1:1;
-  Tore 33. und 63. Minute) – der einzige freigegebene Tipp. Fehlerforschung und Einordnung stehen aus.
-- **Nr. 2 – richtig** (3:3, beide trafen). **Nr. 3 – richtig** (2:1, drittes Tor per Elfmeter in der 81. Minute).
-- **Lehre 1** lag bei Nr. 4 vor und sprach für Over 2.5 – Endstand 0:0, die Lehre lag falsch.
+- **Stand:** 2 von 5 richtig. Freigegebene Tipps (ohne ⚠️): 0 von 1 richtig (Nr. 5). Tipps mit ⚠️:
+  2 von 4 richtig.
+- **Nr. 1 – falsch · Bild richtig – Ergebnis gegen die Chancen.** Spiel: xG 2,25 : 1,26 (zusammen 3,51 –
+  berechnet), Schüsse 20 : 13, Schüsse aufs Tor 7 : 1, Tore in der 35. und 88. Minute. Die Chancen für drei
+  Tore waren da, vor allem bei Villa (1 Tor aus 7 Schüssen aufs Tor) – wie das Bild sagte: PSG lässt
+  auswärts viel zu, Villa ist zu Hause gefährlich. Nicht zugetroffen hat der Satz zu PSGs Angriff
+  (1 Schuss aufs Tor, xG 1,26 gegen 2,21 der Spalte) und der Verlauf (Villa führte, nicht PSG). Im Topf
+  dagegen und genannt: PSG L5 Over 2.5 40 %, Kvaratskhelia und Doué fehlten (Gewicht fehlte). Keine Lehre.
+- **Nr. 4 – falsch · Bild falsch.** Spiel: xG 1,42 : 1,35 (zusammen 2,77 – berechnet; Liga Ø Tore 3,34),
+  Schüsse 13 : 13, Schüsse aufs Tor 3 : 4, kein Elfmeter, kein Platzverweis. Nicht zugetroffen: „Roma hat zu
+  Hause die Chancen (xG für 2,33, Schüsse aufs Tor 8,5)“ – Roma kam auf 1,42 und 3; es lief der im Bild
+  genannte andere Verlauf (Sporting verteidigt wie in Lens und Donezk). Im Topf dagegen: Romas Heimwert
+  stand auf 2 Spielen – xG 3,02 gegen Slovan Bratislava und 1,64 gegen Real Madrid; ohne das eine Spiel
+  liegt er am Liga Ø xG je Team (1,55). „2 Spiele je Spalte“ stand im ⚠️, das eine Spiel als Träger des
+  Werts war nicht benannt. Die Over-Quoten (gesamt 80 %, L10 90 %) standen auf Toren über den xG (2,4 bei
+  1,67) – genannt. Wesley fehlte neu (genannt; ob das den Angriff prägte, zeigen die Spieldaten nicht).
+  → Lehre 3 in der Lernliste.
+- **Nr. 5 – falsch · Bild richtig – Ergebnis gegen die Chancen.** Spiel: xG 1,08 : 2,75 (zusammen 3,83 –
+  berechnet), Schüsse 8 : 28, Schüsse aufs Tor 5 : 7, Tore in der 33. und 63. Minute. Ein offenes Spiel,
+  wie beschrieben; Leipzig hatte allein Chancen für fast drei Tore und traf einmal. Anders als im Bild
+  führte United. Keine Lehre. Der einzige freigegebene Tipp.
+- **Nr. 2 – richtig · Bild traf zu** (xG 1,5 : 2,29, Schüsse aufs Tor 5 : 6; beide trafen dreimal, AEK einmal
+  per Elfmeter; Platzverweis AEK in der 90+8. Minute nach allen Toren). **Nr. 3 – richtig · Bild traf zu**
+  (xG 1,9 : 2,15, Schüsse aufs Tor 7 : 7; drittes Tor per Elfmeter in der 81. Minute).
+- **Lehre 1** lag bei Nr. 4 vor und sprach für Over 2.5. Das Spiel hatte weniger Chancen, als die Spalten
+  erwarten ließen (xG 2,77 unter dem Ligaschnitt der Tore), Under 2.5 trug: Die Lehre lag falsch.
 
 ## 2026-12-08 · Batch 4
 
@@ -84,11 +103,11 @@ von Hand neu gebaut. Nr. 5: Teamfelder nur Champions League (2 Spiele je passend
 
 | Nr. | Spiel (ID) | Tipp | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
 |---|---|---|---|---|---|---|---|
-| 1 | Blackburn Rovers – Norwich City (8566612) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Blackburn zu Hause Gegentore unter xG dagegen (1,11 bei 1,59) bei SoT gegen 3,33, Over 3.5 zu Hause 11 %; Norwich L5 Over 40 %; Trainerbänke und Aufstellungen offen | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:2 (API-Football) | richtig | offen (FootyStats-Spieldaten fehlen) |
-| 2 | Millwall – Sheffield United (8566306) | BTTS Ja | knapper Tipp; Millwall zu Hause BTTS 33 %, ohne eigenes Tor 44 % (L5 60 %); Sheffield United auswärts SoT 3,78; Kitching und McGuinness nur fraglich | bestätigt mit Korrekturen · gerecht: ja | 2:2 (API-Football) | richtig | offen (FootyStats-Spieldaten fehlen) |
-| 3 | Queens Park Rangers – Wolverhampton Wanderers (8566305) | BTTS Ja | QPR zu Hause Gegentore unter xG dagegen (0,89 bei 1,14), SoT gegen 3,11; Wolves L10 Gegentore 0,6, zu null 40 %; QPR L5 1 Tor pro Spiel bei xG 1,76, gegen die obere Hälfte xG 1,28; Wolves-Angriff offen | bestätigt mit Korrekturen · gerecht: ja (auch blind Rang 1) · Lehre 1 liegt vor (spräche für Over 2.5 oder BTTS Ja) | 0:1 (API-Football) | **falsch** | offen (FootyStats-Spieldaten fehlen) |
-| 4 | Swansea City – Bolton Wanderers (8566608) | Over 2.5 | knapper Tipp (Heimsieg Swansea dicht dahinter); Swansea zu Hause zu null 56 %, Gegentore 0,56, Over zu Hause 56 % gegen 90 % auswärts; Dalby (7 Tore) und Sheehan fehlen Bolton neu; neuer Trainer bei Swansea; xG nur am Ligaschnitt | bestätigt mit Korrekturen · gerecht: ja (knapp) · Lehre 1 liegt vor (spräche für Over 2.5) | 1:2 (API-Football) | richtig | offen (FootyStats-Spieldaten fehlen) |
-| 5 | FC Barcelona – Manchester City (8700177) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Top-Spiel; City L5 Over 40 %, 4 Remis; Lamine Yamal und Pedri fehlen neu; nur 2 Spiele je Spalte; Barcelona Tore über xG (3,6 bei 2,32) | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:1 (API-Football) | richtig | offen (FootyStats-Spieldaten fehlen) |
+| 1 | Blackburn Rovers – Norwich City (8566612) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Blackburn zu Hause Gegentore unter xG dagegen (1,11 bei 1,59) bei SoT gegen 3,33, Over 3.5 zu Hause 11 %; Norwich L5 Over 40 %; Trainerbänke und Aufstellungen offen | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:2 · xG 1,01 : 1,11 · SoT 4 : 3 | richtig | Glück (Fall in der Lernliste) |
+| 2 | Millwall – Sheffield United (8566306) | BTTS Ja | knapper Tipp; Millwall zu Hause BTTS 33 %, ohne eigenes Tor 44 % (L5 60 %); Sheffield United auswärts SoT 3,78; Kitching und McGuinness nur fraglich | bestätigt mit Korrekturen · gerecht: ja | 2:2 · xG 0,81 : 2,01 · SoT 2 : 7 | richtig | Bild traf zu (Verlauf anders) |
+| 3 | Queens Park Rangers – Wolverhampton Wanderers (8566305) | BTTS Ja | QPR zu Hause Gegentore unter xG dagegen (0,89 bei 1,14), SoT gegen 3,11; Wolves L10 Gegentore 0,6, zu null 40 %; QPR L5 1 Tor pro Spiel bei xG 1,76, gegen die obere Hälfte xG 1,28; Wolves-Angriff offen | bestätigt mit Korrekturen · gerecht: ja (auch blind Rang 1) · Lehre 1 liegt vor (spräche für Over 2.5 oder BTTS Ja) | 0:1 · xG 1,38 : 1,34 · SoT 4 : 4 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
+| 4 | Swansea City – Bolton Wanderers (8566608) | Over 2.5 | knapper Tipp (Heimsieg Swansea dicht dahinter); Swansea zu Hause zu null 56 %, Gegentore 0,56, Over zu Hause 56 % gegen 90 % auswärts; Dalby (7 Tore) und Sheehan fehlen Bolton neu; neuer Trainer bei Swansea; xG nur am Ligaschnitt | bestätigt mit Korrekturen · gerecht: ja (knapp) · Lehre 1 liegt vor (spräche für Over 2.5) | 1:2 · xG 1,48 : 1,49 · SoT 2 : 6 | richtig | Bild traf zu (Verlauf anders) |
+| 5 | FC Barcelona – Manchester City (8700177) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Top-Spiel; City L5 Over 40 %, 4 Remis; Lamine Yamal und Pedri fehlen neu; nur 2 Spiele je Spalte; Barcelona Tore über xG (3,6 bei 2,32) | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:1 · xG 1,64 : 1,22 · SoT 6 : 6 | richtig | Bild traf zu |
 
 Kein Tipp freigegeben (alle fünf mit ⚠️).
 
@@ -100,18 +119,29 @@ Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff; amtliche Aufst
 - **Nr. 4:** Swansea zu Hause dicht (5 Gegentore in 9, aber xG dagegen 1,31), Bolton auswärts offen (Tore beider Teams 3,44); seit Swanseas Trainerwechsel 4 Spiele, alle Over. Over 2.5 Bolton auswärts 67 %, L10 70 % und 80 %, Bolton auswärts Gegentore 1,78. Dagegen: Swansea zu Hause Tore beider Teams 2,33; News sprechen eher für den Heimsieg.
 - **Nr. 5:** Barcelona hat Ball und Spiel, Over 2.5 100 % in allen Spalten, L10 3,2 Tore pro Spiel; City trifft in der Champions League immer, Over gesamt 80 %. Dagegen: gepaart mit den xG dagegen (1,05 und 0,76) nur Torniveau der Liga; City zuletzt 1:1, 2:0, 2:2, 2:2, 1:1.
 
-Auswertung (08.12.2026, 22:30 UTC, vorläufig): FootyStats führte alle fünf Spiele noch ohne Endstand und
-ohne Spieldaten. Endstände deshalb von API-Football (alle „FT“); die Einordnung bleibt offen, bis die
-FootyStats-Spieldaten da sind.
+Auswertung (09.12.2026, 06:05 UTC, mit den Spieldaten von FootyStats; die Endstände stimmen mit den am
+08.12. von API-Football übernommenen überein):
 
-- **Stand:** 5 von 5 mit Endstand – 4 richtig, 1 falsch. Freigegebene Tipps (ohne ⚠️): keine. Tipps mit
-  ⚠️: 4 von 5 richtig.
-- **Nr. 3 – falsch** (0:1; Tor in der 81. Minute) – der im Bild genannte andere Verlauf („der Gast gewinnt
-  ohne Gegentor“). Fehlerforschung und Einordnung stehen aus.
-- **Nr. 1 – richtig** (2:2; 0:2 nach 50 Minuten, Blackburn glich in der 70. und 72. Minute aus).
-  **Nr. 2 – richtig** (2:2; Millwall führte 2:0, Sheffield United traf in der 84. und 90. Minute – der
-  Verlauf lief umgekehrt zum Bild). **Nr. 4 – richtig** (1:2; Bolton gewann ohne Sheehan und Dalby, das
-  dritte Tor fiel per Elfmeter in der 88. Minute – das Bild sah Swansea vorn). **Nr. 5 – richtig** (2:1).
-  Ob „Bild traf zu“ oder „Glück“, wird mit den FootyStats-Spieldaten eingeordnet.
-- **Lehre 1** lag bei Nr. 3 vor (sprach für Over 2.5 oder BTTS Ja – Endstand 0:1, die Lehre lag falsch)
-  und bei Nr. 4 (sprach für Over 2.5 – Endstand 1:2, die Lehre lag richtig).
+- **Stand:** 4 von 5 richtig. Freigegebene Tipps (ohne ⚠️): keine. Tipps mit ⚠️: 4 von 5 richtig.
+- **Nr. 3 – falsch · Bild richtig – Ergebnis gegen die Chancen.** Spiel: xG 1,38 : 1,34, Schüsse 12 : 12,
+  Schüsse aufs Tor 4 : 4, Tor in der 81. Minute. Ein enges Spiel mit Chancen für beide, wie beschrieben;
+  Queens Park Rangers blieb mit xG 1,38 und 4 Schüssen aufs Tor ohne Tor. Eingetreten ist der im Bild
+  genannte andere Verlauf (der Gast gewinnt ohne Gegentor). Queens Park Rangers’ xG lag beim Wert gegen
+  die obere Tabellenhälfte (1,28), nicht beim Heimwert (1,92) – das stand im Dagegen und im ⚠️. Keine Lehre.
+- **Nr. 1 – richtig · Glück.** Spiel: xG 1,01 : 1,11 (zusammen 2,12 – berechnet; Liga Ø Tore 2,85), Schüsse
+  7 : 9, Schüsse aufs Tor 4 : 3 – vier Tore aus sieben Schüssen aufs Tor. Das Bild sagte „Chancen entstehen
+  auf beiden Seiten“ (xG für 1,57 und 1,77); das Spiel hatte wenige. Nach den Chancen lief der andere
+  Verlauf (eng, höchstens zwei Tore). Im Topf dagegen, genannt und im ⚠️: Blackburn lässt zu Hause wenige
+  Schüsse aufs Tor zu (3,33), Over 3.5 zu Hause 11 %, Norwich dreimal 1:1 in Folge. Fall in der Lernliste;
+  aus „Glück“ entsteht keine Lehre.
+- **Nr. 2 – richtig · Bild traf zu (Verlauf anders).** Spiel: xG 0,81 : 2,01, Schüsse aufs Tor 2 : 7,
+  Ballbesitz 39 : 61 %. Beide trafen, wie getippt, und Sheffield United hatte die Chancen dafür. Anders als
+  im Bild hatte Sheffield United Ball und Spiel; Millwall traf zweimal aus zwei Schüssen aufs Tor und blieb
+  unter seinen Heimwerten (xG für 1,55, Schüsse aufs Tor 4,78); Sheffield United traf erst in der 84. und
+  90+3. Minute.
+- **Nr. 4 – richtig · Bild traf zu (Verlauf anders).** Spiel: xG 1,48 : 1,49 (zusammen 2,97 – berechnet),
+  Schüsse aufs Tor 2 : 6, Ballbesitz 69 : 31 %. Die Chancen für drei Tore waren da. Anders als im Bild
+  gewann Bolton; Swansea traf nur per Elfmeter in der 88. Minute – „Swansea trifft mehrfach“ traf nicht zu.
+- **Nr. 5 – richtig · Bild traf zu** (xG 1,64 : 1,22, Schüsse aufs Tor 6 : 6, Ballbesitz 58 : 42 %).
+- **Lehre 1** lag bei Nr. 3 vor (sprach für Over 2.5 oder BTTS Ja): Der Tipp BTTS Ja verlor gegen die
+  Chancen – das zählt nicht gegen die Lehre. Bei Nr. 4 (sprach für Over 2.5) lag sie richtig.
