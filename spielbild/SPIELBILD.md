@@ -5,7 +5,7 @@ ersetzen“). Das frühere System, seine Tabellen, Berichte und Auswertungen sin
 nicht mehr herangezogen: keine alten Analysen, keine alten Trefferquoten, keine früheren Fassungen –
 auch nicht aus dem Verlauf des Repositorys. Jede Analyse entsteht neu aus dem Topf des Spiels.
 
-Aus zwei Töpfen – **Daten** (FootyStats) und **News** (API-Football, Sportmonks, Sports Mole,
+Aus zwei Töpfen – **Daten** (FootyStats) und **News** (API-Football, Sports Mole,
 Länderquellen) – entsteht je Spiel ein Bild davon, wie das Spiel gespielt wird. Aus dem Bild werden die
 sechs Märkte bewertet: **Heimsieg, Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein**. Ein
 Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
@@ -23,9 +23,9 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
      und der Tipp bekommt ⚠️.
    - Weicht FootyStats von der Tabelle bei API-Football ab → erst klären, welche Quelle stimmt, und es in
      der Analyse nennen. Meist ist ein Spiel in einer Quelle noch nicht verbucht.
-   - Ist API-Football oder Sportmonks nicht zugeordnet, fehlt dieser Teil des News-Topfs. Dann steht in
+   - Ist API-Football nicht zugeordnet, fehlt dieser Teil des News-Topfs. Dann steht in
      der Analyse „fehlt“, und die Länderquellen tragen die News allein. Nie raten.
-3. **News vervollständigen.** Sports Mole und die Ausfälle beider Datenanbieter stehen schon im Topf.
+3. **News vervollständigen.** Sports Mole und die Ausfälle laut API-Football stehen schon im Topf.
    Dazu je Team mindestens eine Quelle aus dem Land des Wettbewerbs lesen (Tabelle am Ende des Topfs,
    aus `quellen.md`), in der Landessprache, per Websuche oder direktem Abruf – **mit dem Stand des
    Spieltags**: die neueste Fassung der voraussichtlichen Aufstellungen und, wo es sie gibt, die
@@ -99,11 +99,12 @@ Teams deutlich auseinander, gleicht sich ein Teil davon eher aus. Werte auf weni
 
 ## Der News-Topf: was gelesen wird
 
-Im Topf stehen je Team: Ausfälle laut API-Football und Sportmonks nebeneinander, das **Gewicht** jedes
+Im Topf stehen je Team: Ausfälle laut API-Football, das **Gewicht** jedes
 Spielers (Position, Einsätze, Startelf, Ligaminuten und ihr Anteil, Tore, Vorlagen, Rang nach Minuten),
 die 16 meistgenutzten Spieler, die Aufstellung (sobald vorhanden) mit den fehlenden Stammkräften, der
-Trainer mit Amtsantritt, Ruhetage, Spiele der letzten 14 und 30 Tage, die nächsten Spiele, Wetter,
-Stadion, Schiedsrichter und die Sports-Mole-Vorschau im Wortlaut.
+Trainer laut API-Football (nur eine Quelle – über die Presse prüfen), Ruhetage, Spiele der letzten 14
+und 30 Tage, die nächsten Spiele, Stadion, Schiedsrichter und die Sports-Mole-Vorschau im Wortlaut.
+Wetter steht nicht im Topf („fehlt“), solange es keine Länderquelle nennt.
 
 ### News-Liste
 
@@ -134,8 +135,10 @@ Jede Meldung, die ins Bild einfließt, steht in der Analyse als Zeile:
   Stammspieler, der laut Quelle auf der Bank beginnt, zählt wie ein Ausfall mit Status „fraglich“.
   Nie schreiben, die Stammelf spiele, solange eine Quelle einen Zweikampf nennt.
 - **Trainerwechsel:** Die Saisonfelder beschreiben dann zum Teil eine andere Mannschaft. Der Topf nennt
-  den Amtsantritt (Sportmonks) und die Zahl der Ligaspiele seitdem; diese Spiele in der Spielliste
-  gesondert lesen (Ergebnisse, Tore, xG – als „berechnet“). Es sind wenige Spiele.
+  den Amtsantritt nicht verlässlich (API-Football führt oft mehrere offene Einträge). Ob der Trainer in
+  dieser Saison gewechselt hat und seit wann, kommt aus den Länderquellen des News-Agenten, mit Datum und
+  Quelle; die Ligaspiele seitdem in der Spielliste gesondert lesen (Ergebnisse, Tore, xG – als
+  „berechnet“). Es sind wenige Spiele. Nennt keine Quelle den Amtsantritt, steht „fehlt“.
 - **Belastung und Rotation:** wenige Ruhetage, viele Spiele in 14 Tagen, ein wichtiges Spiel in den
   nächsten Tagen (Europapokal, Pokal). Rotation ist eine Vermutung, solange keine Quelle sie nennt.
 - **Lage in der Tabelle:** was für beide Teams auf dem Spiel steht – nur aus Tabelle und Quellen.
@@ -374,7 +377,7 @@ wird nichts geraten.
 ```
 ## Batch X · Nr. Y – Heim – Gast (Spiel FOOTYSTATS-ID)
 Liga · Anpfiff · Stand des Topfs · Aufstellungen: amtlich / noch offen
-Quellen: FootyStats ✓ · API-Football ✓/fehlt · Sportmonks ✓/fehlt · Sports Mole ✓/fehlt · Länderquellen: …
+Quellen: FootyStats ✓ · API-Football ✓/fehlt · Sports Mole ✓/fehlt · Länderquellen: …
 
 News-Liste (Tabelle)
 Prüfung je Feldgruppe – Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Form und Gegner, News,
@@ -470,8 +473,9 @@ nie ein fester Grenzwert.
 
 - **Präzise heißt hier:** das richtige Spiel, jede Zahl belegt, jede Meldung an der Quelle geprüft,
   das Bild von einem zweiten Blick gegengelesen. Es heißt nicht, dass das Ergebnis sicher ist.
-- **Sportmonks** deckt nur die Ligen des gebuchten Pakets ab (am 06.12.2026: Testphase bis 18.12.2026,
-  u. a. Bundesliga, 2. Bundesliga, Serie A, La Liga, Ligue 1 – nicht die Premier League).
+- **Aufstellungen:** Die Tipps werden vor der amtlichen Aufstellung abgegeben (Nutzer 09.12.). Jede
+  Analyse steht deshalb auf gemeldeten Ausfällen und voraussichtlichen Aufstellungen, nie auf der
+  amtlichen Elf – „Aufstellungen: noch offen“ ist der Normalfall.
 - **API-Football** meldet Ausfälle in kleinen Ligen lückenhaft. „Keine gemeldet“ heißt nicht „alle fit“.
 - **Länderquellen:** Manche Seiten sperren den direkten Abruf (kicker, L'Équipe, Transfermarkt);
   dann bleibt die Websuche. Was nicht gelesen werden konnte, steht als „fehlt“ in der Analyse.

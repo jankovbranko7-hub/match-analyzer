@@ -5,13 +5,12 @@ Neue Quelle = neue Zeile. Spalte „Abruf“: „direkt“ = am 06.12.2026 von h
 sperrt den direkten Abruf, Inhalt über die Websuche lesen; „ungeprüft“ = noch nicht getestet.
 
 Reihenfolge der Verlässlichkeit: Verein und Liga selbst (Pressekonferenz, amtliche Sperren) → führende
-Zeitung des Landes → Datenanbieter (API-Football, Sportmonks) → Vorschauseiten (Sports Mole).
+Zeitung des Landes → Datenanbieter (API-Football) → Vorschauseiten (Sports Mole).
 
 | Land | Quelle | Adresse | Wofür | Abruf |
 |---|---|---|---|---|
 | Überall | Sports Mole | sportsmole.co.uk/football/preview/ | Vorschau, Team News, mögliche Aufstellungen (liest das Skript) | direkt |
 | Überall | API-Football | v3.football.api-sports.io | Ausfälle, Aufstellung, Kader, Spielplan (liest das Skript) | direkt |
-| Überall | Sportmonks | api.sportmonks.com | Ausfälle mit Art und Dauer, Aufstellung, Wetter (liest das Skript; nur Ligen im Paket) | direkt |
 | Überall | Vereinsseite und Pressekonferenz des Trainers | Websuche „<Verein> Pressekonferenz“ in der Landessprache | Wer fehlt, wer kehrt zurück – die Aussage aus erster Hand | Suche |
 | Überall | Transfermarkt | transfermarkt.de | Verletzte und Gesperrte je Verein, Sperren nach Karten | Suche |
 | Überall | UEFA | uefa.com | Europapokal: Vorschau, Sperren, mögliche Aufstellungen | ungeprüft |

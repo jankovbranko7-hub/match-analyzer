@@ -73,8 +73,8 @@ Vorschlag hin. Die Lernliste ist keine Regel: Spielbild, Tipp und ⚠️ entsteh
 - FootyStats: Der Key liegt in dieser Umgebung als `APIKEY`; Aufruf
   `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py ID … --ordner ausgabe/DATUM`. Fehlt er: dem
   Nutzer sagen, dass er ihn in den Umgebungseinstellungen hinterlegen soll.
-- API-Football (`v3.football.api-sports.io`) braucht hier keinen Schlüssel (der Proxy setzt ihn);
-  Sportmonks nimmt `SPORTMONKS_API_TOKEN` aus der Umgebung.
+- API-Football (`v3.football.api-sports.io`) braucht hier keinen Schlüssel (der Proxy setzt ihn).
+  Sportmonks gehört nicht mehr zum System (Nutzer 09.12.: „Sportmonks weg“).
 - Schlüssel **nie** im Chat erfragen, ausgeben, loggen, in eine Datei schreiben oder committen.
 - Ein `HTTP 417` ist das Stundenlimit von FootyStats – dann warten.
 - `ausgabe/` wird nicht committet; `spielbild/protokoll.md` und `spielbild/lernliste.md` schon – nach
