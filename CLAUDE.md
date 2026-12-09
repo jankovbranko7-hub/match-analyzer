@@ -35,8 +35,15 @@ Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“. Am System wird
 wenn der Nutzer es verlangt.
 
 **Spiele kommen als Batch:** je Analyse ein Batch mit 5 Spielen, nummeriert. Jedes Spiel heißt
-„Batch X · Nr. Y“ – nichts vertauschen. Im Chat: Übersicht (Spiel | Tipp | ⚠️ Gefahr | Prüfung) mit
+„Batch X · Nr. Y“ – nichts vertauschen. Im Chat: Übersicht (Spiel | Tipp | Quote (nötig) | ⚠️ Gefahr | Prüfung) mit
 fünf Tipps und die Liste der freigegebenen Tipps; die vollständige Analyse je Spiel als Datei.
+
+**Quote, Abgabe-Liste, schlankere Prüfung** (Nutzer 09.12.: „Ja“ auf den Vorschlag): Unter jedem Tipp
+und im Protokoll stehen die Quote aus dem Topf und die nötige Trefferquote (100 / Quote) – nur Anzeige,
+nie Grund für Tipp oder ⚠️; jede Auswertung nennt die Bilanz in Einheiten (1 Einheit je Tipp). Vor der
+Prüfung wird die Abgabe-Liste aus `SPIELBILD.md` durchgegangen (xG gepaart, Tore gegen xG im Dagegen,
+Vorrang begründet, „knapper Tipp“ im ⚠️). Der Prüf-Agent rechnet nicht mehr jede Zahl nach: Das macht
+`zahlencheck.py`; er prüft die tragenden Zahlen auf Zeile, Spalte und Team.
 
 **Auswerten – je Batch, sofort** (Nutzer 06.12.): Jeder Tipp kommt nach der Ausgabe in
 `spielbild/protokoll.md`. Sobald alle Spiele eines Batches beendet sind – spätestens vor dem nächsten

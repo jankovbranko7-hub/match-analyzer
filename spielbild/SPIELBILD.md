@@ -35,7 +35,8 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
 4. **Spielbild schreiben** – die sieben Fragen unten, jede mit Feld und Zahl aus dem Topf.
 5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
 6. **Tipp abgeben, dann ⚠️ setzen.** Jedes Spielbild bekommt genau einen Tipp aus den sechs Wettarten
-   – erst der Tipp nur aus dem Bild, dann das Warnsignal.
+   – erst der Tipp nur aus dem Bild, dann das Warnsignal. Danach die **Abgabe-Liste** durchgehen
+   (Abschnitt unten) und die Quote des Tipps als Anzeige darunter setzen.
 7. **Gegenprüfung** durch den Prüf-Agenten: Er bestätigt den Tipp nicht einfach, er prüft, ob der Tipp
    dem gerecht wird, was aus Analyse und Spielbild entsteht. Sein Vermerk steht in der Analyse.
 8. **Ausgabe** – erst, wenn Tipp und Prüfung feststehen, der Abgleich mit den Lehren auf Probe
@@ -68,6 +69,9 @@ Aufstellungen gibt es erst rund eine Stunde vor Anpfiff – steht in der Analyse
   feststehen – nie, um Spielbild, Märkte, Tipp oder ⚠️ zu bilden.
 - **Quoten und Vorhersagen Dritter** (FootyStats-Potentiale, API-Football, „We say“ von Sports Mole)
   sind Gegenprobe, nie Grundlage. Weicht der Tipp deutlich vom Markt ab, steht in der Analyse, warum.
+  Die Quote des Tipps und die nötige Trefferquote (100 / Quote, berechnet) stehen als **Anzeige** unter
+  dem Tipp und im Protokoll (Nutzer 09.12.). Sie zeigen, was der Preis verlangt; sie ändern weder den
+  Tipp noch das ⚠️ und sind keine Schwelle.
 
 ## Der Daten-Topf: was gelesen wird
 
@@ -242,6 +246,25 @@ Gegners und wenn weder die Teamfelder noch die News ein Risiko zeigen; dann steh
 **Freigegeben** ist ein Tipp ohne ⚠️. Ein Tipp mit ⚠️ bleibt der Tipp des Spiels – er ist nur nicht
 freigegeben.
 
+## Abgabe-Liste
+
+Vier Punkte, die der Prüf-Agent in den ersten Batches wiederholt korrigieren musste (Nutzer 09.12.).
+Sie werden je Spiel durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Gegenprüfung beginnt:
+
+1. **xG gepaart.** Over/Under und BTTS sind mit den xG für des einen und den xG dagegen des anderen
+   begründet, je in der passenden Spalte, und gegen Liga Ø xG je Team gelesen – nie nur die xG für
+   beider Teams addiert und gegen Liga Ø Tore gehalten.
+2. **Tore gegen xG im Dagegen.** Trifft ein Team über seinen xG oder kassiert es unter seinen xG
+   dagegen, und stützt dieser Torwert den Tipp, steht das in der Tabelle der sechs Märkte im Dagegen
+   des getippten Marktes.
+3. **Vorrang begründet.** Zu jedem Markt, der knapp hinter dem Tipp liegt, steht ein Satz mit Feld und
+   Zahl, warum der Tipp davor liegt.
+4. **„Knapper Tipp“ im ⚠️.** Heißt es in der Wahl „knapp“, „fast gleich“ oder „kein Markt dominiert“,
+   steht „knapper Tipp“ im ⚠️.
+
+Die Liste ändert keinen Tipp und ist keine Schwelle. Sie stellt sicher, dass geschrieben steht, was
+die Abschnitte oben schon verlangen.
+
 ## Gegenprüfung
 
 **Je Batch arbeitet ein einziger Agent – für News und Prüfung derselbe** (Nutzer 06.12.: „je Batch der
@@ -269,9 +292,13 @@ dem gerecht wird, was aus Analyse und Spielbild entsteht:
 1. **Blind zuerst.** Er liest je Spiel nur den Topf, schreibt sein eigenes Spielbild und seine eigene
    Rangfolge der sechs Märkte auf – und öffnet erst dann den Abschnitt dieses Spiels in der Analyse
    (nie die ganze Batch-Datei auf einmal).
-2. **Richtigkeit.** Identität des Spiels, jede Zahl gegen den Topf, die tragenden Zahlen frisch gegen
+2. **Richtigkeit.** Identität des Spiels, die Zahlen gegen den Topf, die tragenden Zahlen frisch gegen
    die API, jede Meldung der Analyse gegen seine News-Liste und den neuesten Stand, und ob etwas
-   Wichtiges fehlt.
+   Wichtiges fehlt. Bei den Zahlen rechnet er nicht mehr jede einzeln nach (Nutzer 09.12.; das schont
+   das Limit): `zahlencheck.py` zeigt, was im Topf nicht vorkommt, und er klärt jede gemeldete Zahl.
+   Selbst prüft er nur die **tragenden Zahlen** – die des Spielbilds, des Tipp-Satzes und des Dafür
+   und Dagegen beim Tipp und beim zweitbesten Markt – auf richtige Zeile, richtige Spalte und
+   richtiges Team, denn das sieht das Skript nicht.
 3. **Ist der Tipp gerecht?** Passt der Tipp zu den Sätzen des Spielbilds? Ist er in der Tabelle der
    sechs Märkte der stärkste, und stimmt die Tabelle mit der Prüfung je Feldgruppe überein? Steht er
    auch in der eigenen Rangfolge des Agenten vorn? Nennt die Begründung die Zahlen, auf denen er
@@ -297,8 +324,8 @@ Analyse, die im Topf nicht vorkommen.
 Jedes Spiel heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen. Ein Batch
 ergibt fünf Spielbilder und fünf Tipps.
 
-**Im Chat:** oben die Übersicht je Nummer – Spiel | Tipp | ⚠️ Gefahr | Prüfung –, in jeder Zeile ein
-Tipp; danach die Liste der freigegebenen Tipps (ohne ⚠️). Lässt sich ein Spiel nicht zuordnen oder
+**Im Chat:** oben die Übersicht je Nummer – Spiel | Tipp | Quote (nötig) | ⚠️ Gefahr | Prüfung –, in
+jeder Zeile ein Tipp; danach die Liste der freigegebenen Tipps (ohne ⚠️). Lässt sich ein Spiel nicht zuordnen oder
 kein Topf bauen, gibt es kein Spielbild und damit keinen Tipp – das steht mit Grund in der Zeile, es
 wird nichts geraten.
 
@@ -316,6 +343,7 @@ Spielbild (drei bis fünf Sätze)
 Die sechs Märkte (Tabelle: Markt | dafür | dagegen | Einstufung)
 **Tipp:** Wettart (bei Siegwetten mit Team) – ein Satz mit den tragenden Zahlen
 ⚠️ **Gefahr:** … (nur bei echtem Warnsignal, mit Feld und Zahl)
+Quote des Tipps: … · nötige Trefferquote … % (berechnet: 100 / Quote) – nur Anzeige
 Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund
 Prüfvermerk: Urteil des Prüf-Agenten · Tipp gerecht: ja / nein · seine eigene Rangfolge der Märkte ·
   was korrigiert wurde
@@ -329,19 +357,26 @@ falschen Tipps **sofort** erforscht, und beim nächsten Mal wird nachgesehen, ob
 Am System selbst wird nur mit seiner Freigabe geändert.
 
 **Tipp-Protokoll.** Nach der Ausgabe eines Batches steht jeder Tipp in `spielbild/protokoll.md`:
-Datum, Batch · Nr., Spiel mit FootyStats-ID, Tipp, ⚠️ mit Grund (oder „–“), Prüfung, dazu das Bild in
+Datum, Batch · Nr., Spiel mit FootyStats-ID, Tipp, Quote des Tipps aus dem Topf mit der nötigen
+Trefferquote, ⚠️ mit Grund (oder „–“), Prüfung, dazu das Bild in
 einem Satz und die tragenden Zahlen mit dem wichtigsten Dagegen. Das Protokoll wird committet; der
 Ordner `ausgabe/` bleibt nicht erhalten.
 
 **Auswerten – je Batch, sofort.** Ein Batch wird ausgewertet, sobald alle seine Spiele beendet sind,
 ohne dass der Nutzer es sagen muss – spätestens zu Beginn des nächsten Batches, vor der neuen Analyse.
-`FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py ID="Tipp" …` holt je Spiel Endstand, Tore
+`FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py ID="Tipp"@Quote …` holt je Spiel Endstand, Tore
 nach Minuten, xG, Schüsse, Schüsse aufs Tor, Ballbesitz, Elfmetertore und Platzverweise und sagt, ob
 der Tipp richtig war. Ergebnis, „Tipp richtig“ und Einordnung kommen ins Protokoll; im Chat steht die
 Auswertung als Tabelle (Nr. | Spiel | Tipp | Ergebnis | richtig? | Einordnung | Lehre auf Probe).
 Sagt der Nutzer „auswerten“ mit einem Zeitraum, wird dieser Zeitraum aus dem Protokoll zusammengefasst
 – nur Tipps dieses Systems. Die Trefferquote gilt den **freigegebenen Tipps** (ohne ⚠️); die Tipps
 mit ⚠️ werden getrennt daneben ausgewiesen – sie zeigen, ob die Warnzeichen richtig sitzen.
+
+**Bilanz in Einheiten** (Nutzer 09.12.). Zu jeder Auswertung gehört die Bilanz bei 1 Einheit je Tipp:
+richtig = Quote − 1, falsch = −1, mit der Quote aus dem Protokoll; je Batch und gesamt, freigegebene
+Tipps und Tipps mit ⚠️ getrennt. `ergebnis.py` rechnet sie, wenn die Quote mitgegeben wird
+(`ID="Tipp"@Quote`). Nennt der Nutzer die Quote, die er tatsächlich bekommen hat, zählt diese. Die
+Bilanz ist Anzeige – aus ihr wird kein Tipp und keine Schwelle.
 
 **Fehlerforschung – sofort, zu jedem falschen Tipp.** In derselben Auswertung, mit Feld und Zahl:
 
