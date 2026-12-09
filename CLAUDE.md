@@ -53,9 +53,22 @@ jetzt“): Bei den sechs Märkten gelten die vier Lesarten aus `SPIELBILD.md` �
 tragen Over oder Under nur klar ab vom Ligaschnitt. Qualitativ gelesen, ohne Grenzwert. Jede
 Auswertung zählt je Lesart weiter mit; gestrichen wird nur mit dem Ja des Nutzers.
 
+**News streng, Abgleich nach dem Spiel, zwei xG-Quellen** (Nutzer 09.12.: „Noch offen alles ja“):
+„Bestätigt“ ist eine Meldung nur aus erster Hand (Verein, Verband, Trainer wörtlich aus der
+Pressekonferenz vor dem Spiel), selbst gelesen und mit Datum – ein Suchauszug bestätigt nie. Jede
+Meldung der News-Liste trägt eine Erwartung (fehlt · spielt · Bank · offen); `newscheck.py` gleicht sie
+in jeder Auswertung mit der tatsächlichen Aufstellung ab, und eine falsche Meldung, auf der Bild oder
+Tipp standen, wird als „News falsch“ erforscht – auch bei gewonnenem Tipp. „Bild richtig – Ergebnis
+gegen die Chancen“ gilt nur, wenn die xG von FootyStats und API-Football es beide zeigen; sonst
+„unklar“. Für die Lesarten zur jüngsten Form gilt in Ligaspielen L5 nur aus dem Wettbewerb.
+
+**Nicht im System** (Nutzer 09.12.): Sportmonks, Trainerwechsel, Wetter, ein Aufstellungs-Check kurz vor
+dem Anpfiff (die Tipps werden vorher abgegeben).
+
 **Auswerten – je Batch, sofort** (Nutzer 06.12.): Jeder Tipp kommt nach der Ausgabe in
 `spielbild/protokoll.md`. Sobald alle Spiele eines Batches beendet sind – spätestens vor dem nächsten
-Batch –, wird er ausgewertet (`spielbild/ergebnis.py`), ohne dass der Nutzer es sagen muss. „Auswerten“
+Batch –, wird er ausgewertet (`spielbild/ergebnis.py`, `spielbild/newscheck.py`), ohne dass der Nutzer
+es sagen muss. „Auswerten“
 mit Zeitraum fasst das Protokoll zusammen – nur Tipps dieses Systems. Die Trefferquote gilt den
 freigegebenen Tipps (ohne ⚠️); die Tipps mit ⚠️ stehen getrennt daneben.
 
@@ -73,8 +86,9 @@ Vorschlag hin. Die Lernliste ist keine Regel: Spielbild, Tipp und ⚠️ entsteh
 - FootyStats: Der Key liegt in dieser Umgebung als `APIKEY`; Aufruf
   `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py ID … --ordner ausgabe/DATUM`. Fehlt er: dem
   Nutzer sagen, dass er ihn in den Umgebungseinstellungen hinterlegen soll.
-- API-Football (`v3.football.api-sports.io`) braucht hier keinen Schlüssel (der Proxy setzt ihn).
-  Sportmonks gehört nicht mehr zum System (Nutzer 09.12.: „Sportmonks weg“).
+- API-Football (`v3.football.api-sports.io`) ist ein zweiter Datenanbieter neben FootyStats (eigenes Abo,
+  hier als verbundener Dienst eingerichtet): braucht keinen Schlüssel, der Proxy setzt ihn. Fällt er
+  weg, fehlen Ausfälle, Kader, Belastung, die zweite xG-Quelle und der Abgleich mit der Aufstellung.
 - Schlüssel **nie** im Chat erfragen, ausgeben, loggen, in eine Datei schreiben oder committen.
 - Ein `HTTP 417` ist das Stundenlimit von FootyStats – dann warten.
 - `ausgabe/` wird nicht committet; `spielbild/protokoll.md` und `spielbild/lernliste.md` schon – nach
