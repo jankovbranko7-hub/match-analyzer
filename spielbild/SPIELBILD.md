@@ -30,7 +30,7 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
    aus `quellen.md`), in der Landessprache, per Websuche oder direktem Abruf – **mit dem Stand des
    Spieltags**: die neueste Fassung der voraussichtlichen Aufstellungen und, wo es sie gibt, die
    amtliche Kaderliste des Vereins. Ergebnis ist die **News-Liste** (siehe unten). Wird dafür ein Agent
-   eingesetzt, dann **der eine Agent des Batches** für alle fünf Spiele – derselbe, der später prüft
+   eingesetzt, dann **der eine Agent des Batches** für alle Spiele des Batches – derselbe, der später prüft
    (siehe „Gegenprüfung“); nie ein Agent je Spiel.
 4. **Spielbild schreiben** – die sieben Fragen unten, jede mit Feld und Zahl aus dem Topf.
 5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
@@ -309,12 +309,12 @@ die Abschnitte oben schon verlangen.
 nicht stark belastet werden). Es ist der Agent `spielbild-pruefer` (`.claude/agents/spielbild-pruefer.md`);
 nie ein Agent je Spiel, nie ein zweiter daneben. Er hat zwei Aufträge nacheinander:
 
-- **Auftrag A – News (Schritt 3), vor der Analyse.** Er bekommt die Pfade der fünf Töpfe, liest für
-  alle fünf Spiele nacheinander die Länderquellen und schreibt je Spiel die Datei `news_<ID>.md` in den
+- **Auftrag A – News (Schritt 3), vor der Analyse.** Er bekommt die Pfade aller Töpfe des Batches, liest für
+  alle Spiele nacheinander die Länderquellen und schreibt je Spiel die Datei `news_<ID>.md` in den
   Ordner des Batches. Zurück gibt er je Spiel nur eine Kurzfassung.
 - **Auftrag B – Gegenprüfung (Schritt 7), nach der Analyse.** Derselbe Agent wird fortgesetzt, sobald
-  alle fünf Analysen fertig sind. Er bekommt den Pfad der Batch-Datei und nicht die Begründung im Chat,
-  prüft die fünf Spiele nacheinander, jedes für sich und vollständig, und gibt je Spiel einen eigenen
+  alle Analysen des Batches fertig sind. Er bekommt den Pfad der Batch-Datei und nicht die Begründung im Chat,
+  prüft die Spiele nacheinander, jedes für sich und vollständig, und gibt je Spiel einen eigenen
   Bericht. Die Analysen hat er bis dahin nicht gesehen. Die Quellen der News hat er selbst gelesen; in
   der Prüfung sucht er je Team nur noch nach neueren Meldungen und den amtlichen Aufstellungen und
   prüft, ob die Analyse seine News-Liste richtig übernommen hat.
@@ -357,9 +357,12 @@ Analyse, die im Topf nicht vorkommen.
 
 ## Ausgabe
 
-**Spiele kommen als Batch:** je Analyse ein Batch mit 5 Spielen, nummeriert 1 bis 5 (Nutzer 06.12.).
-Jedes Spiel heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen. Ein Batch
-ergibt fünf Spielbilder und fünf Tipps.
+**Spiele kommen als Batch:** Ein Batch sind die Spiele, die der Nutzer in einer Nachricht schickt –
+so viele, wie er schickt, meist fünf oder sechs (Nutzer 09.12.: „ich sende einfach Spiele 5-6 oder so
+auf einmal“; vorher fest fünf). Sie werden in seiner Reihenfolge von 1 an nummeriert. Jedes Spiel
+heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen. Jedes Spiel bekommt sein
+Spielbild und seinen Tipp. Es bleibt bei einem einzigen Agenten je Batch, wie viele Spiele es auch
+sind; mehr Spiele kosten entsprechend mehr vom Limit.
 
 **Im Chat:** oben die Übersicht je Nummer – Spiel | Tipp | Quote (nötig) | ⚠️ Gefahr | Prüfung –, in
 jeder Zeile ein Tipp; danach die Liste der freigegebenen Tipps (ohne ⚠️). Lässt sich ein Spiel nicht zuordnen oder
