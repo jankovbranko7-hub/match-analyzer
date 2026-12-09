@@ -7,6 +7,8 @@ Eine Regel bekommt den Stand VOR dem Spiel (modell.verlauf) und sagt, auf welche
 Ob sie etwas taugt, entscheidet allein backtest.py.
 """
 MIN_SPIELE = 8     # so viele Saisonspiele braucht ein Team, bevor eine Saison-Quote zaehlt (Lesart)
+EUROPA_TAGE = 4.5  # "kurz nach dem Europapokal": Donnerstagabend bis Montagabend (Lesart)
+XG_LUECKE = 3.0    # so viele Tore "zu wenig" gegenueber den xG in den letzten 10 Spielen (Lesart)
 
 REGELN = {
     'B1': ('#TOTP: Top-3-Team mit 2+ Toren in mind. 75 % der Spiele -> Sieg', 'Kap. 5, #TOTP, Prompt 1'),
@@ -19,9 +21,9 @@ REGELN = {
     'B7b': ('wie B7, dazu ausgeglichene Quoten und zwei torarme Teams -> Remis', 'Kap. 5, Draw Indicators (Lesart: Heim- und Gastquote höchstens 0.40 auseinander, beide Teams unter 2.5 Toren je Spiel)'),
     'B8': ('Tor in der 1. Halbzeit in mind. 70 % der Spiele beider Teams -> 1. Halbzeit Over 0.5', 'Kap. 7, Swiss Super League; Kap. 5, First-Half'),
     'B9': ('Under 2.5 in mind. 65 % der Spiele beider Teams -> Under 2.5', 'Kap. 5, Over/Under, Prompt 2 (Lesart: je Team statt je Liga)'),
-    'B10': ('Team mit deutlich mehr xG als Toren (letzte 10: mind. 3 Tore „zu wenig“) -> Sieg dieses Teams', 'Kap. 1, xG; Kap. 6, Value, Prompt 1 (Lesart: Schwelle 3 Tore)'),
-    'B11': ('Gegner eines Teams, das höchstens 4 Tage zuvor im Europapokal spielte -> Sieg des ausgeruhten Teams', 'Kap. 3, Prompt 3; Kap. 6; Kap. 7, Premier League (Lesart: 4 Tage)'),
-    'B11b': ('Team, das höchstens 4 Tage zuvor im Europapokal spielte -> Sieg dieses Teams', 'Gegenprobe zu B11'),
+    'B10': ('Team mit deutlich mehr xG als Toren (letzte 10: mind. 3 Tore „zu wenig“), Gegner nicht -> Sieg dieses Teams', 'Kap. 1, xG; Kap. 6, Value, Prompt 1 (Lesart: Schwelle 3 Tore; xG für alle 10 Spiele beider Teams vorhanden)'),
+    'B11': ('Gegner eines Teams, das höchstens 4,5 Tage zuvor im Europapokal spielte -> Sieg des ausgeruhten Teams', 'Kap. 3, Prompt 3; Kap. 6; Kap. 7, Premier League (Lesart: 4,5 Tage)'),
+    'B11b': ('Team, das höchstens 4,5 Tage zuvor im Europapokal spielte -> Sieg dieses Teams', 'Gegenprobe zu B11'),
     'B12': ('Favorit mit Quote über 2.00 -> Sieg des Favoriten', 'Kap. 6, Value, Prompt 3'),
 }
 
@@ -34,8 +36,20 @@ def _u25(e):
     return e['tf'] + e['tg'] < 3
 
 
+def _hat_hz(e):
+    return e['hzf'] is not None and e['hzg'] is not None
+
+
 def _hz_tor(e):
-    return e['hzf'] is not None and e['hzg'] is not None and e['hzf'] + e['hzg'] > 0
+    return e['hzf'] + e['hzg'] > 0
+
+
+def xg_luecke(team):
+    """xG minus Tore ueber die letzten 10 Spiele (in Toren). None, wenn es keine 10 Spiele mit xG sind."""
+    s = team.auswahl(letzte=10)
+    if len(s) < 10 or any(e['xf'] is None for e in s):
+        return None
+    return sum(e['xf'] for e in s) - sum(e['tf'] for e in s)
 
 
 def feuern(m, st, europa=None):
@@ -60,14 +74,12 @@ def feuern(m, st, europa=None):
             aus.append(('B3', 'O25'))
         if h.anteil(lambda e: e['tf'] > 0, letzte=10)[0] >= 0.8 and g.anteil(lambda e: e['tf'] > 0, letzte=10)[0] >= 0.8:
             aus.append(('B4', 'BJ'))
-        dh = h.schnitt('xf', letzte=10), h.schnitt('tf', letzte=10)
-        dg = g.schnitt('xf', letzte=10), g.schnitt('tf', letzte=10)
-        rh = (dh[0] - dh[1]) * 10 if dh[0] is not None else 0
-        rg = (dg[0] - dg[1]) * 10 if dg[0] is not None else 0
-        if rh >= 3 and rg < 3:
-            aus.append(('B10', '1'))
-        if rg >= 3 and rh < 3:
-            aus.append(('B10', '2'))
+        rh, rg = xg_luecke(h), xg_luecke(g)
+        if rh is not None and rg is not None:
+            if rh >= XG_LUECKE > rg:
+                aus.append(('B10', '1'))
+            if rg >= XG_LUECKE > rh:
+                aus.append(('B10', '2'))
     if nh >= 5 and ng >= 5:
         if h.anteil(lambda e: e['tf'] > 0, letzte=5)[0] == 1 and g.anteil(lambda e: e['tf'] > 0, letzte=5)[0] == 1:
             aus.append(('B5', 'BJ'))
@@ -79,13 +91,14 @@ def feuern(m, st, europa=None):
                 and g.schnitt('tf') + g.schnitt('tg') < 2.5:
             aus.append(('B7b', 'X'))
     if genug:
-        if h.anteil(_hz_tor)[0] >= 0.7 and g.anteil(_hz_tor)[0] >= 0.7:
+        ah, ag = h.anteil(_hz_tor, nur=_hat_hz), g.anteil(_hz_tor, nur=_hat_hz)
+        if ah[1] >= MIN_SPIELE and ag[1] >= MIN_SPIELE and ah[0] >= 0.7 and ag[0] >= 0.7:
             aus.append(('B8', 'H1O05'))
         if h.anteil(_u25)[0] >= 0.65 and g.anteil(_u25)[0] >= 0.65:
             aus.append(('B9', 'U25'))
     if europa is not None and m.get('date_unix'):
         def kurz_davor(tid):
-            return any(0 < m['date_unix'] - z <= 4.5 * 86400 for z in europa.get(tid, ()))
+            return any(0 < m['date_unix'] - z <= EUROPA_TAGE * 86400 for z in europa.get(tid, ()))
         eh, eg = kurz_davor(h.id), kurz_davor(g.id)
         if eg and not eh:
             aus += [('B11', '1'), ('B11b', '2')]

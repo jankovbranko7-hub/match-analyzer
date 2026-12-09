@@ -20,6 +20,7 @@ STELL = {
     'max_tore': 10,
 }
 VORGABE_HEIM, VORGABE_GAST, VORGABE_HZ1 = 1.50, 1.20, 0.44
+SPERRE = 2 * 3600     # so lange nach seinem Anstoss gilt ein Spiel noch nicht als bekannt (es laeuft noch)
 MAERKTE = {  # Markt -> (Name, Quotenfeld)
     '1': ('Heimsieg', 'odds_ft_1'), 'X': ('Remis', 'odds_ft_x'), '2': ('Auswärtssieg', 'odds_ft_2'),
     'O15': ('Over 1.5', 'odds_ft_over15'), 'U15': ('Under 1.5', 'odds_ft_under15'),
@@ -88,9 +89,9 @@ class Team:
         w = [e[feld] for e in self.auswahl(ort, letzte) if e.get(feld) is not None]
         return sum(w) / len(w) if w else None
 
-    def anteil(self, test, ort=None, letzte=None):
-        """(Anteil, Zahl der Spiele) der Spiele, in denen test(e) zutrifft."""
-        s = self.auswahl(ort, letzte)
+    def anteil(self, test, ort=None, letzte=None, nur=None):
+        """(Anteil, Zahl der Spiele) der Spiele, in denen test(e) zutrifft. nur: zaehlt nur Spiele, fuer die nur(e) gilt."""
+        s = [e for e in self.auswahl(ort, letzte) if nur is None or nur(e)]
         return (sum(1 for e in s if test(e)) / len(s), len(s)) if s else (None, 0)
 
     def n(self, ort=None):
@@ -111,18 +112,21 @@ def _eintrag(m, heim):
         'tf': tf, 'tg': tg, 'punkte': 3 if tf > tg else 1 if tf == tg else 0,
         'xf': xf if hat_xg else None, 'xg': xg if hat_xg else None,
         'hzf': hzf, 'hzg': hzg, 'mf': mf if minuten else None, 'mg': mg if minuten else None,
-        'schuesse': m.get(f'team_{a}_shots') if (m.get(f'team_{a}_shots') or -1) >= 0 else None,
-        'aufstor': m.get(f'team_{a}_shotsOnTarget') if (m.get(f'team_{a}_shotsOnTarget') or -1) >= 0 else None,
-        'besitz': m.get(f'team_{a}_possession') if (m.get(f'team_{a}_possession') or -1) > 0 else None,
-        'ecken': m.get(f'team_{a}_corners') if (m.get(f'team_{a}_corners') or -1) >= 0 else None,
+        'schuesse': _wert(m.get(f'team_{a}_shots')), 'aufstor': _wert(m.get(f'team_{a}_shotsOnTarget')),
+        'besitz': _wert(m.get(f'team_{a}_possession'), ab=1), 'ecken': _wert(m.get(f'team_{a}_corners')),
     }
+
+
+def _wert(x, ab=0):
+    """Zahl der Quelle oder None. Die Quelle schreibt -1 fuer "fehlt"; eine echte 0 bleibt 0."""
+    return x if isinstance(x, (int, float)) and x >= ab else None
 
 
 class Liga:
     """Laufender Schnitt der Liga in dieser Saison (Heimtore, Gasttore, Anteil der 1. Halbzeit)."""
 
     def __init__(self):
-        self.n = self.heim = self.gast = self.hz1 = self.remis = self.o25 = self.btts = 0
+        self.n = self.heim = self.gast = self.hz1 = self.hz_tore = self.remis = self.o25 = self.btts = 0
 
     def dazu(self, m):
         h, a = m['homeGoalCount'], m['awayGoalCount']
@@ -134,14 +138,14 @@ class Liga:
         self.btts += h > 0 and a > 0
         if m.get('ht_goals_team_a') is not None and m.get('ht_goals_team_b') is not None:
             self.hz1 += m['ht_goals_team_a'] + m['ht_goals_team_b']
+            self.hz_tore += h + a      # Nenner nur aus Spielen mit bekanntem Halbzeitstand
 
     def schnitt(self):
         """(Heimtore je Spiel, Gasttore je Spiel, Anteil der Tore in der 1. Halbzeit), am Anfang gestuetzt."""
         v = STELL['liga_vorlauf']
         h = (self.heim + v * VORGABE_HEIM) / (self.n + v)
         a = (self.gast + v * VORGABE_GAST) / (self.n + v)
-        tore = self.heim + self.gast
-        hz = (self.hz1 + v * VORGABE_HZ1 * (VORGABE_HEIM + VORGABE_GAST)) / (tore + v * (VORGABE_HEIM + VORGABE_GAST))
+        hz = (self.hz1 + v * VORGABE_HZ1 * (VORGABE_HEIM + VORGABE_GAST)) / (self.hz_tore + v * (VORGABE_HEIM + VORGABE_GAST))
         return h, a, hz
 
 
@@ -182,13 +186,24 @@ def verlauf(spiele, vorwissen=None, stell=STELL):
     """
     teams, liga = {}, Liga()
     reihe = sorted((m for m in spiele if m.get('date_unix')), key=lambda m: (m['date_unix'], m['id']))
-    # Spiele mit gleichem Anstoss sehen einander nicht: erst alle auswerten, dann alle einrechnen.
+    wartend = []    # beendete Spiele, die noch nicht eingerechnet sind
+
+    def einrechnen(bis):
+        while wartend and wartend[0]['date_unix'] <= bis:
+            m = wartend.pop(0)
+            teams[m['homeID']].dazu(_eintrag(m, True))
+            teams[m['awayID']].dazu(_eintrag(m, False))
+            liga.dazu(m)
+
+    # Ein Spiel zaehlt erst, wenn sein Anstoss mindestens SPERRE zurueckliegt: Spiele mit gleichem Anstoss und
+    # Spiele, die beim Anpfiff noch laufen, sehen einander nicht.
     i = 0
     while i < len(reihe):
         j = i
         while j < len(reihe) and reihe[j]['date_unix'] == reihe[i]['date_unix']:
             j += 1
         gruppe = reihe[i:j]
+        einrechnen(gruppe[0]['date_unix'] - SPERRE)
         platz = tabelle(teams)
         lh0, la0, hz = liga.schnitt()
         for m in gruppe:
@@ -202,12 +217,9 @@ def verlauf(spiele, vorwissen=None, stell=STELL):
             yield m, {'heim': h, 'gast': g, 'liga': liga, 'platz': platz, 'teams': len(platz),
                       'lh': lh0 * ah * dg, 'la': la0 * ag * dh, 'hz1': hz,
                       'liga_heim': lh0, 'liga_gast': la0}
-        for m in gruppe:
-            if gespielt(m):
-                teams[m['homeID']].dazu(_eintrag(m, True))
-                teams[m['awayID']].dazu(_eintrag(m, False))
-                liga.dazu(m)
+        wartend += [m for m in gruppe if gespielt(m)]
         i = j
+    einrechnen(float('inf'))
     verlauf.ende = (teams, liga)   # Endstand der zuletzt durchlaufenen Saison (fuer das Vorwissen)
 
 

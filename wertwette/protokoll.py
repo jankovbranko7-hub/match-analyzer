@@ -37,13 +37,14 @@ def schreiben(zeilen):
 
 
 def eintragen(neu):
-    """Haengt Zeilen an; (Spiel, Markt, Strategie) gibt es nur einmal. Liefert die Zahl der neuen Zeilen."""
+    """Haengt Zeilen an; (Spiel, Markt) gibt es nur einmal - eine Wette zaehlt eine Einheit, egal wie viele
+    Regeln sie tragen. Liefert die Zahl der neuen Zeilen."""
     alt = lesen()
-    da = {(z['spiel_id'], z['markt'], z['strategie']) for z in alt}
+    da = {(z['spiel_id'], z['markt']) for z in alt}
     jetzt = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y-%m-%d %H:%M')
     n = 0
     for p in neu:
-        k = (str(p['spiel_id']), p['markt'], p['strategie'])
+        k = (str(p['spiel_id']), p['markt'])
         if k in da:
             continue
         da.add(k)

@@ -120,7 +120,7 @@ def _kuerzen(m):
     k = {f: m.get(f) for f in FELDER}
     for f in ('homeGoals', 'awayGoals'):       # Torminuten als Zahlen: "90+4" -> 90, "45+2" -> 45
         k[f] = [_minute(x) for x in (m.get(f) or [])]
-    return k
+    return saeubern(k)
 
 
 def _minute(x):
@@ -128,6 +128,37 @@ def _minute(x):
         return int(str(x).split('+')[0].strip().strip("'"))
     except ValueError:
         return None
+
+
+# Quotenpaare, die zusammengehoeren: Summe der Kehrwerte = 1 + Marge. Liegt sie ausserhalb, ist die Quote Muell.
+QUOTEN_GRUPPEN = [('odds_ft_1', 'odds_ft_x', 'odds_ft_2'), ('odds_ft_over15', 'odds_ft_under15'),
+                  ('odds_ft_over25', 'odds_ft_under25'), ('odds_ft_over35', 'odds_ft_under35'),
+                  ('odds_btts_yes', 'odds_btts_no'), ('odds_1st_half_over05', 'odds_1st_half_under05')]
+QUOTEN_SUMME = (1.00, 1.20)
+
+
+def saeubern(k):
+    """Macht aus Platzhaltern der Quelle ein ehrliches "fehlt" (None bzw. Quote 0). Mehrfach anwendbar.
+
+    - FootyStats schreibt bei fehlenden Torminuten (goal_timings_recorded != 1) als Halbzeitstand 0:0, auch wenn
+      Tore fielen. Der Halbzeitstand ist dann unbekannt, nicht 0:0.
+    - Torminuten -1 sind Platzhalter; 9003 steht fuer 90+3.
+    - Quoten, deren Kehrwerte zusammen unter 100 % oder ueber 120 % ergeben (z. B. der Platzhalter 1,5 / 3 / 1,5),
+      gelten als fehlend.
+    """
+    tore = (k.get('homeGoalCount') or 0) + (k.get('awayGoalCount') or 0)
+    if k.get('goal_timings_recorded') != 1 and tore > 0:
+        k['ht_goals_team_a'] = k['ht_goals_team_b'] = None
+    for f in ('homeGoals', 'awayGoals'):
+        k[f] = [x // 100 if x is not None and x > 130 else x for x in (k.get(f) or []) if x is None or x >= 0]
+    for gruppe in QUOTEN_GRUPPEN:
+        q = [k.get(f) for f in gruppe]
+        if all(isinstance(x, (int, float)) and x > 1 for x in q):
+            summe = sum(1 / x for x in q)
+            if not QUOTEN_SUMME[0] <= summe <= QUOTEN_SUMME[1]:
+                for f in gruppe:
+                    k[f] = 0
+    return k
 
 
 def _fertig(spiele):
@@ -139,6 +170,8 @@ def saison(season_id, frisch=False, nur_speicher=False):
     name = f"s_{season_id}.json"
     alt = _lesen(name)
     if alt is not None:
+        for m in alt['spiele']:      # auch aeltere Kopien bekommen die Saeuberung
+            saeubern(m)
         if nur_speicher or _fertig(alt['spiele']):
             return alt['spiele']
         if not frisch and time.time() - alt['geladen'] < ALT_STUNDEN * 3600:

@@ -139,7 +139,7 @@ def _haelften(t, platz, teams):
 def ampel(m, st, wk, pr, europa):
     """(Stufe, [Zeilen zu den Regeln], [Protokollzeilen])."""
     reif = st['heim'].n() >= MIN_MODELL and st['gast'].n() >= MIN_MODELL
-    stufe, text, proto = 'KEINE WETTE', [], []
+    stufe, text, je_markt = 'KEINE WETTE', [], {}
     for rid, markt in regeln.feuern(m, st, europa):
         q = modell.quote(m, markt)
         name = modell.MAERKTE[markt][0]
@@ -158,8 +158,15 @@ def ampel(m, st, wk, pr, europa):
             if neu and q:
                 if neu == 'WETTE' or stufe == 'KEINE WETTE':
                     stufe = neu
-                proto.append({'art': 'Wette' if neu == 'WETTE' else 'Papier', 'strategie': sid, 'markt': markt, 'quote': q,
-                              'modell': round(wk[markt], 4), 'markt_wk': modell.markt_wk(m, markt)})
+                # je Markt nur EINE Protokollzeile: eine Wette ist eine Wette, auch wenn mehrere Regeln sie tragen
+                art = 'Wette' if neu == 'WETTE' else 'Papier'
+                p = je_markt.setdefault(markt, {'art': art, 'strategie': [], 'markt': markt, 'quote': q,
+                                                'modell': round(wk[markt], 4), 'markt_wk': modell.markt_wk(m, markt)})
+                if art == 'Wette' and p['art'] == 'Papier':
+                    p.update(art='Wette', strategie=[])
+                if art == p['art']:
+                    p['strategie'].append(sid)
+    proto = [dict(p, strategie=' | '.join(p['strategie'])) for p in je_markt.values()]
     return stufe, text, proto
 
 
@@ -188,14 +195,18 @@ def blatt(liga, saison, m, st, wk, pr, europa, treffen, geladen):
         q = modell.quote(m, k)
         z.append(f"| {modell.MAERKTE[k][0]} | {zl(q) if q else 'fehlt'} | {pz(1 / q, 1) if q else 'fehlt'} | "
                  f"{pz(modell.markt_wk(m, k), 1)} | {pz(wk[k], 1)} | {vz(wk[k] * q - 1) if q else 'fehlt'} |")
-    z.append("\nDas Modell trifft im Schnitt schlechter als der Markt (Prüfbericht, Abschnitt 3 und 4). „Wert laut Modell“ "
-             "ist eine Auskunft, **kein Tipp**: Wo das Modell allein Wert sah, ging in der Rückrechnung Geld verloren.\n")
+    zellen = [g[zr] for g in pr['guete'].values() for zr in ('entwicklung', 'pruefung')]
+    z.append(f"\n„Wert laut Modell“ ist eine Auskunft, **kein Tipp**: In der Rückrechnung traf das Modell in "
+             f"{sum(1 for c in zellen if c['modell'] > c['markt'])} von {len(zellen)} Vergleichen schlechter als der Markt, und von "
+             f"{len(pr['wert'])} Varianten „wetten, wenn das Modell Wert sieht“ haben "
+             f"{sum(1 for v in pr['wert'].values() if v['urteil'] == 'BESTEHT')} bestanden (Prüfbericht, Abschnitt 3 und 4).\n")
     ab = _abstand(st)
     z += ["Siegabstand laut Modell (P5): "
           f"{m['home_name']} mit 1 Tor {pz(ab[0][0])}, mit 2 {pz(ab[0][1])}, mit 3 oder mehr {pz(ab[0][2])}; "
           f"{m['away_name']} mit 1 Tor {pz(ab[1][0])}, mit 2 {pz(ab[1][1])}, mit 3 oder mehr {pz(ab[1][2])}.\n",
           "## Die Fragen des Buchs, aus den Daten beantwortet\n",
-          f"Stand vor dem Anpfiff, nur Ligaspiele dieser Saison. „P…“ = Nummer des Prompts im Buch.\n",
+          "Stand vor dem Anpfiff, nur Ligaspiele dieser Saison (ein Spiel zählt erst zwei Stunden nach seinem Anstoß). "
+          "„P…“ = Nummer des Prompts im Buch.\n",
           f"| | {h.name}: Saison | zu Hause | letzte 5 | {g.name}: Saison | auswärts | letzte 5 | Buch |\n|---|---|---|---|---|---|---|---|"]
     for name, stelle, f in ZEILEN:
         z.append(f"| {name} | {f(h, None, None)} | {f(h, 'H', None)} | {f(h, None, 5)} | {f(g, None, None)} | "
@@ -204,27 +215,33 @@ def blatt(liga, saison, m, st, wk, pr, europa, treffen, geladen):
     oh, uh = _haelften(h, st['platz'], st['teams'])
     og, ug = _haelften(g, st['platz'], st['teams'])
     def luecke(t):
-        x, tf = t.schnitt('xf', letzte=10), t.schnitt('tf', letzte=10)
-        return 'fehlt' if x is None or t.n() < 10 else f"{(tf - x) * 10:+.1f}".replace('.', ',')
+        x = regeln.xg_luecke(t)
+        return 'fehlt' if x is None else f"{-x:+.1f}".replace('.', ',')
+    xg = pr['xg']
+    pech = next((v for k, v in xg.items() if k.startswith('Pech')), None)
+    glueck = next((v for k, v in xg.items() if k.startswith('Glück')), None)
     z += ["",
           f"- **Tabelle** (aus den Spielen gerechnet, ohne Gruppen und Punktabzüge): {h.name} Platz {ph or 'fehlt'}, "
           f"{g.name} Platz {pg or 'fehlt'} von {st['teams']}.",
           f"- **Gegen die obere / untere Tabellenhälfte** (Kap. 3; Siege-Remis-Niederlagen): {h.name} {oh} / {uh}; "
           f"{g.name} {og} / {ug}.",
-          f"- **Tore minus xG in den letzten 10 Spielen** (Kap. 1, Kap. 6): {h.name} {luecke(h)}, {g.name} {luecke(g)}. "
-          "Ein Team weit unter seinen xG trifft danach meist wieder öfter, eines weit darüber seltener "
-          "(Prüfbericht, Abschnitt 7) – die Quoten wissen das aber schon.",
+          f"- **Tore minus xG in den letzten 10 Spielen** (Kap. 1, Kap. 6): {h.name} {luecke(h)}, {g.name} {luecke(g)}."
+          + (f" In der Rückrechnung trafen Teams mit mindestens 3 Toren unter ihren xG danach {zl(pech['tore_danach'])}-mal je "
+             f"Spiel (zuletzt {zl(pech['tore_l10'])}), Teams mit mindestens 3 Toren darüber {zl(glueck['tore_danach'])}-mal "
+             f"(zuletzt {zl(glueck['tore_l10'])}) – Prüfbericht, Abschnitt 7; die Wette darauf (B10) "
+             f"brachte {vz(pr['buch']['B10']['gesamt'].get('ertrag'))}." if pech and glueck else ""),
           f"- **Liga in dieser Saison** (Kap. 7): {zl(st['liga_heim'] + st['liga_gast'])} Tore je Spiel"
           + (f", Over 2.5 in {pz(st['liga'].o25 / st['liga'].n)}, beide treffen in {pz(st['liga'].btts / st['liga'].n)}, "
              f"Remis in {pz(st['liga'].remis / st['liga'].n)} der {st['liga'].n} Spiele." if st['liga'].n else "."),
           ]
     for t in (h, g):
-        vor = [zt for zt in europa.get(t.id, ()) if 0 < m['date_unix'] - zt <= 4.5 * 86400]
-        nach = [zt for zt in europa.get(t.id, ()) if 0 < zt - m['date_unix'] <= 4.5 * 86400]
+        frist = regeln.EUROPA_TAGE * 86400
+        vor = [zt for zt in europa.get(t.id, ()) if 0 < m['date_unix'] - zt <= frist]
+        nach = [zt for zt in europa.get(t.id, ()) if 0 < zt - m['date_unix'] <= frist]
         if vor or nach:
             z.append(f"- **Europapokal** (Kap. 3): {t.name} spielt "
-                     + " und ".join(x for x in (f"{len(vor)}-mal in den 4 Tagen davor" if vor else '',
-                                               f"{len(nach)}-mal in den 4 Tagen danach" if nach else '') if x) + ".")
+                     + " und ".join(x for x in (f"{len(vor)}-mal in den 4,5 Tagen davor" if vor else '',
+                                               f"{len(nach)}-mal in den 4,5 Tagen danach" if nach else '') if x) + ".")
     z += ["\n## Direkter Vergleich (P1)\n"]
     if treffen:
         z += ["| Datum | Spiel | Ergebnis | Halbzeit |\n|---|---|---|---|"]

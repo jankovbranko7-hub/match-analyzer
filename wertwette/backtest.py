@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 import daten, modell, regeln
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-ENTWICKLUNG, PRUEFUNG = (2022, 2023, 2024), (2025, 2026)
+ENTWICKLUNG, PRUEFUNG_AB = (2022, 2023, 2024), 2025    # Pruefung: jede Saison mit Beginn ab 2025, auch kuenftige
 MIN_MODELL = 6          # so viele Saisonspiele braucht jedes Team, bevor das Modell wettet
 MIN_PRUEF_WETTEN = 300  # so viele Wetten braucht eine Regel im Pruefzeitraum
 SCHWELLEN = (0.0, 0.05, 0.10, 0.15, 0.20)
@@ -60,14 +60,11 @@ def durchlauf(bestand, stell=modell.STELL, mit_regeln=True):
 
 
 def _xg_lage(st):
-    """Fuer den Befund zu "xG hoch, Tore niedrig": je Team (Tore-Schnitt L10, xG-Schnitt L10) oder None."""
-    aus = []
-    for t in (st['heim'], st['gast']):
-        if t.n() >= 10 and t.schnitt('xf', letzte=10) is not None:
-            aus.append((t.schnitt('tf', letzte=10), t.schnitt('xf', letzte=10)))
-        else:
-            aus.append(None)
-    return aus
+    """Fuer den Befund zu "xG hoch, Tore niedrig": je Team (Tore-Schnitt L10, xG-Schnitt L10) oder None.
+
+    Nur Teams, deren letzte 10 Spiele alle xG haben - Tore und xG stammen so aus denselben Spielen."""
+    return [None if regeln.xg_luecke(t) is None else (t.schnitt('tf', letzte=10), t.schnitt('xf', letzte=10))
+            for t in (st['heim'], st['gast'])]
 
 
 # ---------- Rechnen ----------
@@ -100,8 +97,8 @@ def urteil(e, p, g):
 
 def dreifach(wetten_mit_jahr):
     e = bilanz([(q, t) for j, q, t in wetten_mit_jahr if j in ENTWICKLUNG])
-    p = bilanz([(q, t) for j, q, t in wetten_mit_jahr if j in PRUEFUNG])
-    g = bilanz([(q, t) for j, q, t in wetten_mit_jahr])
+    p = bilanz([(q, t) for j, q, t in wetten_mit_jahr if j >= PRUEFUNG_AB])
+    g = bilanz([(q, t) for j, q, t in wetten_mit_jahr if j in ENTWICKLUNG or j >= PRUEFUNG_AB])
     return {'entwicklung': e, 'pruefung': p, 'gesamt': g, 'urteil': urteil(e, p, g)}
 
 
@@ -124,8 +121,9 @@ def logloss(saetze, markt_gruppe, quelle):
 
 def auswerten(saetze):
     erg = {'stand': datetime.now(timezone.utc).strftime('%Y-%m-%d'), 'spiele': len(saetze),
-           'entwicklung': list(ENTWICKLUNG), 'pruefung': list(PRUEFUNG)}
-    erg['spiele_je_jahr'] = {j: sum(1 for z in saetze if z['jahr'] == j) for j in ENTWICKLUNG + PRUEFUNG}
+           'entwicklung': list(ENTWICKLUNG), 'pruefung_ab': PRUEFUNG_AB}
+    erg['spiele_entwicklung'] = sum(1 for z in saetze if z['jahr'] in ENTWICKLUNG)
+    erg['spiele_pruefung'] = sum(1 for z in saetze if z['jahr'] >= PRUEFUNG_AB)
 
     # 1. Blind auf jeden Markt: zeigt die Marge des Buchmachers
     blind = {}
@@ -151,9 +149,9 @@ def auswerten(saetze):
     reif = [z for z in saetze if z['nh'] >= MIN_MODELL and z['ng'] >= MIN_MODELL]
     guete = {}
     for name, gruppe in (('1X2', ('1', 'X', '2')), ('Over/Under 2.5', ('O25', 'U25')), ('BTTS', ('BJ', 'BN'))):
-        guete[name] = {zr: {'modell': logloss([z for z in reif if z['jahr'] in jahre], gruppe, 'modell'),
-                            'markt': logloss([z for z in reif if z['jahr'] in jahre], gruppe, 'markt')}
-                       for zr, jahre in (('entwicklung', ENTWICKLUNG), ('pruefung', PRUEFUNG))}
+        guete[name] = {zr: {'modell': logloss([z for z in reif if test(z['jahr'])], gruppe, 'modell'),
+                            'markt': logloss([z for z in reif if test(z['jahr'])], gruppe, 'markt')}
+                       for zr, test in (('entwicklung', lambda j: j in ENTWICKLUNG), ('pruefung', lambda j: j >= PRUEFUNG_AB))}
     erg['guete'] = guete
     kal = {}
     for k in ('1', 'O25', 'BJ'):
@@ -334,15 +332,21 @@ def kurz(erg):
     nb = sum(1 for v in erg['buch'].values() if v['gesamt']['n'] and v['gesamt']['ertrag'] < 0)
     wert_plus = [k for k, v in erg['wert'].items() if v['urteil'] == 'BESTEHT']
     lang, kurz_ = erg['quotenband'][-1]['gesamt'], erg['quotenband'][0]['gesamt']
+    zellen = [g[zr] for g in erg['guete'].values() for zr in ('entwicklung', 'pruefung')]
+    schlechter = sum(1 for c in zellen if c['modell'] > c['markt'])
+    wert_im_plus = sum(1 for v in erg['wert'].values() if v['gesamt']['n'] and v['gesamt']['ertrag'] > 0)
+    ak = erg['akku']
     return [
         f"- **Regeln des Buchs:** {nb} von {len(erg['buch'])} liegen über alle Spiele im Minus; "
         f"bestanden haben {len([b for b in best if b.startswith('buch:')])}.",
-        f"- **Modell (Wahrscheinlichkeit gegen Quote):** trifft schlechter als der Markt; "
-        f"von {len(erg['wert'])} geprüften Wertwetten-Varianten bestehen {len(wert_plus)}.",
+        f"- **Modell (Wahrscheinlichkeit gegen Quote):** trifft in {schlechter} von {len(zellen)} Vergleichen schlechter als der "
+        f"Markt; von {len(erg['wert'])} geprüften Wertwetten-Varianten liegen {wert_im_plus} über alle Spiele im Plus, "
+        f"bestanden haben {len(wert_plus)}.",
         "- **Bestanden (echte Wette möglich):** " + (', '.join(best) if best else 'nichts.'),
         "- **Auf Beobachtung (nur Papier):** " + (', '.join(beob) if beob else 'nichts.'),
-        f"- **Was sicher gilt:** Je höher die Quote, desto teurer die Wette – unter {zl(BAENDER[0][1])} kostet sie im Schnitt "
-        f"{vz(kurz_['ertrag'])}, ab {zl(BAENDER[-1][0])} sind es {vz(lang['ertrag'])}. Kombiwetten vervielfachen den Verlust.",
+        f"- **Nach Höhe der Quote:** unter {zl(BAENDER[0][1])} kostet eine blinde Wette im Schnitt {vz(kurz_['ertrag'])}, "
+        f"ab {zl(BAENDER[-1][0])} sind es {vz(lang['ertrag'])}.",
+        f"- **Kombiwetten:** dieselben Wetten einzeln {vz(ak['einzel']['ertrag'])}, als Dreier-Kombi {vz(ak['dreier']['ertrag'])}.",
     ]
 
 
@@ -354,15 +358,19 @@ def bericht(erg):
          f"- {erg['spiele']} beendete Ligaspiele aus {erg['ligen_zahl']} Ligen (FootyStats), Saisons ab 2022. Europapokal und Nations "
          "League zählen nicht mit (kein Ligabetrieb).",
          f"- **Entwicklung:** Saisons mit Beginn {', '.join(map(str, erg['entwicklung']))} "
-         f"({sum(erg['spiele_je_jahr'][j] for j in erg['entwicklung'])} Spiele). "
-         f"**Prüfung:** Beginn {', '.join(map(str, erg['pruefung']))} "
-         f"({sum(erg['spiele_je_jahr'][j] for j in erg['pruefung'])} Spiele).",
+         f"({erg['spiele_entwicklung']} Spiele). "
+         f"**Prüfung:** Beginn ab {erg['pruefung_ab']} ({erg['spiele_pruefung']} Spiele).",
          "- Jede Wette: 1 Einheit zur Quote aus den Daten. **Ertrag** = Gewinn je gesetzter Einheit. **nötig** = "
          "Trefferquote, ab der die Wetten bei ihren Quoten ohne Verlust wären. **Unsicherheit** = zwei "
          "Standardfehler des Ertrags.",
          f"- **BESTEHT** heißt: Ertrag in Entwicklung und Prüfung über null, mindestens {MIN_PRUEF_WETTEN} Wetten in der "
          "Prüfung, und der Ertrag über alles bleibt auch nach Abzug der Unsicherheit über null.",
-         "- Der Stand eines Teams vor einem Spiel enthält nur frühere Spiele (geprüft in `selbsttest.py`).\n",
+         "- Der Stand eines Teams vor einem Spiel enthält nur Spiele, deren Anstoß mindestens zwei Stunden zurückliegt "
+         "(geprüft in `selbsttest.py`).",
+         "- Fehlende Halbzeitstände und unmögliche Quoten der Quelle gelten als „fehlt“ (`daten.saeubern`).",
+         f"- Geprüft wurden {len(erg['buch'])} Regeln, {len(erg['kombi'])} Verbindungen aus Regel und Modell und "
+         f"{len(erg['wert'])} Wertwetten-Varianten – zusammen {len(erg['buch']) + len(erg['kombi']) + len(erg['wert'])}. Bei so vielen "
+         "Versuchen kann einer durch Zufall gut aussehen; die Schwelle ist dafür nicht verschärft.\n",
          "## 1. Blind auf jeden Markt – das ist die Hürde\n",
          "Wer ohne jede Auswahl immer denselben Markt spielt, verliert die Marge des Buchmachers. Jede Regel muss "
          "besser sein als diese Zeile – und besser als null.\n",

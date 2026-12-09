@@ -53,7 +53,7 @@ Drei Einordnungen kommen unten vor:
 | Kap. 6, historische Daten | Heim/Auswärts über drei Saisons, Saisonende | **Datenblatt** für die laufende Saison; Vorsaison fließt ins Modell ein. |
 | Kap. 6, Value | Quote höher als die wahre Wahrscheinlichkeit; xG gegen Tore; Favoriten über 2,00 | **Geprüft** (Prüfbericht 4; B10, B12). Das ist der richtige Grundgedanke – nur braucht er eine Wahrscheinlichkeit, die besser ist als die des Markts. |
 | Kap. 6, Prompts kombinieren | mehrere Blickwinkel erhöhen die Sicherheit | **Geprüft** (Prüfbericht 5: Regel und Modell zusammen). |
-| Kap. 6, Kombiwetten | wenige Beine, hohe Wahrscheinlichkeit | **Geprüft** (Prüfbericht 8): Dreier-Kombis verlieren etwa das Dreifache der Einzelwetten. |
+| Kap. 6, Kombiwetten | wenige Beine, hohe Wahrscheinlichkeit | **Geprüft** (Prüfbericht 8): Dieselben Wetten verlieren einzeln 4,0 %, als Dreier-Kombi 11,1 %. |
 | Kap. 7, Top-5-Ligen | Premier League schnell, La Liga torarm, Serie A ausgeglichen, Bundesliga torreich, Ligue 1 „weniger Tore“ | **Geprüft** (Prüfbericht 9). Ligue 1 hat in den Daten mehr Tore (2,84) als Serie A und La Liga – die Aussage stimmt so nicht. |
 | Kap. 7, kleine Ligen | Skandinavien BTTS, Belgien, Österreich Over 2.5, Osteuropa Remis | **Geprüft** (Prüfbericht 9): überall Minus; in kleinen Ligen ist die Marge oft höher, nicht niedriger. Osteuropa hat nicht mehr Remis als der Schnitt. |
 | Kap. 7, torreiche Ligen | Eredivisie, Schweiz, MLS, Portugal späte Tore | **Geprüft** (Prüfbericht 9): torreich stimmt, blind Over spielen verliert trotzdem. |
@@ -102,8 +102,8 @@ Minute 76 (27, 48, 49). Zum „Goal Escalator“ siehe Prüfbericht 6.
 
 ### Kombiwetten (51–70, 95–96)
 
-Alle 22 Fragen bitten um fertige Kombis. **Geprüft** (Prüfbericht 8): Dieselben Wetten als Dreier-Kombi
-verlieren etwa das Dreifache. Das Programm baut deshalb keine Kombis.
+Alle 22 Fragen bitten um fertige Kombis. **Geprüft** (Prüfbericht 8): Dieselben Wetten verlieren einzeln
+4,0 %, als Dreier-Kombi 11,1 %. Das Programm baut deshalb keine Kombis.
 
 ### Bank und Risiko (71–90, 97–100)
 

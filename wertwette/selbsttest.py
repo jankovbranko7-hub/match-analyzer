@@ -102,6 +102,38 @@ def test_zukunft(bestand):
     b = spiel(2, 1, 3, 0, 3, 1000)     # gleicher Anstoss, Team 1 doppelt
     st = {m['id']: s['heim'].n() for m, s in modell.verlauf([a, b])}
     pruefe("Spiele mit gleichem Anstoß sehen einander nicht", st == {1: 0, 2: 0})
+    c = spiel(3, 1, 4, 1, 0, 1000 + 3600)            # eine Stunde spaeter: Spiel 1 laeuft noch
+    d = spiel(4, 1, 5, 1, 0, 1000 + 9000)            # zweieinhalb Stunden nach Spiel 1: das ist bekannt, Spiel 3 (anderthalb Stunden her) noch nicht
+    st = {m['id']: s['heim'].n() for m, s in modell.verlauf([a, c, d])}
+    pruefe("Ein Spiel, das beim Anpfiff noch läuft, gilt nicht als bekannt (Sperre zwei Stunden)", st == {1: 0, 3: 0, 4: 1}, str(st))
+    for _ in modell.verlauf([a, c, d]):
+        pass
+    pruefe("  … am Saisonende sind trotzdem alle Spiele eingerechnet", modell.verlauf.ende[0][1].n() == 3)
+
+
+# ---------- 3b. Platzhalter der Quelle ----------
+
+def test_platzhalter(bestand):
+    m = daten.saeubern(spiel(1, 1, 2, 2, 1, 100, goal_timings_recorded=-1, homeGoals=[-1, -1], awayGoals=[-1]))
+    pruefe("Fehlende Torminuten: Halbzeitstand gilt als unbekannt, nicht als 0:0",
+           m['ht_goals_team_a'] is None and modell.getroffen(m, 'H1U05') is None and modell.getroffen(m, 'H1O05') is None)
+    pruefe("  … und die Platzhalter-Minuten -1 sind weg", m['homeGoals'] == [] and m['awayGoals'] == [])
+    m0 = daten.saeubern(spiel(2, 1, 2, 0, 0, 100, goal_timings_recorded=-1))
+    pruefe("  … ein 0:0 behält seinen Halbzeitstand 0:0", m0['ht_goals_team_a'] == 0 and modell.getroffen(m0, 'H1U05') is True)
+    pruefe("Torminute 9003 wird zu 90", daten.saeubern(spiel(3, 1, 2, 1, 0, 100, goal_timings_recorded=1, homeGoals=[9003]))['homeGoals'] == [90])
+    q = daten.saeubern(spiel(4, 1, 2, 1, 0, 100, odds_ft_1=1.5, odds_ft_x=3.0, odds_ft_2=1.5, odds_ft_over25=1.9, odds_ft_under25=1.9))
+    pruefe("Unmögliche Quoten (1,5 / 3 / 1,5) gelten als „fehlt“, plausible bleiben", modell.quote(q, '1') is None and modell.quote(q, 'O25') == 1.9)
+    e = modell._eintrag(spiel(5, 1, 2, 0, 1, 100, team_a_shots=7, team_a_shotsOnTarget=0, team_a_corners=0, team_b_shots=-1,
+                              team_b_shotsOnTarget=-1, team_a_possession=55), True)
+    pruefe("0 Schüsse aufs Tor und 0 Ecken sind echte Nullen, -1 ist „fehlt“", e['aufstor'] == 0 and e['ecken'] == 0 and e['schuesse'] == 7
+           and modell._eintrag(spiel(5, 1, 2, 0, 1, 100, team_b_shots=-1), False)['schuesse'] is None)
+    schief = sum(1 for l, s, sp in bestand for m in sp if modell.gespielt(m) and m.get('goal_timings_recorded') != 1
+                 and m['homeGoalCount'] + m['awayGoalCount'] > 0 and m.get('ht_goals_team_a') is not None)
+    pruefe("Im ganzen Bestand: kein Spiel mit Toren, aber ohne Torminuten, trägt noch einen Halbzeitstand", schief == 0, f"{schief} Spiele")
+    paare = sum(1 for l, s, sp in bestand for m in sp
+                if all((m.get(f) or 0) > 1 for f in ('odds_ft_1', 'odds_ft_x', 'odds_ft_2'))
+                and not 1.0 <= sum(1 / m[f] for f in ('odds_ft_1', 'odds_ft_x', 'odds_ft_2')) <= 1.2)
+    pruefe("Im ganzen Bestand: keine 1X2-Quote mit unmöglicher Summe", paare == 0, f"{paare} Spiele")
 
 
 # ---------- 4. Zweite, unabhaengige Rechnung ----------
@@ -118,7 +150,7 @@ def test_gegenrechnung(bestand):
                 continue
             for tid, team in ((m['homeID'], st['heim']), (m['awayID'], st['gast'])):
                 # zu Fuss aus den Rohdaten: alle beendeten Spiele dieses Teams mit frueherem Anstoss
-                fr = [x for x in sp if modell.gespielt(x) and x['date_unix'] < m['date_unix'] and tid in (x['homeID'], x['awayID'])]
+                fr = [x for x in sp if modell.gespielt(x) and x['date_unix'] <= m['date_unix'] - modell.SPERRE and tid in (x['homeID'], x['awayID'])]
                 tore = [x['homeGoalCount'] if x['homeID'] == tid else x['awayGoalCount'] for x in fr]
                 gegen = [x['awayGoalCount'] if x['homeID'] == tid else x['homeGoalCount'] for x in fr]
                 punkte = sum(3 if t > g else 1 if t == g else 0 for t, g in zip(tore, gegen))
@@ -204,7 +236,10 @@ def test_bericht(saetze):
            backtest.urteil({'n': 900, 'ertrag': 0.08}, {'n': 900, 'ertrag': 0.08}, {'n': 1800, 'ertrag': 0.08, 'fehler': 0.03}) == 'BESTEHT')
     pruefe("Urteil-Logik: zu wenige Wetten in der Prüfung",
            backtest.urteil({'n': 900, 'ertrag': 0.08}, {'n': 100, 'ertrag': 0.08}, {'n': 1000, 'ertrag': 0.08, 'fehler': 0.01}) == 'zu wenige Wetten')
-    pruefe("Entwicklung und Prüfung überschneiden sich nicht", not set(backtest.ENTWICKLUNG) & set(backtest.PRUEFUNG))
+    pruefe("Entwicklung und Prüfung überschneiden sich nicht", max(backtest.ENTWICKLUNG) < backtest.PRUEFUNG_AB)
+    d = backtest.dreifach([(2024, 2.0, True)] * 10 + [(2026, 2.0, False)] * 10 + [(2027, 2.0, True)] * 400 + [(2021, 2.0, True)] * 5)
+    pruefe("Künftige Saisons (2027) zählen zur Prüfung, 2021 zählt nirgends; Entwicklung + Prüfung = gesamt",
+           (d['entwicklung']['n'], d['pruefung']['n'], d['gesamt']['n']) == (10, 410, 420))
     for z in saetze:
         z['regeln'], z['xg_lage'] = [], [None, None]
     neu = backtest.auswerten(saetze)['blind']
@@ -227,6 +262,7 @@ def test_protokoll():
                  'strategie': 'B4+Modell', 'markt': 'BJ', 'quote': 1.8, 'modell': 0.6, 'markt_wk': 0.52}
             pruefe("Protokoll: Eintrag wird geschrieben", protokoll.eintragen([p, dict(p, spiel_id=6, quote=2.0)]) == 2)
             pruefe("Protokoll: derselbe Eintrag kommt kein zweites Mal hinein", protokoll.eintragen([p]) == 0)
+            pruefe("Protokoll: dieselbe Wette unter anderer Regel zählt nicht doppelt", protokoll.eintragen([dict(p, strategie='B5')]) == 0)
             z = protokoll.lesen()
             protokoll.abrechnen_zeile(z[0], spiel(5, 1, 2, 2, 1, 100))
             protokoll.abrechnen_zeile(z[1], spiel(6, 1, 2, 2, 0, 100))
@@ -258,6 +294,7 @@ def main():
     print("1. Wahrscheinlichkeiten"); test_poisson()
     print("2. Abrechnung"); test_abrechnung()
     print("3. Kein Blick in die Zukunft"); test_zukunft(bestand)
+    print("3b. Platzhalter der Quelle"); test_platzhalter(bestand)
     print("4. Zweite, unabhängige Rechnung"); test_gegenrechnung(bestand)
     print("5. Quoten und Ergebnisse"); saetze = test_quoten(bestand)
     print("6. Regeln"); test_regeln()
