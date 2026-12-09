@@ -144,6 +144,11 @@ Auswertung (09.12.2026, 06:05 UTC, mit den Spieldaten von FootyStats; die Endst�
   im Bild hatte Sheffield United Ball und Spiel; Millwall traf zweimal aus zwei Schüssen aufs Tor und blieb
   unter seinen Heimwerten (xG für 1,55, Schüsse aufs Tor 4,78); Sheffield United traf erst in der 84. und
   90+3. Minute.
+  **Nachtrag 09.12.2026 – News falsch:** Der Tipp-Satz nannte „Tanganga fehlt gesperrt (bestätigt)“. Laut
+  Aufstellung und Einsatzdaten von API-Football (Spiel 1563313) stand Tanganga in der Startelf und spielte
+  90 Minuten. Die Sperre stand auf zwei Presse-Quellen (The Star als Suchauszug, Sports Mole vom 06.12.),
+  nicht auf einer Quelle von Verein oder Verband; die Länge der Sperre war als „nicht geprüft“ vermerkt.
+  Der Tipp ging trotzdem auf. Gefunden beim Abgleich aller News vom 08.12. mit den Aufstellungen → Lehre 4.
 - **Nr. 4 – richtig · Bild traf zu (Verlauf anders).** Spiel: xG 1,48 : 1,49 (zusammen 2,97 – berechnet),
   Schüsse aufs Tor 2 : 6, Ballbesitz 69 : 31 %. Die Chancen für drei Tore waren da. Anders als im Bild
   gewann Bolton; Swansea traf nur per Elfmeter in der 88. Minute – „Swansea trifft mehrfach“ traf nicht zu.
