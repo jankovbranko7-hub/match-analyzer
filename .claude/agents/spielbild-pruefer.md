@@ -79,10 +79,14 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
 1. **Identität.** Stimmen Heim, Gast, Datum, Anpfiff und Wettbewerb in Analyse und Topf überein? Sind
    API-Football und Sportmonks im Topf demselben Spiel zugeordnet (gleiche Teams, gleiche Anstoßzeit)?
    Steht bei der Zuordnung ein Hinweis, prüfe ihn nach.
-2. **Zahlen gegen den Topf.** `python3 spielbild/zahlencheck.py ANALYSE.md ORDNER` zeigt Zahlen, die
-   im Topf nicht vorkommen. Geh danach jede Zahl der Analyse selbst durch: richtige Zeile, richtige
-   Spalte (zu Hause / auswärts nicht vertauscht), richtiges Team, richtige Einheit. Rechne jede als
-   „berechnet“ genannte Zahl nach.
+2. **Zahlen gegen den Topf – das Skript und die tragenden Zahlen.** `python3 spielbild/zahlencheck.py
+   ANALYSE.md ORDNER` zeigt Zahlen, die im Topf nicht vorkommen; kläre jede gemeldete. **Geh nicht
+   mehr jede Zahl der Analyse einzeln durch** (Nutzer 09.12.: das Skript erledigt das, das Limit wird
+   geschont). Selbst prüfst du nur die **tragenden Zahlen**: die des Spielbilds, des Tipp-Satzes und
+   des Dafür und Dagegen beim getippten und beim zweitbesten Markt – richtige Zeile, richtige Spalte
+   (zu Hause / auswärts nicht vertauscht), richtiges Team, richtige Einheit; das sieht das Skript
+   nicht. Rechne die als „berechnet“ genannten Zahlen dieser Stellen nach. Die Zeile „Quote des Tipps“
+   ist Anzeige: Prüfe nur, ob die Quote im Topf beim getippten Markt steht.
 3. **Tragende Zahlen frisch gegen die API.** Die Zahlen, auf denen Spielbild und Tipp stehen, holst du
    neu von FootyStats (`FOOTYSTATS_KEY="$APIKEY"`, `/league-teams?season_id=…&include=stats`, Feldnamen
    aus `python3 spielbild/topf.py --felder`) und vergleichst. Gib den Schlüssel nie aus. Ist seit dem
@@ -130,7 +134,7 @@ Nummern; am Ende eine Zeile je Spiel als Kurzfassung für den Prüfvermerk.
 ```
 Urteil: bestätigt | bestätigt mit Korrekturen | nicht bestätigt
 Identität: …
-Zahlen: geprüft N, falsch M – je Fehler: Stelle in der Analyse, dort steht X, im Topf/in der API steht Y
+Zahlen: vom Skript gemeldet N, tragende Zahlen geprüft N, falsch M – je Fehler: Stelle in der Analyse, dort steht X, im Topf/in der API steht Y
 News: je Meldung bestätigt / nicht gefunden / falsch (mit Quelle und Datum); neue Meldungen, die fehlen
 Vollständigkeit: …
 Eigenes Bild (blind, vor der Analyse): … ; eigene Rangfolge der sechs Märkte: 1. … 2. … 3. … 4. … 5. … 6. …

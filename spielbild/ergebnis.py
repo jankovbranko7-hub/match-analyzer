@@ -3,11 +3,15 @@
 "Auswerten und Lernen" in SPIELBILD.md) und sagt je Spiel, ob der Tipp richtig war.
 
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py 8548713="Under 2.5" 8572550="BTTS Nein"
+    FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py 8548713="Under 2.5"@1,91   (mit Quote: Bilanz)
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py 8548713            (ohne Tipp: alle sechs Maerkte)
 
 Je Spiel: Endstand, Pause, Tore nach Minuten, xG, Schuesse, Schuesse aufs Tor, Ballbesitz, Elfmetertore,
 Platzverweise - die Zahlen, mit denen das Spielbild nach dem Spiel verglichen wird. Die Einordnung
 (Bild richtig / Bild falsch / News) trifft nicht dieses Skript, sondern die Auswertung.
+
+Mit Quote (aus dem Protokoll) rechnet das Skript die Bilanz bei 1 Einheit je Tipp: richtig = Quote - 1,
+falsch = -1. Die Bilanz ist Anzeige, keine Schwelle.
 """
 import os, sys
 
@@ -38,13 +42,24 @@ def paar(m, feld, einheit=''):
     return f"{f(a)} : {f(b)}{einheit}"
 
 
-def spiel(mid, tipp):
+def quote_zahl(q):
+    try:
+        v = float(q.strip().replace(',', '.'))
+    except ValueError:
+        sys.exit(f"Quote „{q}“ ist keine Zahl (z. B. 1,91).")
+    if v <= 1:
+        sys.exit(f"Quote „{q}“ muss über 1 liegen.")
+    return v
+
+
+def spiel(mid, tipp, quote=None):
+    """Gibt (richtig, Gewinn) zurück – None, wenn es keinen Tipp oder keinen Endstand gibt."""
     m = fs('match', match_id=mid)
     m = m[0] if isinstance(m, list) else m
     print(f"\nSpiel {mid} – {m.get('home_name')} – {m.get('away_name')} · {zeit(m.get('date_unix'))} UTC")
     if m.get('status') != 'complete':
         print(f"  Status: {m.get('status')} – noch kein Endstand, keine Auswertung.")
-        return
+        return None
     h, g = int(m['homeGoalCount']), int(m['awayGoalCount'])
     print(f"  Endstand {h}:{g} (Pause {m.get('ht_goals_team_a')}:{m.get('ht_goals_team_b')})")
     print(f"  Tore nach Minuten: Heim {', '.join(m.get('homeGoals') or []) or '–'} · "
@@ -56,16 +71,35 @@ def spiel(mid, tipp):
            for c in (m.get(k) or []) if 'yellow' != str(c.get('card_type', '')).lower()]
     print(f" ({', '.join(rot)})" if rot else '')
     erg = maerkte(h, g)
+    gewinn = None
     if tipp:
-        print(f"  Tipp {tipp}: {'RICHTIG' if erg[tipp] else 'FALSCH'}")
+        zeile = f"  Tipp {tipp}: {'RICHTIG' if erg[tipp] else 'FALSCH'}"
+        if quote:
+            gewinn = round(quote - 1, 2) if erg[tipp] else -1.0
+            zeile += (f" · Quote {f(quote)} (nötige Trefferquote {round(100 / quote)} %) · "
+                      f"Bilanz {'+' if gewinn > 0 else '−'}{f(abs(gewinn))}")
+        print(zeile)
     print("  Märkte: " + ' · '.join(f"{k} {'ja' if v else 'nein'}" for k, v in erg.items()))
+    return (erg[tipp], gewinn) if tipp else None
 
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    ausgang = []
     for arg in sys.argv[1:]:
-        mid, _, tipp = arg.partition('=')
+        mid, _, rest = arg.partition('=')
+        tipp, _, q = rest.partition('@')
         if not mid.isdigit():
-            sys.exit(f"„{arg}“: erwartet FOOTYSTATS-ID oder ID=\"Tipp\".")
-        spiel(int(mid), tipp_name(tipp) if tipp else None)
+            sys.exit(f"„{arg}“: erwartet FOOTYSTATS-ID, ID=\"Tipp\" oder ID=\"Tipp\"@Quote.")
+        r = spiel(int(mid), tipp_name(tipp) if tipp else None, quote_zahl(q) if q else None)
+        if r:
+            ausgang.append(r)
+    mit_quote = [g for _, g in ausgang if g is not None]
+    if ausgang:
+        zeile = f"\nTipps mit Endstand: {len(ausgang)} · richtig {sum(1 for ok, _ in ausgang if ok)}"
+        if mit_quote:
+            summe = round(sum(mit_quote), 2)
+            zeile += (f" · Bilanz bei 1 Einheit je Tipp ({len(mit_quote)} mit Quote): "
+                      f"{'+' if summe > 0 else '−' if summe < 0 else ''}{f(abs(summe))}")
+        print(zeile)

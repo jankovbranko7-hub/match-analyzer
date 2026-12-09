@@ -6,19 +6,21 @@ Ausgabe des Batches, ergänzt bei der Auswertung des Batches (Abschnitt „Auswe
 Das Protokoll ist die einzige Grundlage der Auswertung; der Ordner `ausgabe/` bleibt nicht erhalten.
 Analysen lesen diese Datei nicht.
 
-Spalten: **⚠️** = Grund des Warnzeichens oder „–“ (freigegeben). **Ergebnis** = Endstand, xG, Schüsse
+Spalten: **Quote (nötig)** = Quote des Tipps aus dem Topf zum Zeitpunkt der Analyse und die nötige
+Trefferquote (100 / Quote, berechnet) – nur Anzeige, seit 09.12.2026; für Batch 1, 3 und 4 aus den Töpfen
+nachgetragen. **Bilanz** = 1 Einheit je Tipp, richtig = Quote − 1, falsch = −1. **⚠️** = Grund des Warnzeichens oder „–“ (freigegeben). **Ergebnis** = Endstand, xG, Schüsse
 aufs Tor (aus `spielbild/ergebnis.py`). **Einordnung** bei falschem Tipp: Bild richtig · Bild falsch ·
 News · unklar; bei richtigem Tipp: Bild traf zu · Glück. „offen“ = noch nicht ausgewertet.
 
 ## 2026-12-06 · Batch 1
 
-| Nr. | Spiel (ID) | Tipp | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
-|---|---|---|---|---|---|---|---|
-| 1 | Troyes – Lyon (8548713) | Under 2.5 | knapper Tipp; steht auf Toren, nicht auf xG; nur 6 Auswärtsspiele Lyons | bestätigt mit Korrekturen · gerecht: ja | 1:2 · xG 1,8 : 1,22 · SoT 5 : 4 | **falsch** | Bild falsch → Lehre 1 |
-| 2 | Rennes – Brest (8548721) | BTTS Ja | Brests Abwehr zuletzt echt stabil; Aufstellungen nicht amtlich; Prüfung fehlt | nicht abgeschlossen (Limit) | 4:3 · xG 2,11 : 1,17 · SoT 8 : 3 | richtig | Bild traf zu |
-| 3 | Marseille – Nice (8548747) | Over 2.5 | Torprofil widersprüchlich; Marseille trifft über xG; BTTS Ja knapp dahinter | bestätigt mit Korrekturen · Markt gerecht, ⚠️ nachgesetzt | 1:0 · xG 1,97 : 1,27 · SoT 5 : 4 | **falsch** | Bild richtig – Ergebnis gegen die Chancen (am 07.12. berichtigt) |
-| 4 | Schalke – Dortmund (8572550) | BTTS Nein | Schalke trifft unter seinen xG; nur 5 Heimspiele; Dortmund neu ohne Svensson | bestätigt mit Korrekturen · gerecht: ja | 0:1 · xG 1,43 : 1,4 · SoT 3 : 2 | richtig | Bild traf zu |
-| 5 | Elversberg – Stuttgart (8572546) | Over 2.5 | Torprofil widersprüchlich (Stuttgart auswärts Over 50 %, L6 Under 67 %); Prüfung fehlt | nicht abgeschlossen (Limit) | 5:2 · xG 2,51 : 2,06 · SoT 10 : 4 | richtig | Bild traf zu |
+| Nr. | Spiel (ID) | Tipp | Quote (nötig) | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Troyes – Lyon (8548713) | Under 2.5 | 1,91 (52 %) | knapper Tipp; steht auf Toren, nicht auf xG; nur 6 Auswärtsspiele Lyons | bestätigt mit Korrekturen · gerecht: ja | 1:2 · xG 1,8 : 1,22 · SoT 5 : 4 | **falsch** | Bild falsch → Lehre 1 |
+| 2 | Rennes – Brest (8548721) | BTTS Ja | 1,5 (67 %) | Brests Abwehr zuletzt echt stabil; Aufstellungen nicht amtlich; Prüfung fehlt | nicht abgeschlossen (Limit) | 4:3 · xG 2,11 : 1,17 · SoT 8 : 3 | richtig | Bild traf zu |
+| 3 | Marseille – Nice (8548747) | Over 2.5 | 1,61 (62 %) | Torprofil widersprüchlich; Marseille trifft über xG; BTTS Ja knapp dahinter | bestätigt mit Korrekturen · Markt gerecht, ⚠️ nachgesetzt | 1:0 · xG 1,97 : 1,27 · SoT 5 : 4 | **falsch** | Bild richtig – Ergebnis gegen die Chancen (am 07.12. berichtigt) |
+| 4 | Schalke – Dortmund (8572550) | BTTS Nein | 2,2 (45 %) | Schalke trifft unter seinen xG; nur 5 Heimspiele; Dortmund neu ohne Svensson | bestätigt mit Korrekturen · gerecht: ja | 0:1 · xG 1,43 : 1,4 · SoT 3 : 2 | richtig | Bild traf zu |
+| 5 | Elversberg – Stuttgart (8572546) | Over 2.5 | 1,32 (76 %) | Torprofil widersprüchlich (Stuttgart auswärts Over 50 %, L6 Under 67 %); Prüfung fehlt | nicht abgeschlossen (Limit) | 5:2 · xG 2,51 : 2,06 · SoT 10 : 4 | richtig | Bild traf zu |
 
 Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff):
 
@@ -31,6 +33,7 @@ Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff):
 Auswertung (06.12.2026, 21:50 UTC; Nr. 3 war bei FootyStats noch nicht als beendet geführt und bleibt offen):
 
 - **Stand nach dem Nachtrag zu Nr. 3 (22:15 UTC):** 5 von 5 ausgewertet – 3 richtig, 2 falsch. Freigegebene Tipps (ohne ⚠️): keine, alle fünf trugen ein ⚠️.
+- **Bilanz (1 Einheit je Tipp, am 09.12.2026 nachgetragen):** +0,02 – alle fünf mit ⚠️.
 - **Nr. 1 – falsch, Bild falsch.** Das Spiel hatte xG 1,8 : 1,22 (zusammen 3,02, berechnet), Schüsse aufs Tor 5 : 4, Tore in der 23., 49. und 71. Minute – drei Tore aus rund drei xG, kein Pech. Nicht zugetroffen hat der Satz „klarer ist: wenige Tore“ und „Lyon trifft auswärts in der 1. Halbzeit kaum“. Zugetroffen hat, was auf den xG stand: Troyes kam zu seinen Abschlüssen (xG 1,8 bei Heimwert 1,77, SoT 5 bei 5,17), Lyon zu etwa seinen xG (1,22 bei 1,12). Im Topf stand es dagegen und war genannt: xG beider in den passenden Spalten zusammen 2,89 am Ligaschnitt von 2,94 Toren, Troyes zu Hause 3,33 Tore beider Teams pro Spiel, Lyon kassiert auswärts unter den xG dagegen (1 bei 1,58, SoT gegen 5,67). Der Tipp folgte den Torquoten Lyons aus 6 Auswärtsspielen (Under 83 %) gegen die Lesart „xG gehen Toren vor“. Das ⚠️ nannte genau diesen Grund – es saß richtig.
 - **Nr. 2 – richtig, Bild traf zu.** Beide trafen; Rennes hatte Ball und Abschlüsse (Ballbesitz 66 %, SoT 8, xG 2,11), Brest traf zuerst (23. Minute). Brest machte 3 Tore aus 3 Schüssen aufs Tor (xG 1,17).
 - **Nr. 4 – richtig, Bild traf zu.** Zähes Spiel mit wenigen Schüssen aufs Tor (3 : 2) und einem Tor; Schalke blieb ohne Tor. Anders als im Bild fiel Dortmunds Tor früh (19. Minute), und Schalke hatte xG 1,43 aus 15 Schüssen – das Risiko, das das ⚠️ nannte, war da.
@@ -49,13 +52,13 @@ Prüfung feststanden. Es wird nichts nachgetragen und nichts ausgewertet.
 UEFA Champions League, alle Spiele 20:00 UTC. Die Töpfe enthalten nur die Champions-League-Spiele der
 Saison (je Team 5 bis 7, je passender Spalte 2 bis 3); L10/L6/L5 stammen aus allen Wettbewerben.
 
-| Nr. | Spiel (ID) | Tipp | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
-|---|---|---|---|---|---|---|---|
-| 1 | Aston Villa – PSG (8700153) | Over 2.5 | Kader und Einsatzdaten fehlen im Topf; nur 2 Spiele je Spalte; PSG L5 Over 40 % | bestätigt mit Korrekturen · gerecht: ja | 1:1 · xG 2,25 : 1,26 · SoT 7 : 1 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
-| 2 | AEK Athens – Galatasaray (8700774) | BTTS Ja | knapper Tipp; Galatasaray wenige SoT (3,5 auswärts) und Tore über xG; Koita gesperrt, Varga fraglich | bestätigt mit Korrekturen · gerecht: ja | 3:3 · xG 1,5 : 2,29 · SoT 5 : 6 | richtig | Bild traf zu |
-| 3 | Napoli – Club Brugge (8700610) | Over 2.5 | Torprofil widersprüchlich (Napoli L5 Under 80 %); nur 2 Spiele je Spalte; Innenverteidigung offen | bestätigt · gerecht: ja | 2:1 · xG 1,9 : 2,15 · SoT 7 : 7 | richtig | Bild traf zu |
-| 4 | Roma – Sporting CP (8700614) | Over 2.5 | Sporting auswärts Over 0 %, zu null 100 % (2 Spiele); Trainerwechsel Sporting; Wesley fehlt neu; Tore über xG | bestätigt mit Korrekturen · gerecht: ja · Lehre 1 liegt vor (spräche für Over 2.5) | 0:0 · xG 1,42 : 1,35 · SoT 3 : 4 | **falsch** | Bild falsch → Lehre 3 |
-| 5 | Manchester United – RB Leipzig (8700187) | Over 2.5 | – | bestätigt mit Korrekturen · gerecht: ja · kein ⚠️ regelgerecht | 1:1 · xG 1,08 : 2,75 · SoT 5 : 7 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
+| Nr. | Spiel (ID) | Tipp | Quote (nötig) | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Aston Villa – PSG (8700153) | Over 2.5 | 1,46 (68 %) | Kader und Einsatzdaten fehlen im Topf; nur 2 Spiele je Spalte; PSG L5 Over 40 % | bestätigt mit Korrekturen · gerecht: ja | 1:1 · xG 2,25 : 1,26 · SoT 7 : 1 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
+| 2 | AEK Athens – Galatasaray (8700774) | BTTS Ja | 1,45 (69 %) | knapper Tipp; Galatasaray wenige SoT (3,5 auswärts) und Tore über xG; Koita gesperrt, Varga fraglich | bestätigt mit Korrekturen · gerecht: ja | 3:3 · xG 1,5 : 2,29 · SoT 5 : 6 | richtig | Bild traf zu |
+| 3 | Napoli – Club Brugge (8700610) | Over 2.5 | 1,38 (72 %) | Torprofil widersprüchlich (Napoli L5 Under 80 %); nur 2 Spiele je Spalte; Innenverteidigung offen | bestätigt · gerecht: ja | 2:1 · xG 1,9 : 2,15 · SoT 7 : 7 | richtig | Bild traf zu |
+| 4 | Roma – Sporting CP (8700614) | Over 2.5 | 1,39 (72 %) | Sporting auswärts Over 0 %, zu null 100 % (2 Spiele); Trainerwechsel Sporting; Wesley fehlt neu; Tore über xG | bestätigt mit Korrekturen · gerecht: ja · Lehre 1 liegt vor (spräche für Over 2.5) | 0:0 · xG 1,42 : 1,35 · SoT 3 : 4 | **falsch** | Bild falsch → Lehre 3 |
+| 5 | Manchester United – RB Leipzig (8700187) | Over 2.5 | 1,29 (78 %) | – | bestätigt mit Korrekturen · gerecht: ja · kein ⚠️ regelgerecht | 1:1 · xG 1,08 : 2,75 · SoT 5 : 7 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
 
 Bild und tragende Zahlen (aus der Analyse, Stand vor dem Anpfiff; amtliche Aufstellungen noch offen):
 
@@ -70,6 +73,7 @@ Auswertung (09.12.2026, 06:05 UTC, mit den Spieldaten von FootyStats; die Endst�
 
 - **Stand:** 2 von 5 richtig. Freigegebene Tipps (ohne ⚠️): 0 von 1 richtig (Nr. 5). Tipps mit ⚠️:
   2 von 4 richtig.
+- **Bilanz (1 Einheit je Tipp):** −2,17 – freigegeben −1 (1 Tipp), mit ⚠️ −1,17 (4 Tipps).
 - **Nr. 1 – falsch · Bild richtig – Ergebnis gegen die Chancen.** Spiel: xG 2,25 : 1,26 (zusammen 3,51 –
   berechnet), Schüsse 20 : 13, Schüsse aufs Tor 7 : 1, Tore in der 35. und 88. Minute. Die Chancen für drei
   Tore waren da, vor allem bei Villa (1 Tor aus 7 Schüssen aufs Tor) – wie das Bild sagte: PSG lässt
@@ -101,13 +105,13 @@ Nr. 1 bis Nr. 4 England Championship (19:45 UTC), Nr. 5 UEFA Champions League (2
 keinem Spiel zugeordnet. Nr. 3: API-Football im ersten Topf nicht zugeordnet (Kurznamen), Topf mit Zuordnung
 von Hand neu gebaut. Nr. 5: Teamfelder nur Champions League (2 Spiele je passender Spalte).
 
-| Nr. | Spiel (ID) | Tipp | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
-|---|---|---|---|---|---|---|---|
-| 1 | Blackburn Rovers – Norwich City (8566612) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Blackburn zu Hause Gegentore unter xG dagegen (1,11 bei 1,59) bei SoT gegen 3,33, Over 3.5 zu Hause 11 %; Norwich L5 Over 40 %; Trainerbänke und Aufstellungen offen | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:2 · xG 1,01 : 1,11 · SoT 4 : 3 | richtig | Glück (Fall in der Lernliste) |
-| 2 | Millwall – Sheffield United (8566306) | BTTS Ja | knapper Tipp; Millwall zu Hause BTTS 33 %, ohne eigenes Tor 44 % (L5 60 %); Sheffield United auswärts SoT 3,78; Kitching und McGuinness nur fraglich | bestätigt mit Korrekturen · gerecht: ja | 2:2 · xG 0,81 : 2,01 · SoT 2 : 7 | richtig | Bild traf zu (Verlauf anders) |
-| 3 | Queens Park Rangers – Wolverhampton Wanderers (8566305) | BTTS Ja | QPR zu Hause Gegentore unter xG dagegen (0,89 bei 1,14), SoT gegen 3,11; Wolves L10 Gegentore 0,6, zu null 40 %; QPR L5 1 Tor pro Spiel bei xG 1,76, gegen die obere Hälfte xG 1,28; Wolves-Angriff offen | bestätigt mit Korrekturen · gerecht: ja (auch blind Rang 1) · Lehre 1 liegt vor (spräche für Over 2.5 oder BTTS Ja) | 0:1 · xG 1,38 : 1,34 · SoT 4 : 4 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
-| 4 | Swansea City – Bolton Wanderers (8566608) | Over 2.5 | knapper Tipp (Heimsieg Swansea dicht dahinter); Swansea zu Hause zu null 56 %, Gegentore 0,56, Over zu Hause 56 % gegen 90 % auswärts; Dalby (7 Tore) und Sheehan fehlen Bolton neu; neuer Trainer bei Swansea; xG nur am Ligaschnitt | bestätigt mit Korrekturen · gerecht: ja (knapp) · Lehre 1 liegt vor (spräche für Over 2.5) | 1:2 · xG 1,48 : 1,49 · SoT 2 : 6 | richtig | Bild traf zu (Verlauf anders) |
-| 5 | FC Barcelona – Manchester City (8700177) | Over 2.5 | knapper Tipp (BTTS Ja fast gleich); Top-Spiel; City L5 Over 40 %, 4 Remis; Lamine Yamal und Pedri fehlen neu; nur 2 Spiele je Spalte; Barcelona Tore über xG (3,6 bei 2,32) | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:1 · xG 1,64 : 1,22 · SoT 6 : 6 | richtig | Bild traf zu |
+| Nr. | Spiel (ID) | Tipp | Quote (nötig) | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Blackburn Rovers – Norwich City (8566612) | Over 2.5 | 1,69 (59 %) | knapper Tipp (BTTS Ja fast gleich); Blackburn zu Hause Gegentore unter xG dagegen (1,11 bei 1,59) bei SoT gegen 3,33, Over 3.5 zu Hause 11 %; Norwich L5 Over 40 %; Trainerbänke und Aufstellungen offen | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:2 · xG 1,01 : 1,11 · SoT 4 : 3 | richtig | Glück (Fall in der Lernliste) |
+| 2 | Millwall – Sheffield United (8566306) | BTTS Ja | 1,7 (59 %) | knapper Tipp; Millwall zu Hause BTTS 33 %, ohne eigenes Tor 44 % (L5 60 %); Sheffield United auswärts SoT 3,78; Kitching und McGuinness nur fraglich | bestätigt mit Korrekturen · gerecht: ja | 2:2 · xG 0,81 : 2,01 · SoT 2 : 7 | richtig | Bild traf zu (Verlauf anders) |
+| 3 | Queens Park Rangers – Wolverhampton Wanderers (8566305) | BTTS Ja | 1,67 (60 %) | QPR zu Hause Gegentore unter xG dagegen (0,89 bei 1,14), SoT gegen 3,11; Wolves L10 Gegentore 0,6, zu null 40 %; QPR L5 1 Tor pro Spiel bei xG 1,76, gegen die obere Hälfte xG 1,28; Wolves-Angriff offen | bestätigt mit Korrekturen · gerecht: ja (auch blind Rang 1) · Lehre 1 liegt vor (spräche für Over 2.5 oder BTTS Ja) | 0:1 · xG 1,38 : 1,34 · SoT 4 : 4 | **falsch** | Bild richtig – Ergebnis gegen die Chancen |
+| 4 | Swansea City – Bolton Wanderers (8566608) | Over 2.5 | 1,63 (61 %) | knapper Tipp (Heimsieg Swansea dicht dahinter); Swansea zu Hause zu null 56 %, Gegentore 0,56, Over zu Hause 56 % gegen 90 % auswärts; Dalby (7 Tore) und Sheehan fehlen Bolton neu; neuer Trainer bei Swansea; xG nur am Ligaschnitt | bestätigt mit Korrekturen · gerecht: ja (knapp) · Lehre 1 liegt vor (spräche für Over 2.5) | 1:2 · xG 1,48 : 1,49 · SoT 2 : 6 | richtig | Bild traf zu (Verlauf anders) |
+| 5 | FC Barcelona – Manchester City (8700177) | Over 2.5 | 1,29 (78 %) | knapper Tipp (BTTS Ja fast gleich); Top-Spiel; City L5 Over 40 %, 4 Remis; Lamine Yamal und Pedri fehlen neu; nur 2 Spiele je Spalte; Barcelona Tore über xG (3,6 bei 2,32) | bestätigt mit Korrekturen · gerecht: ja (knapp) | 2:1 · xG 1,64 : 1,22 · SoT 6 : 6 | richtig | Bild traf zu |
 
 Kein Tipp freigegeben (alle fünf mit ⚠️).
 
@@ -123,6 +127,7 @@ Auswertung (09.12.2026, 06:05 UTC, mit den Spieldaten von FootyStats; die Endst�
 08.12. von API-Football übernommenen überein):
 
 - **Stand:** 4 von 5 richtig. Freigegebene Tipps (ohne ⚠️): keine. Tipps mit ⚠️: 4 von 5 richtig.
+- **Bilanz (1 Einheit je Tipp):** +1,31 – alle fünf mit ⚠️.
 - **Nr. 3 – falsch · Bild richtig – Ergebnis gegen die Chancen.** Spiel: xG 1,38 : 1,34, Schüsse 12 : 12,
   Schüsse aufs Tor 4 : 4, Tor in der 81. Minute. Ein enges Spiel mit Chancen für beide, wie beschrieben;
   Queens Park Rangers blieb mit xG 1,38 und 4 Schüssen aufs Tor ohne Tor. Eingetreten ist der im Bild
@@ -145,3 +150,11 @@ Auswertung (09.12.2026, 06:05 UTC, mit den Spieldaten von FootyStats; die Endst�
 - **Nr. 5 – richtig · Bild traf zu** (xG 1,64 : 1,22, Schüsse aufs Tor 6 : 6, Ballbesitz 58 : 42 %).
 - **Lehre 1** lag bei Nr. 3 vor (sprach für Over 2.5 oder BTTS Ja): Der Tipp BTTS Ja verlor gegen die
   Chancen – das zählt nicht gegen die Lehre. Bei Nr. 4 (sprach für Over 2.5) lag sie richtig.
+
+## Stand über alle Batches
+
+Wird mit jeder Auswertung fortgeschrieben. Stand 09.12.2026, nach Batch 1, 3 und 4:
+
+- **Alle Tipps:** 15, davon 9 richtig · Bilanz −0,84 Einheiten.
+- **Freigegebene Tipps (ohne ⚠️):** 1, davon 0 richtig · Bilanz −1.
+- **Tipps mit ⚠️:** 14, davon 9 richtig · Bilanz +0,16.
