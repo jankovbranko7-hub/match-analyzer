@@ -12,6 +12,13 @@ nachgetragen. **Bilanz** = 1 Einheit je Tipp, richtig = Quote − 1, falsch = �
 aufs Tor (aus `spielbild/ergebnis.py`). **Einordnung** bei falschem Tipp: Bild richtig · Bild falsch ·
 News · unklar; bei richtigem Tipp: Bild traf zu · Glück. „offen“ = noch nicht ausgewertet.
 
+Seit dem 09.12.2026 (nach Batch 4) haben neue Tabellen zusätzlich die Spalte **Liga** nach „Spiel (ID)“,
+und in **Quote (nötig)** steht hinter der nötigen Trefferquote der Preis-Vermerk („1,91 (52 %) · gedeckt“
+– gedeckt · knapp · nicht gedeckt · nicht lesbar; nur Anzeige). `spielbild/bilanz.py` liest diese Datei und
+schlüsselt die Bilanz je Wettart, Liga, Team und Preis-Vermerk auf; für ältere Zeilen holt es die Liga
+über die FootyStats-Kennung. Die Spaltenköpfe „Spiel (ID)“, „Tipp“, „Quote (nötig)“, „⚠️“ und „Tipp
+richtig“ bleiben wörtlich so – das Skript liest sie.
+
 ## 2026-12-06 · Batch 1
 
 | Nr. | Spiel (ID) | Tipp | Quote (nötig) | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |

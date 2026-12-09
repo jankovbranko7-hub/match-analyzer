@@ -30,8 +30,12 @@ Bild verschieben“ in `SPIELBILD.md`):
 1. Amtliche Kaderliste oder Mitteilung des Vereins und die neueste voraussichtliche (oder amtliche)
    Aufstellung – daraus: Ist jeder der elf meistgenutzten Spieler erklärt (Elf, Bank, fehlt, offen)?
 2. Ausfälle und Rückkehrer unter den 16 meistgenutzten Spielern: bestätigt oder nicht, seit wann,
-   **neu oder schon in den Daten**.
+   **neu oder schon in den Daten**. Bei Rückkehrern dazu: wie lange gefehlt, und stand der Spieler
+   seither schon wieder in der Startelf (Lesart 8 in `SPIELBILD.md`)?
 3. Sperren, Rotation oder Schonung – nur, wenn eine Quelle sie nennt.
+4. Worum es geht (Lesart 9) – nur, wenn Tabelle und Restprogramm im Topf es nahelegen (späte Saison,
+   letzter Spieltag einer Ligaphase, Rückspiel): eine Quelle dazu, ob für ein Team noch etwas zu
+   erreichen oder zu verlieren ist. Sonst eine Zeile „Lage: offen“. Nichts aus dem Gedächtnis.
 
 Trainerwechsel und Wetter gehören nicht zum System: nicht recherchieren, nicht aufführen.
 
@@ -88,7 +92,9 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
    änderst du später nur, wenn eine geprüfte Meldung oder eine Zahl es verlangt – und sagst dann, warum.
    Wende dabei die vier Lesarten aus `spielbild/SPIELBILD.md` an (Abschnitt „Vier Lesarten aus den
    eigenen Tipps“: jüngste Form der Abwehr in L5 (in Ligaspielen aus der Tabelle „nur dieser Wettbewerb“), beide Abwehrreihen zuletzt dicht, Quoten auf zwei,
-   drei Spielen, gepaarte xG am Ligaschnitt).
+   drei Spielen, gepaarte xG am Ligaschnitt) und die Lesarten 5 bis 9 (Abschnitt „Fünf Lesarten aus den
+   Büchern“: Ergebnisbild – BTTS und Over als zwei Fragen; Schnitt ohne das eine Spiel; deutlichste
+   Niederlage mit oder ohne Stammkräfte; Rückkehrer nach langer Pause; geht es für ein Team noch um etwas).
    Sie steht unverändert im Bericht.
 1. **Identität.** Stimmen Heim, Gast, Datum, Anpfiff und Wettbewerb in Analyse und Topf überein? Sind
    API-Football im Topf demselben Spiel zugeordnet (gleiche Teams, gleiche Anstoßzeit)?
@@ -99,8 +105,10 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
    geschont). Selbst prüfst du nur die **tragenden Zahlen**: die des Spielbilds, des Tipp-Satzes und
    des Dafür und Dagegen beim getippten und beim zweitbesten Markt – richtige Zeile, richtige Spalte
    (zu Hause / auswärts nicht vertauscht), richtiges Team, richtige Einheit; das sieht das Skript
-   nicht. Rechne die als „berechnet“ genannten Zahlen dieser Stellen nach. Die Zeile „Quote des Tipps“
-   ist Anzeige: Prüfe nur, ob die Quote im Topf beim getippten Markt steht.
+   nicht. Rechne die als „berechnet“ genannten Zahlen dieser Stellen nach. Die Zeilen „Quote des Tipps“
+   und „Preis“ sind Anzeige: Prüfe nur, ob die Quote im Topf beim getippten Markt steht und ob die in
+   der Zeile „Preis“ genannten Quoten aus den passenden Spalten stammen. Der Preis-Vermerk ist kein
+   Grund für oder gegen den Tipp – auch nicht in deinem Urteil.
 3. **Tragende Zahlen frisch gegen die API.** Die Zahlen, auf denen Spielbild und Tipp stehen, holst du
    neu von FootyStats (`FOOTYSTATS_KEY="$APIKEY"`, `/league-teams?season_id=…&include=stats`, Feldnamen
    aus `python3 spielbild/topf.py --felder`) und vergleichst. Gib den Schlüssel nie aus. Ist seit dem
@@ -141,6 +149,11 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
      richtigen Zahlen da, und folgen die Tabelle der sechs Märkte und das ⚠️ daraus (Over 2.5 oder
      BTTS Ja höchstens „mit Vorbehalt“ und ⚠️ bei einer zuletzt dichten Abwehr; Quoten auf zwei, drei
      Spielen nicht als Dafür; Over oder Under mit ⚠️, wenn die gepaarten xG nah am Ligaschnitt liegen)?
+     Stehen dort auch die Lesarten 5 bis 9 – Ergebnisbild beider Teams, Schnitt ohne das eine Spiel,
+     deutlichste Niederlage, Rückkehrer, Lage –, mit den Zahlen aus dem Topf, und folgt daraus, was
+     `SPIELBILD.md` verlangt (einseitige Spiele im Dagegen von BTTS Ja, 1:1-Spiele im Dagegen von Over;
+     ⚠️, wenn der Tipp ohne das eine hohe Ergebnis nicht trägt, an einem Rückkehrer nach langer Pause
+     hängt oder eine Siegwette auf einem Team steht, für das es um nichts mehr geht)?
    - **e) Stärke und ⚠️.** Passt die Sicherheit, mit der der Tipp dasteht, zu Einstufung und Dagegen?
      Ist das ⚠️ nach der Regel in `SPIELBILD.md` richtig gesetzt oder fehlt es (auch: knapper Tipp
      ohne ⚠️, Tipp „trägt mit Vorbehalt“ ohne ⚠️)? Wurde der Tipp gewählt, weil er kein ⚠️ hat?

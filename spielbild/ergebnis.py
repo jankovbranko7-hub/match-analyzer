@@ -17,7 +17,9 @@ stehen die xG von API-Football neben denen von FootyStats, und das Skript sagt, 
 zeigen: welche Seite nach xG vorn lag und die Summe je Quelle. Die beiden Anbieter rechnen xG verschieden.
 
 Mit Quote (aus dem Protokoll) rechnet das Skript die Bilanz bei 1 Einheit je Tipp: richtig = Quote - 1,
-falsch = -1. Die Bilanz ist Anzeige, keine Schwelle.
+falsch = -1. Die Bilanz ist Anzeige, keine Schwelle. Dazu steht die Quote, die FootyStats nach dem Spiel im
+Datensatz fuehrt (die letzte vor dem Anpfiff), neben der Quote bei der Abgabe: ist sie gefallen, ging der Markt
+nach der Abgabe mit dem Tipp, ist sie gestiegen, gegen ihn. Nur Anzeige.
 """
 import glob, json, os, sys
 
@@ -25,6 +27,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from topf import af, fs, f, zahl, zeit, Quelle  # noqa: E402
 
 TIPPS = ['Heimsieg', 'Auswärtssieg', 'Over 2.5', 'Under 2.5', 'BTTS Ja', 'BTTS Nein']
+QUOTENFELD = {'Heimsieg': 'odds_ft_1', 'Auswärtssieg': 'odds_ft_2', 'Over 2.5': 'odds_ft_over25',
+              'Under 2.5': 'odds_ft_under25', 'BTTS Ja': 'odds_btts_yes', 'BTTS Nein': 'odds_btts_no'}
 
 
 def maerkte(h, g):
@@ -93,7 +97,7 @@ def zweite_xg(fid, m):
 
 
 def spiel(mid, tipp, quote=None, fid=None):
-    """Gibt (richtig, Gewinn) zurück – None, wenn es keinen Tipp oder keinen Endstand gibt."""
+    """Gibt (richtig, Gewinn, Quotenbewegung) zurück – None, wenn es keinen Tipp oder keinen Endstand gibt."""
     m = fs('match', match_id=mid)
     m = m[0] if isinstance(m, list) else m
     print(f"\nSpiel {mid} – {m.get('home_name')} – {m.get('away_name')} · {zeit(m.get('date_unix'))} UTC")
@@ -112,7 +116,7 @@ def spiel(mid, tipp, quote=None, fid=None):
     print(f" ({', '.join(rot)})" if rot else '')
     zweite_xg(fid, m)
     erg = maerkte(h, g)
-    gewinn = None
+    gewinn = bewegung = None
     if tipp:
         zeile = f"  Tipp {tipp}: {'RICHTIG' if erg[tipp] else 'FALSCH'}"
         if quote:
@@ -120,8 +124,16 @@ def spiel(mid, tipp, quote=None, fid=None):
             zeile += (f" · Quote {f(quote)} (nötige Trefferquote {round(100 / quote)} %) · "
                       f"Bilanz {'+' if gewinn > 0 else '−'}{f(abs(gewinn))}")
         print(zeile)
+        schluss = zahl(m, QUOTENFELD[tipp])
+        if quote and schluss and schluss > 1:
+            bewegung = 'gefallen' if schluss < quote else 'gestiegen' if schluss > quote else 'gleich'
+            print(f"  Quote nach der Abgabe: bei Abgabe {f(quote)} · im Datensatz nach dem Spiel {f(schluss)} – {bewegung}"
+                  + {'gefallen': ' (der Markt ging mit dem Tipp)', 'gestiegen': ' (der Markt ging gegen den Tipp)',
+                     'gleich': ''}[bewegung] + " · nur Anzeige")
+        elif quote:
+            print("  Quote nach der Abgabe: fehlt im Datensatz.")
     print("  Märkte: " + ' · '.join(f"{k} {'ja' if v else 'nein'}" for k, v in erg.items()))
-    return (erg[tipp], gewinn) if tipp else None
+    return (erg[tipp], gewinn, bewegung) if tipp else None
 
 
 if __name__ == '__main__':
@@ -146,11 +158,15 @@ if __name__ == '__main__':
                   int(fid) if fid else af_spiel_aus_ordner(ordner, mid))
         if r:
             ausgang.append(r)
-    mit_quote = [g for _, g in ausgang if g is not None]
+    mit_quote = [g for _, g, _ in ausgang if g is not None]
     if ausgang:
-        zeile = f"\nTipps mit Endstand: {len(ausgang)} · richtig {sum(1 for ok, _ in ausgang if ok)}"
+        zeile = f"\nTipps mit Endstand: {len(ausgang)} · richtig {sum(1 for ok, _, _ in ausgang if ok)}"
         if mit_quote:
             summe = round(sum(mit_quote), 2)
             zeile += (f" · Bilanz bei 1 Einheit je Tipp ({len(mit_quote)} mit Quote): "
                       f"{'+' if summe > 0 else '−' if summe < 0 else ''}{f(abs(summe))}")
         print(zeile)
+        wege = [b for _, _, b in ausgang if b]
+        if wege:
+            print(f"Quote nach der Abgabe ({len(wege)} Tipps mit beiden Quoten): gefallen {wege.count('gefallen')} · "
+                  f"gestiegen {wege.count('gestiegen')} · gleich {wege.count('gleich')} – nur Anzeige")
