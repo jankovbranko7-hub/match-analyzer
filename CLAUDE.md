@@ -98,3 +98,19 @@ Vorschlag hin. Die Lernliste ist keine Regel: Spielbild, Tipp und ⚠️ entsteh
   System, an Skripten, an diesen Regeln – wird nur auf das Ja des Nutzers hin gemergt.
 
 Antworten auf Deutsch.
+
+## Playbook (nur auf dem Branch `playbook`)
+
+Auf diesem Branch liegt zusätzlich das Programm „Playbook“ (`playbook/PLAYBOOK.md`), vom Nutzer am
+09.12.2026 verlangt: aus dem PDF „The Ultimate Football Betting Playbook“ ein System bauen, mit eigenen
+Prüfungen, auf einem eigenen Branch, der nach dem Programm heißt. Es ist von „Spielbild“ getrennt:
+
+- Die Regeln oben („keine Schwellen, keine Backtests“, sechs Märkte, ein Agent je Batch) gelten für
+  Spielbild. Playbook besteht gerade aus den Schwellen des PDF und ihrem Test gegen die Vergangenheit.
+- Spielbild benutzt nichts aus Playbook – keine Trefferquote, keine Meldung, kein Protokoll – und umgekehrt.
+- Playbook empfiehlt keine Wette, die sein Test nicht trägt; der Scanner meldet nur, welche Regel des PDF
+  auslöst und wie sie abgeschnitten hat. Festlegungen und Einstufung in `playbook/strategien.py` und
+  `playbook/backtest.py` werden nur geändert, wenn der Nutzer es verlangt – nie, damit ein Ergebnis besser aussieht.
+- Vor jedem Scan: `python3 playbook/pruefung.py` muss mit „ALLES IN ORDNUNG“ enden.
+- `playbook/daten/` wird nicht committet; `playbook/protokoll.csv`, `playbook/ergebnisse/` und
+  `playbook/STRATEGIEN.md` schon. Der Branch wird nicht nach `main` gemergt, außer der Nutzer verlangt es.
