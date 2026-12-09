@@ -19,8 +19,9 @@ vertauschen, so wenige Abrufe wie nötig, keine Abrufe doppelt. Antworte auf Deu
 ## Auftrag A – News (vor der Analyse)
 
 Du bekommst die Pfade der Töpfe (`.md` und `.json`) aller Spiele des Batches. Im Topf stehen schon die
-Ausfälle beider Datenanbieter, die Kadertabelle mit Rang und Minuten, die Aufstellung von Sportmonks,
-Trainer, Ruhetage und die Vorschau von Sports Mole – das wiederholst du nicht, du ergänzt es um den
+Ausfälle laut API-Football, die Kadertabelle mit Rang und Minuten, der Trainer laut API-Football (nur
+eine Quelle – Trainer und Amtsantritt prüfst du an einer Länderquelle), Ruhetage und die Vorschau von
+Sports Mole – das wiederholst du nicht, du ergänzt es um den
 **Stand des Spieltags** aus dem Land des Wettbewerbs (Quellen: Tabelle am Ende des Topfs, aus
 `spielbild/quellen.md`), in der Landessprache, per Websuche oder direktem Abruf.
 
@@ -80,7 +81,7 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
    drei Spielen, gepaarte xG am Ligaschnitt).
    Sie steht unverändert im Bericht.
 1. **Identität.** Stimmen Heim, Gast, Datum, Anpfiff und Wettbewerb in Analyse und Topf überein? Sind
-   API-Football und Sportmonks im Topf demselben Spiel zugeordnet (gleiche Teams, gleiche Anstoßzeit)?
+   API-Football im Topf demselben Spiel zugeordnet (gleiche Teams, gleiche Anstoßzeit)?
    Steht bei der Zuordnung ein Hinweis, prüfe ihn nach.
 2. **Zahlen gegen den Topf – das Skript und die tragenden Zahlen.** `python3 spielbild/zahlencheck.py
    ANALYSE.md ORDNER` zeigt Zahlen, die im Topf nicht vorkommen; kläre jede gemeldete. **Geh nicht

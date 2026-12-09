@@ -74,5 +74,5 @@ Jede Zeile von `topf.py --liste` nennt die Saison-ID des Spiels. Welche Ligen ve
   je Tor), ist die Anzahl der Einträge die Torzahl.
 - **Playoffs:** In Ligen mit Playoffs (z. B. MLS) zählt FootyStats sie mit; die Gegenprobe gegen die
   Tabelle von API-Football meldet dann Abweichungen.
-- **API-Football, Trainer:** führt oft mehrere offene Einträge je Verein; der Amtsantritt von
-  Sportmonks ist verlässlicher.
+- **API-Football, Trainer:** führt oft mehrere offene Einträge je Verein und nennt vereinzelt den
+  falschen Trainer; Trainer und Amtsantritt über die Länderquellen prüfen.
