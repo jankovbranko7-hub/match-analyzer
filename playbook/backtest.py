@@ -17,6 +17,10 @@ fest, bevor der erste Test lief:
   nicht bestaetigt  alles andere (Verlust in mindestens einer Haelfte)
   ohne Quote        die Daten fuehren keine Quote: nur Trefferquote und die Quote, die man mindestens braeuchte
 
+Kombiwetten: je Kalendertag (UTC) werden die Wetten nach Anstosszeit der Reihe nach zu Scheinen gebuendelt;
+kein Spiel kommt in zwei Scheine derselben Kombi. Ein Schein zaehlt zur Haelfte seines ersten Spiels.
+Spiele mit Verlaengerung werden nicht gewertet (daten.bereinige).
+
 Ergebnis: playbook/ergebnisse/backtest.json (liest der Scanner) und playbook/ergebnisse/BACKTEST.md.
 """
 import json, math, os, sys, time

@@ -169,6 +169,11 @@ def abrechnung():
         ('NAECHSTES_TOR_H2:a', spiel(2, 1, 1, 0, hmin=['10', '88'], amin=['47']), 'G'),
         ('NAECHSTES_TOR_H2:h', spiel(1, 0, 1, 0, hmin=['60']), None),
         ('SIEG:h', {**spiel(2, 0), 'status': 'incomplete'}, None),
+        ('SIEG:h', {**spiel(2, 0), 'verlaengerung': True}, None), ('O15', {**spiel(1, 1), 'verlaengerung': True}, None),
+        ('NAECHSTES_TOR_H2:h', spiel(1, 1, 0, 0, hmin=['60'], amin=['60']), None),
+        ('NAECHSTES_TOR_H2:h', spiel(2, 0, 0, 0, hmin=['60', '60']), 'G'),
+        ('TOR_NACH_70', spiel(1, 0, 0, 0, hmin=['93']), 'G'), ('TOR_NACH_70', spiel(1, 0, 0, 0, hmin=['9005']), 'G'),
+        ('H1O05', spiel(2, 1, -1, -1), None), ('H2O05', spiel(2, 1, -1, -1), None), ('HTFT_X1:h', spiel(2, 1, -1, -1), None),
     ]
     for markt, m, soll in F:
         ist = S.ergebnis(markt, m)
@@ -178,7 +183,27 @@ def abrechnung():
     for art in S.MARKTNAME:
         if art not in ('SIEG', 'DC', 'WTN', 'X', 'DC12'):
             pruefe(art in alle, f"Abrechnung: Wettart {art} hat keinen Pruef-Fall")
-    pruefe(M.minute('45+2') == (45, 2) and M.minute('90+4') == (90, 4) and M.minute("7'") == (7, 0), "minute() liest Minuten falsch")
+    pruefe(M.minute('45+2') == (45, 2) and M.minute('90+4') == (90, 4) and M.minute("7'") == (7, 0)
+           and M.minute('93') == (90, 3) and M.minute('9005') == (90, 5) and M.minute('4502') == (45, 2)
+           and M.minute('x') is None, "minute() liest Minuten falsch")
+    # daten.bereinige: Verlaengerung, nicht erfasste Halbzeit, unplausible Over-0.5-Quote
+    roh = lambda **kw: {**spiel(2, 1, 1, 0, hmin=['30', '105'], amin=['80']), 'game_week': 0, 'odds_ft_over05': 1.05,
+                        'odds_ft_over15': 1.30, **kw}
+    b = daten.bereinige(roh())
+    pruefe(b['verlaengerung'] and (b['homeGoalCount'], b['awayGoalCount']) == (1, 1) and b['homeGoals'] == ['30'],
+           f"bereinige: Verlängerung nicht auf 90 Minuten zurückgeführt: {b['homeGoalCount']}:{b['awayGoalCount']}")
+    b = daten.bereinige(roh(game_week=12, homeGoals=['30', '93']))
+    pruefe(not b['verlaengerung'] and b['homeGoalCount'] == 2, "bereinige: Nachspielzeit eines Ligaspiels als Verlängerung gewertet")
+    b = daten.bereinige(roh(game_week=0, homeGoals=['30', '90+6']))
+    pruefe(not b['verlaengerung'] and b['homeGoalCount'] == 2, "bereinige: 90+6 als Verlängerung gewertet")
+    b = daten.bereinige({**spiel(2, 1, 0, 0), 'game_week': 5})
+    pruefe(b['ht_goals_team_a'] == -1 and b['ht_goals_team_b'] == -1, "bereinige: Halbzeit ohne Torminuten bleibt 0:0")
+    b = daten.bereinige({**spiel(0, 0, 0, 0), 'goal_timings_recorded': -1, 'game_week': 5})
+    pruefe(b['ht_goals_team_a'] == 0, "bereinige: 0:0-Spiel verliert seinen Halbzeitstand")
+    b = daten.bereinige(roh(game_week=3, homeGoals=['30', '70'], odds_ft_over05=1.40, odds_ft_over15=1.30))
+    pruefe(b['odds_ft_over05'] == 0 and b['odds_ft_over15'] == 1.30, "bereinige: Over-0.5-Quote über der Over-1.5-Quote bleibt stehen")
+    b = daten.bereinige(roh(game_week=3, homeGoals=['30', '70']))
+    pruefe(b['odds_ft_over05'] == 1.05, "bereinige: plausible Over-0.5-Quote gelöscht")
     abschnitt(3, 'Abrechnung', n0, f"{len(F)} Fälle, {len(S.MARKTNAME)} Wettarten")
 
 
@@ -215,9 +240,12 @@ def regeln():
         (9, v(**hf), merk(h={'ppg5': 2.0, 'tore': 1.5}), None, [('', 'TEAMO15:h'), ('', 'TEAMO25:h')]),
         (9, v(**hf), merk(h={'ppg5': 1.8, 'tore': 2.5}), None, []),
         (9, v(odds_ft_1=1.55, odds_ft_2=6.0), merk(h={'ppg5': 3.0, 'tore': 2.5}), None, []),
-        (10, v(**af), merk(h={'traf_h1': 5}), None, [('', 'TRIFFT_H1:h')]),
-        (10, v(**af), merk(h={'traf_h1': 4}), None, []),
-        (10, v(**hf), merk(a={'traf_h1': 9}, h={'traf_h1': 9}), None, []),
+        (10, v(**af), merk(h={'traf_h1': 5}), None, [('Außenseiter zu Hause', 'TRIFFT_H1:h')]),
+        (10, v(**af), merk(h={'traf_h1': 4}, a={'traf_h1': 9}), None, []),
+        (10, v(**hf), merk(a={'traf_h1': 5}), None, [('Außenseiter auswärts', 'TRIFFT_H1:a')]),
+        (10, v(**hf), merk(a={'traf_h1': 4}, h={'traf_h1': 9}), None, []),
+        (10, v(), merk(a={'traf_h1': 9}, h={'traf_h1': 9}), None, []),
+        (10, v(**af), merk(h={'traf_h1': None}), None, []),
         (11, v(odds_ft_x=2.80), merk(), None, [('', 'X')]), (11, v(odds_ft_x=3.50), merk(), None, [('', 'X')]),
         (11, v(odds_ft_x=3.51), merk(), None, []), (11, v(odds_ft_x=2.79), merk(), None, []),
         (12, v(), merk(), spiel(2, 1, 0, 1, hmin=['70', '80'], amin=['20']), [('jeder Favorit', 'SIEG:h')]),
@@ -343,7 +371,7 @@ def regeln():
 def datenlage(spiele):
     n0 = len(FEHLER)
     ids = defaultdict(int)
-    n = tor = ht = marge = flag = 0
+    n = tor = ht = marge = flag = ht_fehlt = verl = 0
     for m in spiele:
         ids[m['id']] += 1
         if m['status'] != 'complete' or not m['wetten']:
@@ -353,20 +381,25 @@ def datenlage(spiele):
         if m.get('goal_timings_recorded') == 1 and len(m['homeGoals'] or []) + len(m['awayGoals'] or []) != th + ta:
             tor += 1
         hh, ha = m.get('ht_goals_team_a'), m.get('ht_goals_team_b')
-        if not (M.erfasst(hh) and M.erfasst(ha)) or hh > th or ha > ta:
+        verl += bool(m.get('verlaengerung'))
+        if not (M.erfasst(hh) and M.erfasst(ha)):
+            ht_fehlt += 1
+        elif (hh > th or ha > ta) and not m.get('verlaengerung'):
             ht += 1
         q = [m.get('odds_ft_1'), m.get('odds_ft_x'), m.get('odds_ft_2')]
         if all(S.gut(x) for x in q) and not 0.98 <= sum(1 / x for x in q) <= 1.25:
             marge += 1
         for markt, feld in (('O05', 'over05'), ('O15', 'over15'), ('O25', 'over25'), ('O35', 'over35'), ('O45', 'over45'), ('BTTS', 'btts')):
-            if m.get(feld) is not None and (S.ergebnis(markt, m) == 'G') != bool(m[feld]):
+            if m.get(feld) is not None and not m.get('verlaengerung') and (S.ergebnis(markt, m) == 'G') != bool(m[feld]):
                 flag += 1
     pruefe(max(ids.values()) == 1, "Daten: ein Spiel kommt doppelt vor")
     pruefe(flag == 0, f"Daten: Abrechnung Over/BTTS weicht in {flag} Fällen von den Kennzeichen der Quelle ab")
     pruefe(tor <= n * 0.005, f"Daten: bei {tor} Spielen passen Torminuten und Torzahl nicht zusammen")
-    pruefe(ht <= n * 0.005, f"Daten: bei {ht} Spielen fehlt der Halbzeitstand oder er liegt über dem Endstand")
+    pruefe(ht <= n * 0.005, f"Daten: bei {ht} Spielen liegt der Halbzeitstand über dem Endstand")
+    pruefe(ht_fehlt <= n * 0.01, f"Daten: bei {ht_fehlt} Spielen ist der Halbzeitstand nicht erfasst")
     pruefe(marge <= n * 0.01, f"Daten: bei {marge} Spielen sind die 1X2-Quoten unplausibel")
     abschnitt(5, 'Daten', n0, f"{n} beendete Ligaspiele; Torminuten ≠ Tore: {tor}, Halbzeit unstimmig: {ht}, "
+                              f"Halbzeit nicht erfasst: {ht_fehlt}, mit Verlängerung (nicht gewertet): {verl}, "
                               f"1X2-Quoten unplausibel: {marge}, Over/BTTS gegen Quelle: {flag} Abweichungen")
 
 
@@ -392,18 +425,19 @@ def zukunft(spiele, schnitte=6):
             zahl[m['date_unix']] += 1
     zeiten = sorted(sorted(zahl, key=lambda t: -zahl[t])[:schnitte])
     echt = {}
+    fenster = lambda t: any(T <= t < T + 9000 for T in zeiten)      # 9000 s: so lange gilt ein Ergebnis als unbekannt
     for m, f in M.durchlauf(spiele):
-        if m['date_unix'] in zeiten:
+        if fenster(m['date_unix']):
             echt[m['id']] = f
-        if m['date_unix'] > zeiten[-1]:
+        if m['date_unix'] >= zeiten[-1] + 9000:
             break
     geprueft = 0
     for T in zeiten:
         falsch = [verfaelscht(m) if m['date_unix'] >= T else m for m in spiele]
         for m, f in M.durchlauf(falsch):
-            if m['date_unix'] > T:
+            if m['date_unix'] >= T + 9000:
                 break
-            if m['date_unix'] == T:
+            if m['date_unix'] >= T:
                 geprueft += 1
                 pruefe(f == echt[m['id']], f"Zukunftstest: Merkmale von Spiel {m['id']} ändern sich, wenn spätere Ergebnisse verfälscht werden")
     abschnitt(6, 'Zukunftstest', n0, f"{geprueft} Spiele an {len(zeiten)} Zeitpunkten")
@@ -422,34 +456,44 @@ def zweitrechnung(spiele, stichprobe=400):
             (je_team if m['wetten'] else je_eu)[tid].append(m)
         if m['wetten']:
             je_saison[m['competition_id']].append(m)
-    plan = defaultdict(set)
+    plan, angesetzt = defaultdict(set), defaultdict(lambda: defaultdict(int))
     for m in spiele:
         if m['wetten'] and m['status'] in ('complete', 'incomplete'):
             plan[m['competition_id']] |= {m['homeID'], m['awayID']}
+            angesetzt[m['competition_id']][m['homeID']] += 1
+            angesetzt[m['competition_id']][m['awayID']] += 1
+    bekannt = lambda x, t: x['date_unix'] + 9000 <= t      # Ergebnis gilt 2,5 Stunden nach dem Anstoss als bekannt
     echt = {m['id']: f for m, f in M.durchlauf(spiele)}
     random.seed(7)
     probe = random.sample([m for m in liga if m['jahr'] >= 2023], stichprobe)
 
     def sicht(m, tid):                 # das Spiel aus Sicht eines Teams: (eigene Tore, Gegentore, HZ eigen, HZ Gegner, Heim?)
+        ha, hb = m.get('ht_goals_team_a'), m.get('ht_goals_team_b')
+        if ha is None or hb is None or ha < 0 or hb < 0:
+            ha = hb = None             # Halbzeit nicht erfasst
         if m['homeID'] == tid:
-            return m['homeGoalCount'], m['awayGoalCount'], m.get('ht_goals_team_a') or 0, m.get('ht_goals_team_b') or 0, True
-        return m['awayGoalCount'], m['homeGoalCount'], m.get('ht_goals_team_b') or 0, m.get('ht_goals_team_a') or 0, False
+            return m['homeGoalCount'], m['awayGoalCount'], ha, hb, True
+        return m['awayGoalCount'], m['homeGoalCount'], hb, ha, False
 
     n_werte = 0
     for m in probe:
         t, f = m['date_unix'], echt[m['id']]
         for seite, tid in (('h', m['homeID']), ('a', m['awayID'])):
-            davor = [sicht(x, tid) for x in je_team[tid] if x['date_unix'] < t]
+            davor = [sicht(x, tid) for x in je_team[tid] if bekannt(x, t)]
             soll = {'n': len(davor)}
             if len(davor) >= 10:
                 L = davor[-10:]
-                soll.update(fhg=len([1 for s in L if s[2] + s[3] > 0]), o05=len([1 for s in L if s[0] + s[1] > 0]),
+                soll.update(o05=len([1 for s in L if s[0] + s[1] > 0]),
                             o15=len([1 for s in L if s[0] + s[1] > 1]), btts=len([1 for s in L if min(s[0], s[1]) > 0]),
                             tore=sum(s[0] for s in L) / 10, gegentore=sum(s[1] for s in L) / 10,
-                            fh2=len([1 for s in L if s[2] + s[3] > 1]), ht00=len([1 for s in L if s[2] == 0 and s[3] == 0]),
-                            btts_sieg=len([1 for s in L if s[0] > s[1] and s[1] > 0]),
-                            h2_verloren=len([1 for s in L if (s[0] - s[2]) < (s[1] - s[3])]),
-                            traf_h1=len([1 for s in L if s[2] > 0]), x1=len([1 for s in L if s[2] == s[3] and s[0] > s[1]]))
+                            btts_sieg=len([1 for s in L if s[0] > s[1] and s[1] > 0]))
+                if not [1 for s in L if s[2] is None]:
+                    soll.update(fhg=len([1 for s in L if s[2] + s[3] > 0]), fh2=len([1 for s in L if s[2] + s[3] > 1]),
+                                ht00=len([1 for s in L if s[2] == 0 and s[3] == 0]),
+                                h2_verloren=len([1 for s in L if (s[0] - s[2]) < (s[1] - s[3])]),
+                                traf_h1=len([1 for s in L if s[2] > 0]), x1=len([1 for s in L if s[2] == s[3] and s[0] > s[1]]))
+                else:
+                    soll.update(fhg=None, fh2=None, ht00=None, h2_verloren=None, traf_h1=None, x1=None)
             if len(davor) >= 5:
                 soll['ungeschlagen5'] = not any(s[0] < s[1] for s in davor[-5:])
                 soll['ppg5'] = sum({True: 3}.get(s[0] > s[1], 1 if s[0] == s[1] else 0) for s in davor[-5:]) / 5
@@ -462,14 +506,14 @@ def zweitrechnung(spiele, stichprobe=400):
             hsp, asp = [s for s in davor if s[4]], [s for s in davor if not s[4]]
             soll['heim10'] = len([1 for s in hsp[-10:] if s[0] > s[1]]) if len(hsp) >= 10 else None
             soll['ausw10'] = len([1 for s in asp[-10:] if s[0] > s[1]]) if len(asp) >= 10 else None
-            zeiten = [x['date_unix'] for x in je_team[tid] + je_eu[tid] if x['date_unix'] < t]
+            zeiten = [x['date_unix'] for x in je_team[tid] + je_eu[tid] if bekannt(x, t)]
             soll['ruhe'] = (t - max(zeiten)) / 3600 if zeiten else None
-            zeu = [x['date_unix'] for x in je_eu[tid] if x['date_unix'] < t]
+            zeu = [x['date_unix'] for x in je_eu[tid] if bekannt(x, t)]
             soll['europa'] = (t - max(zeu)) / 3600 if zeu else None
             pk = defaultdict(lambda: [0, 0, 0])
             gespielt = 0
             for x in je_saison[m['competition_id']]:
-                if x['date_unix'] >= t:
+                if not bekannt(x, t):
                     continue
                 for a, b, ta_, tb_ in ((x['homeID'], x['awayID'], x['homeGoalCount'], x['awayGoalCount']),
                                        (x['awayID'], x['homeID'], x['awayGoalCount'], x['homeGoalCount'])):
@@ -480,19 +524,20 @@ def zweitrechnung(spiele, stichprobe=400):
             teams = plan[m['competition_id']] | set(pk)
             soll['platz'] = 1 + len([1 for x in teams if x != tid and tuple(pk[x]) > tuple(pk[tid])])
             soll['teams'], soll['gespielt'] = len(teams), gespielt
+            soll['rest'] = sorted(angesetzt[m['competition_id']].values())[0] - gespielt
             for k, w in soll.items():
                 n_werte += 1
                 ist = f[seite].get(k)
                 gleich = ist == w or (isinstance(w, float) and ist is not None and abs(ist - w) < 1e-9)
                 pruefe(gleich, f"Zweitrechnung Spiel {m['id']} {seite} {k}: Programm {ist}, Zweitrechnung {w}")
         paar = {m['homeID'], m['awayID']}
-        duelle = [x for x in liga if x['date_unix'] < t and {x['homeID'], x['awayID']} == paar][-5:]
+        duelle = [x for x in liga if bekannt(x, t) and {x['homeID'], x['awayID']} == paar][-5:]
         soll = [x['homeID'] if x['homeGoalCount'] > x['awayGoalCount'] else x['awayID'] if x['awayGoalCount'] > x['homeGoalCount'] else 0 for x in duelle]
         n_werte += 1
         pruefe(f['h2h'] == soll, f"Zweitrechnung Spiel {m['id']} direkter Vergleich: Programm {f['h2h']}, Zweitrechnung {soll}")
         rid = m.get('refereeID')
         if M.erfasst(rid) and rid:
-            vorher = [x for x in liga if x.get('refereeID') == rid and x['date_unix'] < t]
+            vorher = [x for x in liga if x.get('refereeID') == rid and bekannt(x, t)]
             g = [x['team_a_yellow_cards'] + x['team_b_yellow_cards'] for x in vorher
                  if M.erfasst(x.get('team_a_yellow_cards')) and M.erfasst(x.get('team_b_yellow_cards'))]
             e = [x['team_a_penalties_won'] + x['team_b_penalties_won'] for x in vorher
@@ -515,7 +560,8 @@ def gegenrechnung(spiele):
     n0 = len(FEHLER)
     A = B.auswertung(spiele)
     Z = {(z['nr'], z['variante'], z['markt'], z['ligen']): z for z in A['zeilen']}
-    test = [m for m in spiele if m['wetten'] and m['status'] == 'complete' and m['jahr'] >= B.TEST_AB]
+    test = [m for m in spiele if m['wetten'] and m['status'] == 'complete' and m['jahr'] >= B.TEST_AB
+            and not m.get('verlaengerung')]     # Spiele mit Verlaengerung wertet der Test nicht
 
     def direkt(wahl, feld, gewonnen):
         r = [(m[feld] - 1) if gewonnen(m) else -1.0 for m in test if wahl(m) and (m.get(feld) or 0) > 1]

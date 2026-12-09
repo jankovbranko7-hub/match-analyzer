@@ -2,7 +2,7 @@
 
 Quelle: „The Ultimate Football Betting Playbook – 60 Proven Strategies to Beat the Bookies“ (PDF, 28 Seiten). Das PDF verweist eingangs auf den Dienst Inplayguru für viele der Strategien (Live-Statistik mit Alarm). Erzeugt von `playbook/katalog.py` aus `playbook/strategien.py` – nicht von Hand ändern.
 
-Je Strategie steht zuerst, **was das PDF sagt** (sinngemäß auf Deutsch, Zahlen wie im PDF), dann **wie das Programm sie umsetzt**, **was offen bleibt** und **was der Test gegen die Vergangenheit ergab** (Stand 2026-12-09 20:50 UTC, 51873 Ligaspiele). Das PDF belegt keine seiner Aussagen mit Zahlen.
+Je Strategie steht zuerst, **was das PDF sagt** (sinngemäß auf Deutsch, Zahlen wie im PDF), dann **wie das Programm sie umsetzt**, **was offen bleibt** und **was der Test gegen die Vergangenheit ergab** (Stand 2026-12-09 22:07 UTC, 51874 Ligaspiele). Das PDF belegt keine seiner Aussagen mit Zahlen.
 
 Von den 60 Strategien sind 35 vor dem Anpfiff prüfbar, 10 Live-Strategien mit nachbaubarem Teil, 1 eine reine Kombiwette und 14 mit diesen Daten nicht prüfbar.
 
@@ -47,10 +47,10 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Das PDF sagt nicht, wessen 10 Spiele gemeint sind – Festlegung: beide Teams.
 
 **Test:**
-  - Over 0.5 Tore 1. HZ · alle Ligen: 5851 Wetten, 76,6 % Treffer, mittlere Quote 1,26, Gewinn je Wette -3,5 % (Bereich -4,8 % bis -2,1 %) – **nicht bestätigt**
-  - Kombi: 2 Spiele · Kombiwette · alle Ligen: 2656 Wetten, 58,9 % Treffer, mittlere Quote 1,59, Gewinn je Wette -6,8 % (Bereich -9,7 % bis -3,8 %) – **nicht bestätigt**
-  - Kombi: 3 Spiele · Kombiwette · alle Ligen: 1612 Wetten, 45,7 % Treffer, mittlere Quote 2,01, Gewinn je Wette -8,7 % (Bereich -13,6 % bis -3,8 %) – **nicht bestätigt**
-  - Over 0.5 Tore 1. HZ · PDF-Ligen: 1418 Wetten, 78,3 % Treffer, mittlere Quote 1,25, Gewinn je Wette -2,5 % (Bereich -5,1 % bis +0,2 %) – **nicht bestätigt**
+  - Over 0.5 Tore 1. HZ · alle Ligen: 5816 Wetten, 76,7 % Treffer, mittlere Quote 1,26, Gewinn je Wette -3,4 % (Bereich -4,7 % bis -2,0 %) – **nicht bestätigt**
+  - Kombi: 2 Spiele · Kombiwette · alle Ligen: 2638 Wetten, 59,1 % Treffer, mittlere Quote 1,59, Gewinn je Wette -6,4 % (Bereich -9,4 % bis -3,5 %) – **nicht bestätigt**
+  - Kombi: 3 Spiele · Kombiwette · alle Ligen: 1603 Wetten, 45,5 % Treffer, mittlere Quote 2,01, Gewinn je Wette -9,2 % (Bereich -14,2 % bis -4,3 %) – **nicht bestätigt**
+  - Over 0.5 Tore 1. HZ · PDF-Ligen: 1407 Wetten, 78,3 % Treffer, mittlere Quote 1,25, Gewinn je Wette -2,4 % (Bereich -5,1 % bis +0,3 %) – **nicht bestätigt**
 
 ### 2. Late Goal Chase
 
@@ -72,7 +72,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Die Schüsse aufs Tor bis zur 70. Minute und die Live-Quote stehen nicht in den Daten – die Schuss-Bedingung ist ungeprüft.
 
 **Test:**
-  - noch ein Tor nach der 70. Minute · alle Ligen: 12693 Fälle, 53,4 % Treffer (alle Spiele: 55,7 %), nötige Quote 1,87 (vorsichtig 1,90); bei der PDF-Quote 1,50–2,20: -19,9 % bis +17,5 % je Wette
+  - noch ein Tor nach der 70. Minute · alle Ligen: 12675 Fälle, 53,3 % Treffer (alle Spiele: 55,7 %), nötige Quote 1,87 (vorsichtig 1,91); bei der PDF-Quote 1,50–2,20: -20,0 % bis +17,4 % je Wette
 
 ### 3. Over 1.5 Goals Banker
 
@@ -93,7 +93,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Getestet werden nur Ligaspiele; „geringe Intensität am Saisonende“ ist nicht umgesetzt.
 
 **Test:**
-  - Over 1.5 · alle Ligen: 4133 Wetten, 81,7 % Treffer, mittlere Quote 1,17, Gewinn je Wette -5,0 % (Bereich -6,4 % bis -3,6 %) – **nicht bestätigt**
+  - Over 1.5 · alle Ligen: 4124 Wetten, 81,7 % Treffer, mittlere Quote 1,17, Gewinn je Wette -5,0 % (Bereich -6,4 % bis -3,6 %) – **nicht bestätigt**
 
 ### 4. BTTS Banker
 
@@ -115,9 +115,9 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Test:**
   - mit Angriff und Abwehr · BTTS Ja · alle Ligen: 271 Wetten, 59,0 % Treffer, mittlere Quote 1,67, Gewinn je Wette -1,4 % (Bereich -11,2 % bis +8,4 %) – **nicht bestätigt**
-  - nur Quote · BTTS Ja · alle Ligen: 22031 Wetten, 54,3 % Treffer, mittlere Quote 1,73, Gewinn je Wette -6,4 % (Bereich -7,6 % bis -5,3 %) – **nicht bestätigt**
+  - nur Quote · BTTS Ja · alle Ligen: 22014 Wetten, 54,3 % Treffer, mittlere Quote 1,73, Gewinn je Wette -6,5 % (Bereich -7,6 % bis -5,3 %) – **nicht bestätigt**
   - mit Angriff und Abwehr · BTTS Ja · PDF-Ligen: 22 Wetten, 45,5 % Treffer, mittlere Quote 1,68, Gewinn je Wette -24,6 % (Bereich -59,9 % bis +10,8 %) – **zu wenige Fälle**
-  - nur Quote · BTTS Ja · PDF-Ligen: 647 Wetten, 53,8 % Treffer, mittlere Quote 1,68, Gewinn je Wette -9,3 % (Bereich -15,8 % bis -2,8 %) – **nicht bestätigt**
+  - nur Quote · BTTS Ja · PDF-Ligen: 645 Wetten, 53,6 % Treffer, mittlere Quote 1,68, Gewinn je Wette -9,5 % (Bereich -16,0 % bis -3,0 %) – **nicht bestätigt**
 
 ### 5. BTTS & Win Combo
 
@@ -138,7 +138,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Die Daten führen keine Quote für „Sieg & BTTS“.
 
 **Test:**
-  - Sieg & BTTS · alle Ligen: 1529 Fälle, 36,8 % Treffer, nötige Quote 2,72 (vorsichtig 2,90); bei der PDF-Quote 2,50–4,00: -7,9 % bis +47,3 % je Wette
+  - Sieg & BTTS · alle Ligen: 1524 Fälle, 36,7 % Treffer, nötige Quote 2,73 (vorsichtig 2,92); bei der PDF-Quote 2,50–4,00: -8,3 % bis +46,7 % je Wette
 
 ### 6. Red Card Goal Exploitation
 
@@ -177,7 +177,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Schüsse aufs Tor zur Pause stehen nicht in den Daten – diese Bedingung ist ungeprüft.
 
 **Test:**
-  - Over 0.5 Tore 2. HZ · alle Ligen: 10472 Fälle, 75,7 % Treffer (alle Spiele: 78,6 %), nötige Quote 1,32 (vorsichtig 1,34); bei der PDF-Quote 1,30–1,60: -1,5 % bis +21,2 % je Wette
+  - Over 0.5 Tore 2. HZ · alle Ligen: 10446 Fälle, 75,7 % Treffer (alle Spiele: 78,5 %), nötige Quote 1,32 (vorsichtig 1,34); bei der PDF-Quote 1,30–1,60: -1,6 % bis +21,1 % je Wette
 
 ### 8. Asian Goals Handicap
 
@@ -213,11 +213,11 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Heimfavorit ≤ 1,50 mit mind. 2,0 Punkten pro Spiel (letzte 5) und mind. 1,5 Toren pro Spiel (letzte 10) → Team Over 1.5 und Team Over 2.5. Nur Trefferquote.
 
-**Offen / Einschränkung:** Keine Quote für Teamtore in den Daten; xG und Schüsse sind durch Tore pro Spiel ersetzt.
+**Offen / Einschränkung:** Keine Quote für Teamtore in den Daten; xG und Schüsse sind durch Tore pro Spiel ersetzt. Der Tipp „torarme Ligen meiden“ ist nicht umgesetzt.
 
 **Test:**
-  - Team Over 1.5 Tore · alle Ligen: 2838 Fälle, 72,6 % Treffer, nötige Quote 1,38 (vorsichtig 1,41)
-  - Team Over 2.5 Tore · alle Ligen: 2838 Fälle, 45,9 % Treffer, nötige Quote 2,18 (vorsichtig 2,27)
+  - Team Over 1.5 Tore · alle Ligen: 2834 Fälle, 72,6 % Treffer, nötige Quote 1,38 (vorsichtig 1,41)
+  - Team Over 2.5 Tore · alle Ligen: 2834 Fälle, 46,0 % Treffer, nötige Quote 2,17 (vorsichtig 2,27)
 
 ### 10. Underdog Early Goal Angle
 
@@ -227,18 +227,19 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **PDF – so soll es gehen:**
 - Außenseiter Over 0.5 Tore in der 1. HZ
-- Am besten in Lokalderbys oder gegen die „Big 6“, wenn diese auswärts spielen
+- Am besten in Lokalderbys oder gegen die „Big 6“ auswärts („vs ‚big 6‘ away“)
 - Nach historischen Schnellstart-Mustern suchen
 
 **PDF – Beispiel:** Everton trifft in der 1. HZ gegen Liverpool  
 **PDF – Tipp:** Nicht über das ganze Spiel halten – nur Märkte der 1. HZ.
 
-**Umsetzung im Programm:** Heim-Außenseiter gegen einen Auswärtsfavoriten ≤ 1,50, der in mind. 5 seiner letzten 10 Ligaspiele in der 1. HZ getroffen hat → Außenseiter trifft in der 1. HZ. Nur Trefferquote.
+**Umsetzung im Programm:** Gegner eines Favoriten ≤ 1,50; der Außenseiter hat in mind. 5 seiner letzten 10 Ligaspiele in der 1. HZ getroffen → Außenseiter trifft in der 1. HZ. Zwei Zeilen: Außenseiter zu Hause und Außenseiter auswärts. Nur Trefferquote.
 
-**Offen / Einschränkung:** Derbys erkennt das Programm nicht; keine Quote für diesen Markt in den Daten.
+**Offen / Einschränkung:** Das PDF lässt offen, ob das große Team oder der Außenseiter auswärts spielt – deshalb beide Zeilen (die zweite kam nach der Gegenprüfung dazu). Derbys erkennt das Programm nicht; keine Quote für diesen Markt in den Daten.
 
 **Test:**
-  - Team trifft in der 1. HZ · alle Ligen: 534 Fälle, 35,6 % Treffer, nötige Quote 2,81 (vorsichtig 3,16)
+  - Außenseiter auswärts · Team trifft in der 1. HZ · alle Ligen: 2228 Fälle, 33,1 % Treffer, nötige Quote 3,02 (vorsichtig 3,21)
+  - Außenseiter zu Hause · Team trifft in der 1. HZ · alle Ligen: 532 Fälle, 35,5 % Treffer, nötige Quote 2,81 (vorsichtig 3,17)
 
 ## Ergebnis-Strategien (11–20)
 
@@ -258,10 +259,10 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Remisquote 2,80–3,50 → Remis. Dazu getrennt: nur Frankreich und Portugal. PDF-Ligen im Abo: France, Portugal.
 
-**Offen / Einschränkung:** Die Bestätigung über den direkten Vergleich hat im PDF kein Maß und ist nicht umgesetzt.
+**Offen / Einschränkung:** Die Bestätigung über den direkten Vergleich hat im PDF kein Maß und ist nicht umgesetzt, ebenso wenig der Tipp zu „Must-win“-Spielen.
 
 **Test:**
-  - Remis · alle Ligen: 26790 Wetten, 28,7 % Treffer, mittlere Quote 3,25, Gewinn je Wette -6,9 % (Bereich -8,7 % bis -5,1 %) – **nicht bestätigt**
+  - Remis · alle Ligen: 26766 Wetten, 28,7 % Treffer, mittlere Quote 3,25, Gewinn je Wette -6,9 % (Bereich -8,6 % bis -5,1 %) – **nicht bestätigt**
   - Remis · PDF-Ligen: 2661 Wetten, 29,3 % Treffer, mittlere Quote 3,22, Gewinn je Wette -5,5 % (Bereich -11,0 % bis +0,1 %) – **nicht bestätigt**
 
 ### 12. Favourite Losing Comeback
@@ -283,7 +284,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Ballbesitz und Schüsse bis zur 60. Minute und die Live-Quote stehen nicht in den Daten. Zeile (b) kam nach dem ersten Testlauf dazu, um die für das PDF günstigere Lesart mitzuprüfen.
 
 **Test:**
-  - jeder Favorit · Sieg · alle Ligen: 11592 Fälle, 9,3 % Treffer, nötige Quote 10,78 (vorsichtig 11,42); bei der PDF-Quote 2,50–5,00: -76,8 % bis -53,6 % je Wette
+  - jeder Favorit · Sieg · alle Ligen: 11585 Fälle, 9,2 % Treffer, nötige Quote 10,82 (vorsichtig 11,45); bei der PDF-Quote 2,50–5,00: -76,9 % bis -53,8 % je Wette
   - starker Favorit · Sieg · alle Ligen: 972 Fälle, 20,5 % Treffer, nötige Quote 4,88 (vorsichtig 5,54); bei der PDF-Quote 2,50–5,00: -48,8 % bis +2,4 % je Wette
   - jeder Favorit · Sieg · PDF-Ligen: 537 Fälle, 12,3 % Treffer, nötige Quote 8,14 (vorsichtig 10,23); bei der PDF-Quote 2,50–5,00: -69,3 % bis -38,5 % je Wette
   - starker Favorit · Sieg · PDF-Ligen: 73 Fälle, 28,8 % Treffer, nötige Quote 3,48 (vorsichtig 5,09); bei der PDF-Quote 2,50–5,00: -28,1 % bis +43,8 % je Wette
@@ -307,8 +308,8 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine Handicap-Quoten in den Daten; „Mittelfeld gegen Top 4“ ist nicht als Bedingung umgesetzt.
 
 **Test:**
-  - Asian Handicap +1.5 · alle Ligen: 7678 Fälle, 53,0 % Treffer, nötige Quote 1,89 (vorsichtig 1,93)
-  - Asian Handicap +2.0 · alle Ligen: 7678 Fälle, 66,5 % Treffer, nötige Quote 1,50 (vorsichtig 1,53)
+  - Asian Handicap +1.5 · alle Ligen: 7676 Fälle, 52,9 % Treffer, nötige Quote 1,89 (vorsichtig 1,93)
+  - Asian Handicap +2.0 · alle Ligen: 7676 Fälle, 66,5 % Treffer, nötige Quote 1,50 (vorsichtig 1,53)
   - Asian Handicap +1.5 · PDF-Ligen: 269 Fälle, 53,9 % Treffer, nötige Quote 1,86 (vorsichtig 2,09)
   - Asian Handicap +2.0 · PDF-Ligen: 269 Fälle, 69,0 % Treffer, nötige Quote 1,45 (vorsichtig 1,60)
 
@@ -331,7 +332,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine HT/FT-Quoten in den Daten.
 
 **Test:**
-  - HT/FT: Team führt zur Pause, Gegner gewinnt · alle Ligen: 22191 Fälle, 3,1 % Treffer, nötige Quote 32,54 (vorsichtig 35,04); bei der PDF-Quote 15,00: -53,9 % je Wette
+  - HT/FT: Team führt zur Pause, Gegner gewinnt · alle Ligen: 21967 Fälle, 3,1 % Treffer, nötige Quote 32,59 (vorsichtig 35,11); bei der PDF-Quote 15,00: -54,0 % je Wette
 
 ### 15. Home Fortress System
 
@@ -352,8 +353,8 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Das PDF nennt keinen Zeitraum für die 70 % – Festlegung: letzte 10 Heimspiele der Liga.
 
 **Test:**
-  - Sieg · alle Ligen: 7610 Wetten, 57,9 % Treffer, mittlere Quote 1,87, Gewinn je Wette -4,6 % (Bereich -6,7 % bis -2,6 %) – **nicht bestätigt**
-  - Sieg · PDF-Ligen: 807 Wetten, 56,3 % Treffer, mittlere Quote 1,87, Gewinn je Wette -7,8 % (Bereich -14,2 % bis -1,5 %) – **nicht bestätigt**
+  - Sieg · alle Ligen: 7565 Wetten, 58,0 % Treffer, mittlere Quote 1,87, Gewinn je Wette -4,7 % (Bereich -6,7 % bis -2,6 %) – **nicht bestätigt**
+  - Sieg · PDF-Ligen: 806 Wetten, 56,3 % Treffer, mittlere Quote 1,87, Gewinn je Wette -7,7 % (Bereich -14,1 % bis -1,4 %) – **nicht bestätigt**
 
 ### 16. Away Day Fade
 
@@ -371,11 +372,11 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Gast mit höchstens 2 Siegen in den letzten 10 Auswärtsspielen → Heimsieg oder Remis (1X); dazu Heimteam Over 1.5 Tore als Trefferquote.
 
-**Offen / Einschränkung:** Reiseweg ist nicht umgesetzt.
+**Offen / Einschränkung:** Reiseweg und kurze Pause (Tipp) sind nicht umgesetzt.
 
 **Test:**
-  - Doppelte Chance (Sieg oder Remis) · alle Ligen: 19988 Wetten, 74,4 % Treffer, mittlere Quote 1,29, Gewinn je Wette -6,0 % (Bereich -6,8 % bis -5,2 %) – **nicht bestätigt**
-  - Team Over 1.5 Tore · alle Ligen: 20751 Fälle, 47,6 % Treffer, nötige Quote 2,10 (vorsichtig 2,13)
+  - Doppelte Chance (Sieg oder Remis) · alle Ligen: 20024 Wetten, 74,5 % Treffer, mittlere Quote 1,29, Gewinn je Wette -6,0 % (Bereich -6,7 % bis -5,2 %) – **nicht bestätigt**
+  - Team Over 1.5 Tore · alle Ligen: 20787 Fälle, 47,6 % Treffer, nötige Quote 2,10 (vorsichtig 2,13)
 
 ### 17. Market Overreaction Spotter
 
@@ -396,7 +397,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Verletzungen kennt das Programm nicht.
 
 **Test:**
-  - Sieg · alle Ligen: 3068 Wetten, 47,0 % Treffer, mittlere Quote 2,03, Gewinn je Wette -8,7 % (Bereich -12,2 % bis -5,2 %) – **nicht bestätigt**
+  - Sieg · alle Ligen: 3067 Wetten, 47,0 % Treffer, mittlere Quote 2,03, Gewinn je Wette -8,7 % (Bereich -12,2 % bis -5,1 %) – **nicht bestätigt**
 
 ### 18. Double Chance Safety Net
 
@@ -406,7 +407,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **PDF – so soll es gehen:**
 - 1X oder X2 in umkämpften Spielen
-- Gut in Spielen, in denen viel für den Außenseiter spricht
+- Gut in „außenseiterlastigen“ Spielen (underdog-heavy fixtures)
 - Quoten von 1,25–1,70 sind gut für Kombis
 
 **PDF – Beispiel:** Roma oder Remis (X2) auswärts bei Napoli  
@@ -417,7 +418,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Das PDF sagt nicht, welche Seite – nach dem Beispiel: die des Außenseiters.
 
 **Test:**
-  - Doppelte Chance (Sieg oder Remis) · alle Ligen: 21507 Wetten, 59,4 % Treffer, mittlere Quote 1,52, Gewinn je Wette -9,7 % (Bereich -10,7 % bis -8,7 %) – **nicht bestätigt**
+  - Doppelte Chance (Sieg oder Remis) · alle Ligen: 21498 Wetten, 59,4 % Treffer, mittlere Quote 1,52, Gewinn je Wette -9,7 % (Bereich -10,7 % bis -8,7 %) – **nicht bestätigt**
 
 ### 19. Lay the Draw (Refined LTD)
 
@@ -438,7 +439,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Der Ausstieg beim ersten Tor braucht eine Wettbörse und Live-Quoten – getestet ist nur die Wette ohne Ausstieg.
 
 **Test:**
-  - Doppelte Chance 12 (kein Remis) · alle Ligen: 2561 Wetten, 85,1 % Treffer, mittlere Quote 1,12, Gewinn je Wette -4,7 % (Bereich -6,2 % bis -3,1 %) – **nicht bestätigt**
+  - Doppelte Chance 12 (kein Remis) · alle Ligen: 2560 Wetten, 85,1 % Treffer, mittlere Quote 1,12, Gewinn je Wette -4,7 % (Bereich -6,2 % bis -3,1 %) – **nicht bestätigt**
 
 ### 20. Momentum-Based HT Result
 
@@ -497,7 +498,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Ecken nach Minuten (12+ bis zur 70.) und Live-Quoten stehen nicht in den Daten; das Beispiel des PDF (Wette noch in der 1. HZ) lässt sich nicht nachbauen.
 
 **Test:**
-  - Over 0.5 Tore 2. HZ · alle Ligen: 9494 Fälle, 80,7 % Treffer (alle Spiele: 78,6 %), nötige Quote 1,24 (vorsichtig 1,25)
+  - Over 0.5 Tore 2. HZ · alle Ligen: 9491 Fälle, 80,7 % Treffer (alle Spiele: 78,5 %), nötige Quote 1,24 (vorsichtig 1,25)
 
 ### 23. xG Overperformance Fade
 
@@ -528,7 +529,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 - „Nächstes Tor“ auf das dominierende Team
 - Quote meist 1,70–2,20
 
-**PDF – Beispiel:** Roma macht starken Druck gegen Lazio → Roma nächstes Tor  
+**PDF – Beispiel:** Roma unter starkem Druck gegen Lazio → Roma nächstes Tor  
 **PDF – Tipp:** Für Live-Trader, die den Spielfluss verfolgen.
 
 **Umsetzung im Programm:** Nicht getestet.
@@ -554,8 +555,8 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine Live-Quote; „Tempo wird langsamer“ ist nicht messbar. Widerspruch im PDF: Nr. 55 empfiehlt in derselben Lage Over 3.5/4.5.
 
 **Test:**
-  - Under 3.5 · alle Ligen: 10710 Fälle, 49,6 % Treffer (alle Spiele: 70,3 %), nötige Quote 2,02 (vorsichtig 2,06)
-  - Under 4.5 · alle Ligen: 10710 Fälle, 71,5 % Treffer (alle Spiele: 85,3 %), nötige Quote 1,40 (vorsichtig 1,41)
+  - Under 3.5 · alle Ligen: 10704 Fälle, 49,6 % Treffer (alle Spiele: 70,3 %), nötige Quote 2,02 (vorsichtig 2,06)
+  - Under 4.5 · alle Ligen: 10704 Fälle, 71,6 % Treffer (alle Spiele: 85,3 %), nötige Quote 1,40 (vorsichtig 1,41)
 
 ### 26. Overreaction Odds Value
 
@@ -651,7 +652,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Schüsse aufs Tor zur Pause, Bankstärke und Live-Quoten stehen nicht in den Daten.
 
 **Test:**
-  - Over 1.5 Tore 2. HZ · alle Ligen: 10472 Fälle, 41,9 % Treffer (alle Spiele: 45,3 %), nötige Quote 2,39 (vorsichtig 2,44)
+  - Over 1.5 Tore 2. HZ · alle Ligen: 10446 Fälle, 41,8 % Treffer (alle Spiele: 45,3 %), nötige Quote 2,39 (vorsichtig 2,45)
 
 ## Ecken & Karten (31–40)
 
@@ -669,12 +670,13 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **PDF – Beispiel:** Liverpool – Bournemouth → 3 Ecken in den ersten 12 Minuten → Over 4.5 Ecken 1. HZ  
 **PDF – Tipp:** Am besten in Premier League, Champions League, Eredivisie.
 
-**Umsetzung im Programm:** Nur der Teil vor dem Spiel: Heimfavorit ≤ 1,50 mit mind. 65 % Ballbesitz im Schnitt (letzte 10) → Over 4.5 Ecken 1. HZ. Nur Trefferquote.
+**Umsetzung im Programm:** Nur der Teil vor dem Spiel: Heimfavorit ≤ 1,50 mit mind. 65 % Ballbesitz im Schnitt (letzte 10, mind. 5 davon erfasst) → Over 4.5 Ecken 1. HZ. Nur Trefferquote. Dazu getrennt: Premier League und Eredivisie. PDF-Ligen im Abo: England Premier League, Netherlands Eredivisie.
 
 **Offen / Einschränkung:** Die Ecken der ersten 15 Minuten und eine Quote für Ecken der 1. HZ stehen nicht in den Daten.
 
 **Test:**
   - Over 4.5 Ecken 1. HZ · alle Ligen: 354 Fälle, 60,7 % Treffer, nötige Quote 1,65 (vorsichtig 1,80)
+  - Over 4.5 Ecken 1. HZ · PDF-Ligen: 34 Fälle, 82,4 % Treffer, nötige Quote 1,21 (vorsichtig 1,50)
 
 ### 32. Second-Half Corner Surge
 
@@ -706,9 +708,9 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 - Ecken-Handicap −2.5/−3.5
 
 **PDF – Beispiel:** Man City −3.5 Ecken gegen Burnley  
-**PDF – Tipp:** „Langfristig positiver Erwartungswert“ – so das PDF, ohne Beleg.
+**PDF – Tipp:** Langfristig ein Ansatz mit positivem Erwartungswert („EV+“).
 
-**Umsetzung im Programm:** Heimfavorit ≤ 1,50 mit einem Eckenverhältnis von mind. +3,5 pro Spiel (letzte 10) → Ecken-Handicap −2.5 und −3.5. Nur Trefferquote.
+**Umsetzung im Programm:** Heimfavorit ≤ 1,50 mit einem Eckenverhältnis von mind. +3,5 pro Spiel (letzte 10, mind. 5 davon mit erfassten Ecken) → Ecken-Handicap −2.5 und −3.5. Nur Trefferquote.
 
 **Offen / Einschränkung:** Keine Quote für Ecken-Handicaps in den Daten.
 
@@ -750,11 +752,11 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Schiedsrichter mit mind. 10 erfassten Spielen und im Schnitt mind. 5,5 Gelben → Over 4.5 und Over 5.5 Karten. Nur Trefferquote. Dazu getrennt: Serie A und La Liga. PDF-Ligen im Abo: Italy Serie A, Spain La Liga.
 
-**Offen / Einschränkung:** Keine Kartenquoten in den Daten. Der Schiedsrichter steht bei FootyStats oft erst kurz vor dem Spiel fest.
+**Offen / Einschränkung:** Keine Kartenquoten in den Daten. Der Schiedsrichter steht bei FootyStats oft erst kurz vor dem Spiel fest. Gezählt wird die Kartenzahl der Quelle; Buchmacher zählen Gelb-Rot teils anders.
 
 **Test:**
-  - Over 4.5 Karten · alle Ligen: 2237 Fälle, 68,8 % Treffer (alle Spiele: 47,0 %), nötige Quote 1,45 (vorsichtig 1,49)
-  - Over 5.5 Karten · alle Ligen: 2237 Fälle, 54,0 % Treffer (alle Spiele: 31,7 %), nötige Quote 1,85 (vorsichtig 1,92)
+  - Over 4.5 Karten · alle Ligen: 2235 Fälle, 68,8 % Treffer (alle Spiele: 47,0 %), nötige Quote 1,45 (vorsichtig 1,50)
+  - Over 5.5 Karten · alle Ligen: 2235 Fälle, 54,0 % Treffer (alle Spiele: 31,7 %), nötige Quote 1,85 (vorsichtig 1,93)
   - Over 4.5 Karten · PDF-Ligen: 186 Fälle, 65,6 % Treffer (alle Spiele: 47,0 %), nötige Quote 1,52 (vorsichtig 1,71)
   - Over 5.5 Karten · PDF-Ligen: 186 Fälle, 48,4 % Treffer (alle Spiele: 31,7 %), nötige Quote 2,07 (vorsichtig 2,42)
 
@@ -777,7 +779,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine Quote in den Daten; bei gleich vielen Karten zählt die Wette hier als verloren.
 
 **Test:**
-  - Team bekommt die meisten Karten · alle Ligen: 6091 Fälle, 54,2 % Treffer, nötige Quote 1,85 (vorsichtig 1,89); bei der PDF-Quote 1,80–2,20: -2,5 % bis +19,2 % je Wette
+  - Team bekommt die meisten Karten · alle Ligen: 6089 Fälle, 54,2 % Treffer, nötige Quote 1,85 (vorsichtig 1,89); bei der PDF-Quote 1,80–2,20: -2,5 % bis +19,2 % je Wette
 
 ### 37. Corner-to-Card Correlation
 
@@ -831,8 +833,8 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Die Daten kennen nur das Fenster 0–10 Minuten, nicht 0–15; keine Kartenquoten.
 
 **Test:**
-  - Over 4.5 Karten · alle Ligen: 6261 Fälle, 66,6 % Treffer (alle Spiele: 47,0 %), nötige Quote 1,50 (vorsichtig 1,53)
-  - Over 5.5 Karten · alle Ligen: 6261 Fälle, 48,9 % Treffer (alle Spiele: 31,7 %), nötige Quote 2,04 (vorsichtig 2,10)
+  - Over 4.5 Karten · alle Ligen: 6259 Fälle, 66,6 % Treffer (alle Spiele: 47,0 %), nötige Quote 1,50 (vorsichtig 1,53)
+  - Over 5.5 Karten · alle Ligen: 6259 Fälle, 48,9 % Treffer (alle Spiele: 31,7 %), nötige Quote 2,04 (vorsichtig 2,10)
   - Over 4.5 Karten · PDF-Ligen: 469 Fälle, 77,4 % Treffer (alle Spiele: 47,0 %), nötige Quote 1,29 (vorsichtig 1,36)
   - Over 5.5 Karten · PDF-Ligen: 469 Fälle, 63,1 % Treffer (alle Spiele: 31,7 %), nötige Quote 1,58 (vorsichtig 1,70)
 
@@ -868,16 +870,16 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 - 3–4 Picks zu einer Kombi verbinden
 
 **PDF – Beispiel:** Ajax – Feyenoord Over 1.5 Tore  
-**PDF – Tipp:** „Perfekt für stetiges Wachstum der Bankroll“ – so das PDF, ohne Beleg.
+**PDF – Tipp:** Perfekt für stetiges Wachstum der Bankroll.
 
 **Umsetzung im Programm:** Beide Teams je mind. 9 ihrer letzten 10 Ligaspiele mit 2+ Toren und Quote Over 1.5 zwischen 1,20 und 1,35 → Over 1.5. Zusätzlich als Kombi aus 3 und aus 4 Spielen desselben Tages.
 
 **Offen / Einschränkung:** Festlegung: beide Teams.
 
 **Test:**
-  - Over 1.5 · alle Ligen: 1813 Wetten, 76,6 % Treffer, mittlere Quote 1,25, Gewinn je Wette -4,6 % (Bereich -7,0 % bis -2,2 %) – **nicht bestätigt**
-  - Kombi: 3 Spiele · Kombiwette · alle Ligen: 347 Wetten, 44,7 % Treffer, mittlere Quote 1,93, Gewinn je Wette -14,4 % (Bereich -24,5 % bis -4,3 %) – **nicht bestätigt**
-  - Kombi: 4 Spiele · Kombiwette · alle Ligen: 204 Wetten, 32,8 % Treffer, mittlere Quote 2,39, Gewinn je Wette -22,1 % (Bereich -37,5 % bis -6,8 %) – **zu wenige Fälle**
+  - Over 1.5 · alle Ligen: 1811 Wetten, 76,7 % Treffer, mittlere Quote 1,25, Gewinn je Wette -4,5 % (Bereich -6,9 % bis -2,1 %) – **nicht bestätigt**
+  - Kombi: 3 Spiele · Kombiwette · alle Ligen: 347 Wetten, 45,0 % Treffer, mittlere Quote 1,93, Gewinn je Wette -13,9 % (Bereich -24,0 % bis -3,8 %) – **nicht bestätigt**
+  - Kombi: 4 Spiele · Kombiwette · alle Ligen: 203 Wetten, 33,0 % Treffer, mittlere Quote 2,39, Gewinn je Wette -21,8 % (Bereich -37,2 % bis -6,3 %) – **zu wenige Fälle**
 
 ### 42. Both Teams Score History Model
 
@@ -918,7 +920,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** „Niedrige Torerwartung“ hat im PDF keine Zahl und ist nicht umgesetzt.
 
 **Test:**
-  - Remis · alle Ligen: 19825 Wetten, 28,6 % Treffer, mittlere Quote 3,23, Gewinn je Wette -7,9 % (Bereich -9,9 % bis -5,8 %) – **nicht bestätigt**
+  - Remis · alle Ligen: 19806 Wetten, 28,6 % Treffer, mittlere Quote 3,23, Gewinn je Wette -7,8 % (Bereich -9,9 % bis -5,8 %) – **nicht bestätigt**
   - Remis · PDF-Ligen: 697 Wetten, 31,9 % Treffer, mittlere Quote 3,24, Gewinn je Wette +3,2 % (Bereich -8,1 % bis +14,4 %) – **nicht bestätigt**
 
 ### 44. Underdog Value Play
@@ -936,11 +938,11 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Außenseiter mit Siegquote ≥ 5,00, der seine letzten 5 Ligaspiele nicht verloren hat → +0.5 (= Doppelte Chance, mit Quote) und +1.0 (nur Trefferquote, mit „Einsatz zurück“).
 
-**Offen / Einschränkung:** Für +1.0 führen die Daten keine Quote.
+**Offen / Einschränkung:** Für +1.0 führen die Daten keine Quote. Der Tipp „starke Auswärtsbilanz“ ist nicht umgesetzt.
 
 **Test:**
-  - Asian Handicap +1.0 · alle Ligen: 593 Fälle, 44,8 % Treffer, nötige Quote 2,23 (vorsichtig 2,49)
-  - Doppelte Chance (Sieg oder Remis) · alle Ligen: 571 Wetten, 31,9 % Treffer, mittlere Quote 2,69, Gewinn je Wette -17,8 % (Bereich -28,2 % bis -7,4 %) – **nicht bestätigt**
+  - Asian Handicap +1.0 · alle Ligen: 592 Fälle, 44,8 % Treffer, nötige Quote 2,23 (vorsichtig 2,49)
+  - Doppelte Chance (Sieg oder Remis) · alle Ligen: 570 Wetten, 31,9 % Treffer, mittlere Quote 2,69, Gewinn je Wette -17,7 % (Bereich -28,1 % bis -7,2 %) – **nicht bestätigt**
 
 ### 45. League-Specific Trends
 
@@ -958,12 +960,12 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Jedes Spiel der Eredivisie → Over 2.5; jedes Spiel der Ligue 1 → Under 2.5; jedes Spiel der brasilianischen Serie A → Over 4.5 und Over 5.5 Karten (nur Trefferquote).
 
-**Offen / Einschränkung:** Dass eine Liga torreich ist, weiß auch der Buchmacher – der Test zeigt, ob in der Quote noch etwas übrig bleibt.
+**Offen / Einschränkung:** Das PDF nennt keine Linie – Over/Under 2.5 und Karten Over 4.5/5.5 sind Festlegungen. Dass eine Liga torreich ist, weiß auch der Buchmacher – der Test zeigt, ob in der Quote noch etwas übrig bleibt.
 
 **Test:**
   - Brasilien Serie A · Over 4.5 Karten · alle Ligen: 1517 Fälle, 60,9 % Treffer (alle Spiele: 47,0 %), nötige Quote 1,64 (vorsichtig 1,71)
   - Brasilien Serie A · Over 5.5 Karten · alle Ligen: 1517 Fälle, 45,7 % Treffer (alle Spiele: 31,7 %), nötige Quote 2,19 (vorsichtig 2,32)
-  - Eredivisie · Over 2.5 · alle Ligen: 1061 Wetten, 61,7 % Treffer, mittlere Quote 1,57, Gewinn je Wette -4,2 % (Bereich -8,9 % bis +0,4 %) – **nicht bestätigt**
+  - Eredivisie · Over 2.5 · alle Ligen: 1058 Wetten, 61,7 % Treffer, mittlere Quote 1,57, Gewinn je Wette -4,3 % (Bereich -8,9 % bis +0,4 %) – **nicht bestätigt**
   - Ligue 1 · Under 2.5 · alle Ligen: 1035 Wetten, 46,2 % Treffer, mittlere Quote 2,12, Gewinn je Wette -5,1 % (Bereich -11,5 % bis +1,3 %) – **nicht bestätigt**
 
 ### 46. Travel & Fatigue Factor
@@ -985,7 +987,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Test:**
   - Europapokal, dann auswärts · Sieg · alle Ligen: 1247 Wetten, 25,9 % Treffer, mittlere Quote 4,43, Gewinn je Wette -19,3 % (Bereich -28,2 % bis -10,4 %) – **nicht bestätigt**
-  - unter 3 Tage Pause · Sieg · alle Ligen: 3237 Wetten, 30,2 % Treffer, mittlere Quote 4,12, Gewinn je Wette -15,5 % (Bereich -20,9 % bis -10,1 %) – **nicht bestätigt**
+  - unter 3 Tage Pause · Sieg · alle Ligen: 3236 Wetten, 30,2 % Treffer, mittlere Quote 4,12, Gewinn je Wette -15,4 % (Bereich -20,8 % bis -10,0 %) – **nicht bestätigt**
 
 ### 47. Form Streak Exploitation
 
@@ -1006,7 +1008,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Die Einschränkung „Saisonmitte“ ist nicht umgesetzt.
 
 **Test:**
-  - 4+ Siege in Serie · Sieg · alle Ligen: 3032 Wetten, 53,4 % Treffer, mittlere Quote 2,13, Gewinn je Wette -5,6 % (Bereich -9,3 % bis -2,0 %) – **nicht bestätigt**
+  - 4+ Siege in Serie · Sieg · alle Ligen: 3017 Wetten, 53,5 % Treffer, mittlere Quote 2,13, Gewinn je Wette -5,5 % (Bereich -9,2 % bis -1,9 %) – **nicht bestätigt**
   - gegen 4+ Niederlagen in Serie · Sieg · alle Ligen: 2757 Wetten, 47,3 % Treffer, mittlere Quote 2,24, Gewinn je Wette -9,1 % (Bereich -13,1 % bis -5,0 %) – **nicht bestätigt**
 
 ### 48. Head-to-Head Specialists
@@ -1027,7 +1029,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Nur Ligaduelle seit 2021; Paarungen mit weniger als 5 Duellen fallen heraus.
 
 **Test:**
-  - Sieg · alle Ligen: 5069 Wetten, 53,2 % Treffer, mittlere Quote 2,01, Gewinn je Wette -7,4 % (Bereich -10,0 % bis -4,7 %) – **nicht bestätigt**
+  - Sieg · alle Ligen: 5064 Wetten, 53,3 % Treffer, mittlere Quote 2,01, Gewinn je Wette -7,3 % (Bereich -10,0 % bis -4,6 %) – **nicht bestätigt**
 
 ### 49. Early Season Caution
 
@@ -1064,12 +1066,12 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **PDF – Beispiel:** Abstiegskampf: Nottingham Forest Sieg  
 **PDF – Tipp:** Entscheidend im Mai in ganz Europa.
 
-**Umsetzung im Programm:** Grobe Näherung: höchstens 6 Restspiele, ein Team steht unter den ersten 4 oder den letzten 5, der Gegner im Mittelfeld (Platz 7 bis zum Platz direkt über den letzten 5) → Sieg des Teams, für das es um etwas geht.
+**Umsetzung im Programm:** Grobe Näherung: 1 bis 6 Restspiele, beide Teams mit mind. 10 Spielen, ein Team steht unter den ersten 4 oder den letzten 5, der Gegner im Mittelfeld (Platz 7 bis zum Platz direkt über den letzten 5) → Sieg des Teams, für das es um etwas geht.
 
-**Offen / Einschränkung:** Wer rechnerisch noch etwas erreichen kann, wird nicht ausgerechnet; in Ligen mit geteilter Saison oder Playoffs stimmt die gerechnete Tabelle nicht genau.
+**Offen / Einschränkung:** Wer rechnerisch noch etwas erreichen kann, wird nicht ausgerechnet. Restspiele = kleinste Zahl angesetzter Spiele eines Teams der Saison minus gespielte Spiele (Näherung). In Ligen mit geteilter Saison, Gruppen oder Playoffs stimmt die gerechnete Tabelle nicht genau.
 
 **Test:**
-  - Sieg · alle Ligen: 2804 Wetten, 41,3 % Treffer, mittlere Quote 2,94, Gewinn je Wette -5,0 % (Bereich -9,9 % bis -0,1 %) – **nicht bestätigt**
+  - Sieg · alle Ligen: 2793 Wetten, 41,2 % Treffer, mittlere Quote 2,94, Gewinn je Wette -4,9 % (Bereich -9,8 % bis +0,1 %) – **nicht bestätigt**
 
 ## Fortgeschrittene & Nischen (51–60)
 
@@ -1092,7 +1094,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine HT/FT-Quoten in den Daten.
 
 **Test:**
-  - HT/FT: Remis zur Pause, Team gewinnt · alle Ligen: 1480 Fälle, 21,4 % Treffer, nötige Quote 4,67 (vorsichtig 5,15); bei der PDF-Quote 3,50–5,00: -25,0 % bis +7,1 % je Wette
+  - HT/FT: Remis zur Pause, Team gewinnt · alle Ligen: 1459 Fälle, 21,3 % Treffer, nötige Quote 4,69 (vorsichtig 5,18); bei der PDF-Quote 3,50–5,00: -25,4 % bis +6,6 % je Wette
 
 ### 52. Over 0.5 Goals Acca
 
@@ -1102,19 +1104,19 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **PDF – so soll es gehen:**
 - 5–8 Spiele mit 90 %+ Trefferquote für Over 0.5 wählen
-- Die Quoten summieren sich auf 2,00–3,00
+- Die Quoten multiplizieren sich auf 2,00–3,00
 
 **PDF – Beispiel:** Samstag Premier League → 8 Spiele Over 0.5 Tore  
 **PDF – Tipp:** Bedeutungslose Spiele am Saisonende meiden.
 
-**Umsetzung im Programm:** Beide Teams je mind. 9 ihrer letzten 10 Ligaspiele mit Tor → Over 0.5. Als Einzelwette und als Kombi aus 5 und aus 8 Spielen desselben Tages.
+**Umsetzung im Programm:** Beide Teams je mind. 9 ihrer letzten 10 Ligaspiele mit Tor und eine Over-0.5-Quote in den Daten → Over 0.5. Als Einzelwette und als Kombi aus 5 und aus 8 Spielen desselben Tages.
 
-**Offen / Einschränkung:** Fast jedes Team erfüllt 90 % – die Bedingung filtert kaum.
+**Offen / Einschränkung:** Fast jedes Team erfüllt 90 % – die Bedingung filtert kaum. Die Gesamtquote 2,00–3,00 wird nicht erzwungen und im Test auch nicht erreicht (siehe mittlere Quote der Kombis). Der Tipp zu bedeutungslosen Spielen ist nicht umgesetzt.
 
 **Test:**
-  - Over 0.5 · alle Ligen: 32401 Wetten, 93,4 % Treffer, mittlere Quote 1,04, Gewinn je Wette -3,2 % (Bereich -3,5 % bis -2,9 %) – **nicht bestätigt**
-  - Kombi: 5 Spiele · Kombiwette · alle Ligen: 5952 Wetten, 71,0 % Treffer, mittlere Quote 1,21, Gewinn je Wette -15,1 % (Bereich -16,5 % bis -13,7 %) – **nicht bestätigt**
-  - Kombi: 8 Spiele · Kombiwette · alle Ligen: 3525 Wetten, 58,4 % Treffer, mittlere Quote 1,35, Gewinn je Wette -22,5 % (Bereich -24,7 % bis -20,3 %) – **nicht bestätigt**
+  - Over 0.5 · alle Ligen: 32275 Wetten, 93,4 % Treffer, mittlere Quote 1,04, Gewinn je Wette -3,2 % (Bereich -3,5 % bis -2,9 %) – **nicht bestätigt**
+  - Kombi: 5 Spiele · Kombiwette · alle Ligen: 5925 Wetten, 71,1 % Treffer, mittlere Quote 1,20, Gewinn je Wette -15,1 % (Bereich -16,5 % bis -13,7 %) – **nicht bestätigt**
+  - Kombi: 8 Spiele · Kombiwette · alle Ligen: 3503 Wetten, 58,6 % Treffer, mittlere Quote 1,35, Gewinn je Wette -22,3 % (Bereich -24,5 % bis -20,1 %) – **nicht bestätigt**
 
 ### 53. Clean Sheet Fade
 
@@ -1135,7 +1137,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Schüsse und Ballbesitz zur Pause und Live-Quoten stehen nicht in den Daten.
 
 **Test:**
-  - Team erzielt das nächste Tor (nach der Pause) · alle Ligen: 2616 Fälle, 65,1 % Treffer, nötige Quote 1,54 (vorsichtig 1,58)
+  - Team erzielt das nächste Tor (nach der Pause) · alle Ligen: 2614 Fälle, 65,0 % Treffer, nötige Quote 1,54 (vorsichtig 1,58)
   - Team erzielt das nächste Tor (nach der Pause) · PDF-Ligen: 71 Fälle, 66,2 % Treffer, nötige Quote 1,51 (vorsichtig 1,83)
 
 ### 54. HT Over/Under Trap Exploitation
@@ -1156,8 +1158,8 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Das PDF nennt keine Zahl.
 
 **Test:**
-  - Angriffsteams · Over 1.5 Tore 1. HZ · alle Ligen: 3697 Wetten, 40,3 % Treffer, mittlere Quote 2,39, Gewinn je Wette -6,1 % (Bereich -9,8 % bis -2,3 %) – **nicht bestätigt**
-  - defensive Teams · Under 0.5 Tore 1. HZ · alle Ligen: 1409 Wetten, 35,3 % Treffer, mittlere Quote 2,63, Gewinn je Wette -9,2 % (Bereich -15,7 % bis -2,7 %) – **nicht bestätigt**
+  - Angriffsteams · Over 1.5 Tore 1. HZ · alle Ligen: 3669 Wetten, 40,4 % Treffer, mittlere Quote 2,39, Gewinn je Wette -6,0 % (Bereich -9,7 % bis -2,2 %) – **nicht bestätigt**
+  - defensive Teams · Under 0.5 Tore 1. HZ · alle Ligen: 1355 Wetten, 34,7 % Treffer, mittlere Quote 2,63, Gewinn je Wette -11,2 % (Bereich -17,7 % bis -4,6 %) – **nicht bestätigt**
 
 ### 55. Early Goal, More Goals
 
@@ -1177,8 +1179,8 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine Live-Quote. Widerspruch im PDF: Nr. 25 empfiehlt in derselben Lage Under 3.5/4.5 – beide zugleich können nicht lohnen.
 
 **Test:**
-  - Over 3.5 · alle Ligen: 10710 Fälle, 50,4 % Treffer (alle Spiele: 29,7 %), nötige Quote 1,98 (vorsichtig 2,02)
-  - Over 4.5 · alle Ligen: 10710 Fälle, 28,5 % Treffer (alle Spiele: 14,7 %), nötige Quote 3,51 (vorsichtig 3,62)
+  - Over 3.5 · alle Ligen: 10704 Fälle, 50,4 % Treffer (alle Spiele: 29,7 %), nötige Quote 1,98 (vorsichtig 2,02)
+  - Over 4.5 · alle Ligen: 10704 Fälle, 28,4 % Treffer (alle Spiele: 14,7 %), nötige Quote 3,52 (vorsichtig 3,62)
 
 ### 56. Underdog + BTTS Combo
 
@@ -1198,7 +1200,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine Quote für diese Kombi in den Daten.
 
 **Test:**
-  - Sieg & BTTS · alle Ligen: 9524 Fälle, 11,7 % Treffer, nötige Quote 8,57 (vorsichtig 9,06); bei der PDF-Quote 4,00–6,00: -53,3 % bis -30,0 % je Wette
+  - Sieg & BTTS · alle Ligen: 9500 Fälle, 11,7 % Treffer, nötige Quote 8,57 (vorsichtig 9,06); bei der PDF-Quote 4,00–6,00: -53,3 % bis -30,0 % je Wette
 
 ### 57. Win to Nil System
 
@@ -1215,11 +1217,11 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Heimfavorit ≤ 1,50 gegen einen Gast, der unter den letzten drei der Tabelle steht (mind. 8 Spiele gespielt) → Heimsieg zu null. Dazu getrennt: La Liga und Ligue 1. PDF-Ligen im Abo: Spain La Liga, France Ligue 1.
 
-**Offen / Einschränkung:** „Abstiegskandidat“ = unter den letzten drei der gerechneten Tabelle.
+**Offen / Einschränkung:** „Abstiegskandidat“ = unter den letzten drei der gerechneten Tabelle; bei Ligen mit Gruppen oder Playoffs stimmt sie nicht genau.
 
 **Test:**
-  - Sieg zu null · alle Ligen: 1500 Wetten, 39,6 % Treffer, mittlere Quote 2,31, Gewinn je Wette -11,6 % (Bereich -17,2 % bis -5,9 %) – **nicht bestätigt**
-  - Sieg zu null · PDF-Ligen: 103 Wetten, 40,8 % Treffer, mittlere Quote 2,25, Gewinn je Wette -8,7 % (Bereich -30,2 % bis +12,9 %) – **zu wenige Fälle**
+  - Sieg zu null · alle Ligen: 1491 Wetten, 39,8 % Treffer, mittlere Quote 2,31, Gewinn je Wette -11,2 % (Bereich -16,9 % bis -5,5 %) – **nicht bestätigt**
+  - Sieg zu null · PDF-Ligen: 100 Wetten, 41,0 % Treffer, mittlere Quote 2,25, Gewinn je Wette -7,9 % (Bereich -29,8 % bis +14,1 %) – **zu wenige Fälle**
 
 ### 58. Penalty Spot Strategy
 
@@ -1237,10 +1239,10 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Schiedsrichter mit mind. 10 erfassten Spielen und im Schnitt mind. 0,3 Elfmetern → Elfmeter ja. Nur Trefferquote, gemessen an 2,50. Dazu getrennt: Serie A. PDF-Ligen im Abo: Italy Serie A.
 
-**Offen / Einschränkung:** Dribbler kennt das Programm nicht; keine Quote in den Daten.
+**Offen / Einschränkung:** Dribbler kennt das Programm nicht; keine Quote in den Daten. Der Schiedsrichter steht bei FootyStats oft erst kurz vor dem Spiel fest.
 
 **Test:**
-  - Elfmeter ja · alle Ligen: 15070 Fälle, 26,3 % Treffer, nötige Quote 3,80 (vorsichtig 3,90); bei der PDF-Quote 2,50: -34,2 % je Wette
+  - Elfmeter ja · alle Ligen: 15063 Fälle, 26,3 % Treffer, nötige Quote 3,80 (vorsichtig 3,90); bei der PDF-Quote 2,50: -34,2 % je Wette
   - Elfmeter ja · PDF-Ligen: 413 Fälle, 27,8 % Treffer, nötige Quote 3,59 (vorsichtig 4,21); bei der PDF-Quote 2,50: -30,4 % je Wette
 
 ### 59. Over 2.5 + BTTS Banker
@@ -1261,9 +1263,9 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 **Offen / Einschränkung:** Keine Quote für die Kombi in den Daten.
 
 **Test:**
-  - Over 2.5 & BTTS · alle Ligen: 8358 Fälle, 48,6 % Treffer, nötige Quote 2,06 (vorsichtig 2,10)
-  - Einzelmarkt · BTTS Ja · alle Ligen: 8270 Wetten, 59,7 % Treffer, mittlere Quote 1,64, Gewinn je Wette -3,0 % (Bereich -4,7 % bis -1,2 %) – **nicht bestätigt**
-  - Einzelmarkt · Over 2.5 · alle Ligen: 8333 Wetten, 58,9 % Treffer, mittlere Quote 1,67, Gewinn je Wette -3,9 % (Bereich -5,6 % bis -2,1 %) – **nicht bestätigt**
+  - Over 2.5 & BTTS · alle Ligen: 8334 Fälle, 48,6 % Treffer, nötige Quote 2,06 (vorsichtig 2,10)
+  - Einzelmarkt · BTTS Ja · alle Ligen: 8247 Wetten, 59,7 % Treffer, mittlere Quote 1,64, Gewinn je Wette -3,0 % (Bereich -4,8 % bis -1,3 %) – **nicht bestätigt**
+  - Einzelmarkt · Over 2.5 · alle Ligen: 8310 Wetten, 58,8 % Treffer, mittlere Quote 1,67, Gewinn je Wette -3,9 % (Bereich -5,7 % bis -2,1 %) – **nicht bestätigt**
   - Over 2.5 & BTTS · PDF-Ligen: 317 Fälle, 55,2 % Treffer, nötige Quote 1,81 (vorsichtig 2,01)
   - Einzelmarkt · BTTS Ja · PDF-Ligen: 317 Wetten, 61,8 % Treffer, mittlere Quote 1,53, Gewinn je Wette -6,1 % (Bereich -14,3 % bis +2,1 %) – **nicht bestätigt**
   - Einzelmarkt · Over 2.5 · PDF-Ligen: 317 Wetten, 70,0 % Treffer, mittlere Quote 1,47, Gewinn je Wette +2,2 % (Bereich -5,3 % bis +9,8 %) – **nicht bestätigt**
@@ -1284,7 +1286,7 @@ Wo das PDF nur Worte benutzt, gilt im Programm eine Zahl. Sie wurde vor dem erst
 
 **Umsetzung im Programm:** Kombi je Tag aus 3 Bankern nach Nr. 41 + 1 BTTS nach Nr. 42 und aus 4 Bankern + 2 BTTS. Die BTTS-Quote liegt dabei zwischen 1,70 und 1,90 (Nr. 42 lässt 1,60–1,90 zu, Nr. 60 verlangt 1,70–2,00).
 
-**Offen / Einschränkung:** Das PDF sagt nicht, wie die Picks gewählt werden – genommen sind die Regeln aus Nr. 41 und Nr. 42.
+**Offen / Einschränkung:** Das PDF sagt nicht, wie die Picks gewählt werden – genommen sind die Regeln aus Nr. 41 und Nr. 42. Die Gesamtquote 5,00+ wird nicht erzwungen: 3 Banker + 1 BTTS bleiben darunter, 4 Banker + 2 BTTS liegen darüber (siehe mittlere Quote im Test).
 
 **Test:**
   - Kombi: 3 Banker + 1 BTTS · Kombiwette · alle Ligen: 230 Wetten, 26,5 % Treffer, mittlere Quote 3,41, Gewinn je Wette -9,8 % (Bereich -29,3 % bis +9,8 %) – **zu wenige Fälle**

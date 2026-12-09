@@ -10,7 +10,7 @@ Protokoll, keine gemeinsamen Regeln.
 ## Was das Programm ist – und was nicht
 
 Das PDF behauptet 60 „bewährte“ Strategien, belegt aber keine mit Zahlen. Das Programm prüft die
-Behauptungen, statt sie zu übernehmen. **Stand des Tests** (`ergebnisse/BACKTEST.md`, 51 873 Ligaspiele aus
+Behauptungen, statt sie zu übernehmen. **Stand des Tests** (`ergebnisse/BACKTEST.md`, 51 874 Ligaspiele aus
 45 Ligen, Saisons 2023 bis 2026):
 
 - **Keine einzige Strategie mit Quote ist bestätigt.** Jede Zeile verliert auf Dauer, meist etwa so viel,
@@ -109,7 +109,16 @@ dort; liegt sie darunter, ist die Wette auf Dauer ein Verlust.
 - **Einstufung** steht fest und wurde vor dem ersten Test gesetzt (siehe Kopf von `backtest.py`).
 - **Festlegungen:** Wo das PDF nur „stark“, „oft“ oder „gute Form“ sagt, gilt eine Zahl aus
   `strategien.py` (Liste in `STRATEGIEN.md`). Sie werden nicht nachträglich so gedreht, dass ein Ergebnis
-  besser aussieht. Einzige nachträgliche Ergänzung: bei Nr. 12 eine zweite, für das PDF günstigere Zeile.
+  besser aussieht. Nachträglich ergänzt wurden nur zusätzliche Zeilen, keine geänderten Zahlen: bei Nr. 12
+  eine zweite, für das PDF günstigere Zeile (starker Favorit), bei Nr. 10 die zweite Lesart des PDF
+  (Außenseiter zu Hause neben Außenseiter auswärts).
+- **Bekannt erst nach dem Abpfiff:** Ein Ergebnis geht erst 2,5 Stunden nach dem Anpfiff in Form, Tabelle
+  und Serien ein. Spiele, die am selben Nachmittag parallel laufen, kennen einander nicht.
+- **Bereinigte Daten:** K.-o.-Spiele mit Verlängerung werden nicht abgerechnet (die Quoten gelten für
+  90 Minuten); ist die Halbzeit eines Spiels nicht erfasst, zählt sie als „fehlt“ und nicht als 0:0; eine
+  Quote für Over 0.5, die nicht unter der für Over 1.5 liegt, gilt als fehlend.
+- **Restspiele:** Wie viele Spieltage eine Saison hat, schätzt das Programm aus dem Spielplan (kleinste
+  Zahl angesetzter Spiele je Team) – Playoff-Runden verfälschen das nicht.
 
 ## Die Prüfungen
 
@@ -117,8 +126,8 @@ dort; liegt sie darunter, ist die Wette auf Dauer ein Verlust.
 
 1. **Katalog** – 60 Strategien lückenlos, jede mit Text und Art; Regel dort, wo eine sein muss.
 2. **Vorab-Sicht** – Regeln vor dem Anpfiff sehen kein einziges Ergebnisfeld.
-3. **Abrechnung** – jede Wettart an Spielen mit von Hand gesetztem Ausgang (113 Fälle).
-4. **Regeln** – jede Regel an einem Fall, der auslösen muss, und einem, der nicht auslösen darf (158 Fälle),
+3. **Abrechnung** – jede Wettart an Spielen mit von Hand gesetztem Ausgang (122 Fälle).
+4. **Regeln** – jede Regel an einem Fall, der auslösen muss, und einem, der nicht auslösen darf (161 Fälle),
    mit den Grenzwerten des PDF genau auf der Kante.
 5. **Daten** – Tore gegen Torminuten, Halbzeit gegen Endstand, doppelte Spiele, Quoten; die eigene
    Abrechnung von Over und BTTS gegen die Kennzeichen, die FootyStats mitliefert.
@@ -147,4 +156,51 @@ Katalog, Regeln und Abrechnung gelesen. Ergebnis beider Gegenproben: siehe Absch
 
 ## Stand der Gegenproben
 
-GEGENPROBEN
+Beides am 09.12.2026, bei der Erstellung.
+
+**Eingebaute Fehler.** In einer Kopie des Programms wurden fünf Fehler versteckt; die Prüfung musste jeden
+melden. Sie hat alle fünf gefunden:
+
+| Eingebauter Fehler | Gefunden von | Meldungen |
+|---|---|---|
+| Handicap: Gleichstand zählt als Gewinn statt als Rückzahlung | 3 Abrechnung | 3 |
+| Grenze einer Regel verschoben (Quote „unter 1,35“ wurde „bis 1,35“) | 4 Regeln | 1 |
+| Das Ergebnis des Spiels selbst steht in seinen Merkmalen | 6 Zukunftstest | 180 |
+| Formfenster um ein Spiel verschoben | 7 Zweitrechnung | 4 056 |
+| Gewinn einer Wette als Quote statt Quote − 1 gerechnet | 8 Gegenrechnung | 7 |
+
+**Unabhängiger Agent.** Ein zweiter Agent, der das Programm nicht geschrieben hat, hat das PDF Seite für
+Seite gegen Katalog, Regeln und Abrechnung gelesen und selbst nachgerechnet:
+
+- Alle 60 Nummern, Namen, Gruppen und Zahlen des Katalogs stimmen mit dem PDF überein; rund 20
+  Formulierungen waren ungenau und sind berichtigt (u. a. Nr. 9, 10, 11, 16, 18, 24, 31, 33, 35, 41, 44,
+  45, 50, 52, 57, 58, 60).
+- Alle 45 Regeln tun, was ihre Beschreibung sagt. Die Abrechnung der Wettarten war an 139 eigenen Fällen
+  des Agenten richtig.
+- Die Merkmale von 3 000 Spielen, vom Agenten auf eigenem Weg neu gerechnet: keine Abweichung.
+- Gewinn, 95-%-Bereich, Trefferbereich, Einstufung und Bau der Kombiwetten: richtig gerechnet.
+
+Er hat sechs Schwächen gefunden. Alle sind behoben, der Test ist danach neu gelaufen:
+
+| Schwäche | Behebung |
+|---|---|
+| Tore aus der Verlängerung zählten in K.-o.-Spielen mit | Endstand nach 90 Minuten; diese 54 Spiele werden nicht abgerechnet |
+| Nicht erfasste Halbzeit stand als 0:0 in den Daten (327 Spiele) | gilt als „fehlt“; Pausenmerkmale nur bei vollständigem Fenster |
+| Unplausible Quoten für Over 0.5 | Quote gilt als fehlend, wenn sie nicht unter der für Over 1.5 liegt |
+| „Restliche Spieltage“ nutzte den Spielplan künftiger Playoffs | Saisonlänge aus der kleinsten Zahl angesetzter Spiele je Team |
+| Tabelle kannte Ergebnisse von Spielen, die keine zwei Stunden vorher angepfiffen waren | Ergebnis gilt erst 2,5 Stunden nach Anpfiff als bekannt |
+| Nr. 10: Das PDF lässt offen, ob der Außenseiter zu Hause oder auswärts spielt | beide Lesarten als eigene Zeilen |
+
+Dazu zwei Tore in derselben Minute bei „nächstes Tor“: Die Reihenfolge ist nicht erkennbar, das Spiel
+wird nicht gewertet.
+
+Am Ergebnis hat das nichts geändert: vorher wie nachher 0 bestätigt, 0 Beobachtung, 42 nicht bestätigt,
+6 zu wenige Fälle.
+
+Nicht geändert, nur festgehalten: Karten zählen so, wie FootyStats sie liefert (ob eine Gelb-Rote doppelt
+zählt, sagt die Quelle nicht); Kombiwetten werden je Tag in der Reihenfolge der Anstoßzeiten gebildet (Tag
+nach Weltzeit); in Ligen mit Staffeln oder Konferenzen steht eine gemeinsame Tabelle.
+
+Die Prüfung nach allen Änderungen: neun von neun in Ordnung (122 Abrechnungsfälle, 161 Regelfälle, 80 932
+beendete Ligaspiele in der Datenprüfung, 336 Spiele im Zukunftstest, 400 Spiele mit 21 394 Werten in der
+Zweitrechnung).

@@ -112,6 +112,43 @@ def saison(season_id, laufend=False, frisch=False):
     return spiele
 
 
+def _minute(t):
+    s = str(t).strip().replace("'", '')
+    a, _, b = s.partition('+')
+    try:
+        a, b = int(a), int(b) if b else 0
+    except ValueError:
+        return None
+    if a >= 4500 and a // 100 in (45, 90):      # die Quelle schreibt vereinzelt "9005" fuer 90+5
+        a, b = a // 100, a % 100
+    return a, b
+
+
+def bereinige(m):
+    """Drei Eigenheiten der Quelle, einmal beim Laden behoben (gefunden bei der Gegenpruefung am 09.12.2026):
+    1 Verlaengerung: In Entscheidungsspielen (game_week 0) zaehlt die Quelle Tore nach der 90. Minute mit.
+      Buchmacher rechnen nach 90 Minuten ab. Solche Spiele bekommen den Stand nach 90 Minuten (fuer Form
+      und Tabelle) und das Kennzeichen verlaengerung=True - ihre Wetten werden nicht gewertet.
+    2 Halbzeit: Sind die Torminuten nicht erfasst, steht der Halbzeitstand als 0:0 da, obwohl Tore fielen.
+      Er wird dann auf -1 ("nicht erfasst") gesetzt.
+    3 Quote Over 0.5: Liegt sie nicht unter der Quote fuer Over 1.5, ist sie keine Vorab-Quote - geloescht."""
+    m['verlaengerung'] = False
+    if m.get('status') == 'complete' and m.get('goal_timings_recorded') == 1:
+        mins = {f: [_minute(t) for t in m.get(f) or []] for f in ('homeGoals', 'awayGoals')}
+        if (m.get('game_week') or 0) <= 0 and any(x and x[0] > 90 for v in mins.values() for x in v):
+            m['verlaengerung'] = True
+            for feld, zahl in (('homeGoals', 'homeGoalCount'), ('awayGoals', 'awayGoalCount')):
+                m[feld] = [t for t, x in zip(m[feld], mins[feld]) if x and x[0] <= 90]
+                m[zahl] = len(m[feld])
+            m['totalGoalCount'] = m['homeGoalCount'] + m['awayGoalCount']
+    if m.get('status') == 'complete' and m.get('goal_timings_recorded') != 1 and m['homeGoalCount'] + m['awayGoalCount'] > 0:
+        m['ht_goals_team_a'] = m['ht_goals_team_b'] = -1
+    a, b = m.get('odds_ft_over05') or 0, m.get('odds_ft_over15') or 0
+    if a > 1 and b > 1 and a >= b:
+        m['odds_ft_over05'] = 0
+    return m
+
+
 def lade(frisch=False, ab=AB_JAHR, still=False, jetzt=None):
     """Alle Spiele aller Ligen ab dem Startjahr, zeitlich sortiert. Jedes Spiel traegt zusaetzlich
     liga, land, jahr (Startjahr der Saison) und wetten (False = Europapokal, nur fuer Ruhetage)."""
@@ -133,6 +170,7 @@ def lade(frisch=False, ab=AB_JAHR, still=False, jetzt=None):
             if not still:
                 print(f"  {l['name']} {jahr}: {len(sp)} Spiele", file=sys.stderr)
             for m in sp:
+                bereinige(m)
                 m['liga'], m['land'], m['jahr'] = l['name'], l['land'], jahr
                 m['wetten'] = not l['name'].startswith(NICHT_WETTEN)
                 alle.append(m)

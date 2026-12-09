@@ -95,8 +95,8 @@ def quote(markt, v):
 
 def ergebnis(markt, m):
     """'G' / 'V' / 'P' oder None. Nur fuer beendete Spiele."""
-    if m.get('status') != 'complete':
-        return None
+    if m.get('status') != 'complete' or m.get('verlaengerung'):
+        return None                       # Spiele mit Verlaengerung werden nicht gewertet (daten.bereinige)
     art, _, s = markt.partition(':')
     th, ta = m['homeGoalCount'], m['awayGoalCount']
     hh, ha = m.get('ht_goals_team_a'), m.get('ht_goals_team_b')
@@ -184,6 +184,8 @@ def ergebnis(markt, m):
         if sum(1 for mi, _ in folge if mi[0] <= 45) != hh + ha:
             return None                   # Torminuten und Halbzeitstand passen nicht zusammen
         nach = folge[hh + ha:]            # Tore nach der Pause in zeitlicher Reihenfolge
+        if len(nach) >= 2 and nach[0][0] == nach[1][0] and nach[0][1] != nach[1][1]:
+            return None                   # beide Teams in derselben Minute: Reihenfolge nicht erkennbar
         return j(bool(nach) and nach[0][1] == s)
     raise ValueError(markt)
 
@@ -271,8 +273,8 @@ def r9(v, f, m):
 
 def r10(v, f, m):
     fv = favorit(v)
-    if fv and fv[0] == 'a' and fv[1] <= FAV and (f['h'].get('traf_h1') or 0) >= OFT_H1:
-        return [('', 'TRIFFT_H1:h')]
+    if fv and fv[1] <= FAV and (f[fv[2]].get('traf_h1') or 0) >= OFT_H1:
+        return [('Außenseiter zu Hause' if fv[2] == 'h' else 'Außenseiter auswärts', 'TRIFFT_H1:' + fv[2])]
     return []
 
 
@@ -545,7 +547,7 @@ SKAND = ('Norway ', 'Sweden ', 'Denmark ')
 PDF_LIGEN = {
     1: ('Netherlands ', 'Belgium ') + SKAND, 4: ('Germany Bundesliga', 'Netherlands Eredivisie'),
     11: ('France ', 'Portugal '), 12: ('England Premier League', 'Spain La Liga'), 13: ('Italy Serie A',),
-    15: ('Turkey ', 'Greece ', 'Poland '), 35: ('Italy Serie A', 'Spain La Liga'),
+    15: ('Turkey ', 'Greece ', 'Poland '), 31: ('England Premier League', 'Netherlands Eredivisie'), 35: ('Italy Serie A', 'Spain La Liga'),
     39: ('Argentina ', 'Brazil '), 42: ('Germany ', 'Netherlands '), 43: ('Italy Serie A', 'France Ligue 1'),
     53: ('Germany Bundesliga',), 57: ('Spain La Liga', 'France Ligue 1'), 58: ('Italy Serie A',),
     59: ('Germany Bundesliga',),
@@ -630,21 +632,21 @@ KATALOG = [
        'Nützlich, wenn der O/U-Markt des Spiels riskant aussieht'],
       'Real Madrid Over 2.5 Teamtore gegen Getafe', 'In torarmen Ligen meiden (z. B. Ligue 1).',
       'Heimfavorit ≤ 1,50 mit mind. 2,0 Punkten pro Spiel (letzte 5) und mind. 1,5 Toren pro Spiel (letzte 10) → Team Over 1.5 und Team Over 2.5. Nur Trefferquote.',
-      'Keine Quote für Teamtore in den Daten; xG und Schüsse sind durch Tore pro Spiel ersetzt.'),
+      'Keine Quote für Teamtore in den Daten; xG und Schüsse sind durch Tore pro Spiel ersetzt. Der Tipp „torarme Ligen meiden“ ist nicht umgesetzt.'),
     K(10, 'Underdog Early Goal Angle', G1, 'vor',
       'Kleinere Teams starten oft aggressiv und bauen dann ab.',
-      ['Außenseiter Over 0.5 Tore in der 1. HZ', 'Am besten in Lokalderbys oder gegen die „Big 6“, wenn diese auswärts spielen',
+      ['Außenseiter Over 0.5 Tore in der 1. HZ', 'Am besten in Lokalderbys oder gegen die „Big 6“ auswärts („vs ‚big 6‘ away“)',
        'Nach historischen Schnellstart-Mustern suchen'],
       'Everton trifft in der 1. HZ gegen Liverpool', 'Nicht über das ganze Spiel halten – nur Märkte der 1. HZ.',
-      'Heim-Außenseiter gegen einen Auswärtsfavoriten ≤ 1,50, der in mind. 5 seiner letzten 10 Ligaspiele in der 1. HZ getroffen hat → Außenseiter trifft in der 1. HZ. Nur Trefferquote.',
-      'Derbys erkennt das Programm nicht; keine Quote für diesen Markt in den Daten.'),
+      'Gegner eines Favoriten ≤ 1,50; der Außenseiter hat in mind. 5 seiner letzten 10 Ligaspiele in der 1. HZ getroffen → Außenseiter trifft in der 1. HZ. Zwei Zeilen: Außenseiter zu Hause und Außenseiter auswärts. Nur Trefferquote.',
+      'Das PDF lässt offen, ob das große Team oder der Außenseiter auswärts spielt – deshalb beide Zeilen (die zweite kam nach der Gegenprüfung dazu). Derbys erkennt das Programm nicht; keine Quote für diesen Markt in den Daten.'),
     K(11, 'Draw Predictor (Odds 2.8–3.5)', G2, 'vor',
       'Das Remis sei eines der „vorhersagbarsten“ Ergebnisse, wenn man nach der Quote filtert.',
       ['Remisquote vor dem Spiel zwischen 2,80 und 3,50 trifft „beständiger“',
        'Funktioniert gut in Ligen mit niedrigem Torschnitt (Frankreich, Portugal)', 'Direkten Vergleich zur Bestätigung nutzen'],
       'Bologna – Torino → Remis', '„Must-win“-Spiele am Saisonende meiden, weil die Teams auf Sieg spielen.',
       'Remisquote 2,80–3,50 → Remis. Dazu getrennt: nur Frankreich und Portugal.',
-      'Die Bestätigung über den direkten Vergleich hat im PDF kein Maß und ist nicht umgesetzt.'),
+      'Die Bestätigung über den direkten Vergleich hat im PDF kein Maß und ist nicht umgesetzt, ebenso wenig der Tipp zu „Must-win“-Spielen.'),
     K(12, 'Favourite Losing Comeback', G2, 'live',
       'Große Teams drehen oft einen Rückstand, vor allem zu Hause.',
       ['Einstieg etwa in der 55.–65. Minute, wenn der Favorit zurückliegt', 'Quote für das Comeback oft 2,50–5,00',
@@ -678,7 +680,7 @@ KATALOG = [
        'Mit Over 1.5 Teamtoren kombinieren'],
       'Everton zu Hause gegen Sheffield United', 'Reiseweg und kurze Pause für zusätzlichen Vorteil prüfen.',
       'Gast mit höchstens 2 Siegen in den letzten 10 Auswärtsspielen → Heimsieg oder Remis (1X); dazu Heimteam Over 1.5 Tore als Trefferquote.',
-      'Reiseweg ist nicht umgesetzt.'),
+      'Reiseweg und kurze Pause (Tipp) sind nicht umgesetzt.'),
     K(17, 'Market Overreaction Spotter', G2, 'vor',
       'Buchmacher korrigieren nach hohen Ergebnissen zu stark.',
       ['Ein Team verliert hoch → die Quote im nächsten Spiel ist aufgebläht', 'Wert liegt beim Favoriten, der seine Form wiederfindet',
@@ -688,7 +690,7 @@ KATALOG = [
       'Verletzungen kennt das Programm nicht.'),
     K(18, 'Double Chance Safety Net', G2, 'vor',
       'Weniger Risiko, weil zwei Ausgänge abgedeckt sind.',
-      ['1X oder X2 in umkämpften Spielen', 'Gut in Spielen, in denen viel für den Außenseiter spricht', 'Quoten von 1,25–1,70 sind gut für Kombis'],
+      ['1X oder X2 in umkämpften Spielen', 'Gut in „außenseiterlastigen“ Spielen (underdog-heavy fixtures)', 'Quoten von 1,25–1,70 sind gut für Kombis'],
       'Roma oder Remis (X2) auswärts bei Napoli', 'Sicherer als die Siegwette in engen Spielen.',
       'Doppelte Chance des Außenseiters (höhere Siegquote), wenn ihre Quote zwischen 1,25 und 1,70 liegt.',
       'Das PDF sagt nicht, welche Seite – nach dem Beispiel: die des Außenseiters.'),
@@ -724,7 +726,7 @@ KATALOG = [
     K(24, 'Momentum Swing Model', G3, 'nicht',
       'Druckphasen im Spiel sagen das nächste Tor voraus.',
       ['Angriffe und Schüsse aufs Tor in 10-Minuten-Abschnitten verfolgen', '„Nächstes Tor“ auf das dominierende Team', 'Quote meist 1,70–2,20'],
-      'Roma macht starken Druck gegen Lazio → Roma nächstes Tor', 'Für Live-Trader, die den Spielfluss verfolgen.',
+      'Roma unter starkem Druck gegen Lazio → Roma nächstes Tor', 'Für Live-Trader, die den Spielfluss verfolgen.',
       'Nicht getestet.', 'Braucht Live-Statistik in 10-Minuten-Abschnitten; keine Schwelle im PDF.'),
     K(25, 'Unders After Early Goal', G3, 'live',
       'Frühe Tore blähen die O/U-Märkte auf – der Wert liege dann bei Under.',
@@ -763,7 +765,7 @@ KATALOG = [
       'Starke Favoriten sammeln früh Ecken, wenn sie auf ein Tor drücken.',
       ['Großer Heimfavorit mit 65 %+ Ballbesitz (vor dem Spiel)', 'Erste 15 Minuten → 2+ Ecken', 'Over 4.5 Ecken in der 1. HZ'],
       'Liverpool – Bournemouth → 3 Ecken in den ersten 12 Minuten → Over 4.5 Ecken 1. HZ', 'Am besten in Premier League, Champions League, Eredivisie.',
-      'Nur der Teil vor dem Spiel: Heimfavorit ≤ 1,50 mit mind. 65 % Ballbesitz im Schnitt (letzte 10) → Over 4.5 Ecken 1. HZ. Nur Trefferquote.',
+      'Nur der Teil vor dem Spiel: Heimfavorit ≤ 1,50 mit mind. 65 % Ballbesitz im Schnitt (letzte 10, mind. 5 davon erfasst) → Over 4.5 Ecken 1. HZ. Nur Trefferquote. Dazu getrennt: Premier League und Eredivisie.',
       'Die Ecken der ersten 15 Minuten und eine Quote für Ecken der 1. HZ stehen nicht in den Daten.'),
     K(32, 'Second-Half Corner Surge', G4, 'nicht',
       'Teams im Rückstand drücken auf späte Ecken.',
@@ -773,8 +775,8 @@ KATALOG = [
     K(33, 'Asian Corners Handicap', G4, 'vor',
       'Der Markt unterschätze, wie deutlich Favoriten bei Ecken dominieren.',
       ['Großer Favorit zu Hause gegen ein schwächeres Team', 'Favorit hat historisch im Schnitt +3,5 Ecken', 'Ecken-Handicap −2.5/−3.5'],
-      'Man City −3.5 Ecken gegen Burnley', '„Langfristig positiver Erwartungswert“ – so das PDF, ohne Beleg.',
-      'Heimfavorit ≤ 1,50 mit einem Eckenverhältnis von mind. +3,5 pro Spiel (letzte 10) → Ecken-Handicap −2.5 und −3.5. Nur Trefferquote.',
+      'Man City −3.5 Ecken gegen Burnley', 'Langfristig ein Ansatz mit positivem Erwartungswert („EV+“).',
+      'Heimfavorit ≤ 1,50 mit einem Eckenverhältnis von mind. +3,5 pro Spiel (letzte 10, mind. 5 davon mit erfassten Ecken) → Ecken-Handicap −2.5 und −3.5. Nur Trefferquote.',
       'Keine Quote für Ecken-Handicaps in den Daten.'),
     K(34, 'Cards in Derby Matches', G4, 'nicht',
       'Intensität und Rivalität bringen mehr Verwarnungen.',
@@ -786,7 +788,7 @@ KATALOG = [
       ['Schiedsrichter mit im Schnitt 5,5+ Gelben Karten', 'Over 4.5/5.5 Karten', 'Gut in Serie A und La Liga'],
       'La-Liga-Schiedsrichter Hernández Hernández → Over 5.5 Karten', 'Schiedsrichter-Daten plus Derby = „Goldgrube“.',
       'Schiedsrichter mit mind. 10 erfassten Spielen und im Schnitt mind. 5,5 Gelben → Over 4.5 und Over 5.5 Karten. Nur Trefferquote. Dazu getrennt: Serie A und La Liga.',
-      'Keine Kartenquoten in den Daten. Der Schiedsrichter steht bei FootyStats oft erst kurz vor dem Spiel fest.'),
+      'Keine Kartenquoten in den Daten. Der Schiedsrichter steht bei FootyStats oft erst kurz vor dem Spiel fest. Gezählt wird die Kartenzahl der Quelle; Buchmacher zählen Gelb-Rot teils anders.'),
     K(36, 'Underdog Fouls Strategy', G4, 'vor',
       'Außenseiter verteidigen tief und foulen mehr.',
       ['Auswärts-Außenseiter gegen ein dominantes Heimteam', 'Der Außenseiter bekommt die meisten Karten', 'Quote oft 1,80–2,20'],
@@ -817,7 +819,7 @@ KATALOG = [
     K(41, 'Low Odds Banker (O1.5 Goals Pre-Match)', G5, 'vor',
       'Spiele finden, in denen Over 1.5 historisch zu 85 %+ eintritt.',
       ['Letzte 10 Spiele prüfen → 9/10 mit Over 1.5', 'Quote meist 1,20–1,35', '3–4 Picks zu einer Kombi verbinden'],
-      'Ajax – Feyenoord Over 1.5 Tore', '„Perfekt für stetiges Wachstum der Bankroll“ – so das PDF, ohne Beleg.',
+      'Ajax – Feyenoord Over 1.5 Tore', 'Perfekt für stetiges Wachstum der Bankroll.',
       'Beide Teams je mind. 9 ihrer letzten 10 Ligaspiele mit 2+ Toren und Quote Over 1.5 zwischen 1,20 und 1,35 → Over 1.5. Zusätzlich als Kombi aus 3 und aus 4 Spielen desselben Tages.',
       'Festlegung: beide Teams.'),
     K(42, 'Both Teams Score History Model', G5, 'vor',
@@ -836,13 +838,13 @@ KATALOG = [
       ['Außenseiterquote 5,00+, aber in den letzten 5 Spielen ungeschlagen', 'Wert bei +0.5 oder +1.0 Asian Handicap suchen'],
       'Real Sociedad +1.0 gegen Barcelona', 'Auf Teams mit starker Auswärtsbilanz achten.',
       'Außenseiter mit Siegquote ≥ 5,00, der seine letzten 5 Ligaspiele nicht verloren hat → +0.5 (= Doppelte Chance, mit Quote) und +1.0 (nur Trefferquote, mit „Einsatz zurück“).',
-      'Für +1.0 führen die Daten keine Quote.'),
+      'Für +1.0 führen die Daten keine Quote. Der Tipp „starke Auswärtsbilanz“ ist nicht umgesetzt.'),
     K(45, 'League-Specific Trends', G5, 'vor',
       'Andere Ligen, andere Torkultur.',
       ['Eredivisie → viele Over 2.5', 'Ligue 1 → viele Under', 'Brasilien Serie A → viele Karten'],
       'AZ Alkmaar – Utrecht Over 2.5 Tore', 'Auf höchstens 2–3 Ligen spezialisieren.',
       'Jedes Spiel der Eredivisie → Over 2.5; jedes Spiel der Ligue 1 → Under 2.5; jedes Spiel der brasilianischen Serie A → Over 4.5 und Over 5.5 Karten (nur Trefferquote).',
-      'Dass eine Liga torreich ist, weiß auch der Buchmacher – der Test zeigt, ob in der Quote noch etwas übrig bleibt.'),
+      'Das PDF nennt keine Linie – Over/Under 2.5 und Karten Over 4.5/5.5 sind Festlegungen. Dass eine Liga torreich ist, weiß auch der Buchmacher – der Test zeigt, ob in der Quote noch etwas übrig bleibt.'),
     K(46, 'Travel & Fatigue Factor', G5, 'vor',
       'Teams tun sich nach langen Reisen oder engem Spielplan schwer.',
       ['Gegen Teams mit weniger als 3 Tagen Pause', 'Auf Europapokal unter der Woche → Auswärtsspiel am Wochenende achten'],
@@ -870,8 +872,8 @@ KATALOG = [
       'Teams, für die es noch um etwas geht, spielen anders.',
       ['Teams im Kampf um Titel, Europa oder Klassenerhalt spielen', 'Gegen Mittelfeldteams wetten, für die es um nichts mehr geht'],
       'Abstiegskampf: Nottingham Forest Sieg', 'Entscheidend im Mai in ganz Europa.',
-      'Grobe Näherung: höchstens 6 Restspiele, ein Team steht unter den ersten 4 oder den letzten 5, der Gegner im Mittelfeld (Platz 7 bis zum Platz direkt über den letzten 5) → Sieg des Teams, für das es um etwas geht.',
-      'Wer rechnerisch noch etwas erreichen kann, wird nicht ausgerechnet; in Ligen mit geteilter Saison oder Playoffs stimmt die gerechnete Tabelle nicht genau.'),
+      'Grobe Näherung: 1 bis 6 Restspiele, beide Teams mit mind. 10 Spielen, ein Team steht unter den ersten 4 oder den letzten 5, der Gegner im Mittelfeld (Platz 7 bis zum Platz direkt über den letzten 5) → Sieg des Teams, für das es um etwas geht.',
+      'Wer rechnerisch noch etwas erreichen kann, wird nicht ausgerechnet. Restspiele = kleinste Zahl angesetzter Spiele eines Teams der Saison minus gespielte Spiele (Näherung). In Ligen mit geteilter Saison, Gruppen oder Playoffs stimmt die gerechnete Tabelle nicht genau.'),
     K(51, 'Half-Time/Full-Time Value Play', G6, 'vor',
       'Spiele finden, in denen Favoriten langsam starten, aber stark enden.',
       ['Favorit spielt oft die 1. HZ unentschieden und gewinnt die 2.', 'Remis/Sieg (HT/FT) spielen', 'Quote 3,50–5,00'],
@@ -880,10 +882,10 @@ KATALOG = [
       'Keine HT/FT-Quoten in den Daten.'),
     K(52, 'Over 0.5 Goals Acca', G6, 'vor',
       'Einfach, aber wirkungsvoll – jedes Spiel der Kombi braucht nur ein Tor.',
-      ['5–8 Spiele mit 90 %+ Trefferquote für Over 0.5 wählen', 'Die Quoten summieren sich auf 2,00–3,00'],
+      ['5–8 Spiele mit 90 %+ Trefferquote für Over 0.5 wählen', 'Die Quoten multiplizieren sich auf 2,00–3,00'],
       'Samstag Premier League → 8 Spiele Over 0.5 Tore', 'Bedeutungslose Spiele am Saisonende meiden.',
-      'Beide Teams je mind. 9 ihrer letzten 10 Ligaspiele mit Tor → Over 0.5. Als Einzelwette und als Kombi aus 5 und aus 8 Spielen desselben Tages.',
-      'Fast jedes Team erfüllt 90 % – die Bedingung filtert kaum.'),
+      'Beide Teams je mind. 9 ihrer letzten 10 Ligaspiele mit Tor und eine Over-0.5-Quote in den Daten → Over 0.5. Als Einzelwette und als Kombi aus 5 und aus 8 Spielen desselben Tages.',
+      'Fast jedes Team erfüllt 90 % – die Bedingung filtert kaum. Die Gesamtquote 2,00–3,00 wird nicht erzwungen und im Test auch nicht erreicht (siehe mittlere Quote der Kombis). Der Tipp zu bedeutungslosen Spielen ist nicht umgesetzt.'),
     K(53, 'Clean Sheet Fade', G6, 'live',
       'Gegen schwache Abwehrreihen wetten, die zu lange standhalten.',
       ['Außenseiter ist zur Pause ohne Gegentor', 'Favorit mit vielen Schüssen und viel Ballbesitz', '„Favorit erzielt das nächste Tor“'],
@@ -912,13 +914,13 @@ KATALOG = [
       ['Favorit zu Hause gegen einen Abstiegskandidaten', '„Win to Nil“ (Sieg zu null)'],
       'Real Madrid Sieg zu null gegen Cádiz', 'Am besten in La Liga und Ligue 1.',
       'Heimfavorit ≤ 1,50 gegen einen Gast, der unter den letzten drei der Tabelle steht (mind. 8 Spiele gespielt) → Heimsieg zu null. Dazu getrennt: La Liga und Ligue 1.',
-      '„Abstiegskandidat“ = unter den letzten drei der gerechneten Tabelle.'),
+      '„Abstiegskandidat“ = unter den letzten drei der gerechneten Tabelle; bei Ligen mit Gruppen oder Playoffs stimmt sie nicht genau.'),
     K(58, 'Penalty Spot Strategy', G6, 'vor',
       'Bei manchen Teams und Schiedsrichtern gibt es häufiger Elfmeter.',
       ['Teams mit Dribblern (Typ Neymar, Salah)', 'Schiedsrichter mit im Schnitt 0,3+ Elfmetern pro Spiel', '„Elfmeter ja“ spielen'],
       'PSG – Marseille Elfmeter ja @ 2,50', 'Hervorragend in der Serie A.',
       'Schiedsrichter mit mind. 10 erfassten Spielen und im Schnitt mind. 0,3 Elfmetern → Elfmeter ja. Nur Trefferquote, gemessen an 2,50. Dazu getrennt: Serie A.',
-      'Dribbler kennt das Programm nicht; keine Quote in den Daten.'),
+      'Dribbler kennt das Programm nicht; keine Quote in den Daten. Der Schiedsrichter steht bei FootyStats oft erst kurz vor dem Spiel fest.'),
     K(59, 'Over 2.5 + BTTS Banker', G6, 'vor',
       'Spiele mit Toren beider Teams und hoher Torzahl.',
       ['Beide Teams im Schnitt 1,5+ Tore pro Spiel', 'Over 2.5 & BTTS'],
@@ -930,6 +932,6 @@ KATALOG = [
       ['Basis: 3–4 Over-1.5-/Over-0.5-Banker', 'Dazu: 1–2 BTTS/Over 2.5 bei 1,70–2,00', 'Die Quote landet bei 5,00+'],
       'Kombi aus Premier League + Eredivisie + Serie A', 'Balance aus Sicherheit und Gewinnpotenzial.',
       'Kombi je Tag aus 3 Bankern nach Nr. 41 + 1 BTTS nach Nr. 42 und aus 4 Bankern + 2 BTTS. Die BTTS-Quote liegt dabei zwischen 1,70 und 1,90 (Nr. 42 lässt 1,60–1,90 zu, Nr. 60 verlangt 1,70–2,00).',
-      'Das PDF sagt nicht, wie die Picks gewählt werden – genommen sind die Regeln aus Nr. 41 und Nr. 42.'),
+      'Das PDF sagt nicht, wie die Picks gewählt werden – genommen sind die Regeln aus Nr. 41 und Nr. 42. Die Gesamtquote 5,00+ wird nicht erzwungen: 3 Banker + 1 BTTS bleiben darunter, 4 Banker + 2 BTTS liegen darüber (siehe mittlere Quote im Test).'),
 ]
 NACH_NR = {k['nr']: k for k in KATALOG}
