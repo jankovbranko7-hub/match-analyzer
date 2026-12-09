@@ -37,6 +37,26 @@ Schalke unter seinen xG trifft – dort lagen die xG der passenden Spalten zusam
 und die Schüsse aufs Tor stützten den Tipp. Batch 1 · Nr. 5, Over 2.5 richtig auf den xG gegen die
 jüngsten Torquoten – die Gegenrichtung derselben Lesart.
 
+## Muster auf Probe
+
+Am 09.12.2026 auf Wunsch des Nutzers gesucht: wiederkehrende Andeutungen in den Töpfen aller 15 Tipps
+(Batch 1, 3, 4), gegen die Ergebnisse gehalten. **Keine Regel und keine Lehre** – bei 15 Spielen und
+rund zehn geprüften Merkmalen entsteht ein solcher Unterschied auch durch Zufall. Die Muster werden nur
+in der Auswertung mitgezählt (liegt die Lage vor: ja oder nein, und wie ging das Spiel aus); sie stehen
+nicht neben dem Tipp und ändern weder Tipp noch ⚠️. Trägt eines über mehrere Batches, wird daraus ein
+Vorschlag an den Nutzer; trägt es nicht, wird es mit Vermerk gestrichen.
+
+| Nr. | Lage | Stand nach 15 Tipps | seither |
+|---|---|---|---|
+| M1 | Tor-Tipp (Over 2.5 oder BTTS Ja), und mindestens eine der beiden Abwehrreihen kassierte in den letzten fünf Spielen kaum (Spalte L5, Gegentore pro Spiel; in den Fällen höchstens 0,8) | Lage lag vor: 8 Tipps, 4 richtig (falsch: Marseille – Nice, Aston Villa – PSG, Roma – Sporting CP, Queens Park Rangers – Wolverhampton). Lage lag nicht vor: 5 Tipps, 4 richtig | – |
+| M2 | Beide Abwehrreihen kassierten in den letzten fünf Spielen zusammen wenig (L5 Gegentore pro Spiel beider Teams addiert; in den Fällen höchstens 2,2) | Lage lag vor: 7 Spiele, 4 davon mit höchstens zwei Toren. Lage lag nicht vor: 8 Spiele, 2 davon mit höchstens zwei Toren | – |
+| M3 | Europapokal: Over 2.5 steht in der passenden Spalte eines Teams bei 100 % – auf nur 2 Spielen | 5 Spiele (Aston Villa – PSG, Napoli – Club Brugge, Roma – Sporting CP, Manchester United – RB Leipzig, FC Barcelona – Manchester City): 3 endeten mit höchstens zwei Toren, alle drei waren Over-Tipps | – |
+| M4 | Die gepaarten xG der passenden Spalten liegen klar über oder unter dem Ligaschnitt der Tore (in den Fällen mindestens 0,3) | 6 Spiele: in 5 lag auch die Chancenzahl des Spiels (xG) auf derselben Seite des Ligaschnitts. Nah am Ligaschnitt: 9 Spiele, in 4 stimmte die Seite | – |
+
+Geprüft und ohne Unterschied: jeder einzelne ⚠️-Grund und die Zahl der ⚠️-Gründe, Liga gegen
+Champions League, Quote des Tipps, Tipp gleich Marktfavorit, blinder Rang 1 des Prüfers gleich Tipp,
+Over- und BTTS-Quoten der letzten fünf Spiele, „Ohne eigenes Tor 0 %“ in der passenden Spalte.
+
 ## Vorschläge an den Nutzer
 
 | Datum | Vorschlag (welche Stelle in `SPIELBILD.md`, alter und neuer Wortlaut) | Fälle | Antwort des Nutzers |
