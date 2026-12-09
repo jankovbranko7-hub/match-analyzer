@@ -1,5 +1,44 @@
 # Regeln
 
+Auf diesem Branch (`bet-builder-matrix`) liegen zwei getrennte Programme. Welches gilt, entscheidet die
+Anfrage des Nutzers:
+
+- **Bet Builder / Zettel / „Matrix“ / Legs / REDO** → `matrix/MATRIX.md` (Abschnitt unten).
+- **Spiele als Batch für Tipps** → `spielbild/SPIELBILD.md` (alle Regeln ab „Spielbild“ unten).
+
+Die beiden teilen nichts: Die Matrix liest nichts aus `spielbild/` und umgekehrt; Protokolle, Lehren und
+Zahlen des einen sind für das andere keine Quelle.
+
+## Bet Builder Matrix
+
+**Das Programm ist `matrix/MATRIX.md` – genau so, wie es dort steht.** Entstanden am 09.12.2026 aus der
+Vorlage des Nutzers („The Bet Builder Matrix Suite – Football Edition“): „Daraus sollte dann ein System
+entstehen, was funktioniert“, auf einem eigenen Branch, benannt nach dem Programm.
+
+**Immer der ganze Ablauf** aus `MATRIX.md`: die fünf Fragen (Buchmacher, Legs, Mindest-Trefferquote,
+Prop-Grenzen, Ziel-Quote) → Spiel finden → `matrix.py zettel` → `pruefung.py` (Gegenrechnung) → Ausgabe
+des Zettels unverändert als normaler Text, nie im Codeblock → echte Quote aus der App (`matrix.py quote`)
+→ auf Wunsch `redo` → kurz vor dem Anpfiff `aufstellung` → nach dem Spiel `auswerten`.
+
+**Jede Zahl kommt aus dem Programm.** Keine Trefferquote, kein Spieler, keine Quote, keine Verletzung und
+keine Einschätzung aus dem Gedächtnis. Fehlt etwas, steht „fehlt“. Besteht kein Zettel alle Filter, wird
+das gesagt – nie wird ein Leg ergänzt, das die Filter nicht besteht, und nie eine Regel still gelockert.
+
+**Zeigt die Gegenrechnung eine Abweichung, wird der Zettel nicht ausgegeben** – die Abweichung geht an
+den Nutzer.
+
+**Geändert wird nur, wenn der Nutzer es verlangt** – am Code, an `einstellungen.json`, an `MATRIX.md`.
+Nach jeder Änderung am Code: `python3 -m unittest discover -s matrix/tests`.
+
+**Protokoll:** `matrix/protokoll.json` und `matrix/protokoll.md` werden nach jeder Abgabe und jeder
+Auswertung committet und gepusht (Branch `bet-builder-matrix`). Nach `main` wird nur auf das Ja des
+Nutzers gemergt.
+
+**Technik:** wie unten (FootyStats-Key als `APIKEY`, API-Football über den Proxy, Schlüssel nie ausgeben).
+Sportmonks und Wetter sind in dieser Umgebung nicht erreichbar und nicht Teil des Programms.
+
+## Spielbild
+
 **Das System ist `spielbild/SPIELBILD.md` – genau so, wie es dort steht, und nichts sonst.**
 Der Nutzer hat am 06.12.2026 entschieden: „Spielbild soll komplett alles Alte definitiv ersetzen
 und es soll keine alten Analyse-Berichte oder Daten mehr aufrufen.“

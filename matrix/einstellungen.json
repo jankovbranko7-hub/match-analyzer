@@ -1,0 +1,28 @@
+{
+  "_hinweis": "Auslegungen der Vorlage, wo sie keine Zahl nennt. Jede Zeile ist in MATRIX.md erklärt. Ändern nur auf Wunsch des Nutzers.",
+  "beleg_erlaubt": ["A", "B"],
+  "gegenseite_pruefen": true,
+  "team_ecken_ohne_flankendaten": false,
+  "karten_ohne_schiedsrichter": false,
+  "sr_min_spiele": 5,
+  "sr_streng_faktor": 1.2,
+  "sr_milde_faktor": 0.8,
+  "favorit_siegwahrscheinlichkeit": 0.70,
+  "favorit_ballbesitz": 70,
+  "blowout_siegwahrscheinlichkeit": 0.80,
+  "blowout_tordifferenz": 3,
+  "minuten_untergrenze": 65,
+  "wechsel_vor_minute": 75,
+  "stamm_starts_von_5": 3,
+  "voll_minuten": 90,
+  "quote_gefallen_anteil": 0.10,
+  "quote_unter_markt_anteil": 0.07,
+  "quoten_puffer": 0.0,
+  "linien": {
+    "spiel": {"tore": [0.5, 5.5], "ecken": [5.5, 13.5], "karten": [1.5, 7.5], "schuesse": [15.5, 34.5],
+              "aufs_tor": [4.5, 13.5], "tackles": [20.5, 45.5], "freistoesse": [15.5, 35.5], "einwuerfe": [25.5, 50.5]},
+    "team": {"tore": [0.5, 3.5], "ecken": [1.5, 8.5], "karten": [0.5, 4.5], "schuesse": [5.5, 20.5],
+             "aufs_tor": [1.5, 8.5], "tackles": [8.5, 25.5], "freistoesse": [6.5, 20.5], "einwuerfe": [10.5, 28.5]},
+    "spieler": {"schuesse": [0.5, 4.5], "aufs_tor": [0.5, 2.5], "tackles": [0.5, 4.5], "fouls": [0.5, 2.5], "gefoult": [0.5, 2.5]}
+  }
+}
