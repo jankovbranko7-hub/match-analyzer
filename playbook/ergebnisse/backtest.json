@@ -1,0 +1,3452 @@
+{
+ "stand": "2026-12-09 20:50 UTC",
+ "spiele": 51873,
+ "ligen": 45,
+ "test_ab": 2023,
+ "min_n": 100,
+ "zeilen": [
+  {
+   "typ": "quote",
+   "n": 5851,
+   "treffer": 0.7661938130234148,
+   "quote": 1.2624508631003248,
+   "roi": -0.034660741753546394,
+   "von": -0.048387302675279825,
+   "bis": -0.02093418083181296,
+   "summe": -202.79999999999995,
+   "erste": {
+    "n": 2794,
+    "treffer": 0.7612741589119542,
+    "quote": 1.280161059413028,
+    "roi": -0.026768074445239782,
+    "von": -0.04703863316511493,
+    "bis": -0.006497515725364628,
+    "summe": -74.78999999999995
+   },
+   "zweite": {
+    "n": 3057,
+    "treffer": 0.7706902191691201,
+    "quote": 1.2462643114164214,
+    "roi": -0.04187438665358194,
+    "von": -0.06050160827487465,
+    "bis": -0.02324716503228923,
+    "summe": -128.01
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 1,
+   "variante": "",
+   "markt": "H1O05",
+   "ligen": "alle Ligen",
+   "name": "First Half Goal Machine",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 2656,
+   "treffer": 0.588855421686747,
+   "quote": 1.592828878012048,
+   "roi": -0.06756596385542166,
+   "von": -0.09738536400716861,
+   "bis": -0.0377465637036747,
+   "summe": -179.45519999999993,
+   "erste": {
+    "n": 1254,
+    "treffer": 0.5925039872408293,
+    "quote": 1.637900956937799,
+    "roi": -0.03321427432216902,
+    "von": -0.07775927616894188,
+    "bis": 0.011330727524603838,
+    "summe": -41.65069999999995
+   },
+   "zweite": {
+    "n": 1402,
+    "treffer": 0.5855920114122682,
+    "quote": 1.5525147646219686,
+    "roi": -0.09829136947218259,
+    "von": -0.13828532124972426,
+    "bis": -0.05829741769464092,
+    "summe": -137.8045
+   },
+   "status": "nicht bestätigt",
+   "nr": 1,
+   "variante": "Kombi: 2 Spiele",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "First Half Goal Machine",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1612,
+   "treffer": 0.45719602977667495,
+   "quote": 2.009695053970223,
+   "roi": -0.08701053970223323,
+   "von": -0.13598703505019286,
+   "bis": -0.03803404435427359,
+   "summe": -140.26098999999996,
+   "erste": {
+    "n": 744,
+    "treffer": 0.4583333333333333,
+    "quote": 2.095251439516129,
+    "roi": -0.04346719220430102,
+    "von": -0.11852217493304941,
+    "bis": 0.031587790524447365,
+    "summe": -32.33959099999996
+   },
+   "zweite": {
+    "n": 868,
+    "treffer": 0.45622119815668205,
+    "quote": 1.93636100921659,
+    "roi": -0.1243334089861751,
+    "von": -0.188568673530486,
+    "bis": -0.060098144441864204,
+    "summe": -107.921399
+   },
+   "status": "nicht bestätigt",
+   "nr": 1,
+   "variante": "Kombi: 3 Spiele",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "First Half Goal Machine",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1418,
+   "treffer": 0.7827926657263752,
+   "quote": 1.2489069111424542,
+   "roi": -0.02461212976022567,
+   "von": -0.05149746676010908,
+   "bis": 0.002273207239657734,
+   "summe": -34.9,
+   "erste": {
+    "n": 654,
+    "treffer": 0.7691131498470948,
+    "quote": 1.2726299694189604,
+    "roi": -0.02192660550458714,
+    "von": -0.06313640753612434,
+    "bis": 0.019283196526950066,
+    "summe": -14.339999999999991
+   },
+   "zweite": {
+    "n": 764,
+    "treffer": 0.7945026178010471,
+    "quote": 1.2285994764397905,
+    "roi": -0.026910994764397914,
+    "von": -0.06222782480771307,
+    "bis": 0.008405835278917244,
+    "summe": -20.560000000000006
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 1,
+   "variante": "",
+   "markt": "H1O05",
+   "ligen": "PDF-Ligen",
+   "name": "First Half Goal Machine",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 12693,
+   "treffer": 0.5340738989994485,
+   "zurueck": 0.0,
+   "von": 0.5253866269117643,
+   "bis": 0.542740552055326,
+   "noetig": 1.872400059005753,
+   "noetig_vorsichtig": 1.9033602089912813,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 7127,
+    "treffer": 0.5302371264206539
+   },
+   "zweite": {
+    "n": 5566,
+    "treffer": 0.5389867049946101
+   },
+   "pdf_quote": [
+    1.5,
+    2.2
+   ],
+   "pdf_roi": [
+    -0.19888915150082723,
+    0.17496257779878682
+   ],
+   "basis": 0.5569808263570079,
+   "nr": 2,
+   "variante": "",
+   "markt": "TOR_NACH_70",
+   "ligen": "alle Ligen",
+   "name": "Late Goal Chase",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 4133,
+   "treffer": 0.8165981127510283,
+   "quote": 1.1666489233002661,
+   "roi": -0.05030970239535447,
+   "von": -0.06414625815017527,
+   "bis": -0.03647314664053367,
+   "summe": -207.93000000000004,
+   "erste": {
+    "n": 2031,
+    "treffer": 0.810438207779419,
+    "quote": 1.1826193993106844,
+    "roi": -0.04495322501230923,
+    "von": -0.06517823751291485,
+    "bis": -0.024728212511703616,
+    "summe": -91.30000000000004
+   },
+   "zweite": {
+    "n": 2102,
+    "treffer": 0.8225499524262607,
+    "quote": 1.1512178877259753,
+    "roi": -0.05548525214081827,
+    "von": -0.07441533680373671,
+    "bis": -0.03655516747789983,
+    "summe": -116.63000000000001
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 3,
+   "variante": "",
+   "markt": "O15",
+   "ligen": "alle Ligen",
+   "name": "Over 1.5 Goals Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 271,
+   "treffer": 0.5904059040590406,
+   "quote": 1.671070110701107,
+   "roi": -0.014132841328413276,
+   "von": -0.11222445568610222,
+   "bis": 0.08395877302927567,
+   "summe": -3.829999999999998,
+   "erste": {
+    "n": 157,
+    "treffer": 0.5668789808917197,
+    "quote": 1.673503184713376,
+    "roi": -0.051528662420382156,
+    "von": -0.18181238294716662,
+    "bis": 0.07875505810640232,
+    "summe": -8.089999999999998
+   },
+   "zweite": {
+    "n": 114,
+    "treffer": 0.6228070175438597,
+    "quote": 1.6677192982456142,
+    "roi": 0.037368421052631585,
+    "von": -0.111714228178099,
+    "bis": 0.18645107028336216,
+    "summe": 4.260000000000001
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 4,
+   "variante": "mit Angriff und Abwehr",
+   "markt": "BTTS",
+   "ligen": "alle Ligen",
+   "name": "BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 22031,
+   "treffer": 0.543325314329808,
+   "quote": 1.7251418455812264,
+   "roi": -0.06437111343107439,
+   "von": -0.07572173876648788,
+   "bis": -0.05302048809566089,
+   "summe": -1418.1599999999999,
+   "erste": {
+    "n": 12806,
+    "treffer": 0.5371700765266282,
+    "quote": 1.725854287052944,
+    "roi": -0.07454396376698422,
+    "von": -0.08945136545992677,
+    "bis": -0.059636562074041666,
+    "summe": -954.6099999999999
+   },
+   "zweite": {
+    "n": 9225,
+    "treffer": 0.551869918699187,
+    "quote": 1.7241528455284552,
+    "roi": -0.050249322493224925,
+    "von": -0.06775503548191128,
+    "bis": -0.03274360950453857,
+    "summe": -463.54999999999995
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 4,
+   "variante": "nur Quote",
+   "markt": "BTTS",
+   "ligen": "alle Ligen",
+   "name": "BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 22,
+   "treffer": 0.45454545454545453,
+   "quote": 1.68,
+   "roi": -0.2459090909090909,
+   "von": -0.599358195337844,
+   "bis": 0.10754001351966214,
+   "summe": -5.41,
+   "erste": {
+    "n": 16,
+    "treffer": 0.5,
+    "quote": 1.67375,
+    "roi": -0.171875,
+    "von": -0.5911776658930277,
+    "bis": 0.24742766589302767,
+    "summe": -2.75
+   },
+   "zweite": {
+    "n": 6,
+    "treffer": 0.3333333333333333,
+    "quote": 1.6966666666666665,
+    "roi": -0.44333333333333336,
+    "von": -1.1333844824842094,
+    "bis": 0.2467178158175426,
+    "summe": -2.66
+   },
+   "status": "zu wenige Fälle",
+   "ohne_quote": 0,
+   "nr": 4,
+   "variante": "mit Angriff und Abwehr",
+   "markt": "BTTS",
+   "ligen": "PDF-Ligen",
+   "name": "BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 647,
+   "treffer": 0.5378670788253478,
+   "quote": 1.6845440494590418,
+   "roi": -0.0931839258114374,
+   "von": -0.15810168465458518,
+   "bis": -0.028266166968289624,
+   "summe": -60.29,
+   "erste": {
+    "n": 467,
+    "treffer": 0.5331905781584583,
+    "quote": 1.6893361884368308,
+    "roi": -0.09944325481798715,
+    "von": -0.1760593926270818,
+    "bis": -0.022827117008892492,
+    "summe": -46.44
+   },
+   "zweite": {
+    "n": 180,
+    "treffer": 0.55,
+    "quote": 1.672111111111111,
+    "roi": -0.07694444444444444,
+    "von": -0.1994724941470678,
+    "bis": 0.045583605258178936,
+    "summe": -13.85
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 4,
+   "variante": "nur Quote",
+   "markt": "BTTS",
+   "ligen": "PDF-Ligen",
+   "name": "BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 1529,
+   "treffer": 0.368214519293656,
+   "zurueck": 0.0,
+   "von": 0.3443966790168316,
+   "bis": 0.39269291980407717,
+   "noetig": 2.7158081705150976,
+   "noetig_vorsichtig": 2.9036284637086394,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 830,
+    "treffer": 0.3481927710843373
+   },
+   "zweite": {
+    "n": 699,
+    "treffer": 0.39198855507868385
+   },
+   "pdf_quote": [
+    2.5,
+    4.0
+   ],
+   "pdf_roi": [
+    -0.07946370176586004,
+    0.4728580771746239
+   ],
+   "nr": 5,
+   "variante": "",
+   "markt": "BTTSSIEG",
+   "ligen": "alle Ligen",
+   "name": "BTTS & Win Combo",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 10472,
+   "treffer": 0.7573529411764706,
+   "zurueck": 0.0,
+   "von": 0.7490488729774191,
+   "bis": 0.7654682613786407,
+   "noetig": 1.3203883495145632,
+   "noetig_vorsichtig": 1.3350263728788043,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5904,
+    "treffer": 0.75
+   },
+   "zweite": {
+    "n": 4568,
+    "treffer": 0.7668563922942206
+   },
+   "pdf_quote": [
+    1.3,
+    1.6
+   ],
+   "pdf_roi": [
+    -0.015441176470588219,
+    0.21176470588235297
+   ],
+   "basis": 0.7855917336572013,
+   "nr": 7,
+   "variante": "",
+   "markt": "H2O05",
+   "ligen": "alle Ligen",
+   "name": "0-0 HT Escape (Second-Half Goal System)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 2838,
+   "treffer": 0.7258632840028189,
+   "zurueck": 0.0,
+   "von": 0.7091542402550521,
+   "bis": 0.741961684010396,
+   "noetig": 1.3776699029126214,
+   "noetig_vorsichtig": 1.4101304670199013,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 1579,
+    "treffer": 0.7150094996833439
+   },
+   "zweite": {
+    "n": 1259,
+    "treffer": 0.7394757744241461
+   },
+   "nr": 9,
+   "variante": "",
+   "markt": "TEAMO15",
+   "ligen": "alle Ligen",
+   "name": "Team Goals Overs",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 2838,
+   "treffer": 0.4594785059901339,
+   "zurueck": 0.0,
+   "von": 0.4412102584052784,
+   "bis": 0.4778563074441342,
+   "noetig": 2.1763803680981595,
+   "noetig_vorsichtig": 2.2664930856649286,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 1579,
+    "treffer": 0.44711842938568713
+   },
+   "zweite": {
+    "n": 1259,
+    "treffer": 0.4749801429706116
+   },
+   "nr": 9,
+   "variante": "",
+   "markt": "TEAMO25",
+   "ligen": "alle Ligen",
+   "name": "Team Goals Overs",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 534,
+   "treffer": 0.35580524344569286,
+   "zurueck": 0.0,
+   "von": 0.3163604114402504,
+   "bis": 0.3973099331370378,
+   "noetig": 2.8105263157894735,
+   "noetig_vorsichtig": 3.1609517620976595,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 308,
+    "treffer": 0.39285714285714285
+   },
+   "zweite": {
+    "n": 226,
+    "treffer": 0.3053097345132743
+   },
+   "nr": 10,
+   "variante": "",
+   "markt": "TRIFFT_H1",
+   "ligen": "alle Ligen",
+   "name": "Underdog Early Goal Angle",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 26790,
+   "treffer": 0.28712206047032474,
+   "quote": 3.250699141470698,
+   "roi": -0.06900485255692423,
+   "von": -0.0866096593769606,
+   "bis": -0.051400045736887875,
+   "summe": -1848.64,
+   "erste": {
+    "n": 14847,
+    "treffer": 0.28861049370243147,
+    "quote": 3.2645355964167844,
+    "roi": -0.06009564221728295,
+    "von": -0.08387980865743146,
+    "bis": -0.03631147577713445,
+    "summe": -892.24
+   },
+   "zweite": {
+    "n": 11943,
+    "treffer": 0.28527170727622875,
+    "quote": 3.233498283513355,
+    "roi": -0.08008038181361467,
+    "von": -0.10625747113362582,
+    "bis": -0.05390329249360352,
+    "summe": -956.4
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 11,
+   "variante": "",
+   "markt": "X",
+   "ligen": "alle Ligen",
+   "name": "Draw Predictor (Odds 2.8–3.5)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 2661,
+   "treffer": 0.2934986847049981,
+   "quote": 3.2214731304021047,
+   "roi": -0.054592258549417516,
+   "von": -0.11043795484683777,
+   "bis": 0.0012534377480027392,
+   "summe": -145.27,
+   "erste": {
+    "n": 1580,
+    "treffer": 0.2917721518987342,
+    "quote": 3.2291645569620253,
+    "roi": -0.05808860759493671,
+    "von": -0.1306093576277616,
+    "bis": 0.014432142437888193,
+    "summe": -91.78
+   },
+   "zweite": {
+    "n": 1081,
+    "treffer": 0.2960222016651249,
+    "quote": 3.2102312673450513,
+    "roi": -0.049481961147086036,
+    "von": -0.13705857081908343,
+    "bis": 0.038094648524911366,
+    "summe": -53.49
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 11,
+   "variante": "",
+   "markt": "X",
+   "ligen": "PDF-Ligen",
+   "name": "Draw Predictor (Odds 2.8–3.5)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 11592,
+   "treffer": 0.09273636991028296,
+   "zurueck": 0.0,
+   "von": 0.08759002115474009,
+   "bis": 0.09815256435970847,
+   "noetig": 10.783255813953488,
+   "noetig_vorsichtig": 11.416825647676912,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 6414,
+    "treffer": 0.0921421889616464
+   },
+   "zweite": {
+    "n": 5178,
+    "treffer": 0.09347238315952106
+   },
+   "pdf_quote": [
+    2.5,
+    5.0
+   ],
+   "pdf_roi": [
+    -0.7681590752242926,
+    -0.5363181504485852
+   ],
+   "nr": 12,
+   "variante": "jeder Favorit",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Favourite Losing Comeback",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 972,
+   "treffer": 0.20473251028806586,
+   "zurueck": 0.0,
+   "von": 0.1805509771949303,
+   "bis": 0.2312388050812097,
+   "noetig": 4.884422110552764,
+   "noetig_vorsichtig": 5.538601981203119,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 564,
+    "treffer": 0.2074468085106383
+   },
+   "zweite": {
+    "n": 408,
+    "treffer": 0.20098039215686275
+   },
+   "pdf_quote": [
+    2.5,
+    5.0
+   ],
+   "pdf_roi": [
+    -0.4881687242798354,
+    0.023662551440329218
+   ],
+   "nr": 12,
+   "variante": "starker Favorit",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Favourite Losing Comeback",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 537,
+   "treffer": 0.12290502793296089,
+   "zurueck": 0.0,
+   "von": 0.0977829265060875,
+   "bis": 0.1533841434826116,
+   "noetig": 8.136363636363637,
+   "noetig_vorsichtig": 10.226734213541306,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 316,
+    "treffer": 0.1518987341772152
+   },
+   "zweite": {
+    "n": 221,
+    "treffer": 0.08144796380090498
+   },
+   "pdf_quote": [
+    2.5,
+    5.0
+   ],
+   "pdf_roi": [
+    -0.6927374301675978,
+    -0.3854748603351955
+   ],
+   "nr": 12,
+   "variante": "jeder Favorit",
+   "markt": "SIEG",
+   "ligen": "PDF-Ligen",
+   "name": "Favourite Losing Comeback",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 73,
+   "treffer": 0.2876712328767123,
+   "zurueck": 0.0,
+   "von": 0.19651589092755173,
+   "bis": 0.40005679886547707,
+   "noetig": 3.4761904761904763,
+   "noetig_vorsichtig": 5.088647006000465,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 50,
+    "treffer": 0.3
+   },
+   "zweite": {
+    "n": 23,
+    "treffer": 0.2608695652173913
+   },
+   "pdf_quote": [
+    2.5,
+    5.0
+   ],
+   "pdf_roi": [
+    -0.2808219178082192,
+    0.4383561643835616
+   ],
+   "nr": 12,
+   "variante": "starker Favorit",
+   "markt": "SIEG",
+   "ligen": "PDF-Ligen",
+   "name": "Favourite Losing Comeback",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 7678,
+   "treffer": 0.5295649908830424,
+   "zurueck": 0.0,
+   "von": 0.5183884316741106,
+   "bis": 0.540711979873037,
+   "noetig": 1.8883423512051156,
+   "noetig_vorsichtig": 1.9290553934055739,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 4327,
+    "treffer": 0.5243817887681996
+   },
+   "zweite": {
+    "n": 3351,
+    "treffer": 0.5362578334825425
+   },
+   "nr": 13,
+   "variante": "",
+   "markt": "AH+1.5",
+   "ligen": "alle Ligen",
+   "name": "Underdog Handicap Value (+1.5, +2.0)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 7678,
+   "treffer": 0.6651398658596434,
+   "zurueck": 0.20382912216723104,
+   "von": 0.6532085319532894,
+   "bis": 0.6768637720279025,
+   "noetig": 1.5034431874077718,
+   "noetig_vorsichtig": 1.5309046821689547,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 3399,
+    "treffer": 0.6675492791997646
+   },
+   "zweite": {
+    "n": 2714,
+    "treffer": 0.6621223286661754
+   },
+   "nr": 13,
+   "variante": "",
+   "markt": "AH+2",
+   "ligen": "alle Ligen",
+   "name": "Underdog Handicap Value (+1.5, +2.0)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 269,
+   "treffer": 0.5390334572490706,
+   "zurueck": 0.0,
+   "von": 0.4793328679963553,
+   "bis": 0.5976348671290801,
+   "noetig": 1.8551724137931034,
+   "noetig_vorsichtig": 2.0862329015326435,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 148,
+    "treffer": 0.5675675675675675
+   },
+   "zweite": {
+    "n": 121,
+    "treffer": 0.5041322314049587
+   },
+   "nr": 13,
+   "variante": "",
+   "markt": "AH+1.5",
+   "ligen": "PDF-Ligen",
+   "name": "Underdog Handicap Value (+1.5, +2.0)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 269,
+   "treffer": 0.6904761904761905,
+   "zurueck": 0.21933085501858737,
+   "von": 0.6249970843895702,
+   "bis": 0.7491116016659025,
+   "noetig": 1.4482758620689655,
+   "noetig_vorsichtig": 1.6000074639975195,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 116,
+    "treffer": 0.7241379310344828
+   },
+   "zweite": {
+    "n": 94,
+    "treffer": 0.648936170212766
+   },
+   "nr": 13,
+   "variante": "",
+   "markt": "AH+2",
+   "ligen": "PDF-Ligen",
+   "name": "Underdog Handicap Value (+1.5, +2.0)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 22191,
+   "treffer": 0.030733180118065882,
+   "zurueck": 0.0,
+   "von": 0.028542273487923278,
+   "bis": 0.033086533090268294,
+   "noetig": 32.538123167155426,
+   "noetig_vorsichtig": 35.035751459081105,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 12742,
+    "treffer": 0.03131376549992152
+   },
+   "zweite": {
+    "n": 9449,
+    "treffer": 0.029950259286697006
+   },
+   "pdf_quote": [
+    15.0,
+    15.0
+   ],
+   "pdf_roi": [
+    -0.5390022982290118,
+    -0.5390022982290118
+   ],
+   "nr": 14,
+   "variante": "",
+   "markt": "HTFT_FLIP",
+   "ligen": "alle Ligen",
+   "name": "Half-Time/Full-Time Flip",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 7610,
+   "treffer": 0.5793692509855454,
+   "quote": 1.8699566360052564,
+   "roi": -0.04632851511169514,
+   "von": -0.06676044012728906,
+   "bis": -0.025896590096101218,
+   "summe": -352.56,
+   "erste": {
+    "n": 4291,
+    "treffer": 0.5821486832906082,
+    "quote": 1.850610580284316,
+    "roi": -0.04639477977161501,
+    "von": -0.07341062325065395,
+    "bis": -0.01937893629257607,
+    "summe": -199.08
+   },
+   "zweite": {
+    "n": 3319,
+    "treffer": 0.5757758360952094,
+    "quote": 1.8949683639650496,
+    "roi": -0.046242844230189824,
+    "von": -0.07746843506649892,
+    "bis": -0.015017253393880724,
+    "summe": -153.48000000000002
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 52,
+   "nr": 15,
+   "variante": "",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Home Fortress System",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 807,
+   "treffer": 0.5625774473358116,
+   "quote": 1.8696406443618339,
+   "roi": -0.07833952912019826,
+   "von": -0.1417891626225975,
+   "bis": -0.01488989561779902,
+   "summe": -63.22,
+   "erste": {
+    "n": 491,
+    "treffer": 0.5641547861507128,
+    "quote": 1.8373116089613035,
+    "roi": -0.10382892057026476,
+    "von": -0.17986589577521078,
+    "bis": -0.027791945365318732,
+    "summe": -50.98
+   },
+   "zweite": {
+    "n": 316,
+    "treffer": 0.560126582278481,
+    "quote": 1.9198734177215189,
+    "roi": -0.03873417721518988,
+    "von": -0.14964469678242415,
+    "bis": 0.0721763423520444,
+    "summe": -12.240000000000002
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 1,
+   "nr": 15,
+   "variante": "",
+   "markt": "SIEG",
+   "ligen": "PDF-Ligen",
+   "name": "Home Fortress System",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 19988,
+   "treffer": 0.7444466680008005,
+   "quote": 1.2879127476485892,
+   "roi": -0.059775865519311584,
+   "von": -0.06767423595476013,
+   "bis": -0.051877495083863044,
+   "summe": -1194.8,
+   "erste": {
+    "n": 11141,
+    "treffer": 0.748047751548335,
+    "quote": 1.3004775154833499,
+    "roi": -0.051941477425724795,
+    "von": -0.0626313325360977,
+    "bis": -0.04125162231535188,
+    "summe": -578.68
+   },
+   "zweite": {
+    "n": 8847,
+    "treffer": 0.7399118345201763,
+    "quote": 1.2720899740024867,
+    "roi": -0.06964168644738329,
+    "von": -0.08135314245435114,
+    "bis": -0.05793023044041544,
+    "summe": -616.12
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 763,
+   "nr": 16,
+   "variante": "",
+   "markt": "DC",
+   "ligen": "alle Ligen",
+   "name": "Away Day Fade",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 20751,
+   "treffer": 0.47636258493566574,
+   "zurueck": 0.0,
+   "von": 0.4695720986200837,
+   "bis": 0.4831618215462838,
+   "noetig": 2.099241274658574,
+   "noetig_vorsichtig": 2.129598421496225,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 11786,
+    "treffer": 0.47234006448328525
+   },
+   "zweite": {
+    "n": 8965,
+    "treffer": 0.48165086447295036
+   },
+   "nr": 16,
+   "variante": "",
+   "markt": "TEAMO15",
+   "ligen": "alle Ligen",
+   "name": "Away Day Fade",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 3068,
+   "treffer": 0.4703389830508475,
+   "quote": 2.025583441981747,
+   "roi": -0.08702086049543677,
+   "von": -0.12245304423292118,
+   "bis": -0.051588676757952354,
+   "summe": -266.98,
+   "erste": {
+    "n": 1714,
+    "treffer": 0.4684947491248541,
+    "quote": 2.019690781796966,
+    "roi": -0.09530921820303384,
+    "von": -0.1424703302071228,
+    "bis": -0.04814810619894489,
+    "summe": -163.36
+   },
+   "zweite": {
+    "n": 1354,
+    "treffer": 0.4726735598227474,
+    "quote": 2.033042836041359,
+    "roi": -0.0765288035450517,
+    "von": -0.13022345278510455,
+    "bis": -0.022834154304998855,
+    "summe": -103.62
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 17,
+   "variante": "",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Market Overreaction Spotter",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 21507,
+   "treffer": 0.5940856465336867,
+   "quote": 1.5210889477844423,
+   "roi": -0.09718510252475937,
+   "von": -0.10724160611465791,
+   "bis": -0.08712859893486083,
+   "summe": -2090.16,
+   "erste": {
+    "n": 11021,
+    "treffer": 0.6038472007984756,
+    "quote": 1.5650149714182016,
+    "roi": -0.05690499954632066,
+    "von": -0.07122718805875122,
+    "bis": -0.042582811033890104,
+    "summe": -627.15
+   },
+   "zweite": {
+    "n": 10486,
+    "treffer": 0.5838260537860004,
+    "quote": 1.4749218004958993,
+    "roi": -0.1395203127980164,
+    "von": -0.1535767656295815,
+    "bis": -0.12546385996645132,
+    "summe": -1463.01
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 18,
+   "variante": "",
+   "markt": "DC",
+   "ligen": "alle Ligen",
+   "name": "Double Chance Safety Net",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 2561,
+   "treffer": 0.8512299882858259,
+   "quote": 1.1219055056618508,
+   "roi": -0.04670050761421319,
+   "von": -0.06223150991403159,
+   "bis": -0.031169505314394788,
+   "summe": -119.59999999999998,
+   "erste": {
+    "n": 2078,
+    "treffer": 0.8503368623676613,
+    "quote": 1.1210827718960539,
+    "roi": -0.04848411934552454,
+    "von": -0.06575373911535914,
+    "bis": -0.03121449957568993,
+    "summe": -100.74999999999999
+   },
+   "zweite": {
+    "n": 483,
+    "treffer": 0.855072463768116,
+    "quote": 1.1254451345755694,
+    "roi": -0.03902691511387163,
+    "von": -0.07456873387123714,
+    "bis": -0.0034850963565061233,
+    "summe": -18.849999999999998
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 1678,
+   "nr": 19,
+   "variante": "",
+   "markt": "DC12",
+   "ligen": "alle Ligen",
+   "name": "Lay the Draw (Refined LTD)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 9494,
+   "treffer": 0.8074573414788287,
+   "zurueck": 0.0,
+   "von": 0.7994021239718675,
+   "bis": 0.8152638439255125,
+   "noetig": 1.2384555178711192,
+   "noetig_vorsichtig": 1.2509348799718625,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5243,
+    "treffer": 0.8039290482548159
+   },
+   "zweite": {
+    "n": 4251,
+    "treffer": 0.8118089861209127
+   },
+   "basis": 0.7855917336572013,
+   "nr": 22,
+   "variante": "",
+   "markt": "H2O05",
+   "ligen": "alle Ligen",
+   "name": "Corners-to-Goals Conversion",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 10710,
+   "treffer": 0.49598506069094306,
+   "zurueck": 0.0,
+   "von": 0.4865189097383823,
+   "bis": 0.505454090870475,
+   "noetig": 2.0161897590361444,
+   "noetig_vorsichtig": 2.055418566439142,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5966,
+    "treffer": 0.5016761649346295
+   },
+   "zweite": {
+    "n": 4744,
+    "treffer": 0.48882799325463744
+   },
+   "basis": 0.7031210841863783,
+   "nr": 25,
+   "variante": "",
+   "markt": "U35",
+   "ligen": "alle Ligen",
+   "name": "Unders After Early Goal",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 10710,
+   "treffer": 0.715406162464986,
+   "zurueck": 0.0,
+   "von": 0.7067843540193552,
+   "bis": 0.7238734970356762,
+   "noetig": 1.3978073610023491,
+   "noetig_vorsichtig": 1.41485871088286,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5966,
+    "treffer": 0.720918538384177
+   },
+   "zweite": {
+    "n": 4744,
+    "treffer": 0.7084738617200674
+   },
+   "basis": 0.8531991594856669,
+   "nr": 25,
+   "variante": "",
+   "markt": "U45",
+   "ligen": "alle Ligen",
+   "name": "Unders After Early Goal",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 3319,
+   "treffer": 0.5378125941548659,
+   "zurueck": 0.0,
+   "von": 0.5208166327837573,
+   "bis": 0.5547211238158951,
+   "noetig": 1.8593837535014006,
+   "noetig_vorsichtig": 1.9200615668801024,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 1835,
+    "treffer": 0.5373297002724796
+   },
+   "zweite": {
+    "n": 1484,
+    "treffer": 0.5384097035040432
+   },
+   "basis": 0.8531991594856669,
+   "nr": 26,
+   "variante": "",
+   "markt": "U45",
+   "ligen": "alle Ligen",
+   "name": "Overreaction Odds Value",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 10472,
+   "treffer": 0.419022154316272,
+   "zurueck": 0.0,
+   "von": 0.40960336787962365,
+   "bis": 0.42850033158830275,
+   "noetig": 2.3865086599817684,
+   "noetig_vorsichtig": 2.441386176038194,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5904,
+    "treffer": 0.41023035230352306
+   },
+   "zweite": {
+    "n": 4568,
+    "treffer": 0.43038528896672507
+   },
+   "basis": 0.45324157075935456,
+   "nr": 30,
+   "variante": "",
+   "markt": "H2O15",
+   "ligen": "alle Ligen",
+   "name": "Second-Half Overload",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 354,
+   "treffer": 0.6073446327683616,
+   "zurueck": 0.0,
+   "von": 0.5555810368625936,
+   "bis": 0.6568034371616674,
+   "noetig": 1.6465116279069767,
+   "noetig_vorsichtig": 1.7999174443517232,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 220,
+    "treffer": 0.6454545454545455
+   },
+   "zweite": {
+    "n": 134,
+    "treffer": 0.5447761194029851
+   },
+   "nr": 31,
+   "variante": "",
+   "markt": "H1ECKEN_O45",
+   "ligen": "alle Ligen",
+   "name": "Early Corner Pressure",
+   "unentscheidbar": 15
+  },
+  {
+   "typ": "ohne",
+   "n": 1020,
+   "treffer": 0.6607843137254902,
+   "zurueck": 0.0,
+   "von": 0.631174118478369,
+   "bis": 0.6891879375271692,
+   "noetig": 1.513353115727003,
+   "noetig_vorsichtig": 1.584348867806548,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 591,
+    "treffer": 0.6971235194585449
+   },
+   "zweite": {
+    "n": 429,
+    "treffer": 0.6107226107226107
+   },
+   "nr": 33,
+   "variante": "",
+   "markt": "ECKEN_AH-2.5",
+   "ligen": "alle Ligen",
+   "name": "Asian Corners Handicap",
+   "unentscheidbar": 1
+  },
+  {
+   "typ": "ohne",
+   "n": 1020,
+   "treffer": 0.553921568627451,
+   "zurueck": 0.0,
+   "von": 0.523269827293282,
+   "bis": 0.5841686670988194,
+   "noetig": 1.8053097345132743,
+   "noetig_vorsichtig": 1.9110599309207266,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 591,
+    "treffer": 0.5786802030456852
+   },
+   "zweite": {
+    "n": 429,
+    "treffer": 0.5198135198135199
+   },
+   "nr": 33,
+   "variante": "",
+   "markt": "ECKEN_AH-3.5",
+   "ligen": "alle Ligen",
+   "name": "Asian Corners Handicap",
+   "unentscheidbar": 1
+  },
+  {
+   "typ": "ohne",
+   "n": 2237,
+   "treffer": 0.6884219937416183,
+   "zurueck": 0.0,
+   "von": 0.6689201080139667,
+   "bis": 0.7072778347589629,
+   "noetig": 1.4525974025974027,
+   "noetig_vorsichtig": 1.4949468374766222,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 1533,
+    "treffer": 0.6888454011741683
+   },
+   "zweite": {
+    "n": 704,
+    "treffer": 0.6875
+   },
+   "basis": 0.47027153103072944,
+   "nr": 35,
+   "variante": "",
+   "markt": "KARTEN_O45",
+   "ligen": "alle Ligen",
+   "name": "Referee Strictness Model",
+   "unentscheidbar": 9
+  },
+  {
+   "typ": "ohne",
+   "n": 2237,
+   "treffer": 0.5404559678140367,
+   "zurueck": 0.0,
+   "von": 0.5197519826901229,
+   "bis": 0.5610212410843733,
+   "noetig": 1.8502894954507858,
+   "noetig_vorsichtig": 1.9239945845405304,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 1533,
+    "treffer": 0.5505544683626875
+   },
+   "zweite": {
+    "n": 704,
+    "treffer": 0.5184659090909091
+   },
+   "basis": 0.3168963439522634,
+   "nr": 35,
+   "variante": "",
+   "markt": "KARTEN_O55",
+   "ligen": "alle Ligen",
+   "name": "Referee Strictness Model",
+   "unentscheidbar": 9
+  },
+  {
+   "typ": "ohne",
+   "n": 186,
+   "treffer": 0.6559139784946236,
+   "zurueck": 0.0,
+   "von": 0.5851054555580338,
+   "bis": 0.7204124077553812,
+   "noetig": 1.5245901639344261,
+   "noetig_vorsichtig": 1.7090936180833725,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 171,
+    "treffer": 0.6491228070175439
+   },
+   "zweite": {
+    "n": 15,
+    "treffer": 0.7333333333333333
+   },
+   "basis": 0.47027153103072944,
+   "nr": 35,
+   "variante": "",
+   "markt": "KARTEN_O45",
+   "ligen": "PDF-Ligen",
+   "name": "Referee Strictness Model",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 186,
+   "treffer": 0.4838709677419355,
+   "zurueck": 0.0,
+   "von": 0.41310729156167525,
+   "bis": 0.5552874122334889,
+   "noetig": 2.066666666666667,
+   "noetig_vorsichtig": 2.4206786479601607,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 171,
+    "treffer": 0.47368421052631576
+   },
+   "zweite": {
+    "n": 15,
+    "treffer": 0.6
+   },
+   "basis": 0.3168963439522634,
+   "nr": 35,
+   "variante": "",
+   "markt": "KARTEN_O55",
+   "ligen": "PDF-Ligen",
+   "name": "Referee Strictness Model",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 6091,
+   "treffer": 0.5417829584633065,
+   "zurueck": 0.0,
+   "von": 0.5292475787820146,
+   "bis": 0.5542656662545751,
+   "noetig": 1.8457575757575757,
+   "noetig_vorsichtig": 1.8894748697790038,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 3402,
+    "treffer": 0.5440917107583775
+   },
+   "zweite": {
+    "n": 2689,
+    "treffer": 0.5388620304946077
+   },
+   "pdf_quote": [
+    1.8,
+    2.2
+   ],
+   "pdf_roi": [
+    -0.02479067476604827,
+    0.1919225086192744
+   ],
+   "nr": 36,
+   "variante": "",
+   "markt": "MEHRKARTEN",
+   "ligen": "alle Ligen",
+   "name": "Underdog Fouls Strategy",
+   "unentscheidbar": 20
+  },
+  {
+   "typ": "ohne",
+   "n": 6261,
+   "treffer": 0.6658680721929404,
+   "zurueck": 0.0,
+   "von": 0.6540856161150327,
+   "bis": 0.6774471077131324,
+   "noetig": 1.5017989925641642,
+   "noetig_vorsichtig": 1.5288518434934244,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 3480,
+    "treffer": 0.6870689655172414
+   },
+   "zweite": {
+    "n": 2781,
+    "treffer": 0.6393383674937073
+   },
+   "basis": 0.47027153103072944,
+   "nr": 39,
+   "variante": "",
+   "markt": "KARTEN_O45",
+   "ligen": "alle Ligen",
+   "name": "First 15 Minutes Card Alert",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 6261,
+   "treffer": 0.48937869349944096,
+   "zurueck": 0.0,
+   "von": 0.4770065623190424,
+   "bis": 0.5017638506471849,
+   "noetig": 2.0434073107049606,
+   "noetig_vorsichtig": 2.096407217415087,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 3480,
+    "treffer": 0.5060344827586207
+   },
+   "zweite": {
+    "n": 2781,
+    "treffer": 0.46853649766271127
+   },
+   "basis": 0.3168963439522634,
+   "nr": 39,
+   "variante": "",
+   "markt": "KARTEN_O55",
+   "ligen": "alle Ligen",
+   "name": "First 15 Minutes Card Alert",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 469,
+   "treffer": 0.7739872068230277,
+   "zurueck": 0.0,
+   "von": 0.7339963800904505,
+   "bis": 0.8095260172620666,
+   "noetig": 1.2920110192837466,
+   "noetig_vorsichtig": 1.3624045392114466,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 209,
+    "treffer": 0.7990430622009569
+   },
+   "zweite": {
+    "n": 260,
+    "treffer": 0.7538461538461538
+   },
+   "basis": 0.47027153103072944,
+   "nr": 39,
+   "variante": "",
+   "markt": "KARTEN_O45",
+   "ligen": "PDF-Ligen",
+   "name": "First 15 Minutes Card Alert",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 469,
+   "treffer": 0.6311300639658849,
+   "zurueck": 0.0,
+   "von": 0.5865611616977836,
+   "bis": 0.6735682347005029,
+   "noetig": 1.5844594594594594,
+   "noetig_vorsichtig": 1.7048520517545522,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 209,
+    "treffer": 0.631578947368421
+   },
+   "zweite": {
+    "n": 260,
+    "treffer": 0.6307692307692307
+   },
+   "basis": 0.3168963439522634,
+   "nr": 39,
+   "variante": "",
+   "markt": "KARTEN_O55",
+   "ligen": "PDF-Ligen",
+   "name": "First 15 Minutes Card Alert",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1813,
+   "treffer": 0.7661334804191947,
+   "quote": 1.2462327633756205,
+   "roi": -0.046105901820187534,
+   "von": -0.07042678234326301,
+   "bis": -0.02178502129711206,
+   "summe": -83.59,
+   "erste": {
+    "n": 1118,
+    "treffer": 0.7647584973166368,
+    "quote": 1.2478354203935598,
+    "roi": -0.046940966010733456,
+    "von": -0.07801118271481766,
+    "bis": -0.015870749306649244,
+    "summe": -52.480000000000004
+   },
+   "zweite": {
+    "n": 695,
+    "treffer": 0.7683453237410072,
+    "quote": 1.2436546762589928,
+    "roi": -0.04476258992805756,
+    "von": -0.08386902909156223,
+    "bis": -0.005656150764552892,
+    "summe": -31.110000000000003
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 41,
+   "variante": "",
+   "markt": "O15",
+   "ligen": "alle Ligen",
+   "name": "Low Odds Banker (O1.5 Goals Pre-Match)",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 347,
+   "treffer": 0.44668587896253603,
+   "quote": 1.925312469740634,
+   "roi": -0.14395568299711814,
+   "von": -0.24467877644795005,
+   "bis": -0.043232589546286226,
+   "summe": -49.952622,
+   "erste": {
+    "n": 217,
+    "treffer": 0.41935483870967744,
+    "quote": 1.93713133640553,
+    "roi": -0.18965480184331798,
+    "von": -0.3172445622048907,
+    "bis": -0.062065041481745215,
+    "summe": -41.155092
+   },
+   "zweite": {
+    "n": 130,
+    "treffer": 0.49230769230769234,
+    "quote": 1.905584053846154,
+    "roi": -0.0676733076923077,
+    "von": -0.23154906946391393,
+    "bis": 0.09620245407929853,
+    "summe": -8.79753
+   },
+   "status": "nicht bestätigt",
+   "nr": 41,
+   "variante": "Kombi: 3 Spiele",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "Low Odds Banker (O1.5 Goals Pre-Match)",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  },
+  {
+   "typ": "quote",
+   "n": 204,
+   "treffer": 0.3284313725490196,
+   "quote": 2.3932715422058823,
+   "roi": -0.22141845289215686,
+   "von": -0.3750133146293708,
+   "bis": -0.06782359115494294,
+   "summe": -45.16936439,
+   "erste": {
+    "n": 125,
+    "treffer": 0.288,
+    "quote": 2.41178552784,
+    "roi": -0.3167951312,
+    "von": -0.5063032684734361,
+    "bis": -0.127286993926564,
+    "summe": -39.5993914
+   },
+   "zweite": {
+    "n": 79,
+    "treffer": 0.3924050632911392,
+    "quote": 2.3639772611392407,
+    "roi": -0.07050598721518987,
+    "von": -0.32814790442224595,
+    "bis": 0.18713592999186623,
+    "summe": -5.56997299
+   },
+   "status": "zu wenige Fälle",
+   "nr": 41,
+   "variante": "Kombi: 4 Spiele",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "Low Odds Banker (O1.5 Goals Pre-Match)",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1656,
+   "treffer": 0.5634057971014492,
+   "quote": 1.7054589371980677,
+   "roi": -0.042373188405797096,
+   "von": -0.08307796504440212,
+   "bis": -0.0016684117671920753,
+   "summe": -70.16999999999999,
+   "erste": {
+    "n": 888,
+    "treffer": 0.5619369369369369,
+    "quote": 1.706418918918919,
+    "roi": -0.04344594594594594,
+    "von": -0.09914179671511206,
+    "bis": 0.012249904823220185,
+    "summe": -38.57999999999999
+   },
+   "zweite": {
+    "n": 768,
+    "treffer": 0.5651041666666666,
+    "quote": 1.7043489583333333,
+    "roi": -0.0411328125,
+    "von": -0.10080702732005738,
+    "bis": 0.018541402320057382,
+    "summe": -31.589999999999996
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 42,
+   "variante": "",
+   "markt": "BTTS",
+   "ligen": "alle Ligen",
+   "name": "Both Teams Score History Model",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 204,
+   "treffer": 0.5245098039215687,
+   "quote": 1.669607843137255,
+   "roi": -0.12656862745098038,
+   "von": -0.2411280920106714,
+   "bis": -0.012009162891289366,
+   "summe": -25.819999999999997,
+   "erste": {
+    "n": 117,
+    "treffer": 0.452991452991453,
+    "quote": 1.670854700854701,
+    "roi": -0.2447008547008547,
+    "von": -0.39590185207713935,
+    "bis": -0.09349985732457008,
+    "summe": -28.63
+   },
+   "zweite": {
+    "n": 87,
+    "treffer": 0.6206896551724138,
+    "quote": 1.6679310344827587,
+    "roi": 0.03229885057471265,
+    "von": -0.13859063084709886,
+    "bis": 0.20318833199652417,
+    "summe": 2.8100000000000005
+   },
+   "status": "zu wenige Fälle",
+   "ohne_quote": 0,
+   "nr": 42,
+   "variante": "",
+   "markt": "BTTS",
+   "ligen": "PDF-Ligen",
+   "name": "Both Teams Score History Model",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 19825,
+   "treffer": 0.28564943253467845,
+   "quote": 3.231313997477932,
+   "roi": -0.07868247162673393,
+   "von": -0.09898534060502848,
+   "bis": -0.05837960264843938,
+   "summe": -1559.88,
+   "erste": {
+    "n": 11138,
+    "treffer": 0.2870353743939666,
+    "quote": 3.2378883102891,
+    "roi": -0.07296552343329143,
+    "von": -0.10012825120993595,
+    "bis": -0.045802795656646925,
+    "summe": -812.69
+   },
+   "zweite": {
+    "n": 8687,
+    "treffer": 0.28387245309082537,
+    "quote": 3.2228847703464947,
+    "roi": -0.08601243237020836,
+    "von": -0.1165742522409273,
+    "bis": -0.05545061249948943,
+    "summe": -747.19
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 43,
+   "variante": "",
+   "markt": "X",
+   "ligen": "alle Ligen",
+   "name": "Draw Odds Identifier",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 697,
+   "treffer": 0.31850789096126253,
+   "quote": 3.2351506456241035,
+   "roi": 0.031664275466284066,
+   "von": -0.08055959726673073,
+   "bis": 0.14388814819929888,
+   "summe": 22.069999999999993,
+   "erste": {
+    "n": 404,
+    "treffer": 0.3341584158415842,
+    "quote": 3.2486881188118812,
+    "roi": 0.08207920792079207,
+    "von": -0.06719118213833775,
+    "bis": 0.23134959797992188,
+    "summe": 33.16
+   },
+   "zweite": {
+    "n": 293,
+    "treffer": 0.29692832764505117,
+    "quote": 3.216484641638225,
+    "roi": -0.03784982935153585,
+    "von": -0.2078472281643158,
+    "bis": 0.1321475694612441,
+    "summe": -11.090000000000003
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 43,
+   "variante": "",
+   "markt": "X",
+   "ligen": "PDF-Ligen",
+   "name": "Draw Odds Identifier",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 593,
+   "treffer": 0.44803695150115475,
+   "zurueck": 0.26981450252951095,
+   "von": 0.401857320204256,
+   "bis": 0.49513051245636985,
+   "noetig": 2.231958762886598,
+   "noetig_vorsichtig": 2.4884454002025396,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 269,
+    "treffer": 0.43866171003717475
+   },
+   "zweite": {
+    "n": 164,
+    "treffer": 0.4634146341463415
+   },
+   "nr": 44,
+   "variante": "",
+   "markt": "AH+1",
+   "ligen": "alle Ligen",
+   "name": "Underdog Value Play",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 571,
+   "treffer": 0.318739054290718,
+   "quote": 2.691243432574431,
+   "roi": -0.17810858143607705,
+   "von": -0.28245929947118686,
+   "bis": -0.07375786340096725,
+   "summe": -101.7,
+   "erste": {
+    "n": 341,
+    "treffer": 0.31378299120234604,
+    "quote": 2.7142521994134894,
+    "roi": -0.17894428152492667,
+    "von": -0.3146461442525796,
+    "bis": -0.04324241879727375,
+    "summe": -61.019999999999996
+   },
+   "zweite": {
+    "n": 230,
+    "treffer": 0.32608695652173914,
+    "quote": 2.6571304347826086,
+    "roi": -0.1768695652173913,
+    "von": -0.3404300493641562,
+    "bis": -0.013309081070626394,
+    "summe": -40.68
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 22,
+   "nr": 44,
+   "variante": "",
+   "markt": "DC",
+   "ligen": "alle Ligen",
+   "name": "Underdog Value Play",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 1517,
+   "treffer": 0.6090969017798286,
+   "zurueck": 0.0,
+   "von": 0.5842957484579875,
+   "bis": 0.6333469041364707,
+   "noetig": 1.6417748917748918,
+   "noetig_vorsichtig": 1.7114620509204386,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 757,
+    "treffer": 0.655217965653897
+   },
+   "zweite": {
+    "n": 760,
+    "treffer": 0.5631578947368421
+   },
+   "basis": 0.47027153103072944,
+   "nr": 45,
+   "variante": "Brasilien Serie A",
+   "markt": "KARTEN_O45",
+   "ligen": "alle Ligen",
+   "name": "League-Specific Trends",
+   "unentscheidbar": 3
+  },
+  {
+   "typ": "ohne",
+   "n": 1517,
+   "treffer": 0.45682267633487145,
+   "zurueck": 0.0,
+   "von": 0.4318958620041682,
+   "bis": 0.4819676198995356,
+   "noetig": 2.189033189033189,
+   "noetig_vorsichtig": 2.3153729590267504,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 757,
+    "treffer": 0.48877146631439894
+   },
+   "zweite": {
+    "n": 760,
+    "treffer": 0.425
+   },
+   "basis": 0.3168963439522634,
+   "nr": 45,
+   "variante": "Brasilien Serie A",
+   "markt": "KARTEN_O55",
+   "ligen": "alle Ligen",
+   "name": "League-Specific Trends",
+   "unentscheidbar": 3
+  },
+  {
+   "typ": "quote",
+   "n": 1061,
+   "treffer": 0.6173421300659755,
+   "quote": 1.5742130065975495,
+   "roi": -0.042365692742695575,
+   "von": -0.08865307109432866,
+   "bis": 0.003921685608937499,
+   "summe": -44.95,
+   "erste": {
+    "n": 618,
+    "treffer": 0.598705501618123,
+    "quote": 1.6135760517799353,
+    "roi": -0.045841423948220064,
+    "von": -0.10858938926822788,
+    "bis": 0.01690654137178775,
+    "summe": -28.33
+   },
+   "zweite": {
+    "n": 443,
+    "treffer": 0.6433408577878104,
+    "quote": 1.519300225733634,
+    "roi": -0.037516930022573364,
+    "von": -0.10562250618351952,
+    "bis": 0.030588646138372796,
+    "summe": -16.62
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 45,
+   "variante": "Eredivisie",
+   "markt": "O25",
+   "ligen": "alle Ligen",
+   "name": "League-Specific Trends",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1035,
+   "treffer": 0.4618357487922705,
+   "quote": 2.1150434782608696,
+   "roi": -0.05144927536231884,
+   "von": -0.11541917888850325,
+   "bis": 0.012520628163865573,
+   "summe": -53.25,
+   "erste": {
+    "n": 612,
+    "treffer": 0.45751633986928103,
+    "quote": 2.0780718954248365,
+    "roi": -0.06879084967320262,
+    "von": -0.1509659078695395,
+    "bis": 0.01338420852313428,
+    "summe": -42.1
+   },
+   "zweite": {
+    "n": 423,
+    "treffer": 0.46808510638297873,
+    "quote": 2.168534278959811,
+    "roi": -0.02635933806146572,
+    "von": -0.1282330604174383,
+    "bis": 0.07551438429450685,
+    "summe": -11.15
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 45,
+   "variante": "Ligue 1",
+   "markt": "U25",
+   "ligen": "alle Ligen",
+   "name": "League-Specific Trends",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1247,
+   "treffer": 0.2590216519647153,
+   "quote": 4.434458700882117,
+   "roi": -0.19281475541299117,
+   "von": -0.2816422743858703,
+   "bis": -0.10398723644011204,
+   "summe": -240.44,
+   "erste": {
+    "n": 663,
+    "treffer": 0.25339366515837103,
+    "quote": 4.544705882352941,
+    "roi": -0.16401206636500754,
+    "von": -0.2937740603063835,
+    "bis": -0.034250072423631595,
+    "summe": -108.74
+   },
+   "zweite": {
+    "n": 584,
+    "treffer": 0.2654109589041096,
+    "quote": 4.30929794520548,
+    "roi": -0.22551369863013696,
+    "von": -0.3450478441246769,
+    "bis": -0.10597955313559704,
+    "summe": -131.7
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 2,
+   "nr": 46,
+   "variante": "Europapokal, dann auswärts",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Travel & Fatigue Factor",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 3237,
+   "treffer": 0.30213160333642264,
+   "quote": 4.124056224899598,
+   "roi": -0.15464318813716404,
+   "von": -0.2087056529644673,
+   "bis": -0.10058072330986077,
+   "summe": -500.58,
+   "erste": {
+    "n": 1800,
+    "treffer": 0.2872222222222222,
+    "quote": 4.269377777777778,
+    "roi": -0.17573333333333332,
+    "von": -0.25020626269029733,
+    "bis": -0.10126040397636933,
+    "summe": -316.32
+   },
+   "zweite": {
+    "n": 1437,
+    "treffer": 0.32080723729993044,
+    "quote": 3.9420250521920663,
+    "roi": -0.12822546972860124,
+    "von": -0.20651814141390454,
+    "bis": -0.04993279804329795,
+    "summe": -184.26
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 9,
+   "nr": 46,
+   "variante": "unter 3 Tage Pause",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Travel & Fatigue Factor",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 3032,
+   "treffer": 0.5343007915567283,
+   "quote": 2.126154353562005,
+   "roi": -0.056098284960422164,
+   "von": -0.0925311963706481,
+   "bis": -0.01966537355019623,
+   "summe": -170.09,
+   "erste": {
+    "n": 1645,
+    "treffer": 0.5325227963525836,
+    "quote": 2.1232462006079027,
+    "roi": -0.06871124620060791,
+    "von": -0.1166583486328717,
+    "bis": -0.020764143768344116,
+    "summe": -113.03
+   },
+   "zweite": {
+    "n": 1387,
+    "treffer": 0.5364095169430425,
+    "quote": 2.1296034607065613,
+    "roi": -0.04113914924297044,
+    "von": -0.09690852411243411,
+    "bis": 0.014630225626493222,
+    "summe": -57.06
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 15,
+   "nr": 47,
+   "variante": "4+ Siege in Serie",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Form Streak Exploitation",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 2757,
+   "treffer": 0.4729778745012695,
+   "quote": 2.236938701487124,
+   "roi": -0.09084149437794704,
+   "von": -0.13126904483957322,
+   "bis": -0.050413943916320876,
+   "summe": -250.45000000000002,
+   "erste": {
+    "n": 1556,
+    "treffer": 0.4697943444730077,
+    "quote": 2.2473457583547556,
+    "roi": -0.10103470437017996,
+    "von": -0.15486741074995614,
+    "bis": -0.04720199799040378,
+    "summe": -157.21
+   },
+   "zweite": {
+    "n": 1201,
+    "treffer": 0.47710241465445463,
+    "quote": 2.2234554537885094,
+    "roi": -0.0776353039134055,
+    "von": -0.13887694348887297,
+    "bis": -0.01639366433793804,
+    "summe": -93.24000000000001
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 24,
+   "nr": 47,
+   "variante": "gegen 4+ Niederlagen in Serie",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Form Streak Exploitation",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 5069,
+   "treffer": 0.5322548826198461,
+   "quote": 2.0082718484908266,
+   "roi": -0.07355296902742157,
+   "von": -0.10026516537415152,
+   "bis": -0.04684077268069163,
+   "summe": -372.84,
+   "erste": {
+    "n": 2471,
+    "treffer": 0.5475515985431,
+    "quote": 1.999834075273169,
+    "roi": -0.04734115742614326,
+    "von": -0.08574274311162747,
+    "bis": -0.008939571740659055,
+    "summe": -116.98
+   },
+   "zweite": {
+    "n": 2598,
+    "treffer": 0.5177059276366436,
+    "quote": 2.0162971516551194,
+    "roi": -0.09848344880677445,
+    "von": -0.13564483976241476,
+    "bis": -0.06132205785113414,
+    "summe": -255.86
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 17,
+   "nr": 48,
+   "variante": "",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Head-to-Head Specialists",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1498,
+   "treffer": 0.7403204272363151,
+   "quote": 1.3356875834445927,
+   "roi": -0.021789052069425906,
+   "von": -0.051626650880868236,
+   "bis": 0.00804854674201642,
+   "summe": -32.64000000000001,
+   "erste": {
+    "n": 758,
+    "treffer": 0.741424802110818,
+    "quote": 1.3340105540897096,
+    "roi": -0.020580474934036946,
+    "von": -0.062459904244141155,
+    "bis": 0.021298954376067263,
+    "summe": -15.600000000000005
+   },
+   "zweite": {
+    "n": 740,
+    "treffer": 0.7391891891891892,
+    "quote": 1.3374054054054054,
+    "roi": -0.023027027027027032,
+    "von": -0.06557644135881072,
+    "bis": 0.019522387304756653,
+    "summe": -17.040000000000003
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 49,
+   "variante": "Favorit auf Sieg (zum Vergleich)",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "Early Season Caution",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1441,
+   "treffer": 0.8216516308119362,
+   "quote": 1.1732269257460097,
+   "roi": -0.039569743233865376,
+   "von": -0.06297765491958823,
+   "bis": -0.016161831548142516,
+   "summe": -57.02000000000001,
+   "erste": {
+    "n": 716,
+    "treffer": 0.8254189944134078,
+    "quote": 1.1812569832402233,
+    "roi": -0.02736033519553074,
+    "von": -0.0605389693789041,
+    "bis": 0.005818298987842623,
+    "summe": -19.59000000000001
+   },
+   "zweite": {
+    "n": 725,
+    "treffer": 0.8179310344827586,
+    "quote": 1.165296551724138,
+    "roi": -0.05162758620689655,
+    "von": -0.08465619652203688,
+    "bis": -0.018598975891756235,
+    "summe": -37.43
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 57,
+   "nr": 49,
+   "variante": "Over 1.5 statt Sieg",
+   "markt": "O15",
+   "ligen": "alle Ligen",
+   "name": "Early Season Caution",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 2804,
+   "treffer": 0.41298145506419404,
+   "quote": 2.9382845934379462,
+   "roi": -0.05012125534950071,
+   "von": -0.09911821914422499,
+   "bis": -0.0011242915547764326,
+   "summe": -140.54,
+   "erste": {
+    "n": 1680,
+    "treffer": 0.4083333333333333,
+    "quote": 2.92660119047619,
+    "roi": -0.07520238095238095,
+    "von": -0.13613009232492818,
+    "bis": -0.014274669579833733,
+    "summe": -126.34
+   },
+   "zweite": {
+    "n": 1124,
+    "treffer": 0.4199288256227758,
+    "quote": 2.9557473309608544,
+    "roi": -0.012633451957295372,
+    "von": -0.09414915473956414,
+    "bis": 0.0688822508249734,
+    "summe": -14.199999999999998
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 49,
+   "nr": 50,
+   "variante": "",
+   "markt": "SIEG",
+   "ligen": "alle Ligen",
+   "name": "End-of-Season Motivation",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 1480,
+   "treffer": 0.2141891891891892,
+   "zurueck": 0.0,
+   "von": 0.19404133831039957,
+   "bis": 0.2358169430587169,
+   "noetig": 4.668769716088328,
+   "noetig_vorsichtig": 5.153541037736727,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 876,
+    "treffer": 0.21232876712328766
+   },
+   "zweite": {
+    "n": 604,
+    "treffer": 0.21688741721854304
+   },
+   "pdf_quote": [
+    3.5,
+    5.0
+   ],
+   "pdf_roi": [
+    -0.25033783783783786,
+    0.07094594594594594
+   ],
+   "nr": 51,
+   "variante": "",
+   "markt": "HTFT_X1",
+   "ligen": "alle Ligen",
+   "name": "Half-Time/Full-Time Value Play",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 32401,
+   "treffer": 0.9337983395574211,
+   "quote": 1.0384074565599828,
+   "roi": -0.031672479244467734,
+   "von": -0.03452216718025177,
+   "bis": -0.028822791308683694,
+   "summe": -1026.2199999999991,
+   "erste": {
+    "n": 18269,
+    "treffer": 0.9329465214297443,
+    "quote": 1.0427494663090482,
+    "roi": -0.02915704198368818,
+    "von": -0.03301711264355914,
+    "bis": -0.025296971323817224,
+    "summe": -532.6699999999994
+   },
+   "zweite": {
+    "n": 14132,
+    "treffer": 0.9348995188225304,
+    "quote": 1.0327943673931503,
+    "roi": -0.03492428530993487,
+    "von": -0.03914130726671145,
+    "bis": -0.030707263353158286,
+    "summe": -493.5499999999996
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 52,
+   "variante": "",
+   "markt": "O05",
+   "ligen": "alle Ligen",
+   "name": "Over 0.5 Goals Acca",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 5952,
+   "treffer": 0.7098454301075269,
+   "quote": 1.2072297151468752,
+   "roi": -0.15123934367807448,
+   "von": -0.16524493031096085,
+   "bis": -0.13723375704518812,
+   "summe": -900.1765735718993,
+   "erste": {
+    "n": 3356,
+    "treffer": 0.7038140643623361,
+    "quote": 1.2315823528995533,
+    "roi": -0.14367606410449926,
+    "von": -0.1628617627292178,
+    "bis": -0.12449036547978073,
+    "summe": -482.1768711346995
+   },
+   "zweite": {
+    "n": 2596,
+    "treffer": 0.7176425269645609,
+    "quote": 1.1757476456946456,
+    "roi": -0.16101683452896753,
+    "von": -0.1814104712236647,
+    "bis": -0.14062319783427038,
+    "summe": -417.99970243719974
+   },
+   "status": "nicht bestätigt",
+   "nr": 52,
+   "variante": "Kombi: 5 Spiele",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "Over 0.5 Goals Acca",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  },
+  {
+   "typ": "quote",
+   "n": 3525,
+   "treffer": 0.5838297872340426,
+   "quote": 1.3539468292782917,
+   "roi": -0.2247676672041863,
+   "von": -0.2468810737177323,
+   "bis": -0.20265426069064033,
+   "summe": -792.3060268947568,
+   "erste": {
+    "n": 1977,
+    "treffer": 0.5816894284269094,
+    "quote": 1.3955310038386437,
+    "roi": -0.2052677100981478,
+    "von": -0.235846057261873,
+    "bis": -0.17468936293442258,
+    "summe": -405.8142628640382
+   },
+   "zweite": {
+    "n": 1548,
+    "treffer": 0.58656330749354,
+    "quote": 1.300838358279703,
+    "roi": -0.24967168219038668,
+    "von": -0.2814285010910906,
+    "bis": -0.2179148632896828,
+    "summe": -386.49176403071857
+   },
+   "status": "nicht bestätigt",
+   "nr": 52,
+   "variante": "Kombi: 8 Spiele",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "Over 0.5 Goals Acca",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 2616,
+   "treffer": 0.650611620795107,
+   "zurueck": 0.0,
+   "von": 0.6321322562976389,
+   "bis": 0.6686492871361319,
+   "noetig": 1.537015276145711,
+   "noetig_vorsichtig": 1.58194743273653,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 1472,
+    "treffer": 0.6508152173913043
+   },
+   "zweite": {
+    "n": 1144,
+    "treffer": 0.6503496503496503
+   },
+   "nr": 53,
+   "variante": "",
+   "markt": "NAECHSTES_TOR_H2",
+   "ligen": "alle Ligen",
+   "name": "Clean Sheet Fade",
+   "unentscheidbar": 3
+  },
+  {
+   "typ": "ohne",
+   "n": 71,
+   "treffer": 0.6619718309859155,
+   "zurueck": 0.0,
+   "von": 0.5461640065219604,
+   "bis": 0.7611517109399859,
+   "noetig": 1.5106382978723405,
+   "noetig_vorsichtig": 1.8309518533967901,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 46,
+    "treffer": 0.6304347826086957
+   },
+   "zweite": {
+    "n": 25,
+    "treffer": 0.72
+   },
+   "nr": 53,
+   "variante": "",
+   "markt": "NAECHSTES_TOR_H2",
+   "ligen": "PDF-Ligen",
+   "name": "Clean Sheet Fade",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 3697,
+   "treffer": 0.4030294833648905,
+   "quote": 2.3880227211252363,
+   "roi": -0.06071679740329998,
+   "von": -0.09820276842270725,
+   "bis": -0.0232308263838927,
+   "summe": -224.47000000000003,
+   "erste": {
+    "n": 1898,
+    "treffer": 0.4035827186512118,
+    "quote": 2.4732929399367753,
+    "roi": -0.021412012644889362,
+    "von": -0.07575404753236638,
+    "bis": 0.03293002224258765,
+    "summe": -40.64000000000001
+   },
+   "zweite": {
+    "n": 1799,
+    "treffer": 0.40244580322401335,
+    "quote": 2.298060033351862,
+    "roi": -0.10218454697053919,
+    "von": -0.15358288474705423,
+    "bis": -0.05078620919402416,
+    "summe": -183.83
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 38,
+   "nr": 54,
+   "variante": "Angriffsteams",
+   "markt": "H1O15",
+   "ligen": "alle Ligen",
+   "name": "HT Over/Under Trap Exploitation",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1409,
+   "treffer": 0.3534421575585522,
+   "quote": 2.6308232789212207,
+   "roi": -0.09173172462739532,
+   "von": -0.15683253744292902,
+   "bis": -0.026630911811861627,
+   "summe": -129.25,
+   "erste": {
+    "n": 737,
+    "treffer": 0.33514246947082765,
+    "quote": 2.658507462686567,
+    "roi": -0.12393487109905021,
+    "von": -0.21427408342916615,
+    "bis": -0.03359565876893428,
+    "summe": -91.34
+   },
+   "zweite": {
+    "n": 672,
+    "treffer": 0.37351190476190477,
+    "quote": 2.6004613095238094,
+    "roi": -0.05641369047619048,
+    "von": -0.15030253870050403,
+    "bis": 0.03747515774812307,
+    "summe": -37.910000000000004
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 86,
+   "nr": 54,
+   "variante": "defensive Teams",
+   "markt": "H1U05",
+   "ligen": "alle Ligen",
+   "name": "HT Over/Under Trap Exploitation",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 10710,
+   "treffer": 0.5040149393090569,
+   "zurueck": 0.0,
+   "von": 0.49454590912952506,
+   "bis": 0.5134810902616177,
+   "noetig": 1.9840681733975547,
+   "noetig_vorsichtig": 2.0220569648632822,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5966,
+    "treffer": 0.4983238350653704
+   },
+   "zweite": {
+    "n": 4744,
+    "treffer": 0.5111720067453626
+   },
+   "basis": 0.29687891581362175,
+   "nr": 55,
+   "variante": "",
+   "markt": "O35",
+   "ligen": "alle Ligen",
+   "name": "Early Goal, More Goals",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 10710,
+   "treffer": 0.284593837535014,
+   "zurueck": 0.0,
+   "von": 0.27612650296432373,
+   "bis": 0.29321564598064476,
+   "noetig": 3.513779527559055,
+   "noetig_vorsichtig": 3.6215284996717707,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5966,
+    "treffer": 0.279081461615823
+   },
+   "zweite": {
+    "n": 4744,
+    "treffer": 0.29152613827993257
+   },
+   "basis": 0.1468008405143331,
+   "nr": 55,
+   "variante": "",
+   "markt": "O45",
+   "ligen": "alle Ligen",
+   "name": "Early Goal, More Goals",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 9524,
+   "treffer": 0.11665266694666107,
+   "zurueck": 0.0,
+   "von": 0.11035965183651372,
+   "bis": 0.12325481127546753,
+   "noetig": 8.572457245724573,
+   "noetig_vorsichtig": 9.061282664079037,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 5221,
+    "treffer": 0.11530358168933155
+   },
+   "zweite": {
+    "n": 4303,
+    "treffer": 0.11828956541947479
+   },
+   "pdf_quote": [
+    4.0,
+    6.0
+   ],
+   "pdf_roi": [
+    -0.5333893322133557,
+    -0.3000839983200336
+   ],
+   "nr": 56,
+   "variante": "",
+   "markt": "BTTSSIEG",
+   "ligen": "alle Ligen",
+   "name": "Underdog + BTTS Combo",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 1500,
+   "treffer": 0.396,
+   "quote": 2.30886,
+   "roi": -0.11577333333333333,
+   "von": -0.17231184658285553,
+   "bis": -0.05923482008381113,
+   "summe": -173.66,
+   "erste": {
+    "n": 874,
+    "treffer": 0.4061784897025172,
+    "quote": 2.2517391304347827,
+    "roi": -0.11707093821510298,
+    "von": -0.18939599456161135,
+    "bis": -0.0447458818685946,
+    "summe": -102.32000000000001
+   },
+   "zweite": {
+    "n": 626,
+    "treffer": 0.3817891373801917,
+    "quote": 2.3886102236421727,
+    "roi": -0.11396166134185304,
+    "von": -0.20434744024004836,
+    "bis": -0.023575882443657728,
+    "summe": -71.34
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 366,
+   "nr": 57,
+   "variante": "",
+   "markt": "WTN",
+   "ligen": "alle Ligen",
+   "name": "Win to Nil System",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 103,
+   "treffer": 0.4077669902912621,
+   "quote": 2.2488349514563106,
+   "roi": -0.08650485436893204,
+   "von": -0.30200929896427225,
+   "bis": 0.12899959022640817,
+   "summe": -8.91,
+   "erste": {
+    "n": 65,
+    "treffer": 0.35384615384615387,
+    "quote": 2.209230769230769,
+    "roi": -0.19676923076923078,
+    "von": -0.4641270264100926,
+    "bis": 0.07058856487163104,
+    "summe": -12.790000000000001
+   },
+   "zweite": {
+    "n": 38,
+    "treffer": 0.5,
+    "quote": 2.3165789473684213,
+    "roi": 0.10210526315789473,
+    "von": -0.2580104429531087,
+    "bis": 0.4622209692688982,
+    "summe": 3.8799999999999994
+   },
+   "status": "zu wenige Fälle",
+   "ohne_quote": 0,
+   "nr": 57,
+   "variante": "",
+   "markt": "WTN",
+   "ligen": "PDF-Ligen",
+   "name": "Win to Nil System",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 15070,
+   "treffer": 0.2633045786330458,
+   "zurueck": 0.0,
+   "von": 0.25633363910565654,
+   "bis": 0.27039616280495926,
+   "noetig": 3.797883064516129,
+   "noetig_vorsichtig": 3.9011656975221123,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 10947,
+    "treffer": 0.27276879510368135
+   },
+   "zweite": {
+    "n": 4123,
+    "treffer": 0.23817608537472715
+   },
+   "pdf_quote": [
+    2.5,
+    2.5
+   ],
+   "pdf_roi": [
+    -0.3417385534173855,
+    -0.3417385534173855
+   ],
+   "nr": 58,
+   "variante": "",
+   "markt": "ELFER",
+   "ligen": "alle Ligen",
+   "name": "Penalty Spot Strategy",
+   "unentscheidbar": 126
+  },
+  {
+   "typ": "ohne",
+   "n": 413,
+   "treffer": 0.2784503631961259,
+   "zurueck": 0.0,
+   "von": 0.23741312982868748,
+   "bis": 0.3235711865159384,
+   "noetig": 3.591304347826087,
+   "noetig_vorsichtig": 4.212066959908999,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 413,
+    "treffer": 0.2784503631961259
+   },
+   "zweite": {
+    "n": 0,
+    "treffer": null
+   },
+   "pdf_quote": [
+    2.5,
+    2.5
+   ],
+   "pdf_roi": [
+    -0.30387409200968524,
+    -0.30387409200968524
+   ],
+   "nr": 58,
+   "variante": "",
+   "markt": "ELFER",
+   "ligen": "PDF-Ligen",
+   "name": "Penalty Spot Strategy",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 8358,
+   "treffer": 0.4861210815984685,
+   "zurueck": 0.0,
+   "von": 0.475414539169021,
+   "bis": 0.4968403765423697,
+   "noetig": 2.057100664533596,
+   "noetig_vorsichtig": 2.1034274672118864,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 4419,
+    "treffer": 0.47589952477936187
+   },
+   "zweite": {
+    "n": 3939,
+    "treffer": 0.4975882203604976
+   },
+   "nr": 59,
+   "variante": "",
+   "markt": "O25BTTS",
+   "ligen": "alle Ligen",
+   "name": "Over 2.5 + BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 8270,
+   "treffer": 0.5968561064087061,
+   "quote": 1.6408706166868199,
+   "roi": -0.029904474002418375,
+   "von": -0.04735745540390168,
+   "bis": -0.012451492600935067,
+   "summe": -247.30999999999997,
+   "erste": {
+    "n": 4369,
+    "treffer": 0.5914396887159533,
+    "quote": 1.6721400778210116,
+    "roi": -0.019686427100022885,
+    "von": -0.0441806230501701,
+    "bis": 0.004807768850124329,
+    "summe": -86.00999999999999
+   },
+   "zweite": {
+    "n": 3901,
+    "treffer": 0.6029223276083056,
+    "quote": 1.605849782107152,
+    "roi": -0.041348372212253265,
+    "von": -0.06617474989675373,
+    "bis": -0.0165219945277528,
+    "summe": -161.29999999999998
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 88,
+   "nr": 59,
+   "variante": "Einzelmarkt",
+   "markt": "BTTS",
+   "ligen": "alle Ligen",
+   "name": "Over 2.5 + BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 8333,
+   "treffer": 0.5885035401416057,
+   "quote": 1.666333853354134,
+   "roi": -0.038585143405736225,
+   "von": -0.056271555845962384,
+   "bis": -0.020898730965510065,
+   "summe": -321.53,
+   "erste": {
+    "n": 4410,
+    "treffer": 0.5768707482993197,
+    "quote": 1.6895827664399095,
+    "roi": -0.04197959183673469,
+    "von": -0.0666870064168458,
+    "bis": -0.017272177256623583,
+    "summe": -185.13
+   },
+   "zweite": {
+    "n": 3923,
+    "treffer": 0.6015804231455518,
+    "quote": 1.6401988274279888,
+    "roi": -0.03476930920214122,
+    "von": -0.06006950016920051,
+    "bis": -0.009469118235081928,
+    "summe": -136.4
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 25,
+   "nr": 59,
+   "variante": "Einzelmarkt",
+   "markt": "O25",
+   "ligen": "alle Ligen",
+   "name": "Over 2.5 + BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "ohne",
+   "n": 317,
+   "treffer": 0.5520504731861199,
+   "zurueck": 0.0,
+   "von": 0.49700917418811186,
+   "bis": 0.6058453184961287,
+   "noetig": 1.8114285714285714,
+   "noetig_vorsichtig": 2.012035294184554,
+   "status": "ohne Quote",
+   "erste": {
+    "n": 173,
+    "treffer": 0.5664739884393064
+   },
+   "zweite": {
+    "n": 144,
+    "treffer": 0.5347222222222222
+   },
+   "nr": 59,
+   "variante": "",
+   "markt": "O25BTTS",
+   "ligen": "PDF-Ligen",
+   "name": "Over 2.5 + BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 317,
+   "treffer": 0.6182965299684543,
+   "quote": 1.5274132492113563,
+   "roi": -0.06129337539432177,
+   "von": -0.14343362571394538,
+   "bis": 0.02084687492530185,
+   "summe": -19.43,
+   "erste": {
+    "n": 173,
+    "treffer": 0.653179190751445,
+    "quote": 1.558034682080925,
+    "roi": 0.014682080924855491,
+    "von": -0.09711662425317247,
+    "bis": 0.12648078610288344,
+    "summe": 2.54
+   },
+   "zweite": {
+    "n": 144,
+    "treffer": 0.5763888888888888,
+    "quote": 1.490625,
+    "roi": -0.15256944444444442,
+    "von": -0.2723616496286444,
+    "bis": -0.032777239260244465,
+    "summe": -21.97
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 59,
+   "variante": "Einzelmarkt",
+   "markt": "BTTS",
+   "ligen": "PDF-Ligen",
+   "name": "Over 2.5 + BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 317,
+   "treffer": 0.7003154574132492,
+   "quote": 1.4729652996845426,
+   "roi": 0.022082018927444796,
+   "von": -0.05341559977795718,
+   "bis": 0.09757963763284677,
+   "summe": 7.000000000000001,
+   "erste": {
+    "n": 173,
+    "treffer": 0.7052023121387283,
+    "quote": 1.4978034682080925,
+    "roi": 0.054046242774566475,
+    "von": -0.05016689563136825,
+    "bis": 0.1582593811805012,
+    "summe": 9.35
+   },
+   "zweite": {
+    "n": 144,
+    "treffer": 0.6944444444444444,
+    "quote": 1.443125,
+    "roi": -0.016319444444444442,
+    "von": -0.12568853138466818,
+    "bis": 0.0930496424957793,
+    "summe": -2.3499999999999996
+   },
+   "status": "nicht bestätigt",
+   "ohne_quote": 0,
+   "nr": 59,
+   "variante": "Einzelmarkt",
+   "markt": "O25",
+   "ligen": "PDF-Ligen",
+   "name": "Over 2.5 + BTTS Banker",
+   "unentscheidbar": 0
+  },
+  {
+   "typ": "quote",
+   "n": 230,
+   "treffer": 0.26521739130434785,
+   "quote": 3.409562340086956,
+   "roi": -0.09753424117391304,
+   "von": -0.2926319513284047,
+   "bis": 0.09756346898057858,
+   "summe": -22.43287547,
+   "erste": {
+    "n": 139,
+    "treffer": 0.26618705035971224,
+    "quote": 3.4334397864748203,
+    "roi": -0.09095542115107913,
+    "von": -0.3436391921517179,
+    "bis": 0.16172834984955964,
+    "summe": -12.64280354
+   },
+   "zweite": {
+    "n": 91,
+    "treffer": 0.26373626373626374,
+    "quote": 3.3730901967032967,
+    "roi": -0.107583208021978,
+    "von": -0.4161845122298565,
+    "bis": 0.20101809618590044,
+    "summe": -9.790071929999998
+   },
+   "status": "zu wenige Fälle",
+   "nr": 60,
+   "variante": "Kombi: 3 Banker + 1 BTTS",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "The Hybrid Accumulator",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  },
+  {
+   "typ": "quote",
+   "n": 88,
+   "treffer": 0.07954545454545454,
+   "quote": 7.471706926311454,
+   "roi": -0.4243012137772727,
+   "von": -0.836671821541159,
+   "bis": -0.011930606013386413,
+   "summe": -37.3385068124,
+   "erste": {
+    "n": 50,
+    "treffer": 0.06,
+    "quote": 7.455512611206,
+    "roi": -0.577576293,
+    "von": -1.0463669443877797,
+    "bis": -0.10878564161222037,
+    "summe": -28.87881465
+   },
+   "zweite": {
+    "n": 38,
+    "treffer": 0.10526315789473684,
+    "quote": 7.493015235660736,
+    "roi": -0.22262347795789472,
+    "von": -0.9544567847187255,
+    "bis": 0.5092098288029361,
+    "summe": -8.4596921624
+   },
+   "status": "zu wenige Fälle",
+   "nr": 60,
+   "variante": "Kombi: 4 Banker + 2 BTTS",
+   "markt": "KOMBI",
+   "ligen": "alle Ligen",
+   "name": "The Hybrid Accumulator",
+   "unentscheidbar": 0,
+   "ohne_quote": 0
+  }
+ ],
+ "blind": {
+  "SIEG:h": {
+   "typ": "quote",
+   "n": 51427,
+   "treffer": 0.439963443327435,
+   "quote": 2.4959999611099226,
+   "roi": -0.07663348046745873,
+   "von": -0.08699176368599243,
+   "bis": -0.06627519724892503,
+   "summe": -3941.03,
+   "erste": {
+    "n": 28729,
+    "treffer": 0.43993873786069826,
+    "quote": 2.500710780048035,
+    "roi": -0.07426085140450416,
+    "von": -0.08842897319949171,
+    "bis": -0.0600927296095166,
+    "summe": -2133.44
+   },
+   "zweite": {
+    "n": 22698,
+    "treffer": 0.43999471319058947,
+    "quote": 2.4900374482333247,
+    "roi": -0.0796365318530267,
+    "von": -0.094776302960136,
+    "bis": -0.0644967607459174,
+    "summe": -1807.5900000000001
+   },
+   "status": "nicht bestätigt"
+  },
+  "X": {
+   "typ": "quote",
+   "n": 51428,
+   "treffer": 0.2575056389515439,
+   "quote": 3.7473255813953488,
+   "roi": -0.07674749163879599,
+   "von": -0.09065194868447868,
+   "bis": -0.0628430345931133,
+   "summe": -3946.97,
+   "erste": {
+    "n": 28729,
+    "treffer": 0.25820599394340216,
+    "quote": 3.7638518570085977,
+    "roi": -0.06998920950955481,
+    "von": -0.08870742459034203,
+    "bis": -0.05127099442876759,
+    "summe": -2010.72
+   },
+   "zweite": {
+    "n": 22699,
+    "treffer": 0.2566192343275034,
+    "quote": 3.726409092911582,
+    "roi": -0.08530111458654566,
+    "von": -0.10606558583591177,
+    "bis": -0.06453664333717954,
+    "summe": -1936.25
+   },
+   "status": "nicht bestätigt"
+  },
+  "SIEG:a": {
+   "typ": "quote",
+   "n": 51427,
+   "treffer": 0.3024870204367356,
+   "quote": 3.799842884088125,
+   "roi": -0.11637350030139809,
+   "von": -0.12978432657642386,
+   "bis": -0.10296267402637231,
+   "summe": -5984.74,
+   "erste": {
+    "n": 28729,
+    "treffer": 0.30182046016220543,
+    "quote": 3.8459800201886596,
+    "roi": -0.11311775557798741,
+    "von": -0.1313098089307993,
+    "bis": -0.0949257022251755,
+    "summe": -3249.76
+   },
+   "zweite": {
+    "n": 22698,
+    "treffer": 0.30333068992862805,
+    "quote": 3.7414468235086793,
+    "roi": -0.1204943166798837,
+    "von": -0.14032039055215426,
+    "bis": -0.10066824280761313,
+    "summe": -2734.98
+   },
+   "status": "nicht bestätigt"
+  },
+  "DC:h": {
+   "typ": "quote",
+   "n": 50161,
+   "treffer": 0.6973545184505892,
+   "quote": 1.3721225653396063,
+   "roi": -0.08051972648073204,
+   "von": -0.08614516947220552,
+   "bis": -0.07489428348925856,
+   "summe": -4038.95,
+   "erste": {
+    "n": 27631,
+    "treffer": 0.6984184430530925,
+    "quote": 1.4265853570265283,
+    "roi": -0.05861894249212841,
+    "von": -0.06651221301109159,
+    "bis": -0.05072567197316522,
+    "summe": -1619.7
+   },
+   "zweite": {
+    "n": 22530,
+    "treffer": 0.6960497114957834,
+    "quote": 1.3053288948069242,
+    "roi": -0.10737905015534842,
+    "von": -0.11531214853759125,
+    "bis": -0.09944595177310558,
+    "summe": -2419.25
+   },
+   "status": "nicht bestätigt"
+  },
+  "DC:a": {
+   "typ": "quote",
+   "n": 50201,
+   "treffer": 0.5597099659369336,
+   "quote": 1.8380510348399435,
+   "roi": -0.07671102169279496,
+   "von": -0.084579902724941,
+   "bis": -0.06884214066064893,
+   "summe": -3850.97,
+   "erste": {
+    "n": 27654,
+    "treffer": 0.5597020322557316,
+    "quote": 1.8483094669848847,
+    "roi": -0.0709582700513488,
+    "von": -0.08161261202097782,
+    "bis": -0.0603039280817198,
+    "summe": -1962.28
+   },
+   "zweite": {
+    "n": 22547,
+    "treffer": 0.5597196966336985,
+    "quote": 1.8254690202687718,
+    "roi": -0.08376679824366878,
+    "von": -0.09543652166367454,
+    "bis": -0.07209707482366302,
+    "summe": -1888.69
+   },
+   "status": "nicht bestätigt"
+  },
+  "DC12": {
+   "typ": "quote",
+   "n": 33429,
+   "treffer": 0.7400759819318555,
+   "quote": 1.2513311795147926,
+   "roi": -0.07690268928176133,
+   "von": -0.08280011056847118,
+   "bis": -0.07100526799505148,
+   "summe": -2570.7799999999997,
+   "erste": {
+    "n": 26555,
+    "treffer": 0.7405761626812276,
+    "quote": 1.2488017322538127,
+    "roi": -0.07811975145923554,
+    "von": -0.084718605209349,
+    "bis": -0.07152089770912208,
+    "summe": -2074.47
+   },
+   "zweite": {
+    "n": 6874,
+    "treffer": 0.7381437299970904,
+    "quote": 1.2611027058481232,
+    "roi": -0.07220104742508,
+    "von": -0.08534234829236859,
+    "bis": -0.05905974655779142,
+    "summe": -496.30999999999995
+   },
+   "status": "nicht bestätigt"
+  },
+  "O05": {
+   "typ": "quote",
+   "n": 47663,
+   "treffer": 0.927490925875417,
+   "quote": 1.042261292826721,
+   "roi": -0.034692948408618814,
+   "von": -0.0371599506369806,
+   "bis": -0.03222594618025703,
+   "summe": -1653.5699999999986,
+   "erste": {
+    "n": 27206,
+    "treffer": 0.9253841064471072,
+    "quote": 1.046109314121885,
+    "roi": -0.033822318606189776,
+    "von": -0.03716921002685521,
+    "bis": -0.03047542718552435,
+    "summe": -920.169999999999
+   },
+   "zweite": {
+    "n": 20457,
+    "treffer": 0.9302928093073276,
+    "quote": 1.0371437649704258,
+    "roi": -0.0358508090140294,
+    "von": -0.03948764007244716,
+    "bis": -0.03221397795561164,
+    "summe": -733.3999999999994
+   },
+   "status": "nicht bestätigt"
+  },
+  "O15": {
+   "typ": "quote",
+   "n": 50343,
+   "treffer": 0.7540869634308642,
+   "quote": 1.271737679518503,
+   "roi": -0.04993723059809706,
+   "von": -0.05476803828661346,
+   "bis": -0.045106422909580654,
+   "summe": -2513.9900000000002,
+   "erste": {
+    "n": 27793,
+    "treffer": 0.7491454682833807,
+    "quote": 1.2822300579282553,
+    "roi": -0.04848415068542439,
+    "von": -0.05507483850049769,
+    "bis": -0.04189346287035108,
+    "summe": -1347.52
+   },
+   "zweite": {
+    "n": 22550,
+    "treffer": 0.7601773835920177,
+    "quote": 1.2588057649667406,
+    "roi": -0.051728159645232814,
+    "von": -0.05882246945661655,
+    "bis": -0.044633849833849076,
+    "summe": -1166.47
+   },
+   "status": "nicht bestätigt"
+  },
+  "O25": {
+   "typ": "quote",
+   "n": 51433,
+   "treffer": 0.5208718138160325,
+   "quote": 1.8640003499698639,
+   "roi": -0.057973091206035034,
+   "von": -0.06601760867203041,
+   "bis": -0.04992857374003966,
+   "summe": -2981.73,
+   "erste": {
+    "n": 28707,
+    "treffer": 0.5144738217159578,
+    "quote": 1.8629201936809836,
+    "roi": -0.06669348939283101,
+    "von": -0.07744272022952345,
+    "bis": -0.05594425855613857,
+    "summe": -1914.57
+   },
+   "zweite": {
+    "n": 22726,
+    "treffer": 0.5289536214027986,
+    "quote": 1.8653647804277038,
+    "roi": -0.04695766962949926,
+    "von": -0.05908479672622752,
+    "bis": -0.034830542532771,
+    "summe": -1067.16
+   },
+   "status": "nicht bestätigt"
+  },
+  "U25": {
+   "typ": "quote",
+   "n": 51433,
+   "treffer": 0.4791281861839675,
+   "quote": 2.0040516788832075,
+   "roi": -0.07621021523146618,
+   "von": -0.08481328083035053,
+   "bis": -0.06760714963258183,
+   "summe": -3919.7200000000003,
+   "erste": {
+    "n": 28707,
+    "treffer": 0.4855261782840422,
+    "quote": 1.9732479882955376,
+    "roi": -0.07214372801058976,
+    "von": -0.08349759963060877,
+    "bis": -0.06078985639057075,
+    "summe": -2071.03
+   },
+   "zweite": {
+    "n": 22726,
+    "treffer": 0.47104637859720144,
+    "quote": 2.0429622458857697,
+    "roi": -0.08134691542726392,
+    "von": -0.09451501955848644,
+    "bis": -0.0681788112960414,
+    "summe": -1848.69
+   },
+   "status": "nicht bestätigt"
+  },
+  "BTTS": {
+   "typ": "quote",
+   "n": 50766,
+   "treffer": 0.538352440609857,
+   "quote": 1.7811334357640942,
+   "roi": -0.05464602292873182,
+   "von": -0.062388929923807394,
+   "bis": -0.04690311593365625,
+   "summe": -2774.16,
+   "erste": {
+    "n": 28184,
+    "treffer": 0.5307976156684644,
+    "quote": 1.7995401646324158,
+    "roi": -0.05684643769514618,
+    "von": -0.0673502564780809,
+    "bis": -0.04634261891221147,
+    "summe": -1602.16
+   },
+   "zweite": {
+    "n": 22582,
+    "treffer": 0.547781418829156,
+    "quote": 1.7581604817996634,
+    "roi": -0.05189974315826765,
+    "von": -0.06335112740431215,
+    "bis": -0.040448358912223155,
+    "summe": -1172.0
+   },
+   "status": "nicht bestätigt"
+  },
+  "H1O05": {
+   "typ": "quote",
+   "n": 50740,
+   "treffer": 0.7073512022073315,
+   "quote": 1.3625780449349627,
+   "roi": -0.04159893575088686,
+   "von": -0.04701241368197305,
+   "bis": -0.036185457819800676,
+   "summe": -2110.7299999999996,
+   "erste": {
+    "n": 28181,
+    "treffer": 0.7060075937688514,
+    "quote": 1.372379972321777,
+    "roi": -0.03555019339271139,
+    "von": -0.04286988725889961,
+    "bis": -0.02823049952652317,
+    "summe": -1001.8399999999998
+   },
+   "zweite": {
+    "n": 22559,
+    "treffer": 0.7090296555698391,
+    "quote": 1.350333348109402,
+    "roi": -0.04915510439292521,
+    "von": -0.05719449771356342,
+    "bis": -0.041115711072287,
+    "summe": -1108.8899999999999
+   },
+   "status": "nicht bestätigt"
+  },
+  "H1O15": {
+   "typ": "quote",
+   "n": 50741,
+   "treffer": 0.3472142843065765,
+   "quote": 2.722068544175322,
+   "roi": -0.0837949587118898,
+   "von": -0.09496780670819639,
+   "bis": -0.07262211071558321,
+   "summe": -4251.84,
+   "erste": {
+    "n": 28182,
+    "treffer": 0.3447235824285005,
+    "quote": 2.7658956071251155,
+    "roi": -0.07197572918884394,
+    "von": -0.08721666124683974,
+    "bis": -0.05673479713084814,
+    "summe": -2028.42
+   },
+   "zweite": {
+    "n": 22559,
+    "treffer": 0.35032581231437565,
+    "quote": 2.6673172569706103,
+    "roi": -0.09856021986790195,
+    "von": -0.1149607480784179,
+    "bis": -0.082159691657386,
+    "summe": -2223.42
+   },
+   "status": "nicht bestätigt"
+  },
+  "H1U05": {
+   "typ": "quote",
+   "n": 50740,
+   "treffer": 0.2926487977926685,
+   "quote": 3.0467668506109575,
+   "roi": -0.13656503744580215,
+   "von": -0.14846391268626408,
+   "bis": -0.12466616220534021,
+   "summe": -6929.31,
+   "erste": {
+    "n": 28181,
+    "treffer": 0.29399240623114864,
+    "quote": 3.0133831304779815,
+    "roi": -0.13801426493027216,
+    "von": -0.1538574782362154,
+    "bis": -0.12217105162432891,
+    "summe": -3889.38
+   },
+   "zweite": {
+    "n": 22559,
+    "treffer": 0.2909703444301609,
+    "quote": 3.088470233609646,
+    "roi": -0.13475464337958243,
+    "von": -0.15277051352730303,
+    "bis": -0.11673877323186183,
+    "summe": -3039.93
+   },
+   "status": "nicht bestätigt"
+  },
+  "WTN:h": {
+   "typ": "quote",
+   "n": 41788,
+   "treffer": 0.2335598736479372,
+   "quote": 4.373731454005935,
+   "roi": -0.15802766344405092,
+   "von": -0.174161471246512,
+   "bis": -0.14189385564158985,
+   "summe": -6603.66,
+   "erste": {
+    "n": 23338,
+    "treffer": 0.2366955180392493,
+    "quote": 4.295533464735624,
+    "roi": -0.1564911303453595,
+    "von": -0.1779880959825167,
+    "bis": -0.1349941647082023,
+    "summe": -3652.19
+   },
+   "zweite": {
+    "n": 18450,
+    "treffer": 0.22959349593495934,
+    "quote": 4.472646612466125,
+    "roi": -0.15997127371273712,
+    "von": -0.1843829721524635,
+    "bis": -0.13555957527301074,
+    "summe": -2951.47
+   },
+   "status": "nicht bestätigt"
+  }
+ },
+ "abzug": {
+  "Sieg / Remis / Sieg": 0.08338640583395095,
+  "Over / Under 2.5": 0.06958470183078304,
+  "BTTS Ja / Nein": 0.07626173043435686
+ }
+}
