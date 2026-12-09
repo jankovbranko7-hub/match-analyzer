@@ -74,5 +74,10 @@ Jede Zeile von `topf.py --liste` nennt die Saison-ID des Spiels. Welche Ligen ve
   je Tor), ist die Anzahl der Einträge die Torzahl.
 - **Playoffs:** In Ligen mit Playoffs (z. B. MLS) zählt FootyStats sie mit; die Gegenprobe gegen die
   Tabelle von API-Football meldet dann Abweichungen.
-- **API-Football, Trainer:** führt oft mehrere offene Einträge je Verein und nennt vereinzelt den
-  falschen Trainer; Trainer und Amtsantritt über die Länderquellen prüfen.
+- **Europapokal, Zuordnung und Gegnerplatz:** FootyStats nennt als Land „Europe“, API-Football „World“ –
+  `topf.py` behandelt beide als dasselbe. FootyStats führt dort keinen Tabellenplatz (überall 0); der
+  Platz der Gegner kommt aus der Tabelle von API-Football, zugeordnet über die Anstoßzeit der Spiele.
+- **xG aus zwei Quellen:** `fixtures/statistics` von API-Football nennt `expected_goals`; die Werte
+  weichen von FootyStats oft ab. `ergebnis.py` zeigt beide.
+- **API-Football, Ausfälle:** „Missing Fixture“ traf am 08.12.2026 in 66 von 68 Fällen zu,
+  „Questionable“ in 8 von 14.

@@ -18,7 +18,7 @@ News · unklar; bei richtigem Tipp: Bild traf zu · Glück. „offen“ = noch n
 |---|---|---|---|---|---|---|---|---|
 | 1 | Troyes – Lyon (8548713) | Under 2.5 | 1,91 (52 %) | knapper Tipp; steht auf Toren, nicht auf xG; nur 6 Auswärtsspiele Lyons | bestätigt mit Korrekturen · gerecht: ja | 1:2 · xG 1,8 : 1,22 · SoT 5 : 4 | **falsch** | Bild falsch → Lehre 1 |
 | 2 | Rennes – Brest (8548721) | BTTS Ja | 1,5 (67 %) | Brests Abwehr zuletzt echt stabil; Aufstellungen nicht amtlich; Prüfung fehlt | nicht abgeschlossen (Limit) | 4:3 · xG 2,11 : 1,17 · SoT 8 : 3 | richtig | Bild traf zu |
-| 3 | Marseille – Nice (8548747) | Over 2.5 | 1,61 (62 %) | Torprofil widersprüchlich; Marseille trifft über xG; BTTS Ja knapp dahinter | bestätigt mit Korrekturen · Markt gerecht, ⚠️ nachgesetzt | 1:0 · xG 1,97 : 1,27 · SoT 5 : 4 | **falsch** | Bild richtig – Ergebnis gegen die Chancen (am 07.12. berichtigt) |
+| 3 | Marseille – Nice (8548747) | Over 2.5 | 1,61 (62 %) | Torprofil widersprüchlich; Marseille trifft über xG; BTTS Ja knapp dahinter | bestätigt mit Korrekturen · Markt gerecht, ⚠️ nachgesetzt | 1:0 · xG 1,97 : 1,27 · SoT 5 : 4 | **falsch** | unklar (am 09.12. berichtigt: die zwei xG-Quellen widersprechen sich; vorher „Bild richtig – Ergebnis gegen die Chancen“) |
 | 4 | Schalke – Dortmund (8572550) | BTTS Nein | 2,2 (45 %) | Schalke trifft unter seinen xG; nur 5 Heimspiele; Dortmund neu ohne Svensson | bestätigt mit Korrekturen · gerecht: ja | 0:1 · xG 1,43 : 1,4 · SoT 3 : 2 | richtig | Bild traf zu |
 | 5 | Elversberg – Stuttgart (8572546) | Over 2.5 | 1,32 (76 %) | Torprofil widersprüchlich (Stuttgart auswärts Over 50 %, L6 Under 67 %); Prüfung fehlt | nicht abgeschlossen (Limit) | 5:2 · xG 2,51 : 2,06 · SoT 10 : 4 | richtig | Bild traf zu |
 
@@ -40,6 +40,7 @@ Auswertung (06.12.2026, 21:50 UTC; Nr. 3 war bei FootyStats noch nicht als beend
 - **Nr. 5 – richtig, Bild traf zu.** Offenes Spiel auf beiden Seiten (xG 2,51 : 2,06, Schüsse 24 : 21); Elversberg traf früh (13., 19., 41.), Gegentore spät (74., 76.). Der Tipp stand auf den xG gegen die jüngsten Torquoten – die xG behielten recht.
 - **Nr. 3 – falsch, Bild falsch** (Nachtrag 06.12.2026, 22:15 UTC; FootyStats führte das Spiel noch nicht als beendet, Endstand und Spieldaten deshalb von API-Football, Spiel 1552839 – die xG dort stammen aus einem anderen Modell als die im Topf; mit FootyStats nachzuprüfen, sobald das Spiel dort beendet ist). Endstand 1:0, das Tor in der 90+4. Minute; xG 1,96 : 0,88 (zusammen 2,84, berechnet), Schüsse aufs Tor 5 : 4, Schüsse 19 : 12. Nicht zugetroffen hat der Satz „offen in beide Richtungen“ und „Marseille lässt zu Hause so viel zu“: Nice kam nur auf xG 0,88 und 4 Schüsse aufs Tor, wo der Topf für Marseilles Heimspiele xG dagegen 2,01 und 7 Schüsse aufs Tor gegen zeigte. Dazu kam Abschlussschwäche: Marseille machte 1 Tor aus xG 1,96. Im Topf stand es dagegen: Marseille traf zu Hause weit über seinen xG (2,5 Tore bei xG 1,5), die xG der passenden Spalten lagen zusammen (3,06, berechnet) nur am Ligaschnitt von 2,94 Toren, Marseille L10 Over 2.5 40 %, Nice auswärts 2,4 Tore beider Teams pro Spiel, Nice ohne Diop; der Wert xG dagegen 2,01 stand auf 6 Heimspielen. Die erste Fassung der Analyse hatte das ohne ⚠️ gelassen; der Prüf-Agent hat es beanstandet, das ⚠️ wurde vor dem Anpfiff gesetzt und saß richtig.
 - **Nr. 3 – Berichtigung (07.12.2026, 09:46 UTC, mit FootyStats nachgeprüft).** FootyStats führt das Spiel jetzt als beendet: 1:0, xG 1,97 : 1,27 (zusammen 3,24, berechnet), Schüsse aufs Tor 5 : 4, Schüsse 19 : 12. Die Einordnung vom 06.12. („Bild falsch“) stand auf den xG von API-Football (0,88 für Nice) – einem anderen Modell als dem des Topfs. Nach den xG des Topf-Modells hatte das Spiel die Chancen, die das Bild beschrieb (3,24 gegen 3,06 aus den passenden Spalten); gefallen ist ein Tor, in der 90+4. Minute. Neue Einordnung: **Bild richtig – Ergebnis gegen die Chancen.** Daraus wird nichts gelernt; Lehre 2 ist gestrichen. Festgehalten für die Auswertung: Spieldaten zur Einordnung nur von FootyStats nehmen – ist das Spiel dort noch nicht beendet, bleibt die Einordnung offen.
+- **Nr. 3 – zweite Berichtigung (09.12.2026, Regel „Pech nur, wenn beide xG-Quellen es zeigen“).** FootyStats: xG 1,97 : 1,27 (zusammen 3,24, berechnet) – über dem Ligaschnitt von 2,94 Toren. API-Football (Spiel 1552839): xG 1,89 : 0,82 (zusammen 2,71, berechnet) – darunter. Die beiden Quellen widersprechen sich genau in dem Punkt, auf dem der Tipp stand (viele Chancen): Einordnung **unklar**. Gelernt wird daraus nichts; Lehre 2 bleibt gestrichen.
 
 ## 2026-12-07 · Batch 2
 
@@ -163,3 +164,22 @@ Wird mit jeder Auswertung fortgeschrieben. Stand 09.12.2026, nach Batch 1, 3 und
 - **Alle Tipps:** 15, davon 9 richtig · Bilanz −0,84 Einheiten.
 - **Freigegebene Tipps (ohne ⚠️):** 1, davon 0 richtig · Bilanz −1.
 - **Tipps mit ⚠️:** 14, davon 9 richtig · Bilanz +0,16.
+
+**Nachtrag 09.12.2026 – zweite xG-Quelle.** Seit dem 09.12. liest die Auswertung die xG aus zwei Quellen
+(FootyStats und API-Football); „Bild richtig – Ergebnis gegen die Chancen“ gilt nur, wenn beide es zeigen.
+Die sechs falschen Tipps und der Glückstreffer nachgeprüft (Summen berechnet):
+
+| Batch · Nr. | Spiel | Tipp | xG FootyStats (Summe) | xG API-Football (Summe) | Liga Ø Tore | Einordnung bisher | Einordnung jetzt |
+|---|---|---|---|---|---|---|---|
+| 1 · 1 | Troyes – Lyon | Under 2.5 | 1,8 : 1,22 (3,02) | 1,57 : 1,55 (3,12) | 2,94 | Bild falsch | Bild falsch – beide Quellen über dem Ligaschnitt |
+| 1 · 3 | Marseille – Nice | Over 2.5 | 1,97 : 1,27 (3,24) | 1,89 : 0,82 (2,71) | 2,94 | Bild richtig – Ergebnis gegen die Chancen | **unklar** – eine Quelle darüber, eine darunter |
+| 3 · 1 | Aston Villa – PSG | Over 2.5 | 2,25 : 1,26 (3,51) | 1,86 : 1,86 (3,72) | 3,34 | Bild richtig – Ergebnis gegen die Chancen | bleibt – beide darüber |
+| 3 · 4 | Roma – Sporting CP | Over 2.5 | 1,42 : 1,35 (2,77) | 0,94 : 1,41 (2,35) | 3,34 | Bild falsch | Bild falsch – beide klar darunter |
+| 3 · 5 | Manchester United – RB Leipzig | Over 2.5 | 1,08 : 2,75 (3,83) | 1,26 : 2,32 (3,58) | 3,34 | Bild richtig – Ergebnis gegen die Chancen | bleibt – beide darüber |
+| 4 · 3 | Queens Park Rangers – Wolverhampton | BTTS Ja | 1,38 : 1,34 (2,72) | 1,5 : 1,05 (2,55) | 2,85 | Bild richtig – Ergebnis gegen die Chancen | bleibt – in beiden Quellen hatte QPR (ohne Tor) die Chancen für ein Tor |
+| 4 · 1 | Blackburn Rovers – Norwich City | Over 2.5 (richtig) | 1,01 : 1,11 (2,12) | 0,83 : 1,15 (1,98) | 2,85 | Glück | Glück – beide klar darunter |
+
+Stand der falschen Tipps damit: 6, davon 3 Pech, 2 Bild falsch, 1 unklar (vorher 4 Pech, 2 Bild falsch).
+In 6 der 15 Spiele lag nach den beiden Quellen eine andere Seite nach xG vorn (Schalke – Dortmund,
+Aston Villa – PSG, AEK Athens – Galatasaray, Napoli – Club Brugge, Roma – Sporting CP, Millwall – Sheffield
+United); bei Elversberg – Stuttgart nennt API-Football 4,58 : 3,28 gegen 2,58 : 2,06 bei FootyStats.

@@ -19,8 +19,7 @@ vertauschen, so wenige Abrufe wie nötig, keine Abrufe doppelt. Antworte auf Deu
 ## Auftrag A – News (vor der Analyse)
 
 Du bekommst die Pfade der Töpfe (`.md` und `.json`) aller Spiele des Batches. Im Topf stehen schon die
-Ausfälle laut API-Football, die Kadertabelle mit Rang und Minuten, der Trainer laut API-Football (nur
-eine Quelle – Trainer und Amtsantritt prüfst du an einer Länderquelle), Ruhetage und die Vorschau von
+Ausfälle laut API-Football, die Kadertabelle mit Rang und Minuten, Ruhetage und die Vorschau von
 Sports Mole – das wiederholst du nicht, du ergänzt es um den
 **Stand des Spieltags** aus dem Land des Wettbewerbs (Quellen: Tabelle am Ende des Topfs, aus
 `spielbild/quellen.md`), in der Landessprache, per Websuche oder direktem Abruf.
@@ -32,7 +31,16 @@ Bild verschieben“ in `SPIELBILD.md`):
    Aufstellung – daraus: Ist jeder der elf meistgenutzten Spieler erklärt (Elf, Bank, fehlt, offen)?
 2. Ausfälle und Rückkehrer unter den 16 meistgenutzten Spielern: bestätigt oder nicht, seit wann,
    **neu oder schon in den Daten**.
-3. Sperren, Trainerwechsel in dieser Saison, Rotation oder Schonung – nur, wenn eine Quelle sie nennt.
+3. Sperren, Rotation oder Schonung – nur, wenn eine Quelle sie nennt.
+
+Trainerwechsel und Wetter gehören nicht zum System: nicht recherchieren, nicht aufführen.
+
+**Status streng** (Abschnitt „News-Liste“ in `SPIELBILD.md`): „bestätigt“ nur aus erster Hand –
+Mitteilung oder amtliche Kaderliste des Vereins, Sperrliste oder Mitteilung von Liga oder Verband, oder
+die wörtlich zitierte Aussage des Trainers aus der Pressekonferenz vor diesem Spiel –, selbst gelesen,
+mit Datum, jünger als das letzte Spiel des Teams. Ein Suchauszug bestätigt nie; Presse-Vorschauen und
+Datenanbieter bestätigen auch zusammen nicht. Alles andere ist „gemeldet“ (oder „fraglich“,
+„widersprüchlich“). Bei einer Sperre gehört dazu, ob ein Einspruch läuft – dann „fraglich“.
 
 Sparsam: je Team die Vereinsquelle und ein bis zwei Presse-Quellen; eine dritte nur, wenn sich die
 ersten widersprechen. Keine Sammlung aller Vorschauen. Sperrt eine Seite den Abruf, nimm die nächste
@@ -40,9 +48,11 @@ Quelle; was offen bleibt, heißt „nicht prüfbar“. Nichts aus dem Gedächtni
 Ergebnis des heutigen Spiels.
 
 Schreib je Spiel die Datei `news_<FOOTYSTATS-ID>.md` in den Ordner der Töpfe: oben die Kurzfassung,
-dann die News-Liste als Tabelle (Team | Spieler/Thema | Aussage | Quelle, Datum, Adresse | Status |
-Gewicht | neu oder schon in den Daten) mit Status nach `SPIELBILD.md` und Gewicht aus der Kadertabelle
-des Topfs, dann die Aufstellungen mit Abgleich gegen die elf meistgenutzten Spieler, dann „nicht
+dann die News-Liste als Tabelle (Team | Spieler / Thema | Aussage | Quelle, Datum, Adresse | Status |
+Erwartung | Gewicht | neu oder schon in den Daten) mit Status nach `SPIELBILD.md`, Gewicht aus der
+Kadertabelle des Topfs und **Erwartung** in einem Wort – fehlt · spielt · Bank · offen (bei Themen ohne
+Spieler „–“); je Spieler eine Zeile, oder Namen durch Komma getrennt, wenn Aussage, Status und
+Erwartung für alle gleich sind. Die Spaltenköpfe genau so – ein Skript liest sie nach dem Spiel –, dann die Aufstellungen mit Abgleich gegen die elf meistgenutzten Spieler, dann „nicht
 prüfbar“. Andere Dateien änderst du nicht. Zurück gibst du nur: je Spiel fünf bis acht Zeilen
 Kurzfassung und den Pfad der Datei – nicht den Inhalt der Dateien.
 
@@ -77,7 +87,7 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
    Märkte von 1 bis 6, je mit der tragenden Zahl aus dem Topf (Feld und Spalte). Diese Rangfolge
    änderst du später nur, wenn eine geprüfte Meldung oder eine Zahl es verlangt – und sagst dann, warum.
    Wende dabei die vier Lesarten aus `spielbild/SPIELBILD.md` an (Abschnitt „Vier Lesarten aus den
-   eigenen Tipps“: jüngste Form der Abwehr in L5, beide Abwehrreihen zuletzt dicht, Quoten auf zwei,
+   eigenen Tipps“: jüngste Form der Abwehr in L5 (in Ligaspielen aus der Tabelle „nur dieser Wettbewerb“), beide Abwehrreihen zuletzt dicht, Quoten auf zwei,
    drei Spielen, gepaarte xG am Ligaschnitt).
    Sie steht unverändert im Bericht.
 1. **Identität.** Stimmen Heim, Gast, Datum, Anpfiff und Wettbewerb in Analyse und Topf überein? Sind
@@ -100,12 +110,13 @@ Trainer, Verletzungen oder Tabellen – dein Wissen ist älter als das Spiel.
    stimmen Spieler, Team, Aussage, Datum, Status, Gewicht und „neu oder schon in den Daten“, und fehlt
    eine Zeile, die das Bild verschiebt? Suche dann je Team **einmal** nach dem neuesten Stand: amtliche
    Aufstellung, falls inzwischen veröffentlicht, und eine **neuere** Meldung, die widerspricht
-   (Rückkehr, neue Verletzung, Sperre, Trainerwechsel). Hast du die News nicht selbst recherchiert
+   (Rückkehr, neue Verletzung, Sperre). Hast du die News nicht selbst recherchiert
    (neuer Agent nur für Auftrag B), öffne zu jeder tragenden Zeile die genannte Adresse und prüfe sie.
    Was du nicht prüfen konntest, nennst du so.
 5. **Vollständigkeit.** Ist jeder der elf meistgenutzten Spieler beider Teams erklärt (in der
    voraussichtlichen oder amtlichen Aufstellung, oder in der News-Liste)? Fehlt eine Sperre (gelbe
-   und rote Karten), ein Trainerwechsel, eine englische Woche? Ist ein Ausfall als „neu“ gewertet,
+   und rote Karten), eine englische Woche? Trägt eine Meldung den Status „bestätigt“, ohne aus erster
+   Hand zu stammen (Verein, Verband, Trainer wörtlich; kein Suchauszug)? Ist ein Ausfall als „neu“ gewertet,
    obwohl der Spieler seit Wochen fehlt – oder umgekehrt?
 6. **Spielbild.** Folgt jede der sieben Antworten aus den genannten Zahlen? Prüfe ausdrücklich:
    passende Spalte gegen Gesamtbild, Tore gegen xG, wenige Spiele, Stärke der Gegner in der Form.

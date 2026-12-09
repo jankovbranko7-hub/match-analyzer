@@ -88,9 +88,12 @@ API-Felder dazu):
 | Härte | Karten, Fouls |
 
 Dazu: die letzten zehn Ligaspiele je Team mit Gegner, Tabellenplatz des Gegners, Ergebnis, xG, Schüssen
-und Ballbesitz; alle Heim- und alle Auswärtsspiele der Saison mit Gegnerplatz und Ergebnis; die Bilanz gegen die obere und untere Tabellenhälfte; das Torniveau der Liga (laufende
+und Ballbesitz; die Tabelle „Letzte Spiele nur in diesem Wettbewerb“ (L10 / L6 / L5, aus der Spielliste
+berechnet: Tore, Gegentore, xG für und dagegen, Spiele zu null, ohne eigenes Tor, mit Over 2.5, mit BTTS);
+alle Heim- und alle Auswärtsspiele der Saison mit Gegnerplatz und Ergebnis; die Bilanz gegen die obere und untere Tabellenhälfte; das Torniveau der Liga (laufende
 Saison und Vorsaison) mit Ligaschnitt der Schüsse aufs Tor und der xG; die Tabelle; der direkte
-Vergleich (nur Kontext).
+Vergleich (nur Kontext). Führt FootyStats im Wettbewerb keinen Tabellenplatz (Europapokal), kommt der
+Platz der Gegner aus der Tabelle von API-Football – die Quelle steht an der Spielliste und der Bilanz.
 
 Lesart: xG und Schüsse aufs Tor gehen Toren und Gegentoren vor. Der Angriff zeigt
 sich schneller und beständiger als die Abwehr. Das Torniveau der Liga ist der Ausgangspunkt für
@@ -101,22 +104,31 @@ Teams deutlich auseinander, gleicht sich ein Teil davon eher aus. Werte auf weni
 
 Im Topf stehen je Team: Ausfälle laut API-Football, das **Gewicht** jedes
 Spielers (Position, Einsätze, Startelf, Ligaminuten und ihr Anteil, Tore, Vorlagen, Rang nach Minuten),
-die 16 meistgenutzten Spieler, die Aufstellung (sobald vorhanden) mit den fehlenden Stammkräften, der
-Trainer laut API-Football (nur eine Quelle – über die Presse prüfen), Ruhetage, Spiele der letzten 14
-und 30 Tage, die nächsten Spiele, Stadion, Schiedsrichter und die Sports-Mole-Vorschau im Wortlaut.
-Wetter steht nicht im Topf („fehlt“), solange es keine Länderquelle nennt.
+die 16 meistgenutzten Spieler, die Aufstellung (sobald vorhanden) mit den fehlenden Stammkräften,
+Ruhetage, Spiele der letzten 14 und 30 Tage, die nächsten Spiele, Stadion, Schiedsrichter und die
+Sports-Mole-Vorschau im Wortlaut. Trainerwechsel und Wetter gehören nicht zum System (Nutzer 09.12.):
+Sie werden weder recherchiert noch ins Bild gelesen.
 
 ### News-Liste
 
 Jede Meldung, die ins Bild einfließt, steht in der Analyse als Zeile:
 
-| Team | Spieler / Thema | Aussage | Quelle, Datum, Adresse | Status | Gewicht |
-|---|---|---|---|---|---|
+| Team | Spieler / Thema | Aussage | Quelle, Datum, Adresse | Status | Erwartung | Gewicht |
+|---|---|---|---|---|---|---|
+
+**Erwartung** – was die Meldung für dieses Spiel sagt, in einem Wort: **fehlt** · **spielt** (Startelf)
+· **Bank** · **offen**. Je Spieler eine Zeile (oder die Namen durch Komma getrennt, wenn Aussage, Status
+und Erwartung für alle gleich sind). Mit dieser Spalte gleicht `newscheck.py` nach dem Spiel jede
+Meldung mit der tatsächlichen Aufstellung ab.
 
 **Status:**
-- **bestätigt** – vom Verein, Trainer oder der Liga selbst, oder von zwei unabhängigen Quellen, davon
-  mindestens eine Presse- oder Vereinsquelle. Zwei Datenanbieter allein sind nicht unabhängig.
-- **gemeldet** – eine Quelle oder nur die Datenanbieter.
+- **bestätigt** – nur aus erster Hand (Nutzer 09.12.): Mitteilung oder amtliche Kaderliste des Vereins,
+  Sperrliste oder Mitteilung von Liga oder Verband, oder die wörtlich zitierte Aussage des Trainers
+  aus der Pressekonferenz vor diesem Spiel. Die Quelle wurde selbst gelesen, nennt ihr Datum und ist
+  jünger als das letzte Spiel des Teams. **Ein Suchauszug bestätigt nie**; mehrere Presse-Vorschauen
+  bestätigen auch zusammen nicht (sie schreiben voneinander ab), ebenso wenig die Datenanbieter.
+- **gemeldet** – alles andere: Presse-Vorschauen, Suchauszüge, Datenanbieter, eine Quelle ohne Datum
+  oder von vor dem letzten Spiel des Teams.
 - **fraglich** – die Quelle selbst ist unsicher („doubtful“, „Questionable“, „Einsatz offen“).
 - **widersprüchlich** – Quellen sagen Verschiedenes; beide nennen.
 
@@ -134,15 +146,9 @@ Jede Meldung, die ins Bild einfließt, steht in der Analyse als Zeile:
 - **Voraussichtliche Aufstellung:** Jede offene Position („A oder B“) ist eine eigene Meldung. Ein
   Stammspieler, der laut Quelle auf der Bank beginnt, zählt wie ein Ausfall mit Status „fraglich“.
   Nie schreiben, die Stammelf spiele, solange eine Quelle einen Zweikampf nennt.
-- **Trainerwechsel:** Die Saisonfelder beschreiben dann zum Teil eine andere Mannschaft. Der Topf nennt
-  den Amtsantritt nicht verlässlich (API-Football führt oft mehrere offene Einträge). Ob der Trainer in
-  dieser Saison gewechselt hat und seit wann, kommt aus den Länderquellen des News-Agenten, mit Datum und
-  Quelle; die Ligaspiele seitdem in der Spielliste gesondert lesen (Ergebnisse, Tore, xG – als
-  „berechnet“). Es sind wenige Spiele. Nennt keine Quelle den Amtsantritt, steht „fehlt“.
 - **Belastung und Rotation:** wenige Ruhetage, viele Spiele in 14 Tagen, ein wichtiges Spiel in den
   nächsten Tagen (Europapokal, Pokal). Rotation ist eine Vermutung, solange keine Quelle sie nennt.
 - **Lage in der Tabelle:** was für beide Teams auf dem Spiel steht – nur aus Tabelle und Quellen.
-- **Wetter und Platz** nur bei Auffälligem (starker Wind, Dauerregen, Kunstrasen).
 - Eine Meldung mit Status „gemeldet“ oder „fraglich“ darf das Bild färben, aber keinen Tipp allein tragen.
 
 ## Das Spielbild: sieben Fragen
@@ -192,7 +198,7 @@ auf Probe zu führen, sondern einzuführen. Sie gelten bei der Bewertung der sec
 dem Tipp, und werden qualitativ gelesen – am Ligaschnitt gemessen, ohne festen Grenzwert.
 
 1. **Jüngste Form der Abwehr.** Kassierte eine der beiden Abwehrreihen in den letzten fünf Spielen
-   kaum (Spalte L5, Gegentore pro Spiel – klar unter dem, was ein Team der Liga im Schnitt kassiert:
+   kaum (L5, Gegentore pro Spiel – klar unter dem, was ein Team der Liga im Schnitt kassiert:
    Liga Ø Tore geteilt durch 2, berechnet), steht das im Dagegen von Over 2.5 und BTTS Ja und wiegt
    so viel wie die Saisonspalte. Over 2.5 und BTTS Ja sind dann höchstens „trägt mit Vorbehalt“; wird
    einer von beiden trotzdem getippt, bekommt er ⚠️.
@@ -208,6 +214,12 @@ dem Tipp, und werden qualitativ gelesen – am Ligaschnitt gemessen, ohne festen
    der passenden Spalten **klar** über oder klar unter dem Ligaschnitt liegen. Liegen sie nah am
    Ligaschnitt, tragen die xG keinen der beiden Märkte: Over 2.5 und Under 2.5 sind dann höchstens
    „trägt mit Vorbehalt“; wird einer von beiden getippt, bekommt er ⚠️.
+
+**Welche L5 gilt** (Nutzer 09.12.): In Ligaspielen die Spalte L5 der Tabelle „Letzte Spiele nur in diesem
+Wettbewerb“ – ohne Pokal und Europapokal. Im Europapokal und im Pokal liegen die Spiele des Wettbewerbs
+Wochen auseinander; dort gilt die Spalte L5 der Teamfelder (`/lastx`, alle Wettbewerbe), und der Wert
+aus dem Wettbewerb steht daneben. Zeigen die beiden Werte in verschiedene Richtungen, steht das in der
+Zeile „Lesarten“.
 
 Die Fälle, aus denen die Lesarten stammen, stehen in `spielbild/lernliste.md` (Abschnitt „Muster“).
 Sie standen bei der Einführung auf 15 Spielen – deshalb zählt jede Auswertung je Lesart weiter mit, ob
@@ -298,7 +310,7 @@ Lesarten (Nutzer 09.12.). Sie werden je Spiel durchgegangen, wenn Tipp und ⚠�
 4. **„Knapper Tipp“ im ⚠️.** Heißt es in der Wahl „knapp“, „fast gleich“ oder „kein Markt dominiert“,
    steht „knapper Tipp“ im ⚠️.
 5. **Vier Lesarten angewandt.** In der Analyse steht die Zeile „Lesarten“: L5 Gegentore pro Spiel
-   beider Teams gegen den Ligaschnitt; welche Quoten der passenden Spalten nur auf zwei, drei Spielen
+   beider Teams (in Ligaspielen aus „nur dieser Wettbewerb“) gegen den Ligaschnitt; welche Quoten der passenden Spalten nur auf zwei, drei Spielen
    stehen; die gepaarten xG gegen den Ligaschnitt (klar darüber · nah · klar darunter). Was daraus
    folgt, steht in der Tabelle der sechs Märkte und, wo verlangt, im ⚠️.
 
@@ -383,7 +395,7 @@ News-Liste (Tabelle)
 Prüfung je Feldgruppe – Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Form und Gegner, News,
   Belastbarkeit – jeweils dafür / dagegen mit Feld und Zahl
 Spielbild (drei bis fünf Sätze)
-Lesarten: L5 Gegentore pro Spiel Heim / Gast gegen Ligaschnitt · Quoten auf wenigen Spielen: … ·
+Lesarten: L5 Gegentore pro Spiel Heim / Gast (nur dieser Wettbewerb; Europapokal: /lastx) gegen Ligaschnitt · Quoten auf wenigen Spielen: … ·
   gepaarte xG … gegen Liga Ø … (klar darüber / nah / klar darunter) – Rechnungen heißen „berechnet“
 Die sechs Märkte (Tabelle: Markt | dafür | dagegen | Einstufung)
 **Tipp:** Wettart (bei Siegwetten mit Team) – ein Satz mit den tragenden Zahlen
@@ -404,14 +416,21 @@ Am System selbst wird nur mit seiner Freigabe geändert.
 **Tipp-Protokoll.** Nach der Ausgabe eines Batches steht jeder Tipp in `spielbild/protokoll.md`:
 Datum, Batch · Nr., Spiel mit FootyStats-ID, Tipp, Quote des Tipps aus dem Topf mit der nötigen
 Trefferquote, ⚠️ mit Grund (oder „–“), Prüfung, dazu das Bild in
-einem Satz und die tragenden Zahlen mit dem wichtigsten Dagegen. Das Protokoll wird committet; der
+einem Satz und die tragenden Zahlen mit dem wichtigsten Dagegen – und die Zeile „Meldungen“: das Spiel
+bei API-Football (Kennung) und jede Meldung, auf der Bild oder Tipp stehen, als
+„Team | Spieler | Erwartung | Status“. Damit lässt sich der Abgleich mit der Aufstellung auch dann
+machen, wenn der Ordner `ausgabe/` nicht mehr da ist. Das Protokoll wird committet; der
 Ordner `ausgabe/` bleibt nicht erhalten.
 
 **Auswerten – je Batch, sofort.** Ein Batch wird ausgewertet, sobald alle seine Spiele beendet sind,
 ohne dass der Nutzer es sagen muss – spätestens zu Beginn des nächsten Batches, vor der neuen Analyse.
-`FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py ID="Tipp"@Quote …` holt je Spiel Endstand, Tore
-nach Minuten, xG, Schüsse, Schüsse aufs Tor, Ballbesitz, Elfmetertore und Platzverweise und sagt, ob
-der Tipp richtig war. Ergebnis, „Tipp richtig“ und Einordnung kommen ins Protokoll; im Chat steht die
+`FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py --ordner ausgabe/DATUM ID="Tipp"@Quote …` holt je
+Spiel Endstand, Tore nach Minuten, xG, Schüsse, Schüsse aufs Tor, Ballbesitz, Elfmetertore und
+Platzverweise und sagt, ob der Tipp richtig war; dazu die xG von API-Football als zweite Quelle (ohne
+Ordner: `ID,af=SPIEL="Tipp"@Quote` mit der Kennung aus dem Protokoll). `python3 spielbild/newscheck.py
+ausgabe/DATUM` gleicht die News-Liste und die Ausfall-Liste von API-Football mit den tatsächlichen
+Aufstellungen ab (ohne Ordner: `--af SPIEL "Team | Spieler | Erwartung | Status" …` aus der Zeile
+„Meldungen“ des Protokolls). Ergebnis, „Tipp richtig“ und Einordnung kommen ins Protokoll; im Chat steht die
 Auswertung als Tabelle (Nr. | Spiel | Tipp | Ergebnis | richtig? | Einordnung | Lehre auf Probe).
 Sagt der Nutzer „auswerten“ mit einem Zeitraum, wird dieser Zeitraum aus dem Protokoll zusammengefasst
 – nur Tipps dieses Systems. Die Trefferquote gilt den **freigegebenen Tipps** (ohne ⚠️); die Tipps
@@ -426,7 +445,8 @@ Bilanz ist Anzeige – aus ihr wird kein Tipp und keine Schwelle.
 **Fehlerforschung – sofort, zu jedem falschen Tipp.** In derselben Auswertung, mit Feld und Zahl:
 
 1. **Was zeigte das Spiel?** xG, Schüsse aufs Tor, Tore nach Minuten, Elfmeter, Platzverweise – xG und
-   Schüsse aufs Tor gehen dem Endstand vor, wie in der Analyse.
+   Schüsse aufs Tor gehen dem Endstand vor, wie in der Analyse. Die xG stehen aus **zwei Quellen** da
+   (FootyStats und API-Football); sie rechnen verschieden und weichen oft ab.
 2. **Welcher Satz des Bildes traf nicht zu?** Sieger, Zahl der Chancen, Tor der schwächeren Seite,
    Verlauf – gegen das Bild und die tragenden Zahlen aus dem Protokoll (und die Analyse, solange die
    Datei noch da ist).
@@ -435,7 +455,10 @@ Bilanz ist Anzeige – aus ihr wird kein Tipp und keine Schwelle.
 4. **Einordnung** – genau eine:
    - **Bild richtig – Ergebnis gegen die Chancen.** Das Spiel lief, wie das Bild sagte (z. B. Under
      getippt, wenige xG und wenige Schüsse aufs Tor, trotzdem drei Tore; Elfmeter, früher
-     Platzverweis, Eigentor). Daraus wird nichts gelernt.
+     Platzverweis, Eigentor). Daraus wird nichts gelernt. **Nur, wenn beide xG-Quellen es zeigen**
+     (Nutzer 09.12.); widersprechen sie sich in dem Punkt, auf dem das Bild stand (wer vorn lag, viele
+     oder wenige Chancen), ist die Einordnung „unklar“. Fehlt die zweite Quelle, steht „eine xG-Quelle“
+     dabei.
    - **Bild falsch.** Das Spiel war ein anderes als das beschriebene (z. B. Under getippt, aber viele
      xG und viele Schüsse aufs Tor auf beiden Seiten).
    - **News.** Eine Meldung war falsch, fehlte oder kam zu spät (z. B. ein Ausfall erst mit der
@@ -447,7 +470,14 @@ Bilanz ist Anzeige – aus ihr wird kein Tipp und keine Schwelle.
    wieder vorliegt.
 
 Ein **richtiger** Tipp bekommt „Bild traf zu“ oder „Glück“ (Tipp gewonnen, obwohl das Spiel anders lief
-als das Bild); „Glück“ wird wie ein falscher Tipp erforscht. Die Fehlerforschung macht die Sitzung
+als das Bild); „Glück“ wird wie ein falscher Tipp erforscht. Auch bei richtigen Tipps stehen beide
+xG-Quellen im Protokoll.
+
+**News gegen Aufstellung – bei jedem Tipp, ob richtig oder falsch** (Nutzer 09.12.). `newscheck.py`
+zeigt je Meldung, ob die Erwartung zutraf. Jede Meldung „trifft nicht zu“, auf der Bild oder Tipp
+standen, steht als „News falsch“ im Protokoll und wird wie ein falscher Tipp erforscht (welche Quelle,
+welcher Status, was hätte ihn verhindert) – auch wenn der Tipp gewonnen hat. Die Auswertung zählt je
+Status mit, wie oft die Erwartung zutraf (bestätigt · gemeldet · fraglich · API-Football). Die Fehlerforschung macht die Sitzung
 selbst, ohne Agenten.
 
 **Lernliste.** Fälle und Lehren auf Probe stehen in `spielbild/lernliste.md`. **Die Lernliste ist
@@ -479,7 +509,11 @@ nie ein fester Grenzwert.
 - **API-Football** meldet Ausfälle in kleinen Ligen lückenhaft. „Keine gemeldet“ heißt nicht „alle fit“.
 - **Länderquellen:** Manche Seiten sperren den direkten Abruf (kicker, L'Équipe, Transfermarkt);
   dann bleibt die Websuche. Was nicht gelesen werden konnte, steht als „fehlt“ in der Analyse.
-- **L10/L6/L5** aus `/lastx` zählen alle Wettbewerbe; die gezählten Zeilen und die Spielliste nur die Liga.
+- **L10/L6/L5** der Teamfelder aus `/lastx` zählen alle Wettbewerbe; die gezählten Zeilen, die Spielliste
+  und die Tabelle „Letzte Spiele nur in diesem Wettbewerb“ nur den Wettbewerb des Spiels.
+- **xG sind keine Messung:** FootyStats und API-Football wichen in den Spielen vom 08.12.2026 im Mittel
+  um 0,4 xG je Team ab, in 3 von 10 Spielen lag eine andere Seite vorn. Analyse und Tipp stehen auf
+  FootyStats; die Auswertung liest beide.
 - **Europapokal und Pokal:** Die Saisonspalten enthalten dort nur die Spiele dieses Wettbewerbs, oft
   nur wenige. Spalten ohne Spiele sind „fehlt“; das Bild steht dann auf wenigen Spielen.
 - **Spiel nicht in der Tagesliste:** `/todays-matches` ist unvollständig. Dann

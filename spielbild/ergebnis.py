@@ -5,18 +5,24 @@
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py 8548713="Under 2.5" 8572550="BTTS Nein"
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py 8548713="Under 2.5"@1,91   (mit Quote: Bilanz)
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py 8548713            (ohne Tipp: alle sechs Maerkte)
+    FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py --ordner ausgabe/2026-12-08 8566306="BTTS Ja"@1,7
+    FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py 8566306,af=1563313="BTTS Ja"@1,7   (Spiel bei API-Football von Hand)
 
 Je Spiel: Endstand, Pause, Tore nach Minuten, xG, Schuesse, Schuesse aufs Tor, Ballbesitz, Elfmetertore,
 Platzverweise - die Zahlen, mit denen das Spielbild nach dem Spiel verglichen wird. Die Einordnung
 (Bild richtig / Bild falsch / News) trifft nicht dieses Skript, sondern die Auswertung.
 
+Zweite xG-Quelle: Mit --ordner (dort liegt der Topf mit dem Spiel bei API-Football) oder mit ,af=SPIEL
+stehen die xG von API-Football neben denen von FootyStats, und das Skript sagt, ob beide Quellen dasselbe
+zeigen: welche Seite nach xG vorn lag und die Summe je Quelle. Die beiden Anbieter rechnen xG verschieden.
+
 Mit Quote (aus dem Protokoll) rechnet das Skript die Bilanz bei 1 Einheit je Tipp: richtig = Quote - 1,
 falsch = -1. Die Bilanz ist Anzeige, keine Schwelle.
 """
-import os, sys
+import glob, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from topf import fs, f, zahl, zeit  # noqa: E402
+from topf import af, fs, f, zahl, zeit, Quelle  # noqa: E402
 
 TIPPS = ['Heimsieg', 'Auswärtssieg', 'Over 2.5', 'Under 2.5', 'BTTS Ja', 'BTTS Nein']
 
@@ -52,7 +58,41 @@ def quote_zahl(q):
     return v
 
 
-def spiel(mid, tipp, quote=None):
+def af_spiel_aus_ordner(ordner, mid):
+    for p in glob.glob(os.path.join(ordner or '', f'{mid}_*.json')):
+        return (json.load(open(p, encoding='utf-8')).get('api_football') or {}).get('spiel_id')
+    return None
+
+
+def zweite_xg(fid, m):
+    """xG von API-Football neben FootyStats: zeigen beide Quellen dasselbe Spiel?"""
+    if not fid:
+        print("  Zweite xG-Quelle (API-Football): fehlt – Spiel nicht zugeordnet (--ordner oder ,af=SPIEL).")
+        return
+    try:
+        teams = af('fixtures/statistics', fixture=fid)['response']
+        werte = [next((float(s['value']) for s in t['statistics'] if s['type'] == 'expected_goals' and s['value'] is not None), None)
+                 for t in teams]
+    except (Quelle, ValueError):
+        werte = []
+    if len(werte) != 2 or None in werte:
+        print(f"  Zweite xG-Quelle (API-Football, Spiel {fid}): fehlt.")
+        return
+    a, b = zahl(m, 'team_a_xg'), zahl(m, 'team_b_xg')
+    zeile = f"  Zweite xG-Quelle (API-Football, Spiel {fid}): xG {f(werte[0])} : {f(werte[1])} ({teams[0]['team']['name']} – {teams[1]['team']['name']})"
+    if a is None or b is None or a < 0 or b < 0:
+        print(zeile + " · FootyStats-xG fehlt, kein Vergleich.")
+        return
+
+    def vorn(x, y):
+        return 'Heim' if x > y else 'Gast' if y > x else 'gleich'
+    print(zeile)
+    print(f"  Beide Quellen: vorn nach xG – FootyStats {vorn(a, b)}, API-Football {vorn(werte[0], werte[1])} "
+          f"({'gleich' if vorn(a, b) == vorn(werte[0], werte[1]) else 'VERSCHIEDEN'}) · "
+          f"Summe (berechnet) – FootyStats {f(round(a + b, 2))}, API-Football {f(round(werte[0] + werte[1], 2))}")
+
+
+def spiel(mid, tipp, quote=None, fid=None):
     """Gibt (richtig, Gewinn) zurück – None, wenn es keinen Tipp oder keinen Endstand gibt."""
     m = fs('match', match_id=mid)
     m = m[0] if isinstance(m, list) else m
@@ -70,6 +110,7 @@ def spiel(mid, tipp, quote=None):
     rot = [f"{seite} {c.get('time')}." for seite, k in (('Heim', 'team_a_card_details'), ('Gast', 'team_b_card_details'))
            for c in (m.get(k) or []) if 'yellow' != str(c.get('card_type', '')).lower()]
     print(f" ({', '.join(rot)})" if rot else '')
+    zweite_xg(fid, m)
     erg = maerkte(h, g)
     gewinn = None
     if tipp:
@@ -86,13 +127,23 @@ def spiel(mid, tipp, quote=None):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    ausgang = []
-    for arg in sys.argv[1:]:
-        mid, _, rest = arg.partition('=')
+    ausgang, args, ordner = [], sys.argv[1:], None
+    if '--ordner' in args:
+        i = args.index('--ordner')
+        ordner, args = args[i + 1], args[:i] + args[i + 2:]
+    for arg in args:
+        if ',af=' in arg.split('=', 1)[0] + '=':
+            kopf, _, rest = arg.partition(',af=')
+            fid, _, rest = rest.partition('=')
+            mid = kopf
+        else:
+            mid, _, rest = arg.partition('=')
+            fid = None
         tipp, _, q = rest.partition('@')
-        if not mid.isdigit():
-            sys.exit(f"„{arg}“: erwartet FOOTYSTATS-ID, ID=\"Tipp\" oder ID=\"Tipp\"@Quote.")
-        r = spiel(int(mid), tipp_name(tipp) if tipp else None, quote_zahl(q) if q else None)
+        if not mid.isdigit() or (fid is not None and not fid.isdigit()):
+            sys.exit(f"„{arg}“: erwartet FOOTYSTATS-ID, ID=\"Tipp\", ID=\"Tipp\"@Quote oder ID,af=SPIEL=\"Tipp\"@Quote.")
+        r = spiel(int(mid), tipp_name(tipp) if tipp else None, quote_zahl(q) if q else None,
+                  int(fid) if fid else af_spiel_aus_ordner(ordner, mid))
         if r:
             ausgang.append(r)
     mit_quote = [g for _, g in ausgang if g is not None]
