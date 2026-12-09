@@ -1,6 +1,7 @@
 # Änderungsverlauf
 
 ## 2026-12-09
+- **Batch ohne feste Größe** (Nutzer 09.12.: „Das Batch abändern, ich sende einfach Spiele 5-6 oder so auf einmal“). Ein Batch sind die Spiele einer Nachricht des Nutzers, in seiner Reihenfolge von 1 an nummeriert; vorher fest fünf. Es bleibt bei einem einzigen Agenten je Batch für News und Prüfung.
 - **Vier Lesarten eingeführt** (Nutzer 09.12.: „Nicht auf Probe sondern einführen jetzt“). Die vier Muster aus der Mustersuche über die ersten 15 Tipps gelten ab sofort bei der Bewertung der sechs Märkte (`SPIELBILD.md`, Abschnitt „Vier Lesarten aus den eigenen Tipps“), im ⚠️, in der Abgabe-Liste (Punkt 5, Zeile „Lesarten“ in der Analyse) und beim Prüf-Agenten. Fälle bei der Einführung: (1) Tor-Tipp bei einer zuletzt dichten Abwehr – 4 von 8 richtig, ohne diese Lage 4 von 5; (2) beide Abwehrreihen zuletzt dicht – 4 von 7 Spielen mit höchstens zwei Toren, sonst 2 von 8; (3) Europapokal, Over 2.5 100 % auf 2 Spielen – 3 von 6 Spielen mit höchstens zwei Toren, bei 100 % auf beiden Seiten 2 von 2; (4) gepaarte xG klar ab vom Ligaschnitt – in 5 von 6 Spielen lag die Chancenzahl auf derselben Seite, nah am Ligaschnitt in 4 von 9. Der Nutzer wurde darauf hingewiesen, dass 15 Spiele das nicht belegen; die Regel „mindestens drei Fälle aus verschiedenen Batches“ für Vorschläge ist für diese vier auf sein Verlangen übergangen. Jede Auswertung zählt je Lesart weiter mit.
 
 Nutzer 09.12.: „Ja“ auf den Vorschlag nach der Auswertung der ersten 15 Tipps (Batch 1, 3, 4).

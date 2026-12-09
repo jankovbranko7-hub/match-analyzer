@@ -26,17 +26,19 @@ entsteht. Ist er es nicht, wird der Tipp neu gewählt und noch einmal geprüft.
 
 **Ein einziger Agent je Batch – für News und Prüfung derselbe** (Nutzer 06.12.: „je Batch der 5 Spiele
 ein einziger Prüf-Agent – es soll das Limit nicht extrem auslasten“; „News soll auch nur derselbe
-1 Agent je Batch arbeiten“). `spielbild-pruefer` recherchiert erst die News für alle fünf Spiele
-(Auftrag A, vor der Analyse) und wird nach den fünf Analysen fortgesetzt und prüft sie nacheinander
+1 Agent je Batch arbeiten“). `spielbild-pruefer` recherchiert erst die News für alle Spiele des Batches
+(Auftrag A, vor der Analyse) und wird nach den Analysen fortgesetzt und prüft sie nacheinander
 (Auftrag B). Nie ein Agent je Spiel, nie ein zweiter Agent daneben.
 
 **Fest:** keine Schwellen, keine Backtests, keine Zahl und kein Wissen über Kader, Trainer oder
 Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“. Am System wird nur etwas geändert,
 wenn der Nutzer es verlangt.
 
-**Spiele kommen als Batch:** je Analyse ein Batch mit 5 Spielen, nummeriert. Jedes Spiel heißt
-„Batch X · Nr. Y“ – nichts vertauschen. Im Chat: Übersicht (Spiel | Tipp | Quote (nötig) | ⚠️ Gefahr | Prüfung) mit
-fünf Tipps und die Liste der freigegebenen Tipps; die vollständige Analyse je Spiel als Datei.
+**Spiele kommen als Batch:** Ein Batch sind die Spiele, die der Nutzer in einer Nachricht schickt – so
+viele, wie er schickt, meist fünf oder sechs (Nutzer 09.12.: „ich sende einfach Spiele 5-6 oder so auf
+einmal“), in seiner Reihenfolge von 1 an nummeriert. Jedes Spiel heißt „Batch X · Nr. Y“ – nichts
+vertauschen. Im Chat: Übersicht (Spiel | Tipp | Quote (nötig) | ⚠️ Gefahr | Prüfung) mit einem Tipp je
+Spiel und die Liste der freigegebenen Tipps; die vollständige Analyse je Spiel als Datei.
 
 **Quote, Abgabe-Liste, schlankere Prüfung** (Nutzer 09.12.: „Ja“ auf den Vorschlag): Unter jedem Tipp
 und im Protokoll stehen die Quote aus dem Topf und die nötige Trefferquote (100 / Quote) – nur Anzeige,
