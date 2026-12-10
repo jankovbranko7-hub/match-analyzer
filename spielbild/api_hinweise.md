@@ -81,3 +81,12 @@ Jede Zeile von `topf.py --liste` nennt die Saison-ID des Spiels. Welche Ligen ve
   weichen von FootyStats oft ab. `ergebnis.py` zeigt beide.
 - **API-Football, Ausfälle:** „Missing Fixture“ traf am 08.12.2026 in 66 von 68 Fällen zu,
   „Questionable“ in 8 von 14.
+
+## Quoten
+
+- FootyStats führt je Spiel nur die **aktuelle** Quote (`odds_ft_1`, `odds_ft_over25`, `odds_btts_yes` …,
+  dazu `odds_comparison` je Buchmacher) – keine Eröffnungsquote und keinen Verlauf. Nach dem Spiel bleibt
+  die letzte Quote vor dem Anpfiff im Datensatz stehen; `ergebnis.py` zeigt sie neben der Quote bei der Abgabe.
+- API-Football (`/odds?fixture=`) liefert ebenfalls nur den aktuellen Stand mit Zeitstempel (`update`).
+- Die Bewegung seit dem ersten Topf entsteht deshalb im eigenen Ordner: Wird ein Topf neu gebaut, hebt
+  `topf.py` die Quoten des ersten Topfs in der `.json` auf (`markt_erster_topf`).

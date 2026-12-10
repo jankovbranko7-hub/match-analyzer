@@ -53,6 +53,17 @@ jetzt“): Bei den sechs Märkten gelten die vier Lesarten aus `SPIELBILD.md` �
 tragen Over oder Under nur klar ab vom Ligaschnitt. Qualitativ gelesen, ohne Grenzwert. Jede
 Auswertung zählt je Lesart weiter mit; gestrichen wird nur mit dem Ja des Nutzers.
 
+**Fünf Lesarten aus den Büchern, Preis-Vermerk, Bilanz aufgeschlüsselt** (Nutzer 09.12., zu drei
+vorgelegten Wett-Ratgebern: „Führe alle Punkte ins vorhanden Spiel Bild System ein … bis auf Geld und
+Auswahl“): Übernommen sind die Denkweisen, nie die Grenzwerte der Bücher. Vor dem Tipp gelten zusätzlich
+die Lesarten 5 bis 9 aus `SPIELBILD.md` – BTTS und Over als zwei Fragen (Ergebnisbild), Schnitt ohne
+das eine hohe Ergebnis, deutliche Niederlage mit oder ohne Stammkräfte, Rückkehrer nach langer Pause
+zählt nicht sofort voll, geht es für ein Team noch um etwas. Qualitativ, ohne Grenzwert; jede
+Auswertung zählt sie mit. Unter dem Tipp steht der Preis-Vermerk (gedeckt · knapp · nicht gedeckt ·
+nicht lesbar) und, wo messbar, die Quotenbewegung – beides nur Anzeige wie die Quote. Jede Auswertung
+zeigt die Bilanz je Wettart und je Liga (`spielbild/bilanz.py`, nur eigene Tipps); daraus wird keine
+Auswahl von Ligen und kein Tipp. Geldregeln und Liga-Auswahl gehören nicht zum System.
+
 **News streng, Abgleich nach dem Spiel, zwei xG-Quellen** (Nutzer 09.12.: „Noch offen alles ja“):
 „Bestätigt“ ist eine Meldung nur aus erster Hand (Verein, Verband, Trainer wörtlich aus der
 Pressekonferenz vor dem Spiel), selbst gelesen und mit Datum – ein Suchauszug bestätigt nie. Jede
@@ -67,8 +78,8 @@ dem Anpfiff (die Tipps werden vorher abgegeben).
 
 **Auswerten – je Batch, sofort** (Nutzer 06.12.): Jeder Tipp kommt nach der Ausgabe in
 `spielbild/protokoll.md`. Sobald alle Spiele eines Batches beendet sind – spätestens vor dem nächsten
-Batch –, wird er ausgewertet (`spielbild/ergebnis.py`, `spielbild/newscheck.py`), ohne dass der Nutzer
-es sagen muss. „Auswerten“
+Batch –, wird er ausgewertet (`spielbild/ergebnis.py`, `spielbild/newscheck.py`, `spielbild/bilanz.py`),
+ohne dass der Nutzer es sagen muss. „Auswerten“
 mit Zeitraum fasst das Protokoll zusammen – nur Tipps dieses Systems. Die Trefferquote gilt den
 freigegebenen Tipps (ohne ⚠️); die Tipps mit ⚠️ stehen getrennt daneben.
 

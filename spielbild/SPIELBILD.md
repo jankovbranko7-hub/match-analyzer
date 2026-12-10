@@ -71,7 +71,8 @@ Aufstellungen gibt es erst rund eine Stunde vor Anpfiff – steht in der Analyse
   sind Gegenprobe, nie Grundlage. Weicht der Tipp deutlich vom Markt ab, steht in der Analyse, warum.
   Die Quote des Tipps und die nötige Trefferquote (100 / Quote, berechnet) stehen als **Anzeige** unter
   dem Tipp und im Protokoll (Nutzer 09.12.). Sie zeigen, was der Preis verlangt; sie ändern weder den
-  Tipp noch das ⚠️ und sind keine Schwelle.
+  Tipp noch das ⚠️ und sind keine Schwelle. Dasselbe gilt für den Preis-Vermerk und die Quotenbewegung
+  (Abschnitt „Preis und Quotenbewegung“).
 
 ## Der Daten-Topf: was gelesen wird
 
@@ -95,6 +96,13 @@ Saison und Vorsaison) mit Ligaschnitt der Schüsse aufs Tor und der xG; die Tabe
 Vergleich (nur Kontext). Führt FootyStats im Wettbewerb keinen Tabellenplatz (Europapokal), kommt der
 Platz der Gegner aus der Tabelle von API-Football – die Quelle steht an der Spielliste und der Bilanz.
 
+Seit dem 09.12.2026 dazu, je Team in denselben sechs Spalten: das **Ergebnisbild** (gezählt aus der
+Spielliste, nur dieser Wettbewerb) – in wie vielen Spielen BTTS und Over 2.5 zusammenfielen, BTTS ohne
+Over 2.5 (1:1), Over 2.5 ohne BTTS (eine Seite ohne Tor), keines von beiden; und Tore und Gegentore pro
+Spiel mit dem höchsten Einzelwert und dem Schnitt **ohne dieses eine Spiel**. Unter der Tabelle steht das
+**Restprogramm** (noch angesetzte Spiele im Wettbewerb); bei den Quoten die **Bewegung seit dem ersten
+Topf**, wenn der Topf neu gebaut wurde.
+
 Lesart: xG und Schüsse aufs Tor gehen Toren und Gegentoren vor. Der Angriff zeigt
 sich schneller und beständiger als die Abwehr. Das Torniveau der Liga ist der Ausgangspunkt für
 Over/Under. Punkte und Platz sind früh in der Saison stark vom Glück geprägt. Liegen Tore und xG eines
@@ -105,8 +113,9 @@ Teams deutlich auseinander, gleicht sich ein Teil davon eher aus. Werte auf weni
 Im Topf stehen je Team: Ausfälle laut API-Football, das **Gewicht** jedes
 Spielers (Position, Einsätze, Startelf, Ligaminuten und ihr Anteil, Tore, Vorlagen, Rang nach Minuten),
 die 16 meistgenutzten Spieler, die Aufstellung (sobald vorhanden) mit den fehlenden Stammkräften,
-Ruhetage, Spiele der letzten 14 und 30 Tage, die nächsten Spiele, Stadion, Schiedsrichter und die
-Sports-Mole-Vorschau im Wortlaut. Trainerwechsel und Wetter gehören nicht zum System (Nutzer 09.12.):
+Ruhetage, Spiele der letzten 14 und 30 Tage, die nächsten Spiele, die deutlichste Niederlage der
+letzten sechs Spiele (alle Wettbewerbe) mit den Stammkräften, die damals nicht in der Startelf standen,
+Stadion, Schiedsrichter und die Sports-Mole-Vorschau im Wortlaut. Trainerwechsel und Wetter gehören nicht zum System (Nutzer 09.12.):
 Sie werden weder recherchiert noch ins Bild gelesen.
 
 ### News-Liste
@@ -142,13 +151,15 @@ Meldung mit der tatsächlichen Aufstellung ab.
 - **Wen trifft es?** Ein Stammspieler mit hohem Minutenanteil wiegt mehr als ein Ergänzungsspieler.
   Der Torschütze mit großem Anteil an den Toren trifft den Angriff, Torwart und Innenverteidiger die
   Abwehr, mehrere Ausfälle in derselben Reihe wiegen zusammen mehr.
-- **Rückkehrer** zählen genauso wie Ausfälle.
+- **Rückkehrer** zählen genauso wie Ausfälle – nach kurzer Pause. Nach langer Pause zählen sie nicht
+  sofort voll (Lesart 8).
 - **Voraussichtliche Aufstellung:** Jede offene Position („A oder B“) ist eine eigene Meldung. Ein
   Stammspieler, der laut Quelle auf der Bank beginnt, zählt wie ein Ausfall mit Status „fraglich“.
   Nie schreiben, die Stammelf spiele, solange eine Quelle einen Zweikampf nennt.
 - **Belastung und Rotation:** wenige Ruhetage, viele Spiele in 14 Tagen, ein wichtiges Spiel in den
   nächsten Tagen (Europapokal, Pokal). Rotation ist eine Vermutung, solange keine Quelle sie nennt.
-- **Lage in der Tabelle:** was für beide Teams auf dem Spiel steht – nur aus Tabelle und Quellen.
+- **Lage in der Tabelle:** was für beide Teams auf dem Spiel steht – nur aus Tabelle, Restprogramm und
+  Quellen. Geht es für ein Team um nichts mehr, steht das im Bild (Lesart 9).
 - Eine Meldung mit Status „gemeldet“ oder „fraglich“ darf das Bild färben, aber keinen Tipp allein tragen.
 
 ## Das Spielbild: sieben Fragen
@@ -163,9 +174,12 @@ Jede Antwort mit Feld, Spalte und Zahl; zuerst die passende Spalte, dann das Ges
 3. **Wie laufen die Spiele der beiden ab?** Erstes Tor, Stand zur Pause, Tore nach Minuten, erste und
    zweite Halbzeit, BTTS und Sieg/Niederlage. Wer trifft früh, wer bricht spät ein, wer kommt zurück?
 4. **Welches Torprofil haben ihre Spiele?** Over-, Under- und BTTS-Quoten beider Teams in der passenden
-   Spalte, gemessen am Torniveau der Liga.
+   Spalte, gemessen am Torniveau der Liga. Dazu das Ergebnisbild: Fallen BTTS und Over zusammen, oder
+   enden die Spiele eher 1:1 oder eher einseitig (Lesart 5)?
 5. **Was zeigt die Form – und gegen wen?** L10, L6, L5 und die Spielliste mit der Stärke der Gegner;
-   Bilanz gegen obere und untere Tabellenhälfte. Ein Lauf gegen schwache Gegner ist kein Lauf.
+   Bilanz gegen obere und untere Tabellenhälfte. Ein Lauf gegen schwache Gegner ist kein Lauf. Steht
+   ein Schnitt auf einem einzigen hohen Ergebnis (Lesart 6)? Fiel die deutlichste Niederlage mit oder
+   ohne Stammkräfte (Lesart 7)?
 6. **Was ändern die News?** Nach den Regeln oben: Welche der Antworten 1–5 verschiebt sich, in welche
    Richtung, und wie sicher ist die Meldung?
 7. **Wie belastbar ist das alles?** Wenige Spiele je Spalte, Widersprüche zwischen Saison und Form,
@@ -226,6 +240,66 @@ Sie standen bei der Einführung auf 15 Spielen – deshalb zählt jede Auswertun
 sie vorlag und wie das Spiel ausging. Liegt eine Lesart über mehrere Batches falsch, wird dem Nutzer
 vorgeschlagen, sie zu streichen; gestrichen wird nur mit seinem Ja.
 
+### Fünf Lesarten aus den Büchern
+
+Der Nutzer hat am 09.12.2026 drei Wett-Ratgeber vorgelegt („The Ultimate Football Betting Playbook“,
+„The Ultimate Guide to BTTS Betting“, „The Bet Builder Matrix Suite“) und verlangt, das Brauchbare
+daraus einzuführen – alles bis auf Geldregeln und Liga-Auswahl. Übernommen sind die **Denkweisen, nicht
+die Zahlen**: Die Grenzwerte der Bücher (BTTS 60 %, xG 1,5, Quotenfenster, „letzte 10 Spiele“ als
+Trefferquote) sind dort nicht belegt und gelten hier nicht. Die Lesarten 5 bis 9 gelten wie die vier
+oben **vor** dem Tipp, qualitativ, ohne Grenzwert. Sie stammen nicht aus eigenen Tipps; deshalb zählt
+jede Auswertung auch sie mit (`spielbild/lernliste.md`, Abschnitt „Lesarten aus den Büchern“), und
+gestrichen wird nur mit dem Ja des Nutzers.
+
+5. **BTTS und Over sind zwei Fragen.** Das Ergebnisbild beider Teams in der passenden Spalte zeigt, wie
+   ihre Spiele enden. Over 2.5 ohne BTTS (eine Seite ohne Tor – einseitige Spiele) ist ein Dafür für
+   Over 2.5 und ein Dagegen für BTTS Ja; BTTS ohne Over 2.5 (1:1) ist ein Dafür für BTTS Ja und ein
+   Dagegen für Over 2.5. Fallen beide in den Spielen beider Teams meist zusammen, stützt das eine das
+   andere. Liegen ein Tor-Markt und ein BTTS-Markt nah beieinander, steht diese Zeile im Dafür und
+   Dagegen und im Satz zum Vorrang. Zählwerte auf zwei, drei Spielen sind kein Dafür (Lesart 3).
+6. **Schnitt ohne das eine Spiel.** Liegen Tore oder Gegentore pro Spiel einer tragenden Spalte
+   deutlich über dem Wert „ohne dieses eine Spiel“, steht der Schnitt auf einem einzelnen hohen
+   Ergebnis (Kantersieg, hohe Niederlage). Dann zählen der Wert ohne dieses Spiel, die xG der Spalte
+   und L10; der Unterschied steht im Dagegen des Marktes, den der Schnitt stützt. Trägt der Tipp ohne
+   dieses Spiel nicht mehr, bekommt er ⚠️.
+7. **Deutliche Niederlage – mit oder ohne Stammkräfte?** Prägt eine deutliche Niederlage die jüngste
+   Form eines Teams (L5, L6), zeigt der Topf, wer von den elf Spielern mit den meisten Ligaminuten
+   damals nicht in der Startelf stand. Fehlten Stammkräfte, die heute laut News-Liste spielen, wiegt
+   die Niederlage in der Form weniger; standen sie auf dem Platz, zählt sie voll; fehlten sie damals
+   und fehlen heute wieder, zeigt das Spiel, wie das Team ohne sie aussieht. Der Wettbewerb steht in
+   der Zeile: Ein Pokalspiel mit Rotation ist als solches zu lesen. Fehlt die Aufstellung von damals,
+   steht „fehlt“ – vermutet wird nichts.
+8. **Rückkehrer nach langer Pause.** Ein Spieler, der nach Wochen zurückkommt, zählt nicht sofort mit
+   seinem Saisongewicht. Bis er wieder in der Startelf stand (Quelle; Einsätze und Minuten im
+   Kader-Teil), färbt seine Rückkehr das Bild nur wie eine Meldung „fraglich“ – auch wenn die Rückkehr
+   selbst bestätigt ist: Sie trägt keinen Tipp allein, und hängt der Tipp an ihm, bekommt er ⚠️. Die
+   Spalten „Status“ und „Erwartung“ der News-Liste bleiben, was die Quelle sagt.
+9. **Geht es für ein Team noch um etwas?** Aus Tabelle, Restprogramm und einer Quelle: Kann ein Team
+   nichts mehr erreichen und nichts mehr verlieren (Platz steht fest, Weiterkommen oder Ausscheiden
+   entschieden), oder entscheidet das Spiel für eine Seite alles? Das steht im Spielbild. Eine
+   Siegwette auf ein Team, für das es um nichts mehr geht, hat das im Dagegen und bekommt ⚠️. Was ein
+   Platz bedeutet, kommt aus einer Quelle, nie aus dem Gedächtnis; Rotation bleibt eine Vermutung,
+   solange keine Quelle sie nennt. Ist die Lage für beide offen – der Normalfall bis weit in die
+   Saison –, steht in der Zeile „Lesarten“ nur „Lage: offen“.
+
+### Preis und Quotenbewegung – nur Anzeige
+
+Die Bücher halten die eigene Einschätzung gegen den Preis. Das bleibt hier Anzeige (Nutzer 09.12.: die
+Quote ist „nie Grund für Tipp oder ⚠️“), wird aber vollständiger gezeigt:
+
+- **Preis-Vermerk.** Unter dem Tipp steht neben der nötigen Trefferquote, wie oft genau dieser Ausgang
+  in den passenden Spalten eintrat: Heimsieg – Siegquote % des Heimteams zu Hause und Niederlagenquote %
+  des Gastes auswärts; Auswärtssieg – umgekehrt; Over 2.5, Under 2.5, BTTS Ja – die jeweilige Quote
+  beider Teams in ihrer Spalte; BTTS Nein – 100 − BTTS % (berechnet); dazu der Wert der Liga. Daraus
+  ein Wort: **gedeckt** (die Spalten liegen über dem, was der Preis verlangt) · **knapp** · **nicht
+  gedeckt** · **nicht lesbar** (die Spalten stehen auf zwei, drei Spielen, Lesart 3). Qualitativ, ohne
+  Grenzwert. Der Vermerk ändert weder Tipp noch ⚠️; er steht im Protokoll, und die Bilanz wird nach
+  ihm aufgeschlüsselt.
+- **Quotenbewegung.** Eröffnungsquoten liefert keine der beiden Quellen. Gezeigt wird, was messbar ist:
+  Wird der Topf neu gebaut, nennt er die Bewegung seit dem ersten Topf; nach dem Spiel nennt
+  `ergebnis.py` die letzte Quote vor dem Anpfiff neben der Quote bei der Abgabe (gefallen = der Markt
+  ging mit dem Tipp, gestiegen = gegen ihn). Beides ist Hinweis, nie Grund.
+
 ### Der Tipp
 
 **Zu jedem Spielbild wird ein Tipp abgegeben – immer genau einer, immer eine der sechs Wettarten**
@@ -283,6 +357,12 @@ Heim-Anfälligkeit.
   - die zwei FootyStats-Lesungen in einem Feld abweichen, auf dem der Tipp steht;
   - die tragenden Werte nur auf wenigen Spielen stehen – auch: der Tipp wird sonst nur von einer
     Quote auf zwei, drei Spielen gestützt (Lesart 3);
+  - der tragende Schnitt der Tore oder Gegentore auf einem einzigen hohen Ergebnis steht und der Tipp
+    ohne dieses Spiel nicht trägt (Lesart 6);
+  - der Tipp an einem Rückkehrer nach langer Pause hängt, der seither nicht in der Startelf stand
+    (Lesart 8);
+  - eine Siegwette auf einem Team steht, für das es laut Tabelle und Quelle um nichts mehr geht
+    (Lesart 9);
   - der Tipp an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
   - ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der der Tipp steht;
   - ein Teil des Topfs fehlt, den der Tipp braucht (z. B. keine Ausfalldaten für ein Team);
@@ -296,8 +376,8 @@ freigegeben.
 
 ## Abgabe-Liste
 
-Vier Punkte, die der Prüf-Agent in den ersten Batches wiederholt korrigieren musste, und die vier
-Lesarten (Nutzer 09.12.). Sie werden je Spiel durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Gegenprüfung beginnt:
+Vier Punkte, die der Prüf-Agent in den ersten Batches wiederholt korrigieren musste, die vier
+Lesarten und die Lesarten aus den Büchern mit dem Preis-Vermerk (Nutzer 09.12.). Sie werden je Spiel durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Gegenprüfung beginnt:
 
 1. **xG gepaart.** Over/Under und BTTS sind mit den xG für des einen und den xG dagegen des anderen
    begründet, je in der passenden Spalte, und gegen Liga Ø xG je Team gelesen – nie nur die xG für
@@ -313,6 +393,15 @@ Lesarten (Nutzer 09.12.). Sie werden je Spiel durchgegangen, wenn Tipp und ⚠�
    beider Teams (in Ligaspielen aus „nur dieser Wettbewerb“) gegen den Ligaschnitt; welche Quoten der passenden Spalten nur auf zwei, drei Spielen
    stehen; die gepaarten xG gegen den Ligaschnitt (klar darüber · nah · klar darunter). Was daraus
    folgt, steht in der Tabelle der sechs Märkte und, wo verlangt, im ⚠️.
+6. **Lesarten 5 bis 9 angewandt.** In der Zeile „Lesarten“ stehen zusätzlich: das Ergebnisbild beider
+   Teams in der passenden Spalte (BTTS und Over · BTTS ohne Over · Over ohne BTTS · keines, mit der
+   Zahl der Spiele); Tore und Gegentore pro Spiel mit und ohne das eine Spiel, wo sie den Tipp oder
+   den zweitbesten Markt tragen; die deutlichste Niederlage beider Teams mit den Stammkräften, die
+   damals fehlten; Rückkehrer nach langer Pause; die Lage (worum es für beide geht, mit Quelle – oder
+   „offen“ oder „fehlt“). Was daraus folgt, steht in der Tabelle der sechs Märkte und im ⚠️.
+7. **Preis-Vermerk gesetzt.** Unter der Quote des Tipps steht die Zeile „Preis“ mit den Quoten der
+   passenden Spalten und dem Wort gedeckt · knapp · nicht gedeckt · nicht lesbar; ist der Topf neu
+   gebaut, steht die Quotenbewegung in der Gegenprobe Markt.
 
 Die Liste ändert keinen Tipp und ist keine Schwelle. Sie stellt sicher, dass geschrieben steht, was
 die Abschnitte oben schon verlangen.
@@ -397,11 +486,15 @@ Prüfung je Feldgruppe – Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Fo
 Spielbild (drei bis fünf Sätze)
 Lesarten: L5 Gegentore pro Spiel Heim / Gast (nur dieser Wettbewerb; Europapokal: /lastx) gegen Ligaschnitt · Quoten auf wenigen Spielen: … ·
   gepaarte xG … gegen Liga Ø … (klar darüber / nah / klar darunter) – Rechnungen heißen „berechnet“
+  Ergebnisbild Heim zu Hause / Gast auswärts (BTTS und Over · BTTS ohne Over · Over ohne BTTS · keines) ·
+  Schnitt ohne das eine Spiel: … · deutlichste Niederlage Heim / Gast: … · Rückkehrer: … · Lage: …
 Die sechs Märkte (Tabelle: Markt | dafür | dagegen | Einstufung)
 **Tipp:** Wettart (bei Siegwetten mit Team) – ein Satz mit den tragenden Zahlen
 ⚠️ **Gefahr:** … (nur bei echtem Warnsignal, mit Feld und Zahl)
 Quote des Tipps: … · nötige Trefferquote … % (berechnet: 100 / Quote) – nur Anzeige
-Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund
+Preis: passende Spalten Heim … % · Gast … % · Liga … % – gedeckt / knapp / nicht gedeckt / nicht lesbar – nur Anzeige
+Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund; Quotenbewegung seit dem ersten Topf,
+  wenn er neu gebaut wurde
 Prüfvermerk: Urteil des Prüf-Agenten · Tipp gerecht: ja / nein · seine eigene Rangfolge der Märkte ·
   was korrigiert wurde
 Lehre auf Probe: … (nur wenn eine zutrifft; ändert den Tipp nicht)
@@ -414,8 +507,8 @@ falschen Tipps **sofort** erforscht, und beim nächsten Mal wird nachgesehen, ob
 Am System selbst wird nur mit seiner Freigabe geändert.
 
 **Tipp-Protokoll.** Nach der Ausgabe eines Batches steht jeder Tipp in `spielbild/protokoll.md`:
-Datum, Batch · Nr., Spiel mit FootyStats-ID, Tipp, Quote des Tipps aus dem Topf mit der nötigen
-Trefferquote, ⚠️ mit Grund (oder „–“), Prüfung, dazu das Bild in
+Datum, Batch · Nr., Spiel mit FootyStats-ID, Liga (seit 09.12.2026 als eigene Spalte), Tipp, Quote des
+Tipps aus dem Topf mit der nötigen Trefferquote und dem Preis-Vermerk („1,91 (52 %) · gedeckt“), ⚠️ mit Grund (oder „–“), Prüfung, dazu das Bild in
 einem Satz und die tragenden Zahlen mit dem wichtigsten Dagegen – und die Zeile „Meldungen“: das Spiel
 bei API-Football (Kennung) und jede Meldung, auf der Bild oder Tipp stehen, als
 „Team | Spieler | Erwartung | Status“. Damit lässt sich der Abgleich mit der Aufstellung auch dann
@@ -441,6 +534,21 @@ richtig = Quote − 1, falsch = −1, mit der Quote aus dem Protokoll; je Batch 
 Tipps und Tipps mit ⚠️ getrennt. `ergebnis.py` rechnet sie, wenn die Quote mitgegeben wird
 (`ID="Tipp"@Quote`). Nennt der Nutzer die Quote, die er tatsächlich bekommen hat, zählt diese. Die
 Bilanz ist Anzeige – aus ihr wird kein Tipp und keine Schwelle.
+
+**Bilanz aufgeschlüsselt** (Nutzer 09.12.). `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/bilanz.py
+[--von DATUM --bis DATUM]` liest das Protokoll und zeigt Tipps, Treffer, nötige Trefferquote und Bilanz
+gesamt, freigegeben und mit ⚠️, je Wettart, je Liga, je Team (bei mehr als einem Tipp) und je
+Preis-Vermerk. Die Tabellen je Wettart und je Liga stehen in jeder Auswertung im Chat, über alle
+bisherigen Tipps; „auswerten“ mit Zeitraum zeigt sie für den Zeitraum. Gezählt werden nur Tipps dieses
+Systems – es wird kein altes Spiel nachgerechnet. Auch das ist Anzeige: Wenige Tipps je Zeile sagen
+wenig, und aus einer Zeile wird weder ein Tipp noch eine Auswahl von Ligen.
+
+**Quote nach der Abgabe.** `ergebnis.py` zeigt je Tipp die letzte Quote vor dem Anpfiff neben der Quote
+bei der Abgabe und zählt je Batch, wie oft sie gefallen oder gestiegen ist. Der Stand steht in der
+Auswertung; er ist Anzeige.
+
+**Lesarten mitzählen.** Wie die vier Lesarten zählt jede Auswertung auch die Lesarten 5 bis 9 mit: Lag
+die Lage vor, was folgte daraus in der Analyse, und wie ging das Spiel aus (`spielbild/lernliste.md`).
 
 **Fehlerforschung – sofort, zu jedem falschen Tipp.** In derselben Auswertung, mit Feld und Zahl:
 
@@ -516,5 +624,11 @@ nie ein fester Grenzwert.
   FootyStats; die Auswertung liest beide.
 - **Europapokal und Pokal:** Die Saisonspalten enthalten dort nur die Spiele dieses Wettbewerbs, oft
   nur wenige. Spalten ohne Spiele sind „fehlt“; das Bild steht dann auf wenigen Spielen.
+- **Lesarten 5 bis 9** stammen aus Ratgebern, nicht aus eigenen Tipps, und sind dort nicht belegt. Ob
+  sie tragen, zeigt nur das Mitzählen in den Auswertungen.
+- **Quoten:** Eröffnungsquoten liefert weder FootyStats noch API-Football. Die Bewegung ist nur zwischen
+  zwei Töpfen und zwischen Abgabe und Anpfiff messbar.
+- **Deutlichste Niederlage:** verglichen wird mit den elf Spielern, die **heute** die meisten Ligaminuten
+  haben; wer erst später Stammspieler wurde, erscheint für ein frühes Spiel als „nicht in der Startelf“.
 - **Spiel nicht in der Tagesliste:** `/todays-matches` ist unvollständig. Dann
   `topf.py --suche SAISON-ID Teil-Heim Teil-Gast`; Saison-IDs und Namensvarianten in `api_hinweise.md`.

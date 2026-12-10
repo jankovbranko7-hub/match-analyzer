@@ -11,10 +11,12 @@ Je Spiel entstehen zwei Dateien im Ordner (Standard: ausgabe/): <id>_<heim>-<gas
 und .json (dieselben Werte fuer die Gegenpruefung). Der Topf enthaelt nur, was die Quellen liefern:
 
   FootyStats    Teamfelder der Saison (gesamt / zu Hause / auswaerts) und der letzten 10 / 6 / 5 Spiele,
-                Spielliste, Bilanz gegen obere/untere Tabellenhaelfte, Torminuten, Liga-Torniveau, Tabelle,
-                direkter Vergleich, Quoten. Jede Abfrage zweimal, Wert fuer Wert verglichen.
+                Spielliste, Ergebnisbild (BTTS gegen Over, Schnitt ohne das eine Ausreisser-Spiel), Bilanz gegen
+                obere/untere Tabellenhaelfte, Torminuten, Liga-Torniveau, Tabelle, Restprogramm, direkter Vergleich,
+                Quoten (bei neu gebautem Topf mit der Bewegung seit dem ersten). Jede Abfrage zweimal verglichen.
   API-Football  Ausfaelle, Kader mit Einsatzminuten und Toren, Aufstellung (sobald da),
-                Spielplan aller Wettbewerbe (Ruhetage, naechste Spiele), Tabelle zur Gegenprobe.
+                Spielplan aller Wettbewerbe (Ruhetage, naechste Spiele), deutlichste Niederlage der letzten sechs
+                Spiele mit der Startelf von damals, Tabelle zur Gegenprobe.
   Sports Mole   Vorschau mit Team News und moeglichen Aufstellungen.
 
 Bild, Maerkte und Tipp schreibt das Skript NICHT. Fehlt etwas, steht dort "fehlt" - nichts wird
@@ -273,6 +275,24 @@ def letzte_im_wettbewerb(teil):
             'von': teil[0]['datum'] if teil else None}
 
 
+def ergebnisbild(teil):
+    """Aus der Spielliste gezaehlt: wie BTTS und Over 2.5 zusammenfallen (1:1 ist BTTS ohne Over, 3:0 Over ohne
+    BTTS) und der Schnitt ohne das eine Spiel mit den meisten Toren bzw. Gegentoren (Lesarten 5 und 6)."""
+    tore, gegen = [s['tore'] for s in teil], [s['gegentore'] for s in teil]
+    btts = [x > 0 and y > 0 for x, y in zip(tore, gegen)]
+    over = [x + y > 2 for x, y in zip(tore, gegen)]
+
+    def ohne_max(w):
+        return round((sum(w) - max(w)) / (len(w) - 1), 2) if len(w) > 1 else None
+    return {'spiele': len(teil), 'btts_over': sum(b and o for b, o in zip(btts, over)),
+            'btts_ohne_over': sum(b and not o for b, o in zip(btts, over)),
+            'over_ohne_btts': sum(o and not b for b, o in zip(btts, over)),
+            'weder': sum(not b and not o for b, o in zip(btts, over)),
+            'tore': schnitt(tore), 'tore_max': max(tore) if tore else None, 'tore_ohne_max': ohne_max(tore),
+            'gegentore': schnitt(gegen), 'gegentore_max': max(gegen) if gegen else None,
+            'gegentore_ohne_max': ohne_max(gegen)}
+
+
 def gegnerplatz_nachtragen(d, a):
     """Fuehrt FootyStats im Wettbewerb keinen Tabellenplatz (Europapokal: ueberall 0), kommt der Platz des
     Gegners aus der Tabelle von API-Football. Zugeordnet wird ueber die Anstosszeit der Spiele, nicht ueber Namen."""
@@ -322,7 +342,9 @@ def teamwerte(teams, lastx, spiele, tid, vor):
              'tore': x['tore'], 'gegentore': x['gegentore'], 'xg': x['xg'], 'xg_gegen': x['xg_gegen']} for x in eigene]
     return {'name': (t or {}).get('name'), 'werte': w, 'minuten': minuten, 'spiele': eigene[-10:],
             'bilanz': bilanz_nach_staerke(alle, len(teams) / 2), 'platz_quelle': 'FootyStats', 'nur_liga': nur_liga,
-            'alle': alle,
+            'alle': alle, 'ergebnisbild': {sp: ergebnisbild(teile[sp]) for sp in SPALTEN},
+            'noch_spiele': sum(1 for m in spiele if tid in (m['homeID'], m['awayID']) and m.get('status') == 'incomplete'
+                               and m['date_unix'] >= vor),
             'spiele_mit_schussdaten': sum(s['aufstor_gegen'] is not None for s in eigene)}
 
 
@@ -438,7 +460,7 @@ def af_spielplan(team, saison, vor):
 
     def kurz(x):
         h = x['teams']['home']['id'] == team
-        return {'datum': x['fixture']['timestamp'], 'wettbewerb': x['league']['name'], 'heim': h,
+        return {'id': x['fixture']['id'], 'datum': x['fixture']['timestamp'], 'wettbewerb': x['league']['name'], 'heim': h,
                 'gegner': x['teams']['away' if h else 'home']['name'],
                 'tore': x['goals']['home' if h else 'away'], 'gegentore': x['goals']['away' if h else 'home'],
                 'status': x['fixture']['status']['short']}
@@ -449,6 +471,20 @@ def af_spielplan(team, saison, vor):
             'ruhetage': round((vor - letztes) / 86400, 1) if letztes else None,
             'spiele_14_tage': sum(vor - x['datum'] <= 14 * 86400 for x in davor),
             'spiele_30_tage': sum(vor - x['datum'] <= 30 * 86400 for x in davor)}
+
+
+def af_klare_niederlage(team, sp, kader):
+    """Die Niederlage mit dem groessten Abstand unter den letzten sechs Spielen (alle Wettbewerbe) und wer von den
+    elf Spielern mit den meisten Ligaminuten dabei nicht in der Startelf stand (Lesart 7)."""
+    nied = [x for x in (sp or {}).get('letzte') or [] if None not in (x['tore'], x['gegentore']) and x['tore'] < x['gegentore']]
+    if not nied:
+        return None
+    x = max(nied, key=lambda s: (s['gegentore'] - s['tore'], s['datum']))
+    aus = {k: x[k] for k in ('id', 'datum', 'wettbewerb', 'heim', 'gegner', 'tore', 'gegentore')}
+    lu = next((l for l in af('fixtures/lineups', fixture=x['id'])['response'] if l['team']['id'] == team), None)
+    elf = {p['player']['id'] for p in (lu or {}).get('startXI') or []}
+    aus['nicht_in_startelf'] = [{'id': p['id'], 'name': p['name']} for p in kader[:11] if p['id'] not in elf] if elf and kader else None
+    return aus
 
 
 def api_football(k, land, von_hand=None):
@@ -520,9 +556,12 @@ def api_football(k, land, von_hand=None):
                                    'startelf': [{'id': p['player']['id'], 'name': p['player']['name'],
                                                  'pos': p['player'].get('pos')} for p in lu.get('startXI') or []]},
             'spielplan': versuch('Spielplan', lambda: af_spielplan(tid, saison, k['date_unix'])),
+            'klare_niederlage': None,
             'gegner_nach_zeit': versuch('Gegner', lambda: {
                 x['fixture']['timestamp']: x['teams']['away' if x['teams']['home']['id'] == tid else 'home']['id']
                 for x in af('fixtures', team=tid, season=saison)['response'] if x['league']['id'] == lid})}
+        t = aus['heimteam' if seite == 'home' else 'gastteam']
+        t['klare_niederlage'] = versuch('Deutlichste Niederlage', lambda: af_klare_niederlage(tid, t['spielplan'], t['kader']))
     return aus
 
 
@@ -628,6 +667,16 @@ def team_md(name, t):
                      ('Spiele ohne eigenes Tor', 'ohne_tor'), ('Spiele mit Over 2.5', 'over25'), ('Spiele mit BTTS', 'btts')):
         z.append(f"| {label} | " + ' | '.join(f(nl[f'L{n}'][k]) for n in LETZTE) + ' |')
     z.append("| ältestes Spiel darin | " + ' | '.join(zeit(nl[f'L{n}']['von'], fmt='%d.%m.%Y') if nl[f'L{n}']['von'] else 'fehlt' for n in LETZTE) + ' |')
+    eb = t['ergebnisbild']
+    z += ["\n**Ergebnisbild** (gezählt und berechnet aus der Spielliste – nur Spiele dieses Wettbewerbs; L10/L6/L5 = die letzten Spiele im Wettbewerb)\n",
+          KOPFZEILE]
+    for label, k in (('Spiele', 'spiele'), ('BTTS und Over 2.5', 'btts_over'), ('BTTS ohne Over 2.5 (1:1)', 'btts_ohne_over'),
+                     ('Over 2.5 ohne BTTS (eine Seite ohne Tor)', 'over_ohne_btts'), ('weder BTTS noch Over 2.5', 'weder'),
+                     ('Tore pro Spiel', 'tore'), ('Meiste eigene Tore in einem Spiel', 'tore_max'),
+                     ('Tore pro Spiel ohne dieses eine Spiel', 'tore_ohne_max'),
+                     ('Gegentore pro Spiel', 'gegentore'), ('Meiste Gegentore in einem Spiel', 'gegentore_max'),
+                     ('Gegentore pro Spiel ohne dieses eine Spiel', 'gegentore_ohne_max')):
+        z.append(f"| {label} | " + ' | '.join(f(eb[sp][k]) for sp in SPALTEN) + ' |')
     z += [f"\n**Bilanz nach Gegnerstärke** (berechnet aus den Ligaspielen, heutiger Tabellenplatz des Gegners, {quelle})\n",
           "| gegen | Spiele | S-U-N | Tore | xG für / dagegen pro Spiel |", "|---|---|---|---|---|"]
     for label, b in t['bilanz'].items():
@@ -684,6 +733,19 @@ def kader_md(titel, a, spiele_saison):
                                               for x in reversed(sp['letzte'])))
         z.append("Nächste Spiele danach: " + (' · '.join(f"{zeit(x['datum'], fmt='%d.%m.')} {x['wettbewerb']} {'H' if x['heim'] else 'A'} {x['gegner']}"
                                                       for x in sp['naechste']) or 'fehlt'))
+        kn = (a or {}).get('klare_niederlage')
+        if kn:
+            fehlt_ids = {x['id'] for x in (a or {}).get('ausfaelle') or []}
+            if kn['nicht_in_startelf'] is None:
+                wer = "Aufstellung dieses Spiels oder Kader: fehlt"
+            else:
+                wer = ("von den 11 Spielern mit den meisten Ligaminuten standen nicht in der Startelf: "
+                       + (', '.join(p['name'] + (' (heute als Ausfall gemeldet)' if p['id'] in fehlt_ids else '')
+                                    for p in kn['nicht_in_startelf']) or 'keiner'))
+            z.append(f"**Deutlichste Niederlage der letzten sechs Spiele** (API-Football, alle Wettbewerbe): {zeit(kn['datum'], fmt='%d.%m.')} "
+                     f"{kn['wettbewerb']} {'H' if kn['heim'] else 'A'} {kn['gegner']} {kn['tore']}:{kn['gegentore']} – {wer}.")
+        else:
+            z.append("Deutlichste Niederlage der letzten sechs Spiele: keine Niederlage darunter (oder Spielplan ohne Ergebnis).")
     else:
         z.append("\nBelastung und Spielplan: fehlt.")
     return '\n'.join(z)
@@ -710,7 +772,7 @@ def gegenprobe_tabelle(d, a):
     return zeilen, anzahl
 
 
-def topf_md(d, a, mole, quellen, abweichungen, verglichen):
+def topf_md(d, a, mole, quellen, abweichungen, verglichen, erster=None):
     k = d['kopf']
     z = [f"# {k['home_name']} – {k['away_name']}",
          f"**{d['liga'] or 'Liga fehlt'}** · Spieltag {f(k.get('game_week'))} · Anpfiff {zeit(k['date_unix'])} UTC "
@@ -752,6 +814,9 @@ def topf_md(d, a, mole, quellen, abweichungen, verglichen):
             z.append(f"| {r['platz']} | {fett}{r['name']}{fett} | {f(r['spiele'])} | {f(r['punkte'])} | {f(r['tore'])}:{f(r['gegentore'])} |")
     else:
         z.append("\nTabelle: fehlt.")
+    z.append(f"\nRestprogramm (gezählt aus der Spielliste des Wettbewerbs, dieses Spiel eingeschlossen): {k['home_name']} noch "
+             f"{f(d['heim'].get('noch_spiele'))} Spiele · {k['away_name']} noch {f(d['gast'].get('noch_spiele'))} Spiele. "
+             "Was ein Tabellenplatz bedeutet (Titel, Aufstieg, Europapokal, Abstieg, Weiterkommen), steht nicht im Topf – nur aus einer Quelle.")
 
     h = d['h2h']
     z.append("\n### Direkter Vergleich (FootyStats, nur Kontext)\n")
@@ -774,6 +839,14 @@ def topf_md(d, a, mole, quellen, abweichungen, verglichen):
                      + " – Prozent berechnet, ohne Buchmachermarge")
         else:
             z.append(f"- Quoten {label}: fehlt")
+    namen = {'odds_ft_1': 'Heim', 'odds_ft_x': 'Remis', 'odds_ft_2': 'Gast', 'odds_ft_over25': 'Over 2.5',
+             'odds_ft_under25': 'Under 2.5', 'odds_btts_yes': 'BTTS Ja', 'odds_btts_no': 'BTTS Nein'}
+    if erster:
+        anders = [f"{namen[q]} {f(erster['markt'].get(q))} → {f(m.get(q))}" for q in MARKT_FELDER if erster['markt'].get(q) != m.get(q)]
+        z.append(f"- Quotenbewegung seit dem ersten Topf (erstellt {zeit(erster['erstellt'])} UTC): " + (' · '.join(anders) or 'unverändert')
+                 + " – nur Anzeige")
+    else:
+        z.append("- Quotenbewegung: erster Topf dieses Spiels im Ordner – noch keine Bewegung messbar. Eröffnungsquoten liefert keine der Quellen.")
     c = d['kontext']
     z.append(f"- FootyStats: Pre-Match-xG {f(c['team_a_xg_prematch'])} : {f(c['team_b_xg_prematch'])} · BTTS {f(c['btts_potential'])} · "
              f"Over 2.5 {f(c['o25_potential'])} · Under 2.5 {f(c['u25_potential'])} · Ø Tore {f(c['avg_potential'])}")
@@ -861,10 +934,18 @@ def main(args):
         quellen = laenderquellen(d['land'], d['liga'])
         name = '-'.join(w.capitalize() for w in re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFKD', f"{d['kopf']['home_name']} {d['kopf']['away_name']}".lower().replace('ß', 'ss')).encode('ascii', 'ignore').decode()).split())
         pfad = os.path.join(ordner, f"{mid}_{name}")
+        erster = None
+        if os.path.exists(pfad + '.json'):  # Topf neu gebaut: die Quoten des ersten Topfs bleiben als Vergleich erhalten
+            try:
+                alt = json.load(open(pfad + '.json', encoding='utf-8'))
+                erster = alt.get('markt_erster_topf') or {'erstellt': alt['erstellt'], 'markt': alt['footystats']['markt']}
+            except (ValueError, KeyError):
+                erster = None
         with open(pfad + '.md', 'w', encoding='utf-8') as fh:
-            fh.write(topf_md(d, a, mole, quellen, abweichungen, len(eins)))
+            fh.write(topf_md(d, a, mole, quellen, abweichungen, len(eins), erster))
         with open(pfad + '.json', 'w', encoding='utf-8') as fh:
             json.dump({'erstellt': int(time.time()), 'footystats': d, 'footystats_abweichungen': abweichungen,
+                       'markt_erster_topf': erster,
                        'api_football': a, 'sports_mole': mole, 'laenderquellen': quellen}, fh, ensure_ascii=False, indent=1)
         print(f"{pfad}.md  ·  {d['kopf']['home_name']} – {d['kopf']['away_name']}  ·  API-Football: {a['status']}  ·  "
               f"Sports Mole: {mole['status'][:40]}  ·  Gegenprobe: {'ABWEICHUNG' if abweichungen else 'identisch'}")

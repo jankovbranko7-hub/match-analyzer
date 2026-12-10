@@ -61,6 +61,27 @@ Geprüft und ohne Unterschied: jeder einzelne ⚠️-Grund und die Zahl der ⚠�
 Champions League, Quote des Tipps, Tipp gleich Marktfavorit, blinder Rang 1 des Prüfers gleich Tipp,
 Over- und BTTS-Quoten der letzten fünf Spiele, „Ohne eigenes Tor 0 %“ in der passenden Spalte.
 
+## Lesarten aus den Büchern – am 09.12.2026 eingeführt
+
+Der Nutzer hat am 09.12.2026 drei Wett-Ratgeber vorgelegt und verlangt, das Brauchbare daraus
+einzuführen. L5 bis L9 stehen seitdem als Lesarten 5 bis 9 in `SPIELBILD.md` (Abschnitt „Fünf Lesarten
+aus den Büchern“). Sie stammen nicht aus eigenen Tipps und sind in den Büchern nicht belegt – deshalb
+zählt jede Auswertung in der Spalte „seither“ mit: Lag die Lage vor, was folgte daraus in der Analyse,
+und wie ging das Spiel aus. Liegt eine Lesart über mehrere Batches falsch, wird dem Nutzer
+vorgeschlagen, sie zu streichen.
+
+| Nr. | Lage | seither |
+|---|---|---|
+| L5 | Ergebnisbild der passenden Spalten: Spiele eines Teams enden auffällig oft einseitig (Over 2.5 ohne BTTS) oder 1:1 (BTTS ohne Over 2.5), und Tor-Markt und BTTS-Markt lagen nah beieinander | – |
+| L6 | Tore oder Gegentore pro Spiel einer tragenden Spalte liegen deutlich über dem Wert ohne das eine Spiel | – |
+| L7 | Eine deutliche Niederlage prägt L5 oder L6 eines Teams; Stammkräfte fehlten damals und spielen heute (oder umgekehrt) | – |
+| L8 | Rückkehrer nach langer Pause, der seither nicht in der Startelf stand, berührt die Seite des Tipps | – |
+| L9 | Für ein Team geht es laut Tabelle und Quelle um nichts mehr | – |
+
+Daneben als Anzeige (keine Lesart): Preis-Vermerk (gedeckt · knapp · nicht gedeckt · nicht lesbar) –
+die Bilanz je Vermerk rechnet `spielbild/bilanz.py`; Quote nach der Abgabe (gefallen · gestiegen ·
+gleich) – zählt `spielbild/ergebnis.py` je Batch.
+
 ## Vorschläge an den Nutzer
 
 | Datum | Vorschlag (welche Stelle in `SPIELBILD.md`, alter und neuer Wortlaut) | Fälle | Antwort des Nutzers |
