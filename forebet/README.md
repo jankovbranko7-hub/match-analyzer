@@ -61,51 +61,70 @@ Forebet tippt Halbzeit-Remis zu oft (56 von 100 getippt, 40 von 100 tatsächlich
 
 ## 1X2-Seite (ausgewertet 12.12.2026, auf das Ja des Nutzers in die Auswahl aufgenommen)
 
-Gezählt auf 3.152 beendeten Spielen aus 1. und 2. Ligen, 17 Spieltage (24.11.–12.12.2026, ohne
-01.12. und 02.12.). Die Seite zeigt drei Prozentzahlen (1 · X · 2); Forebets Tipp ist immer die
-größte.
+Die gründliche Auswertung steht in **`berichte/1x2.md`** (erzeugt von `analyse_1x2.py`, bei jedem
+Lauf neu aus den Daten). Gezählt auf 3.152 beendeten Spielen aus 1. und 2. Ligen, 17 Spieltage
+(24.11.–12.12.2026, ohne 01.12. und 02.12.). Das Wichtigste:
 
-| Forebet tippt | Wette | Trifft | Spiele |
-|---|---|---|---|
-| 1 mit Heim ab 60 % | Heimsieg | 73 von 100 | 161 |
-| 1 mit Heim ab 63 % | Heimsieg | 78 von 100 | 109 |
-| 1 mit Heim ab 66 % | Heimsieg | 81 von 100 | 67 |
-| 1 mit Heim ab 68 % | Heimsieg | 87 von 100 | 52 |
-| 2 mit Gast ab 63 % | Auswärtssieg | 74 von 100 | 87 |
-| 2 mit Gast ab 66 % | Auswärtssieg | 79 von 100 | 58 |
-| 2 mit Gast ab 68 % | Auswärtssieg | 80 von 100 | 49 |
+- Die Seite zeigt drei Prozentzahlen (1 · X · 2, zusammen 100). Der Tipp ist immer die größte, das
+  getippte Ergebnis sagt denselben Sieger – die Zeile enthält nur eine Auskunft: die drei Zahlen.
+- Forebets Heim-Zahl ist durchgehend zu niedrig (im Schnitt 8 Punkte), die X-Zahl zu hoch (6), die
+  Gast-Zahl leicht zu hoch (3). Sieht Forebet beide gleichauf, gewinnt das Heimteam 42, der Gast 27
+  von 100.
+- Sieg-Wetten: unter 60 % keine (Heim-Tipps 54, Gast-Tipps 40 von 100). 63–67 %: Heim 70, Gast 66.
+  Der eigentliche Sprung liegt bei 68 %: Heim 87, Gast 80 von 100.
+- Gegenprobe mit „Halbzeit/Endstand“ (1.755 Spiele auf beiden Seiten): Tipp ab 60 % und 1/1 bzw.
+  2/2 ab 28 % → Heim 80, Gast 70 von 100; ohne → Heim 59, Gast 52.
+- Unentschieden taugt nicht als Wette (X-Tipp 33 von 100; öfter gewinnt dann das Heimteam, 41).
+  BTTS lässt sich aus dieser Seite nicht lesen (nichts stabil über gut 60 von 100).
 
-In der Auswahl gelten die Stufen 63 / 66 / 68 / 70 % für beide Seiten (`X12_SIEG` in `regeln.py`).
-Unter 50 % gewinnt der getippte Heimsieger in 51, der getippte Auswärtssieger in 38 von 100.
-Unentschieden ist nicht brauchbar (X-Tipp 33 von 100; X ab 50 % 40 von 100 und schwankend). BTTS
-bleibt schwach (getippt 2:3 → Ja 66; Heim ab 64 % → Nein 62; getippt 0:0 → Nein 59 von 100).
-
-Zusammen mit „Halbzeit/Endstand“ (1.755 Spiele auf beiden Seiten): Heim ab 60 % und 1/1 ab 28 % →
-Heimsieg 80 von 100 (54 Spiele), ohne dieses 1/1 nur 59 (34). Heim 50–59 % mit 1/1 → 68 (84), mit
-X/1 → 51 (87). Gast ab 60 % und 2/2 ab 28 % → Auswärtssieg 70 (40), ohne 52 (29).
+In der Auswahl gelten die Stufen 63 / 66 / 68 / 70 % (`SIEG` in `regeln.py`), jeweils als „ab“.
 Liegen beide Seiten eines Spieltags vor, zeigt die Auswahl bei jedem Spiel mit getipptem Sieger ab
 60 %, ob Halbzeit/Endstand ihn stützt (1/1 bzw. 2/2 ab 28 %) oder nicht, mit der passenden Zahl.
 
-## Dateien
+## Aufbau des Programms
 
-| Datei | Zweck |
+Jede Datei hat genau eine Aufgabe. Von unten nach oben:
+
+| Datei | Aufgabe |
 |---|---|
-| `auswahl.py` | Spieltags-PDF(s) → ausgewählte Spiele mit Wette und bisheriger Trefferzahl; erkennt den Seitentyp |
-| `regeln.py` | Liga-Auswahl und Regeln; die Trefferzahlen werden bei jedem Aufruf aus den Daten gezählt |
-| `zaehlen.py` | zählt alle Regeln nach, getrennt nach früheren und späteren Spieltagen |
-| `aufnehmen.py` | nimmt beendete Spieltage (PDF) in die Daten auf, ohne Doppelte |
-| `parser.py` | liest die PDF-Exporte der Forebet-Seiten „Halbzeit/Endstand“, „Beide treffen“ und „1X2“ |
+| `seiten.py` | **Beschreibung** der drei Forebet-Seiten: welche Spalte wo steht, welche Werte ein Spiel hat. Ändert Forebet das Seitenbild, wird hier eine Zahl geändert. |
+| `parser.py` | **Lesen**: PDF-Export → Spiele, nach der Beschreibung aus `seiten.py`. |
+| `ligen.py` | **Welche Spiele zählen**: 1./2. Liga, ohne Jugend und Frauen. |
+| `daten.py` | **Datensätze**: laden, abgeleitete Angaben ergänzen, Seiten verknüpfen, speichern. |
+| `zahlen.py` | **Zählen**: Treffer von 100, getrennt nach früheren und späteren Spieltagen. |
+| `regeln.py` | **Die Regeln der Auswahl** als Liste (Sieg-Stufen, beide Seiten zusammen, BTTS-Hinweise). |
+| `bericht.py` | **Bericht-Bausteine**: Abschnitt, Merksatz, Tabelle → Markdown oder HTML. |
+
+Darauf sitzen die Aufrufe:
+
+| Aufruf | Zweck |
+|---|---|
+| `python3 forebet/auswahl.py PDF …` | Spieltag → ausgewählte Spiele mit Wette und bisheriger Trefferzahl |
+| `python3 forebet/aufnehmen.py PDF …` | beendete Spieltage in die Daten aufnehmen, ohne Doppelte |
+| `python3 forebet/zaehlen.py` | alle Regeln nachzählen, früher / später |
+| `python3 forebet/analyse_1x2.py [--html DATEI]` | gründliche Analyse der 1X2-Seite → `berichte/1x2.md` (und HTML-Vorlage) |
+| `node forebet/html_zu_pdf.js VORLAGE.html ZIEL.pdf` | HTML-Vorlage → PDF (braucht Playwright) |
+| `python3 forebet/pruefen.py [ORDNER_MIT_PDFS]` | Selbsttest: Daten, Ligen, Regeln, Bericht; mit Ordner: alle PDFs neu lesen und mit den Daten vergleichen |
+
+Daten und Berichte:
+
+| Datei | Inhalt |
+|---|---|
 | `daten/htft.json` | 4.095 beendete Spiele der Seite „Halbzeit/Endstand“ (9 Spieltage) |
 | `daten/btts.json` | 5.742 beendete Spiele der Seite „Beide treffen“ (16 Spieltage) – aufbewahrt, von der Auswahl nicht benutzt |
 | `daten/x12.json` | 6.536 beendete Spiele der Seite „1X2“ (17 Spieltage, 24.11.–12.12.2026) |
+| `berichte/1x2.md` | die gründliche 1X2-Analyse, aus den Daten erzeugt |
 
 ## Ablauf, wenn der Nutzer eine Seite schickt
 
 1. Seite eines **kommenden** Spieltags: `auswahl.py` laufen lassen, Tabelle ausgeben.
 2. Seite eines **beendeten** Spieltags: erst `aufnehmen.py` (die Daten wachsen), dann `zaehlen.py`
-   ansehen. Verschieben sich die Zahlen deutlich, das dem Nutzer sagen; an den Regeln in
-   `regeln.py` wird nur auf sein Ja hin etwas geändert.
+   ansehen und `analyse_1x2.py` neu laufen lassen. Verschieben sich die Zahlen deutlich, das dem
+   Nutzer sagen; an den Regeln in `regeln.py` wird nur auf sein Ja hin etwas geändert.
 3. Meldet der Parser „nicht lesbar“ oder auffällig wenige Spiele, ist der Export unvollständig
    oder Forebet hat das Seitenbild geändert – dem Nutzer sagen, nicht raten.
+
+4. Nach jeder Änderung an `parser.py` oder `seiten.py`: `pruefen.py` mit dem Ordner der PDFs laufen
+   lassen – jedes Spiel muss wieder genau so gelesen werden, wie es im Datensatz steht.
 
 Braucht `pdftotext` (poppler-utils). Kein Schlüssel, kein Netzwerk.
