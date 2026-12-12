@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Liest einen PDF-Export einer Forebet-Spieltagsseite (Safari, „Als PDF sichern“).
 
-Zwei Seitentypen: art='h' = „Halbzeit/Endstand“, art='b' = „Beide treffen (BTTS)“.
+Drei Seitentypen: art='h' = „Halbzeit/Endstand“, art='b' = „Beide treffen (BTTS)“,
+art='x' = „1X2“ (drei Prozentzahlen für Heimsieg, Unentschieden, Auswärtssieg).
 Gelesen wird über `pdftotext -tsv` (jedes Wort mit Koordinaten und Schrifthöhe); die Werte
 werden über Spalte und Schriftklasse zugeordnet. Dadurch stören Werbe-Einblendungen,
 umbrochene Teamnamen und Zeilen mit Verlängerung/Elfmeterschießen nicht.
@@ -30,9 +31,10 @@ def load(path):
         if h < 9.0 or y > 778:      # Fusszeile (URL, Seitenzahl), Uhrzeit-Kopf
             continue
         W.append(dict(pg=pg, x=x, y=y, gy=pg * 1000 + y, w=w, h=h, t=t))
-    # Navigationsleiste, die ueber der Tabelle liegt ("Startseite Prognosen Ligen Favoriten Mehr")
-    nav = [(w['pg'], w['y']) for w in W if w['t'] == 'Startseite']
-    OV = {'Startseite', 'Prognosen', 'Ligen', 'Favoriten', 'Mehr'}
+    # Navigationsleiste, die ueber der Tabelle liegt ("Startseite Prognosen Ligen Favoriten Mehr",
+    # englisch "Home Predictions Leagues Favs More")
+    nav = [(w['pg'], w['y']) for w in W if w['t'] in ('Startseite', 'Favs')]
+    OV = {'Startseite', 'Prognosen', 'Ligen', 'Favoriten', 'Mehr', 'Home', 'Predictions', 'Leagues', 'Favs', 'More'}
     W = [w for w in W if not (w['t'] in OV and any(pg == w['pg'] and abs(y - w['y']) < 2.5 for pg, y in nav))]
     return W
 
@@ -126,7 +128,7 @@ def parse(path, kind):
         flags = []
         tw = [w for w in W if near(w['gy'], d['gy'], 1.0) and TIME.match(w['t']) and w['x'] < 150]
         zeit = tw[0]['t'] if tw else None
-        if kind == 'h':
+        if kind in ('h', 'x'):
             band = [w for w in W[bisect.bisect_right(gys, lo + 8.0 * s):bisect.bisect_right(gys, hi + 8.0 * s)] if known(w)]
             band = [w for w in band if not (DATE.match(w['t']) or (TIME.match(w['t']) and w['x'] < 150))]
         else:
@@ -168,6 +170,24 @@ def parse(path, kind):
                      tht=tipw[0]['t'] if len(tipw) == 2 else None, tft=tipw[1]['t'] if len(tipw) == 2 else None)
             if p is None: flags.append('p_fehlt')
             if len(tipw) != 2: flags.append('tipps_%d' % len(tipw))
+        elif kind == 'x':
+            zahl = lambda lo_, hi_: take(lambda w: lo_ <= X(w) < hi_ and H(w, 12.48) and w['t'].isdigit())
+            p1w, pxw, p2w = zahl(184, 209), zahl(209, 234), zahl(234, 259)
+            tipw = take(lambda w: H(w, 15.36) and 260 <= X(w) < 282 and w['t'] in ('1', 'X', '2'))
+            tsw = take(lambda w: H(w, 10.56) and 276 <= X(w) < 306 and re.fullmatch(r'\d+-\d+', w['t']))
+            dupw = take(lambda w: 306 <= X(w) < 340 and (H(w, 12.48) or H(w, 17.28)) and re.fullmatch(r'\d+|-', w['t']))
+            avgw = take(lambda w: 340 <= X(w) < 384 and re.fullmatch(r'\d+\.\d+', w['t']))
+            tempw = take(lambda w: w['t'].endswith('°') and 380 <= X(w) < 425)
+            kw = take(lambda w: 425 <= X(w) < 462 and re.fullmatch(r'\d+\.\d+|-', w['t']))
+            stw = take(lambda w: 462 <= X(w) < 500 and re.search(r'[A-Za-z]', w['t']))
+            rw = take(lambda w: X(w) >= 498 and H(w, 12.48) and re.fullmatch(r'\d+|-', w['t']))
+            allh = take(lambda w: X(w) >= 498 and H(w, 10.56) and re.fullmatch(r'\(?\d+\)?|-', w['t']))
+            eins = lambda ws: int(ws[0]['t']) if len(ws) == 1 else None
+            g.update(lg=code, h=heim, g=gast, p1=eins(p1w), px=eins(pxw), p2=eins(p2w),
+                     tipp=tipw[0]['t'] if len(tipw) == 1 else None,
+                     avg=float(avgw[0]['t']) if len(avgw) == 1 else None)
+            if None in (g['p1'], g['px'], g['p2']): flags.append('prozent_fehlt')
+            if len(tipw) != 1: flags.append('tipp_%d' % len(tipw))
         else:
             pnw = take(lambda w: 188 <= X(w) < 218 and H(w, 12.48) and w['t'].isdigit())
             pjw = take(lambda w: 228 <= X(w) < 258 and H(w, 12.48) and w['t'].isdigit())
@@ -247,13 +267,27 @@ def parse(path, kind):
 
 
 def art_von(pdf):
-    """Seitentyp aus dem Dateinamen: 'b' bei BTTS/„Beide“, sonst 'h'."""
-    n = os.path.basename(pdf).lower()
-    return 'b' if ('btts' in n or 'beide' in n) else 'h'
+    """Seitentyp: 'h' = Halbzeit/Endstand, 'b' = Beide treffen, 'x' = 1X2.
+    Gelesen aus der Titelzeile der ersten Seite („… | 1X2 Predictions“), sonst aus dem Dateinamen."""
+    try:
+        t = subprocess.run(['pdftotext', '-l', '1', '-layout', pdf, '-'], capture_output=True, text=True).stdout
+    except OSError:
+        t = ''
+    m = re.search(r'\|\s*(.+)', t)
+    titel = (m.group(1) if m else '').lower()
+    name = os.path.basename(pdf).lower()
+    for quelle in (titel, name):
+        if 'btts' in quelle or 'beide' in quelle or 'both teams' in quelle:
+            return 'b'
+        if 'halbzeit/endstand' in quelle or 'halbzeit-endstand' in quelle or 'ht/ft' in quelle:
+            return 'h'
+        if '1x2' in quelle or 'football_predictions' in quelle or 'finished_matches' in quelle:
+            return 'x'
+    return 'h'
 
 
 def lies_pdf(pdf, art=None):
-    """PDF -> Liste der Spiele (auch nicht beendete). art: 'h', 'b' oder None (aus dem Namen)."""
+    """PDF -> Liste der Spiele (auch nicht beendete). art: 'h', 'b', 'x' oder None (wird erkannt)."""
     art = art or art_von(pdf)
     with tempfile.TemporaryDirectory() as d:
         tsv = os.path.join(d, 'seite.tsv')

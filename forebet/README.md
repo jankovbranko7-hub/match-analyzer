@@ -58,6 +58,30 @@ starkes stabiles Muster (Ja ab 63 % → 59 von 100; getippt 0:0 → Nein 58 von 
 bei 1/1 brauchbar oft ein (45 von 100, ab 20 % 49 von 100); X/X 19, X/1 17, X/2 13 von 100.
 Forebet tippt Halbzeit-Remis zu oft (56 von 100 getippt, 40 von 100 tatsächlich).
 
+## 1X2-Seite (ausgewertet 12.12.2026, noch nicht in der Auswahl)
+
+Gezählt auf 3.152 beendeten Spielen aus 1. und 2. Ligen, 17 Spieltage (24.11.–12.12.2026, ohne
+01.12. und 02.12.). Die Seite zeigt drei Prozentzahlen (1 · X · 2); Forebets Tipp ist immer die
+größte.
+
+| Forebet tippt | Wette | Trifft | Spiele |
+|---|---|---|---|
+| 1 mit Heim ab 60 % | Heimsieg | 73 von 100 | 161 |
+| 1 mit Heim ab 63 % | Heimsieg | 78 von 100 | 109 |
+| 1 mit Heim ab 66 % | Heimsieg | 81 von 100 | 67 |
+| 1 mit Heim ab 68 % | Heimsieg | 87 von 100 | 52 |
+| 2 mit Gast ab 63 % | Auswärtssieg | 74 von 100 | 87 |
+| 2 mit Gast ab 66 % | Auswärtssieg | 79 von 100 | 58 |
+| 2 mit Gast ab 68 % | Auswärtssieg | 80 von 100 | 49 |
+
+Unter 50 % gewinnt der getippte Heimsieger in 51, der getippte Auswärtssieger in 38 von 100.
+Unentschieden ist nicht brauchbar (X-Tipp 33 von 100; X ab 50 % 40 von 100 und schwankend). BTTS
+bleibt schwach (getippt 2:3 → Ja 66; Heim ab 64 % → Nein 62; getippt 0:0 → Nein 59 von 100).
+
+Zusammen mit „Halbzeit/Endstand“ (1.755 Spiele auf beiden Seiten): Heim ab 60 % und 1/1 ab 28 % →
+Heimsieg 80 von 100 (54 Spiele), ohne dieses 1/1 nur 59 (34). Heim 50–59 % mit 1/1 → 68 (84), mit
+X/1 → 51 (87). Gast ab 60 % und 2/2 ab 28 % → Auswärtssieg 70 (40), ohne 52 (29).
+
 ## Dateien
 
 | Datei | Zweck |
@@ -66,9 +90,10 @@ Forebet tippt Halbzeit-Remis zu oft (56 von 100 getippt, 40 von 100 tatsächlich
 | `regeln.py` | Liga-Auswahl und Regeln; die Trefferzahlen werden bei jedem Aufruf aus den Daten gezählt |
 | `zaehlen.py` | zählt alle Regeln nach, getrennt nach früheren und späteren Spieltagen |
 | `aufnehmen.py` | nimmt beendete Spieltage (PDF) in die Daten auf, ohne Doppelte |
-| `parser.py` | liest die PDF-Exporte beider Forebet-Seiten |
+| `parser.py` | liest die PDF-Exporte der Forebet-Seiten „Halbzeit/Endstand“, „Beide treffen“ und „1X2“ |
 | `daten/htft.json` | 4.095 beendete Spiele der Seite „Halbzeit/Endstand“ (9 Spieltage) |
 | `daten/btts.json` | 5.742 beendete Spiele der Seite „Beide treffen“ (16 Spieltage) – aufbewahrt, von der Auswahl nicht benutzt |
+| `daten/x12.json` | 6.536 beendete Spiele der Seite „1X2“ (17 Spieltage, 24.11.–12.12.2026) – ausgewertet, von der Auswahl noch nicht benutzt |
 
 ## Ablauf, wenn der Nutzer eine Seite schickt
 

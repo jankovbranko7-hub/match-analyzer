@@ -4,17 +4,18 @@
   python3 forebet/aufnehmen.py DATEI.pdf [DATEI.pdf …]
 
 „Halbzeit/Endstand“-Seiten gehen nach forebet/daten/htft.json, „Beide treffen“-Seiten nach
-forebet/daten/btts.json (erkannt am Dateinamen). Aufgenommen wird nur, was beendet ist (Status
+forebet/daten/btts.json, „1X2“-Seiten nach forebet/daten/x12.json (erkannt an der Titelzeile). Aufgenommen wird nur, was beendet ist (Status
 FT) und vollständig gelesen wurde; Spiele, die schon im Datensatz stehen, werden nicht doppelt
 gezählt. Nicht beendete Spieltage bringen nichts – die erst nach den Spielen exportieren.
 """
 import json, os, sys
 from parser import lies_pdf, art_von
-from regeln import HTFT, BTTS, norm
+from regeln import HTFT, BTTS, X12, norm
 
 FELDER = {
     'h': ('tag', 'zeit', 'lg', 'h', 'g', 'p', 'tht', 'tft', 'ts', 'ft', 'ht'),
     'b': ('tag', 'zeit', 'lg', 'h', 'g', 'pn', 'pj', 'tipp', 'ts', 'avg', 'ft', 'ht'),
+    'x': ('tag', 'zeit', 'lg', 'h', 'g', 'p1', 'px', 'p2', 'tipp', 'ts', 'avg', 'ft', 'ht'),
 }
 
 
@@ -23,12 +24,15 @@ def vollstaendig(s, art):
         return False
     if art == 'h':
         return s['p'] is not None and s['tht'] and s['tft'] and bool(s['ht'])
+    if art == 'x':
+        return None not in (s['p1'], s['px'], s['p2']) and bool(s['tipp'])
     return s['pj'] is not None and s['pn'] is not None and bool(s['tipp'])
 
 
 def main(pdfs):
-    for art, pfad in (('h', HTFT), ('b', BTTS)):
-        dateien = [p for p in pdfs if art_von(p) == art]
+    arten = {p: art_von(p) for p in pdfs}
+    for art, pfad in (('h', HTFT), ('b', BTTS), ('x', X12)):
+        dateien = [p for p in pdfs if arten[p] == art]
         if not dateien:
             continue
         D = json.load(open(pfad, encoding='utf-8')) if os.path.exists(pfad) else []

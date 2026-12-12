@@ -12,6 +12,7 @@ import json, os, re, unicodedata
 ORDNER = os.path.dirname(os.path.abspath(__file__))
 HTFT = os.path.join(ORDNER, 'daten', 'htft.json')
 BTTS = os.path.join(ORDNER, 'daten', 'btts.json')
+X12 = os.path.join(ORDNER, 'daten', 'x12.json')
 
 # 1. und 2. Liga eines Landes: Länderkürzel + 1 oder 2 (De1, Es2, NI1 …).
 # England führt Forebet als EPL (1. Liga) und CH (2. Liga). PL2 ist eine U23-Liga.
