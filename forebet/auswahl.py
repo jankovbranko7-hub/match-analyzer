@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Wählt aus Forebet-Spieltagsseiten die Spiele aus, auf die eine Regel passt.
+"""Sagt, was an einem Spieltag gespielt wird: eine kurze Liste „Spiel → Wette“.
 
   python3 forebet/auswahl.py DATEI.pdf [DATEI.pdf …]
 
-Es können die Seite „1X2“, die Seite „Halbzeit/Endstand“ oder beide desselben Spieltags
-übergeben werden (die Seite wird erkannt). Ausgegeben werden nur Spiele aus 1. und 2. Ligen
-(ohne Jugend und Frauen):
-  1. Sieg-Wetten   – 1X2: getippter Sieger ab 63 % · Halbzeit/Endstand: 1/1 oder 2/2 ab 28 %
-                     · liegen beide Seiten vor, steht dabei, ob sie sich stützen
-  2. BTTS-Hinweise – aus „Halbzeit/Endstand“, schwächer, kleine Gruppen
-Neben jeder Wette steht, wie oft sie bisher aufging (aus forebet/daten/ gezählt). Ist ein
-Spiel der Datei schon beendet, steht das Ergebnis dabei – so lässt sich eine alte Seite
-nachprüfen. Die Regeln selbst stehen in regeln.py.
+Übergeben werden die Forebet-Seiten eines Spieltags als PDF – „1X2“, „Halbzeit/Endstand“,
+„Beide treffen“, einzeln oder zusammen (die Seite wird erkannt). Ausgegeben werden nur
+Spiele aus 1. und 2. Ligen (ohne Jugend und Frauen), auf die eine der Regeln aus regeln.py
+passt. Alles andere wird nicht gespielt.
+
+„Bisher“ zeigt, wie oft diese Wette bei solchen Spielen bisher aufging. Ist ein Spiel der
+Datei schon beendet, steht das Ergebnis dabei – so lässt sich eine alte Seite nachprüfen.
 """
 import os, sys
 import daten, regeln, seiten
@@ -19,17 +17,12 @@ from ligen import top_liga
 from parser import lies_pdf, seite_von
 from zahlen import WETTEN, spieltage
 
-H, X = seiten.HTFT, seiten.X12
-
 
 def lies_spieltag(pdfs):
-    """PDFs -> {Spiel: {Seite: Angaben}}, dazu Zahl der gelesenen Spiele je Seite und der Lesefehler."""
-    spiele, gelesen, fehler = {}, {H: 0, X: 0}, 0
+    """PDFs -> {Spiel: {Seite: Angaben}}, gelesene Spiele je Seite, Zahl der Lesefehler."""
+    spiele, gelesen, fehler = {}, {s: 0 for s in seiten.ALLE}, 0
     for pdf in pdfs:
         seite = seite_von(pdf)
-        if seite not in gelesen:
-            print('Hinweis: %s ist die Seite „%s“ – dafür gibt es keine Auswahl-Regel.' % (os.path.basename(pdf), seite.name))
-            continue
         for s in lies_pdf(pdf, seite):
             if not seite.gelesen(s):
                 fehler += 1
@@ -41,88 +34,50 @@ def lies_spieltag(pdfs):
     return spiele, gelesen, fehler
 
 
-def bisher(t):
-    return '%d von 100 (%d Spiele)' % (t.q, t.n) if t.n else 'noch keine Spiele'
+def eins(e):
+    """Irgendeine der Seiten des Spiels – für Zeit, Liga, Namen, Ergebnis."""
+    return next(iter(e.values()))
 
 
-def ergebnis(s, wette):
-    if not s.get('ft'):
-        return '–'
-    return '%s %s' % (s['ft'].replace('-', ':'), '✓' if WETTEN[wette](s) else '✗')
-
-
-def sieg_wetten(spiele, daten_h, daten_x, paare):
-    """-> Tabellenzeilen der Sieg-Wetten, sortiert: beide Seiten stützen sich · eine Regel · stützt nicht."""
-    zeilen = []
-    for e in spiele:
-        h, x = e.get(H), e.get(X)
-        rh = regeln.sieg_regel(h, H, daten_h) if h else None
-        rx = regeln.sieg_regel(x, X, daten_x) if x else None
-        if not (rh or rx):
-            continue
-        teile, rang = [], 1
-        if rx:
-            teile.append('%s → %s' % (rx.text, bisher(rx)))
-        if rh:
-            teile.append('Halbzeit/Endstand: %s → %s' % (rh.text, bisher(rh)))
-        kombi = regeln.kombi_regel(x, h, paare) if (h and x) else None
-        if kombi:
-            teile.append('%s → %s' % (kombi[0].text, bisher(kombi[0])))
-            rang = 0 if kombi[1] else 2
-        beste = max(r.q or 0 for r in (rx, rh) if r)
-        wette = (rx or rh).wette
-        s = h or x
-        zeilen.append((rang, -beste, daten.zeit_key(s), '| %s | %s | %s – %s | %s | %s | **%s** | %s | %s |' % (
-            s['zeit'] or '?', s['lg'], s['h'], s['g'],
-            ('%s mit %d %% (%d · %d · %d)' % (x['tipp'], x['pt'], x['p1'], x['px'], x['p2'])) if x else '–',
-            ('%s mit %d %%' % (h['kl'], h['p'])) if h else '–',
-            wette, '<br>'.join(teile), ergebnis(s, wette))))
-    return [z[3] for z in sorted(zeilen)]
-
-
-def btts_hinweise(spiele, daten_h):
-    hinw = [(e[H], t) for e in spiele if e.get(H) for t in regeln.hinweise(e[H], daten_h)]
-    hinw.sort(key=lambda st: (st[1].wette, -(st[1].q or 0), daten.zeit_key(st[0])))
-    return ['| %s | %s | %s – %s | %s mit %d %%, getippt %s | **%s** | %s | %s | %s |' % (
-        s['zeit'] or '?', s['lg'], s['h'], s['g'], s['kl'], s['p'], s['ts'].replace('-', ':'),
-        t.wette, t.text, bisher(t), ergebnis(s, t.wette)) for s, t in hinw]
+def tabelle(titel, zeilen, mit_ergebnis):
+    print('\n## %s (%d)\n' % (titel, len(zeilen)))
+    if not zeilen:
+        print('Heute nichts.')
+        return
+    kopf = ['Zeit', 'Liga', 'Spiel', 'Wette', 'Warum', 'Bisher'] + (['Ergebnis'] if mit_ergebnis else [])
+    print('| ' + ' | '.join(kopf) + ' |')
+    print('|' + '---|' * len(kopf))
+    for s, w in zeilen:
+        zeile = [s['zeit'] or '?', s['lg'], '%s – %s' % (s['h'], s['g']),
+                 '**%s**%s' % (w.wette, ' ★' if w.doppelt else ''), w.warum,
+                 '%d von 100' % w.bisher.q if w.bisher.n else '–']
+        if mit_ergebnis:
+            zeile.append('%s %s' % (s['ft'].replace('-', ':'), '✓' if WETTEN[w.wette](s) else '✗') if s.get('ft') else '–')
+        print('| ' + ' | '.join(zeile) + ' |')
 
 
 def main(pdfs):
-    daten_h, daten_x = daten.lade(H), daten.lade(X)
-    paare = daten.verknuepfe(daten_x, daten_h)
+    stand = regeln.Stand(daten)
     alle, gelesen, fehler = lies_spieltag(pdfs)
-    eins = lambda e: e.get(H) or e.get(X)
     spiele = sorted((e for e in alle.values() if top_liga(eins(e))), key=lambda e: daten.zeit_key(eins(e)))
-    print('# Forebet-Auswahl %s' % ', '.join(spieltage([eins(e) for e in alle.values()])))
+    sieg = [(eins(e), w) for e in spiele for w in [regeln.sieg_wette(e, stand)] if w]
+    btts = [(eins(e), w) for e in spiele for w in [regeln.btts_wette(e, stand)] if w]
+    sieg.sort(key=lambda sw: (not sw[1].doppelt, daten.zeit_key(sw[0])))
+    mit_ergebnis = any(eins(e).get('ft') for e in spiele)
+
+    print('# Spielen am %s' % ', '.join(spieltage([eins(e) for e in alle.values()])))
     print()
-    print('Gelesen: ' + ' · '.join('%s %d Spiele' % (s.name, gelesen[s]) for s in (X, H) if gelesen[s])
-          + ' · davon 1./2. Liga ohne Jugend und Frauen: %d · nicht lesbar: %d' % (len(spiele), fehler))
-    print('Grundlage der Zahlen: %d Spiele der 1X2-Seite, %d Spiele der Halbzeit/Endstand-Seite, %d auf beiden (alle beendet, 1./2. Ligen).'
-          % (len(daten_x), len(daten_h), len(paare)))
-
-    zeilen = sieg_wetten(spiele, daten_h, daten_x, paare)
-    print('\n## 1 · Sieg-Wetten (%d)\n' % len(zeilen))
-    if zeilen:
-        print('| Zeit | Liga | Spiel | 1X2-Seite (1 · X · 2) | Halbzeit/Endstand | Wette | Bisher | Ergebnis |')
-        print('|---|---|---|---|---|---|---|---|')
-        print('\n'.join(zeilen))
-        if gelesen[H] and gelesen[X]:
-            print('\nReihenfolge: zuerst Spiele, bei denen sich beide Seiten stützen, dann Spiele mit nur einer Regel, '
-                  'zuletzt Spiele, bei denen Halbzeit/Endstand den 1X2-Tipp nicht stützt.')
-    else:
-        print('Kein Spiel erfüllt eine Sieg-Regel.')
-
-    if gelesen[H]:
-        zeilen = btts_hinweise(spiele, daten_h)
-        print('\n## 2 · BTTS-Hinweise (%d) – schwächer, kleine Gruppen\n' % len(zeilen))
-        if zeilen:
-            print('| Zeit | Liga | Spiel | Halbzeit/Endstand | Wette | Regel | Bisher | Ergebnis |')
-            print('|---|---|---|---|---|---|---|---|')
-            print('\n'.join(zeilen))
-        else:
-            print('Kein Spiel erfüllt einen BTTS-Hinweis.')
-    print('\n„Bisher“ zeigt, wie oft die Wette in den bisherigen Spieltagen aufging – nicht, ob sie sich bei der Quote lohnt.')
+    print('Gelesen: ' + ' · '.join('%s (%d Spiele)' % (s.name, gelesen[s]) for s in (seiten.X12, seiten.HTFT, seiten.BTTS) if gelesen[s])
+          + ' · davon 1./2. Liga ohne Jugend und Frauen: %d' % len(spiele) + (' · nicht lesbar: %d' % fehler if fehler else ''))
+    if gelesen[seiten.X12] or gelesen[seiten.HTFT]:
+        tabelle('Sieg-Wetten', sieg, mit_ergebnis)
+        if any(w.doppelt for _, w in sieg):
+            print('\n★ = beide Seiten („1X2“ und „Halbzeit/Endstand“) zeigen dieselbe Wette.')
+    if gelesen[seiten.BTTS]:
+        tabelle('BTTS Ja – schwächer', btts, mit_ergebnis)
+    fehlt = [s.name for s in (seiten.X12, seiten.HTFT, seiten.BTTS) if not gelesen[s]]
+    print('\nAlles andere an diesem Tag: nicht spielen.' + (' Nicht geschickt: Seite „%s“.' % '“, „'.join(fehlt) if fehlt else ''))
+    print('„Bisher“ = wie oft diese Wette bei solchen Spielen bisher aufging – nicht, ob sie sich bei der Quote lohnt.')
 
 
 if __name__ == '__main__':

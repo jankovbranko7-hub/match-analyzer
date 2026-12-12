@@ -51,21 +51,30 @@ def ligen():
 
 
 def regelwerk():
-    H, X = daten.lade(seiten.HTFT), daten.lade(seiten.X12)
-    for r in regeln.SIEG:
-        D = H if r.seite is seiten.HTFT else X
-        n = [len(regeln.sieg_gruppe(r, D, stufe=t)) for t in r.stufen]
-        pruefe('Regel %s %s: jede Stufe hat Spiele, höhere Stufe hat weniger %s' % (r.seite.name, r.tipp, n),
-               all(n) and n == sorted(n, reverse=True))
-    for r in regeln.HINWEISE:
-        pruefe('Hinweis „%s“ hat Spiele' % r.name, any(r.passt(s) for s in H))
-    P = daten.verknuepfe(X, H)
-    pruefe('Beide Seiten zusammen: Gruppen nicht leer',
-           all(regeln.kombi_gruppe(t, m, P) for t in '12' for m in (True, False)))
-    s = dict(X[0], tipp='1', p1=70, px=20, p2=10)
-    t = regeln.sieg_regel(s, seiten.X12, X)
-    pruefe('Tipp 1 mit 70 % wird als Heimsieg ab 70 % ausgewählt', bool(t) and t.wette == 'Heimsieg' and 'ab 70' in t.text)
-    pruefe('Tipp 1 mit 62 % wird nicht ausgewählt', regeln.sieg_regel(dict(s, p1=62, px=24, p2=14), seiten.X12, X) is None)
+    stand = regeln.Stand(daten)
+    for r in regeln.REGELN:
+        pruefe('Regel „%s: %s“ hat Spiele (%d)' % (r.seite.name, r.name, len(stand.gruppe(r))), bool(stand.gruppe(r)))
+    X = stand.je[seiten.X12][0]
+    stark = dict(X, tipp='1', p1=70, px=20, p2=10, pt=70, d=60)
+    w = regeln.sieg_wette({seiten.X12: stark}, stand)
+    pruefe('1X2 Tipp 1 mit 70 % → Heimsieg', bool(w) and w.wette == 'Heimsieg' and not w.doppelt)
+    pruefe('1X2 Tipp 1 mit 67 % → nicht spielen', regeln.sieg_wette({seiten.X12: dict(stark, p1=67, pt=67)}, stand) is None)
+    pruefe('1X2 Tipp X → nicht spielen', regeln.sieg_wette({seiten.X12: dict(stark, tipp='X', px=70, p1=20, pt=70)}, stand) is None)
+    H = stand.je[seiten.HTFT][0]
+    w = regeln.sieg_wette({seiten.HTFT: dict(H, kl='2/2', p=33)}, stand)
+    pruefe('Halbzeit/Endstand 2/2 mit 33 % → Auswärtssieg', bool(w) and w.wette == 'Auswärtssieg')
+    pruefe('Halbzeit/Endstand 2/2 mit 31 % → nicht spielen', regeln.sieg_wette({seiten.HTFT: dict(H, kl='2/2', p=31)}, stand) is None)
+    pruefe('Halbzeit/Endstand X/1 mit 40 % → nicht spielen', regeln.sieg_wette({seiten.HTFT: dict(H, kl='X/1', p=40)}, stand) is None)
+    w = regeln.sieg_wette({seiten.X12: stark, seiten.HTFT: dict(H, kl='1/1', p=35)}, stand)
+    pruefe('beide Seiten zeigen Heimsieg → doppelt bestätigt', bool(w) and w.doppelt)
+    B = stand.je[seiten.BTTS][0]
+    ja = dict(B, pj=64, pn=36)
+    pruefe('Beide treffen Ja 64 % → BTTS Ja', bool(regeln.btts_wette({seiten.BTTS: ja}, stand)))
+    pruefe('Beide treffen Ja 72 % → nicht spielen', regeln.btts_wette({seiten.BTTS: dict(ja, pj=72)}, stand) is None)
+    pruefe('Beide treffen Ja 64 %, 1X2 mit klarem Favoriten → nicht spielen',
+           regeln.btts_wette({seiten.BTTS: ja, seiten.X12: stark}, stand) is None)
+    pruefe('Beide treffen Ja 64 %, 1X2 ohne klaren Favoriten → BTTS Ja',
+           bool(regeln.btts_wette({seiten.BTTS: ja, seiten.X12: dict(stark, d=10)}, stand)))
 
 
 def berichte():

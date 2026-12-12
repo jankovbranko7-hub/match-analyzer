@@ -9,12 +9,11 @@
 | Schritt | Was du ansiehst | Was es bedeutet |
 |---|---|---|
 | 1 | den Tipp, z. B. X/1 | Zwei Tipps in einem: vorn der Stand zur Pause, hinten der Endstand. Der hintere Teil ist der Sieger-Tipp. (Abschnitt 1) |
-| 2 | steht vorn ein X (X/1, X/2, X/X) | Keine Wette, bei keiner Zahl: X/1 → Heimsieg 50, X/2 → Auswärtssieg 36, X/X → Remis 35 von 100. Forebet tippt „Remis zur Pause“ viel zu oft. (Abschnitt 2, 4, 7) |
-| 3 | 1/1 oder 2/2 mit unter 28 % | Noch keine Wette: Heimsieg 55, Auswärtssieg 43 von 100. (Abschnitt 4) |
-| 4 | 1/1 oder 2/2 mit 28–31 % | Mittlere Stufe: Heimsieg 66, Auswärtssieg 46 von 100. Nur mit Schritt 6. (Abschnitt 4) |
-| 5 | 1/1 oder 2/2 ab 32 % | Starke Stufe: Heimsieg 80, Auswärtssieg 80 von 100. (Abschnitt 4) |
-| 6 | dasselbe Spiel auf der 1X2-Seite | 1/1 ab 28 % und dort Tipp 1 ab 60 % → Heimsieg 80 von 100. Ohne diesen starken 1X2-Tipp nur 68. (Abschnitt 5) |
-| 7 | die Zahl bei X/1, X/2, X/X | Übergehen – sie sagt dort nichts. Genau X/1 kommt in rund 18 von 100, ob Forebet 16 % oder 30 % schreibt. (Abschnitt 3) |
+| 2 | steht vorn ein X (X/1, X/2, X/X) | **Nicht spielen**, bei keiner Zahl: X/1 → Heimsieg 50, X/2 → Auswärtssieg 36, X/X → Remis 35 von 100. Forebet tippt „Remis zur Pause“ viel zu oft. (Abschnitt 2, 4, 7) |
+| 3 | 1/1 oder 2/2 unter 32 % | **Nicht spielen.** Unter 28 %: Heimsieg 55, Auswärtssieg 43 von 100. 28–31 %: 66 und 46. (Abschnitt 4) |
+| 4 | 1/1 oder 2/2 ab 32 % | **Spielen:** Heimsieg 80, Auswärtssieg 80 von 100. (Abschnitt 4) |
+| 5 | dasselbe Spiel auf der 1X2-Seite | Zeigt sie den Sieger ab 68 %, ist die Wette doppelt bestätigt (Heimsieg 83, Auswärtssieg 93 von 100, kleine Gruppen). (Abschnitt 5) |
+| 6 | die Zahl bei X/1, X/2, X/X | Übergehen – sie sagt dort nichts. Genau X/1 kommt in rund 18 von 100, ob Forebet 16 % oder 30 % schreibt. (Abschnitt 3) |
 
 ## 1 · Was auf der Seite steht
 
@@ -94,16 +93,18 @@ Der hintere Teil des Tipps ist derselbe Sieger wie im getippten Ergebnis (4.094 
 | X/2 mit 28–31 % | Auswärtssieg | 33 | 52 | 50 / 53 | 24 · 24 · 52 |
 | X/2 ab 32 % | Auswärtssieg | 28 | 43\* | 38 / 47 | 36 · 21 · 43 |
 
-Zusammengefasst als Stufen „ab“ – so stehen sie in der Auswahl:
+Dasselbe zusammengefasst als Stufen „ab“. Gespielt wird ab 32 %:
 
 | Forebet tippt | Wette | Spiele | trifft von 100 | früher / später |
 |---|---|---|---|---|
 | 1/1 ab 28 % | Heimsieg | 97 | 74 | 81 / 71 |
 | 1/1 ab 30 % | Heimsieg | 76 | 78 | 88 / 73 |
 | 1/1 ab 32 % | Heimsieg | 56 | 80 | 82 / 79 |
+| 1/1 ab 34 % | Heimsieg | 40 | 78 | 77 / 78 |
 | 2/2 ab 28 % | Auswärtssieg | 69 | 67 | 67 / 67 |
+| 2/2 ab 30 % | Auswärtssieg | 54 | 69 | 65 / 71 |
 | 2/2 ab 32 % | Auswärtssieg | 41 | 80 | 82 / 79 |
-| 2/2 ab 33 % | Auswärtssieg | 37 | 86 | 88 / 86 |
+| 2/2 ab 34 % | Auswärtssieg | 29 | 86\* | 92 / 82 |
 
 > Der Sprung liegt bei **32 %**: 1/1 → Heimsieg 80, 2/2 → Auswärtssieg 80 von 100. Von 28 bis 31 % sind es erst 66 und 46 – die Stufe „ab 28 %“ sieht nur deshalb gut aus, weil die Spiele ab 32 % darin stecken. X/1 und X/2 tragen auf keiner Stufe.
 
@@ -198,13 +199,13 @@ Gruppen mit weniger als 5 Spielen sind weggelassen.
 | X/1 | BTTS Ja | 420 | 51 | 46 / 54 |
 | X/2 | BTTS Ja | 327 | 49 | 45 / 52 |
 | X/X | BTTS Ja | 384 | 52 | 54 / 51 |
-| Hinweis der Auswahl: 2/X | BTTS Ja | 60 | 68 | 62 / 72 |
-| Hinweis der Auswahl: 2/2 unter 25 % | BTTS Ja | 134 | 62 | 69 / 57 |
-| Hinweis der Auswahl: 1/1 unter 20 % | BTTS Ja | 97 | 60 | 61 / 59 |
-| Hinweis der Auswahl: 1/1 ab 28 % mit getipptem Gast-Tor | BTTS Nein | 49 | 67 | 58 / 73 |
-| Hinweis der Auswahl: X/X mit getipptem 0:0 | BTTS Nein | 99 | 62 | 71 / 57 |
+| 2/X | BTTS Ja | 60 | 68 | 62 / 72 |
+| 2/2 unter 25 % | BTTS Ja | 134 | 62 | 69 / 57 |
+| 1/1 unter 20 % | BTTS Ja | 97 | 60 | 61 / 59 |
+| 1/1 ab 28 % mit getipptem Gast-Tor | BTTS Nein | 49 | 67 | 58 / 73 |
+| X/X mit getipptem 0:0 | BTTS Nein | 99 | 62 | 71 / 57 |
 
-> Kaum. Jeder der fünf häufigen Tipps liegt bei rund der Hälfte. Die Hinweise der Auswahl kommen auf 60 bis knapp 70 von 100, sind aber kleine Gruppen und schwanken zwischen den Spieltagen – Hinweise, keine Regeln.
+> Kaum. Jeder der fünf häufigen Tipps liegt bei rund der Hälfte. Einzelne Sonderfälle kommen auf 60 bis knapp 70 von 100, sind aber kleine Gruppen und schwanken zwischen den Spieltagen. Gespielt wird daraus nichts.
 
 ## 9 · Was tatsächlich kommt
 

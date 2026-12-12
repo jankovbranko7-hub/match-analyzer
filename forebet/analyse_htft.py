@@ -32,6 +32,17 @@ HAUPT = ('1/1', '2/2', 'X/1', 'X/2', 'X/X')            # die fünf Tipps, die Fo
 SELTEN = ('1/X', '2/X', '2/1', '1/2')
 SIEG = {'1/1': 'Heimsieg', 'X/1': 'Heimsieg', '2/2': 'Auswärtssieg', 'X/2': 'Auswärtssieg', 'X/X': 'Unentschieden'}
 STUFEN = (0, 20, 28, 32, 101)                           # unter 20 · 20–27 · 28–31 · ab 32
+STUFEN_AB = (28, 30, 32, 34)                            # Stufen „ab“, die der Bericht zeigt
+GEGEN_X12 = 60                                          # Gegenprobe: 1X2-Zahl des Siegers ab dieser Zahl
+
+# BTTS-Hinweise aus dieser Seite – kleine Gruppen, nicht Teil der Auswahl, hier nur nachgezählt
+HINWEISE = (
+    ('2/X', 'BTTS Ja', lambda s: s['kl'] == '2/X'),
+    ('2/2 unter 25 %', 'BTTS Ja', lambda s: s['kl'] == '2/2' and s['p'] < 25),
+    ('1/1 unter 20 %', 'BTTS Ja', lambda s: s['kl'] == '1/1' and s['p'] < 20),
+    ('1/1 ab 28 % mit getipptem Gast-Tor', 'BTTS Nein', lambda s: s['kl'] == '1/1' and s['p'] >= 28 and s['tb'] > 0),
+    ('X/X mit getipptem 0:0', 'BTTS Nein', lambda s: s['kl'] == 'X/X' and s['ts'] == '0-0'),
+)
 
 genau = lambda s: s['rkl'] == s['kl']                   # genau der getippte Halbzeit/Endstand kam
 pause = lambda s: s['rht'] == s['tht']                  # der Pausen-Tipp traf
@@ -45,28 +56,27 @@ def band(spiele, von, bis):
 # ------------------------------------------------------------------ Kurzfassung (steht vorn)
 def teil_kurz(b, L):
     T = L.T
+    ab = regeln.HTFT_AB
     q = lambda kl, von, bis: von100(band(klasse(T, kl), von, bis), WETTEN[SIEG[kl]])
-    mit = [h for h, x in L.paare if h['kl'] == '1/1' and h['p'] >= 28 and x['tipp'] == '1' and x['p1'] >= regeln.KOMBI_X12]
-    ohne = [h for h, x in L.paare if h['kl'] == '1/1' and h['p'] >= 28 and not (x['tipp'] == '1' and x['p1'] >= regeln.KOMBI_X12)]
+    doppelt = lambda kl, tipp: von100([h for h, x in L.paare if h['kl'] == kl and h['p'] >= ab
+                                       and x['tipp'] == tipp and x['p' + tipp] >= regeln.X12_AB], WETTEN[SIEG[kl]])
     b.abschnitt('Das Wichtigste zuerst: So liest du eine Zeile',
                 'Die Begründung zu jedem Schritt steht in den Abschnitten 1 bis 9.')
     b.tabelle(('Schritt', 'Was du ansiehst', 'Was es bedeutet'), (
         ('1', 'den Tipp, z. B. X/1', 'Zwei Tipps in einem: vorn der Stand zur Pause, hinten der Endstand. Der hintere '
          'Teil ist der Sieger-Tipp. (Abschnitt 1)'),
-        ('2', 'steht vorn ein X (X/1, X/2, X/X)', 'Keine Wette, bei keiner Zahl: X/1 → Heimsieg %d, X/2 → Auswärtssieg %d, '
+        ('2', 'steht vorn ein X (X/1, X/2, X/X)', '**Nicht spielen**, bei keiner Zahl: X/1 → Heimsieg %d, X/2 → Auswärtssieg %d, '
          'X/X → Remis %d von 100. Forebet tippt „Remis zur Pause“ viel zu oft. (Abschnitt 2, 4, 7)'
          % (von100(klasse(T, 'X/1'), WETTEN['Heimsieg']), von100(klasse(T, 'X/2'), WETTEN['Auswärtssieg']),
             von100(klasse(T, 'X/X'), WETTEN['Unentschieden']))),
-        ('3', '1/1 oder 2/2 mit unter 28 %', 'Noch keine Wette: Heimsieg %d, Auswärtssieg %d von 100. (Abschnitt 4)'
-         % (q('1/1', 0, 28), q('2/2', 0, 28))),
-        ('4', '1/1 oder 2/2 mit 28–31 %', 'Mittlere Stufe: Heimsieg %d, Auswärtssieg %d von 100. Nur mit Schritt 6. '
-         '(Abschnitt 4)' % (q('1/1', 28, 32), q('2/2', 28, 32))),
-        ('5', '1/1 oder 2/2 ab 32 %', 'Starke Stufe: Heimsieg %d, Auswärtssieg %d von 100. (Abschnitt 4)'
-         % (q('1/1', 32, 101), q('2/2', 32, 101))),
-        ('6', 'dasselbe Spiel auf der 1X2-Seite', '1/1 ab 28 %% und dort Tipp 1 ab %d %% → Heimsieg %d von 100. '
-         'Ohne diesen starken 1X2-Tipp nur %d. (Abschnitt 5)'
-         % (regeln.KOMBI_X12, von100(mit, WETTEN['Heimsieg']), von100(ohne, WETTEN['Heimsieg']))),
-        ('7', 'die Zahl bei X/1, X/2, X/X', 'Übergehen – sie sagt dort nichts. Genau X/1 kommt in rund %d von 100, '
+        ('3', '1/1 oder 2/2 unter %d %%' % ab, '**Nicht spielen.** Unter 28 %%: Heimsieg %d, Auswärtssieg %d von 100. '
+         '28–%d %%: %d und %d. (Abschnitt 4)' % (q('1/1', 0, 28), q('2/2', 0, 28), ab - 1, q('1/1', 28, ab), q('2/2', 28, ab))),
+        ('4', '1/1 oder 2/2 ab %d %%' % ab, '**Spielen:** Heimsieg %d, Auswärtssieg %d von 100. (Abschnitt 4)'
+         % (q('1/1', ab, 101), q('2/2', ab, 101))),
+        ('5', 'dasselbe Spiel auf der 1X2-Seite', 'Zeigt sie den Sieger ab %d %%, ist die Wette doppelt bestätigt '
+         '(Heimsieg %d, Auswärtssieg %d von 100, kleine Gruppen). (Abschnitt 5)'
+         % (regeln.X12_AB, doppelt('1/1', '1'), doppelt('2/2', '2'))),
+        ('6', 'die Zahl bei X/1, X/2, X/X', 'Übergehen – sie sagt dort nichts. Genau X/1 kommt in rund %d von 100, '
          'ob Forebet 16 %% oder 30 %% schreibt. (Abschnitt 3)' % von100(klasse(T, 'X/1'), genau)),
     ))
 
@@ -145,12 +155,11 @@ def teil_sieg(b, L):
             zeilen.append((mit_spanne(kl, von, bis), SIEG[kl], len(g), L.q(g, SIEG[kl]), L.halb(g, SIEG[kl]), drei(verteilung(g))))
     b.tabelle(('Forebet tippt', 'Wette', 'Spiele', 'trifft von 100', 'früher / später', 'tatsächlich 1 · X · 2'), zeilen)
     stufen = []
-    for r in regeln.SIEG:
-        if r.seite is seiten.HTFT:
-            for t in r.stufen:
-                g = regeln.sieg_gruppe(r, T, stufe=t)
-                stufen.append(('%s ab %d %%' % (r.tipp, t), r.wette, len(g), L.q(g, r.wette), L.halb(g, r.wette)))
-    b.text('Zusammengefasst als Stufen „ab“ – so stehen sie in der Auswahl:')
+    for kl in ('1/1', '2/2'):
+        for t in STUFEN_AB:
+            g = band(klasse(T, kl), t, 101)
+            stufen.append(('%s ab %d %%' % (kl, t), SIEG[kl], len(g), L.q(g, SIEG[kl]), L.halb(g, SIEG[kl])))
+    b.text('Dasselbe zusammengefasst als Stufen „ab“. Gespielt wird ab %d %%:' % regeln.HTFT_AB)
     b.tabelle(('Forebet tippt', 'Wette', 'Spiele', 'trifft von 100', 'früher / später'), stufen)
     q = lambda kl, von, bis: von100(band(klasse(T, kl), von, bis), WETTEN[SIEG[kl]])
     b.merke('Der Sprung liegt bei **32 %%**: 1/1 → Heimsieg %d, 2/2 → Auswärtssieg %d von 100. Von 28 bis 31 %% sind es '
@@ -187,7 +196,7 @@ def teil_gegenprobe(b, L):
               'Gruppen mit weniger als 5 Spielen sind weggelassen.')
     b.merke('Am besten hält ein Sieg-Tipp, wenn beide Seiten ihn stark zeigen: 1/1 bzw. 2/2 ab 28 %% und auf der '
             '1X2-Seite der Sieger ab %d %%. Ein X/1 oder X/2 wird auch durch eine hohe 1X2-Zahl keine gute Wette.'
-            % regeln.KOMBI_X12)
+            % GEGEN_X12)
 
 
 # ------------------------------------------------------------------ 6 · Die Pause
@@ -239,12 +248,12 @@ def teil_btts(b, L):
     for kl in HAUPT:
         g = klasse(T, kl)
         zeilen.append((kl, 'BTTS Ja', len(g), L.q(g, 'BTTS Ja'), L.halb(g, 'BTTS Ja')))
-    for r in regeln.HINWEISE:
-        g = [s for s in T if r.passt(s)]
-        zeilen.append(('Hinweis der Auswahl: ' + r.name, r.wette, len(g), L.q(g, r.wette), L.halb(g, r.wette)))
+    for name, wette, passt in HINWEISE:
+        g = [s for s in T if passt(s)]
+        zeilen.append((name, wette, len(g), L.q(g, wette), L.halb(g, wette)))
     b.tabelle(('Forebet tippt', 'Wette', 'Spiele', 'trifft von 100', 'früher / später'), zeilen)
-    b.merke('Kaum. Jeder der fünf häufigen Tipps liegt bei rund der Hälfte. Die Hinweise der Auswahl kommen auf 60 bis '
-            'knapp 70 von 100, sind aber kleine Gruppen und schwanken zwischen den Spieltagen – Hinweise, keine Regeln.')
+    b.merke('Kaum. Jeder der fünf häufigen Tipps liegt bei rund der Hälfte. Einzelne Sonderfälle kommen auf 60 bis '
+            'knapp 70 von 100, sind aber kleine Gruppen und schwanken zwischen den Spieltagen. Gespielt wird daraus nichts.')
 
 
 # ------------------------------------------------------------------ 9 · Was tatsächlich kommt

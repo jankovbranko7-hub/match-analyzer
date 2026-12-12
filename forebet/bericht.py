@@ -30,10 +30,6 @@ class Q:
         return 'a' if self.q >= 85 else 'b' if self.q >= 70 else 'c' if self.q >= 60 else 'd'
 
 
-def _zelle(z):
-    return z.text() if isinstance(z, Q) else str(z)
-
-
 def _fett(t, auf, zu):
     return re.sub(r'\*\*(.+?)\*\*', lambda m: auf + m.group(1) + zu, t)
 
@@ -77,7 +73,8 @@ class Bericht:
                 _, kopf, zeilen, fuss = t
                 out.append('| ' + ' | '.join(kopf) + ' |')
                 out.append('|' + '---|' * len(kopf))
-                out += ['| ' + ' | '.join(_zelle(z).replace('*', '\\*') for z in zeile) + ' |' for zeile in zeilen]
+                out += ['| ' + ' | '.join(z.text().replace('*', '\\*') if isinstance(z, Q) else str(z) for z in zeile) + ' |'
+                        for zeile in zeilen]
                 out.append('')
                 if fuss:
                     out += [fuss, '']

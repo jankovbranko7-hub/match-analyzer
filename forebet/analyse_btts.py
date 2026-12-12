@@ -21,7 +21,7 @@ Auf dem Bildschirm zeigt Forebet hier keinen Tor-Schnitt – er wird deshalb nic
 Nicht Teil des Systems „Spielbild“ – siehe forebet/README.md.
 """
 import os, sys
-import analyse, seiten
+import analyse, regeln, seiten
 from analyse import haeufigste, mit_spanne, schnitt, spanne, zahl
 from bericht import Q
 from zahlen import WETTEN, baender, von100
@@ -39,23 +39,26 @@ ja = lambda D, von, bis: [s for s in D if von <= s['pj'] < bis]
 def teil_kurz(b, L):
     T = L.T
     q = lambda von, bis: von100(ja(T, von, bis), WETTEN['BTTS Ja'])
-    nah = [s for s, x in L.paare_x if 60 <= s['pj'] < 70 and abs(x['d']) < 25]
+    von, bis = regeln.BTTS_VON, regeln.BTTS_BIS
+    ohne = [s for s, x in L.paare_x if von <= s['pj'] < bis and not regeln.klarer_favorit(x)]
+    mit = [s for s, x in L.paare_x if von <= s['pj'] < bis and regeln.klarer_favorit(x)]
     b.abschnitt('Das Wichtigste zuerst: So liest du eine Zeile',
                 'Die Begründung zu jedem Schritt steht in den Abschnitten 1 bis 7.')
     b.tabelle(('Schritt', 'Was du ansiehst', 'Was es bedeutet'), (
         ('1', 'die zwei Zahlen Nein · Ja', 'Zusammen 100. Der Tipp ist immer die größere; das getippte Ergebnis sagt '
          'dasselbe. Es zählt also nur die Ja-Zahl. (Abschnitt 1)'),
-        ('2', 'Ja-Zahl unter 60 %', 'Sagt fast nichts: Ob Forebet 35 oder 55 schreibt, beide treffen in rund der Hälfte '
-         'der Spiele (%d bis %d von 100). (Abschnitt 2)' % (q(30, 40), q(50, 60))),
-        ('3', 'Ja-Zahl 60–69 %', 'Der einzige Bereich mit Ausschlag: BTTS Ja %d von 100. (Abschnitt 3)' % q(60, 70)),
-        ('4', 'Ja-Zahl ab 70 %', 'Vorsicht – wieder nur %d von 100. Forebet tippt hier hohe Ergebnisse mit klarem '
-         'Sieger (3:1, 1:3), und der Unterlegene trifft oft nicht. (Abschnitt 3, 4)' % q(70, 101)),
-        ('5', 'Ja-Zahl unter 30 % oder getippt 0:0', 'BTTS Nein %d bzw. %d von 100 – ein Hinweis, keine starke Wette. '
+        ('2', 'Ja-Zahl unter %d %%' % von, '**Nicht spielen.** Sagt fast nichts: Ob Forebet 35 oder 55 schreibt, beide '
+         'treffen in rund der Hälfte der Spiele (%d bis %d von 100). (Abschnitt 2)' % (q(30, 40), q(50, 60))),
+        ('3', 'Ja-Zahl %d–%d %%' % (von, bis - 1), '**Spielen (schwächer):** BTTS Ja %d von 100. Der einzige Bereich mit '
+         'Ausschlag. (Abschnitt 3)' % q(von, bis)),
+        ('4', 'Ja-Zahl ab %d %%' % bis, '**Nicht spielen** – wieder nur %d von 100. Forebet tippt hier hohe Ergebnisse mit '
+         'klarem Sieger (3:1, 1:3), und der Unterlegene trifft oft nicht. (Abschnitt 3, 4)' % q(bis, 101)),
+        ('5', 'dasselbe Spiel auf der 1X2-Seite', 'Kein klarer Favorit (Heim- und Gast-Zahl weniger als %d auseinander) → '
+         'BTTS Ja %d von 100. Klarer Favorit → nur %d, **nicht spielen**. (Abschnitt 6)'
+         % (regeln.FAVORIT_AB, von100(ohne, WETTEN['BTTS Ja']), von100(mit, WETTEN['BTTS Ja']))),
+        ('6', 'Tipp „Nein“', '**Nicht spielen.** Selbst Ja unter 30 %% oder getippt 0:0 bringen nur %d bzw. %d von 100. '
          '(Abschnitt 5)' % (von100(ja(T, 0, 30), WETTEN['BTTS Nein']),
                              von100([s for s in T if s['ts'] == '0-0'], WETTEN['BTTS Nein']))),
-        ('6', 'dasselbe Spiel auf der 1X2-Seite', 'Ja 60–69 %% und dort kein klarer Favorit (Heim- und Gast-Zahl weniger '
-         'als 25 auseinander) → BTTS Ja %d von 100. (Abschnitt 6)' % von100(nah, WETTEN['BTTS Ja'])),
-        ('7', 'insgesamt', 'Nichts auf dieser Seite kommt stabil über rund 65 von 100. Für starke Wetten trägt sie nicht.'),
     ))
 
 

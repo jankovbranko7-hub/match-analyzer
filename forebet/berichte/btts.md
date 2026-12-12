@@ -9,12 +9,11 @@
 | Schritt | Was du ansiehst | Was es bedeutet |
 |---|---|---|
 | 1 | die zwei Zahlen Nein · Ja | Zusammen 100. Der Tipp ist immer die größere; das getippte Ergebnis sagt dasselbe. Es zählt also nur die Ja-Zahl. (Abschnitt 1) |
-| 2 | Ja-Zahl unter 60 % | Sagt fast nichts: Ob Forebet 35 oder 55 schreibt, beide treffen in rund der Hälfte der Spiele (47 bis 52 von 100). (Abschnitt 2) |
-| 3 | Ja-Zahl 60–69 % | Der einzige Bereich mit Ausschlag: BTTS Ja 62 von 100. (Abschnitt 3) |
-| 4 | Ja-Zahl ab 70 % | Vorsicht – wieder nur 51 von 100. Forebet tippt hier hohe Ergebnisse mit klarem Sieger (3:1, 1:3), und der Unterlegene trifft oft nicht. (Abschnitt 3, 4) |
-| 5 | Ja-Zahl unter 30 % oder getippt 0:0 | BTTS Nein 56 bzw. 61 von 100 – ein Hinweis, keine starke Wette. (Abschnitt 5) |
-| 6 | dasselbe Spiel auf der 1X2-Seite | Ja 60–69 % und dort kein klarer Favorit (Heim- und Gast-Zahl weniger als 25 auseinander) → BTTS Ja 65 von 100. (Abschnitt 6) |
-| 7 | insgesamt | Nichts auf dieser Seite kommt stabil über rund 65 von 100. Für starke Wetten trägt sie nicht. |
+| 2 | Ja-Zahl unter 60 % | **Nicht spielen.** Sagt fast nichts: Ob Forebet 35 oder 55 schreibt, beide treffen in rund der Hälfte der Spiele (47 bis 52 von 100). (Abschnitt 2) |
+| 3 | Ja-Zahl 60–69 % | **Spielen (schwächer):** BTTS Ja 62 von 100. Der einzige Bereich mit Ausschlag. (Abschnitt 3) |
+| 4 | Ja-Zahl ab 70 % | **Nicht spielen** – wieder nur 51 von 100. Forebet tippt hier hohe Ergebnisse mit klarem Sieger (3:1, 1:3), und der Unterlegene trifft oft nicht. (Abschnitt 3, 4) |
+| 5 | dasselbe Spiel auf der 1X2-Seite | Kein klarer Favorit (Heim- und Gast-Zahl weniger als 25 auseinander) → BTTS Ja 65 von 100. Klarer Favorit → nur 53, **nicht spielen**. (Abschnitt 6) |
+| 6 | Tipp „Nein“ | **Nicht spielen.** Selbst Ja unter 30 % oder getippt 0:0 bringen nur 56 bzw. 61 von 100. (Abschnitt 5) |
 
 ## 1 · Was auf der Seite steht
 

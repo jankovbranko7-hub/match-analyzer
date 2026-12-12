@@ -27,6 +27,8 @@ from zahlen import WETTEN, baender, verteilung, von100
 
 ZIEL = os.path.join(analyse.BERICHTE, '1x2.md')
 NAME = {'1': 'Heimsieg', 'X': 'Unentschieden', '2': 'Auswärtssieg'}
+STUFEN_AB = (60, 63, 66, 68, 70)   # Stufen „ab“, die der Bericht zeigt
+GEGEN_HTFT = 28                    # Gegenprobe: 1/1 bzw. 2/2 ab dieser Zahl
 
 
 def tipp_text(tipp, von, bis):
@@ -136,12 +138,11 @@ def teil_sieg(b, L):
                            drei(verteilung(g))))
         b.tabelle(('Forebet tippt', 'Spiele', '%s von 100' % wette, 'früher / später', 'tatsächlich 1 · X · 2'), zeilen)
     stufen = []
-    for r in regeln.SIEG:
-        if r.seite is seiten.X12:
-            for t in r.stufen:
-                g = regeln.sieg_gruppe(r, T, stufe=t)
-                stufen.append(('Tipp %s ab %d %%' % (r.tipp, t), r.wette, len(g), L.q(g, r.wette), L.halb(g, r.wette)))
-    b.text('Zusammengefasst als Stufen „ab“ – so stehen sie in der Auswahl:')
+    for tipp, feld, wette in (('1', 'p1', 'Heimsieg'), ('2', 'p2', 'Auswärtssieg')):
+        for t in STUFEN_AB:
+            g = [s for s in T if s['tipp'] == tipp and s[feld] >= t]
+            stufen.append(('Tipp %s ab %d %%' % (tipp, t), wette, len(g), L.q(g, wette), L.halb(g, wette)))
+    b.text('Dasselbe zusammengefasst als Stufen „ab“. Gespielt wird ab %d %%:' % regeln.X12_AB)
     b.tabelle(('Forebet tippt', 'Wette', 'Spiele', 'trifft von 100', 'früher / später'), stufen)
     h = [s for s in T if s['tipp'] == '1']
     g = [s for s in T if s['tipp'] == '2']
@@ -181,8 +182,8 @@ def teil_gegenprobe(b, L):
         kl, xkl = '%s/%s' % (tipp, tipp), 'X/%s' % tipp
         for von, bis in ((50, 60), (60, 101)):
             gr = [(x, h) for x, h in P if x['tipp'] == tipp and von <= x[feld] < bis]
-            for name, f in (('%s ab %d %%' % (kl, regeln.KOMBI_HTFT), lambda h: h['kl'] == kl and h['p'] >= regeln.KOMBI_HTFT),
-                            ('%s unter %d %%' % (kl, regeln.KOMBI_HTFT), lambda h: h['kl'] == kl and h['p'] < regeln.KOMBI_HTFT),
+            for name, f in (('%s ab %d %%' % (kl, GEGEN_HTFT), lambda h: h['kl'] == kl and h['p'] >= GEGEN_HTFT),
+                            ('%s unter %d %%' % (kl, GEGEN_HTFT), lambda h: h['kl'] == kl and h['p'] < GEGEN_HTFT),
                             (xkl, lambda h: h['kl'] == xkl)):
                 g = [x for x, h in gr if f(h)]
                 if g:
@@ -190,7 +191,7 @@ def teil_gegenprobe(b, L):
     b.tabelle(('1X2-Seite', '„Halbzeit/Endstand“ zeigt', 'Spiele', 'Sieg von 100', 'früher / später'), zeilen)
     b.merke('Ein Sieg-Tipp der 1X2-Seite hält am besten, wenn „Halbzeit/Endstand“ denselben Sieger schon zur Pause '
             'vorn sieht (1/1 bzw. 2/2 ab %d %%). Zeigt sie X/1 oder X/2, fällt derselbe Tipp deutlich ab.'
-            % regeln.KOMBI_HTFT)
+            % GEGEN_HTFT)
 
 
 # ------------------------------------------------------------------ 6 · Unentschieden
@@ -265,30 +266,27 @@ def teil_ergebnisse(b, L):
 # ------------------------------------------------------------------ Kurzfassung (steht vorn)
 def teil_kurz(b, L):
     T = L.T
+    ab = regeln.X12_AB
     sieg = lambda tipp, von, bis: von100([s for s in T if s['tipp'] == tipp and von <= s['p' + tipp] < bis],
                                          WETTEN['Heimsieg' if tipp == '1' else 'Auswärtssieg'])
-    mit_h = regeln.kombi_gruppe('1', True, L.paare)
-    ohne_h = regeln.kombi_gruppe('1', False, L.paare)
-    mit_g = regeln.kombi_gruppe('2', True, L.paare)
-    ohne_g = regeln.kombi_gruppe('2', False, L.paare)
+    doppelt = lambda tipp, wette: von100([x for x, h in L.paare if x['tipp'] == tipp and x['p' + tipp] >= ab
+                                          and h['kl'] == tipp + '/' + tipp and h['p'] >= regeln.HTFT_AB], WETTEN[wette])
     b.abschnitt('Das Wichtigste zuerst: So liest du eine Zeile',
                 'Die Begründung zu jedem Schritt steht in den Abschnitten 1 bis 8.')
     b.tabelle(('Schritt', 'Was du ansiehst', 'Was es bedeutet'), (
         ('1', 'Heim-Zahl (links) und Gast-Zahl (rechts)', 'Der Abstand zeigt, wer vorn ist. Das Heimteam ist in '
          'Wirklichkeit immer ein Stück stärker, als Forebet schreibt – „gleichauf“ heißt Heimvorteil. (Abschnitt 2, 3)'),
         ('2', 'X-Zahl (Mitte)', 'Für Sieg-Wetten übergehen. Ein X-Tipp ist keine Wette; öfter gewinnt dann das Heimteam. (Abschnitt 6)'),
-        ('3', 'Tipp 1 oder Tipp 2 mit 63–67 %', 'Mittlere Stufe: Heimsieg %d, Auswärtssieg %d von 100. Nur mit Schritt 5. (Abschnitt 4)'
-         % (sieg('1', 63, 68), sieg('2', 63, 68))),
-        ('4', 'Tipp 1 oder Tipp 2 ab 68 %', 'Starke Stufe: Heimsieg %d, Auswärtssieg %d von 100. (Abschnitt 4)'
-         % (sieg('1', 68, 101), sieg('2', 68, 101))),
-        ('5', 'dasselbe Spiel auf „Halbzeit/Endstand“', '1/1 bzw. 2/2 ab %d %% → der Tipp steht (Heim %d, Gast %d von 100, '
-         'bei Tipps ab %d %%). Steht dort etwas anderes, vor allem X/1 oder X/2 → Vorsicht (Heim %d, Gast %d). (Abschnitt 5)'
-         % (regeln.KOMBI_HTFT, von100(mit_h, WETTEN['Heimsieg']), von100(mit_g, WETTEN['Auswärtssieg']), regeln.KOMBI_X12,
-            von100(ohne_h, WETTEN['Heimsieg']), von100(ohne_g, WETTEN['Auswärtssieg']))),
+        ('3', 'Tipp 1 oder Tipp 2 unter %d %%' % ab, '**Nicht spielen.** Auch 63–%d %% reicht nicht: Heimsieg %d, '
+         'Auswärtssieg %d von 100. (Abschnitt 4)' % (ab - 1, sieg('1', 63, ab), sieg('2', 63, ab))),
+        ('4', 'Tipp 1 oder Tipp 2 ab %d %%' % ab, '**Spielen:** Heimsieg %d, Auswärtssieg %d von 100. (Abschnitt 4)'
+         % (sieg('1', ab, 101), sieg('2', ab, 101))),
+        ('5', 'dasselbe Spiel auf „Halbzeit/Endstand“', 'Zeigt sie 1/1 bzw. 2/2 ab %d %%, ist die Wette doppelt bestätigt '
+         '(Heimsieg %d, Auswärtssieg %d von 100, kleine Gruppen). (Abschnitt 5)'
+         % (regeln.HTFT_AB, doppelt('1', 'Heimsieg'), doppelt('2', 'Auswärtssieg'))),
         ('6', 'getipptes Ergebnis', 'Zeigt nur, wie deutlich Forebet es sieht. Kein eigener Grund für eine Wette, '
          'nichts für BTTS. (Abschnitt 1, 7, 8)'),
     ))
-
 
 
 TEILE = (teil_kurz, teil_seite, teil_stimmen, teil_abstand, teil_sieg, teil_gegenprobe, teil_remis, teil_btts,

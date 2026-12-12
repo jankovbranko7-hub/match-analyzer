@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Die Regeln der Auswahl – als Liste, nicht als Programm.
+"""Was gespielt wird – fünf einfache Regeln, sonst nichts.
 
-Hier steht, *was* ausgewählt wird. Die Trefferzahlen stehen nicht im Code: Sie werden bei
-jedem Aufruf aus forebet/daten/ gezählt (zahlen.py) und wachsen mit jedem aufgenommenen
-Spieltag mit. Geändert wird an diesen Regeln nur auf das Ja des Nutzers.
+(Nutzer 12.12.2026: „Es soll einfacher formuliert sein eindeutig was gespielt werden kann
+ganz einfach.“) Gespielt wird nur die starke Stufe jeder Seite:
 
-Drei Arten:
-  SIEG     Sieg-Wette mit Stufen: Forebet tippt etwas (1/1, 2/2 auf „Halbzeit/Endstand“;
-           1 oder 2 auf „1X2“), und die Prozentzahl dazu erreicht eine Stufe.
-  KOMBI    Beide Seiten zusammen: stützt „Halbzeit/Endstand“ den Sieger der 1X2-Seite?
-  HINWEIS  BTTS-Hinweise aus „Halbzeit/Endstand“ – schwächer, kleine Gruppen.
+  Seite „1X2“                Tipp 1 mit 68 % oder mehr   -> Heimsieg
+                             Tipp 2 mit 68 % oder mehr   -> Auswärtssieg
+  Seite „Halbzeit/Endstand“  1/1 mit 32 % oder mehr      -> Heimsieg
+                             2/2 mit 32 % oder mehr      -> Auswärtssieg
+  Seite „Beide treffen“      Ja mit 60 bis 69 %          -> BTTS Ja (schwächer)
+                             – nicht, wenn die 1X2-Seite einen klaren Favoriten zeigt
+
+Alles andere wird nicht gespielt. Warum genau diese Grenzen: forebet/berichte/.
+Die Trefferzahlen stehen nicht im Code – sie werden bei jedem Aufruf aus forebet/daten/
+gezählt. Geändert wird an diesen Regeln nur auf das Ja des Nutzers.
 
 Nicht Teil des Systems „Spielbild“ – siehe forebet/README.md.
 """
@@ -17,86 +21,95 @@ import collections
 import seiten
 from zahlen import WETTEN, von100
 
-# ---------------------------------------------------------------- Sieg-Wetten mit Stufen
-Sieg = collections.namedtuple('Sieg', 'seite tipp wette passt wert stufen')
+X12_AB = 68          # 1X2: Zahl des getippten Siegers
+HTFT_AB = 32         # Halbzeit/Endstand: Zahl bei 1/1 oder 2/2
+BTTS_VON, BTTS_BIS = 60, 70   # Beide treffen: Ja-Zahl von 60 bis 69
+FAVORIT_AB = 25      # 1X2: Heim- und Gast-Zahl so weit auseinander = klarer Favorit -> kein BTTS Ja
 
-SIEG = [
-    Sieg(seiten.HTFT, '1/1', 'Heimsieg', lambda s: s['kl'] == '1/1', lambda s: s['p'], (28, 30, 32)),
-    Sieg(seiten.HTFT, '2/2', 'Auswärtssieg', lambda s: s['kl'] == '2/2', lambda s: s['p'], (28, 32, 33)),
-    Sieg(seiten.X12, '1', 'Heimsieg', lambda s: s['tipp'] == '1', lambda s: s['p1'], (63, 66, 68, 70)),
-    Sieg(seiten.X12, '2', 'Auswärtssieg', lambda s: s['tipp'] == '2', lambda s: s['p2'], (63, 66, 68, 70)),
+Regel = collections.namedtuple('Regel', 'seite name wette passt')
+
+REGELN = [
+    Regel(seiten.X12, 'Tipp 1 mit %d %% oder mehr' % X12_AB, 'Heimsieg',
+          lambda s: s['tipp'] == '1' and s['p1'] >= X12_AB),
+    Regel(seiten.X12, 'Tipp 2 mit %d %% oder mehr' % X12_AB, 'Auswärtssieg',
+          lambda s: s['tipp'] == '2' and s['p2'] >= X12_AB),
+    Regel(seiten.HTFT, '1/1 mit %d %% oder mehr' % HTFT_AB, 'Heimsieg',
+          lambda s: s['kl'] == '1/1' and s['p'] >= HTFT_AB),
+    Regel(seiten.HTFT, '2/2 mit %d %% oder mehr' % HTFT_AB, 'Auswärtssieg',
+          lambda s: s['kl'] == '2/2' and s['p'] >= HTFT_AB),
+    Regel(seiten.BTTS, 'Ja mit %d bis %d %%' % (BTTS_VON, BTTS_BIS - 1), 'BTTS Ja',
+          lambda s: BTTS_VON <= s['pj'] < BTTS_BIS),
 ]
 
-# ---------------------------------------------------------------- beide Seiten zusammen
-# Tippt die 1X2-Seite den Sieger ab KOMBI_X12 %, zeigt die Auswahl, ob „Halbzeit/Endstand“
-# ihn stützt: 1/1 bzw. 2/2 ab KOMBI_HTFT %.
-KOMBI_X12 = 60
-KOMBI_HTFT = 28
 
-# ---------------------------------------------------------------- BTTS-Hinweise
-Hinweis = collections.namedtuple('Hinweis', 'name wette passt')
-
-HINWEISE = [
-    Hinweis('2/X', 'BTTS Ja', lambda s: s['kl'] == '2/X'),
-    Hinweis('2/2 unter 25 %', 'BTTS Ja', lambda s: s['kl'] == '2/2' and s['p'] < 25),
-    Hinweis('1/1 unter 20 %', 'BTTS Ja', lambda s: s['kl'] == '1/1' and s['p'] < 20),
-    Hinweis('1/1 ab 28 % mit getipptem Gast-Tor', 'BTTS Nein',
-            lambda s: s['kl'] == '1/1' and s['p'] >= 28 and s['tb'] > 0),
-    Hinweis('X/X mit getipptem 0:0', 'BTTS Nein', lambda s: s['kl'] == 'X/X' and s['ts'] == '0-0'),
-]
-
-# ---------------------------------------------------------------- anwenden
-Treffer = collections.namedtuple('Treffer', 'text wette n q')
+def klarer_favorit(x):
+    """Zeigt die 1X2-Seite einen klaren Favoriten? Dann wird BTTS Ja nicht gespielt."""
+    return abs(x['d']) >= FAVORIT_AB
 
 
-def _bisher(gruppe, wette):
-    return len(gruppe), von100(gruppe, WETTEN[wette])
+def regel_fuer(seite, wette):
+    return next(r for r in REGELN if r.seite is seite and r.wette == wette)
 
 
-def sieg_gruppe(regel, daten, stufe=None, unter=None):
-    """Spiele des Datensatzes, auf die die Regel passt – ab `stufe` oder unter `unter`."""
-    g = [s for s in daten if regel.passt(s)]
-    if stufe is not None:
-        g = [s for s in g if regel.wert(s) >= stufe]
-    if unter is not None:
-        g = [s for s in g if regel.wert(s) < unter]
-    return g
+Bisher = collections.namedtuple('Bisher', 'n q')
 
 
-def sieg_regel(s, seite, daten):
-    """Passt eine Sieg-Regel der Seite auf das Spiel? -> Treffer oder None."""
-    for r in SIEG:
-        if r.seite is seite and r.passt(s) and r.wert(s) >= r.stufen[0]:
-            stufe = max(t for t in r.stufen if t <= r.wert(s))
-            vor = '1X2: ' if seite is seiten.X12 else ''
-            return Treffer('%s%s ab %d %%' % (vor, r.tipp, stufe), r.wette, *_bisher(sieg_gruppe(r, daten, stufe), r.wette))
+def bisher(spiele, wette):
+    """Wie oft die Wette in dieser Gruppe bisher aufging: (Spiele, Treffer von 100)."""
+    return Bisher(len(spiele), von100(spiele, WETTEN[wette]))
+
+
+class Stand:
+    """Die bisherigen Spiele je Seite – daraus wird gezählt, wie oft eine Regel aufging."""
+
+    def __init__(self, daten_modul):
+        self.je = {s: daten_modul.lade(s) for s in seiten.ALLE}
+        self.x_h = daten_modul.verknuepfe(self.je[seiten.X12], self.je[seiten.HTFT])
+        self.b_x = daten_modul.verknuepfe(self.je[seiten.BTTS], self.je[seiten.X12])
+
+    def gruppe(self, regel):
+        return [s for s in self.je[regel.seite] if regel.passt(s)]
+
+    def doppelt(self, wette):
+        """Spiele, bei denen 1X2 und Halbzeit/Endstand dieselbe Sieg-Wette zeigen."""
+        rx, rh = regel_fuer(seiten.X12, wette), regel_fuer(seiten.HTFT, wette)
+        return [x for x, h in self.x_h if rx.passt(x) and rh.passt(h)]
+
+    def btts_ohne_favorit(self):
+        r = regel_fuer(seiten.BTTS, 'BTTS Ja')
+        return [b for b, x in self.b_x if r.passt(b) and not klarer_favorit(x)]
+
+
+Wette = collections.namedtuple('Wette', 'wette warum doppelt bisher')
+
+
+def sieg_wette(spiel, stand):
+    """spiel = {Seite: Angaben}. -> Wette oder None.
+    Greift, wenn die 1X2-Seite oder die Seite „Halbzeit/Endstand“ ihre Regel erfüllt."""
+    x, h = spiel.get(seiten.X12), spiel.get(seiten.HTFT)
+    for wette in ('Heimsieg', 'Auswärtssieg'):
+        rx, rh = regel_fuer(seiten.X12, wette), regel_fuer(seiten.HTFT, wette)
+        ax, ah = bool(x) and rx.passt(x), bool(h) and rh.passt(h)
+        if ax and ah:
+            return Wette(wette, '1X2: Tipp %s mit %d %% · Halbzeit/Endstand: %s mit %d %%' % (x['tipp'], x['pt'], h['kl'], h['p']),
+                         True, bisher(stand.doppelt(wette), wette))
+        if ax:
+            return Wette(wette, '1X2: Tipp %s mit %d %%' % (x['tipp'], x['pt']), False, bisher(stand.gruppe(rx), wette))
+        if ah:
+            return Wette(wette, 'Halbzeit/Endstand: %s mit %d %%' % (h['kl'], h['p']), False, bisher(stand.gruppe(rh), wette))
     return None
 
 
-def kombi_gruppe(tipp, stuetzt, paare):
-    """Paare (1X2-Spiel, Halbzeit/Endstand-Spiel): 1X2 tippt `tipp` ab KOMBI_X12 %, und
-    Halbzeit/Endstand zeigt tipp/tipp ab KOMBI_HTFT % (stuetzt=True) oder nicht (False)."""
-    feld, kl = 'p' + tipp, '%s/%s' % (tipp, tipp)
-    return [x for x, h in paare if x['tipp'] == tipp and x[feld] >= KOMBI_X12
-            and (h['kl'] == kl and h['p'] >= KOMBI_HTFT) == stuetzt]
-
-
-def kombi_regel(x, h, paare):
-    """Beide Seiten zusammen -> (Treffer, stützt) oder None, wenn die 1X2-Seite den Sieger
-    nicht ab KOMBI_X12 % tippt."""
-    tipp = x['tipp']
-    if tipp not in ('1', '2') or x['p' + tipp] < KOMBI_X12:
+def btts_wette(spiel, stand):
+    """-> Wette „BTTS Ja“ oder None. Braucht die Seite „Beide treffen“; liegt auch die
+    1X2-Seite vor und zeigt sie einen klaren Favoriten, wird nicht gespielt."""
+    b, x = spiel.get(seiten.BTTS), spiel.get(seiten.X12)
+    r = regel_fuer(seiten.BTTS, 'BTTS Ja')
+    if not b or not r.passt(b):
         return None
-    kl, wette = '%s/%s' % (tipp, tipp), 'Heimsieg' if tipp == '1' else 'Auswärtssieg'
-    stuetzt = h['kl'] == kl and h['p'] >= KOMBI_HTFT
-    if stuetzt:
-        text = 'beide Seiten: %s ab %d %% und %s ab %d %%' % (tipp, KOMBI_X12, kl, KOMBI_HTFT)
-    else:
-        text = 'aber Halbzeit/Endstand ohne %s ab %d %%' % (kl, KOMBI_HTFT)
-    return Treffer(text, wette, *_bisher(kombi_gruppe(tipp, stuetzt, paare), wette)), stuetzt
-
-
-def hinweise(s, daten):
-    """Alle BTTS-Hinweise, die auf das Spiel („Halbzeit/Endstand“) passen -> Liste Treffer."""
-    return [Treffer(r.name, r.wette, *_bisher([d for d in daten if r.passt(d)], r.wette))
-            for r in HINWEISE if r.passt(s)]
+    if x:
+        if klarer_favorit(x):
+            return None
+        return Wette('BTTS Ja', 'Beide treffen: Ja mit %d %% · 1X2: kein klarer Favorit' % b['pj'], True,
+                     bisher(stand.btts_ohne_favorit(), 'BTTS Ja'))
+    return Wette('BTTS Ja', 'Beide treffen: Ja mit %d %%' % b['pj'], False, bisher(stand.gruppe(r), 'BTTS Ja'))
