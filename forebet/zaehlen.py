@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Zählt die Regeln der Auswahl auf dem Datensatz nach (forebet/daten/htft.json).
+"""Zählt die Regeln der Auswahl auf den Datensätzen nach (forebet/daten/htft.json, x12.json).
 
   python3 forebet/zaehlen.py
 
 Zeigt je Regel: Spiele, Treffer von 100, und dieselbe Zahl getrennt für die frühere und die
 spätere Hälfte der Spieltage – liegt beides nah beieinander, ist die Regel stabil.
 """
-from regeln import lade_htft, SIEG, BTTS_HINWEISE, quote
+from regeln import (lade_htft, lade_x12, verknuepfe, SIEG, BTTS_HINWEISE, X12_SIEG, KOMBI_X12, KOMBI_HTFT, quote)
 
 
 def haelften(daten):
@@ -41,6 +41,24 @@ def main():
     for name, bed, wette in BTTS_HINWEISE:
         ja = wette.endswith('Ja')
         zeile(name, wette, [s for s in D if bed(s)], lambda s: s['btts'] == ja, A, B)
+
+    X = lade_x12()
+    if X:
+        A, B, tage = haelften(X)
+        print('\n%d beendete Spiele der 1X2-Seite aus 1./2. Ligen, %d Spieltage: %s' % (len(X), len(tage), ', '.join(t[:5] for t in tage)))
+        print('\n## Sieg-Wetten aus der 1X2-Seite' + kopf)
+        for tipp, feld, stufen, wette, trifft in X12_SIEG:
+            r = [s for s in X if s['tipp'] == tipp]
+            zeile('%s unter %d %%' % (tipp, stufen[0]), wette, [s for s in r if s[feld] < stufen[0]], trifft, A, B)
+            for t in stufen:
+                zeile('%s ab %d %%' % (tipp, t), wette, [s for s in r if s[feld] >= t], trifft, A, B)
+        P = verknuepfe(X, D)
+        print('\n## Beide Seiten zusammen (%d Spiele auf beiden Seiten)' % len(P) + kopf)
+        for tipp, feld, _, wette, trifft in X12_SIEG:
+            kl = '%s/%s' % (tipp, tipp)
+            for mit in (True, False):
+                g = [a for a, b in P if a['tipp'] == tipp and a[feld] >= KOMBI_X12 and (b['kl'] == kl and b['p'] >= KOMBI_HTFT) == mit]
+                zeile('%s ab %d %% %s %s ab %d %%' % (tipp, KOMBI_X12, 'und' if mit else 'ohne', kl, KOMBI_HTFT), wette, g, trifft, A, B)
 
 
 if __name__ == '__main__':

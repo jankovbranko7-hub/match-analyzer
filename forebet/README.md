@@ -6,19 +6,20 @@ des Nutzers am 12.12.2026 in einem eigenen Branch.
 
 ## Wozu
 
-Der Nutzer schickt die Forebet-Seite „Halbzeit/Endstand“ eines Spieltags als PDF
+Der Nutzer schickt die Forebet-Seite „1X2“ und/oder „Halbzeit/Endstand“ eines Spieltags als PDF
 (Safari → Teilen → „Als PDF sichern“, Seite vorher bis ganz unten laden). Daraus werden die Spiele
 herausgesucht, auf die eine der Regeln passt – nur 1. und 2. Ligen, ohne Jugend- und Frauenfußball.
+Am meisten sagt die Auswahl, wenn beide Seiten desselben Spieltags vorliegen.
 
 ```
-python3 forebet/auswahl.py PFAD/ZUR/DATEI.pdf
+python3 forebet/auswahl.py PFAD/1X2.pdf PFAD/HALBZEIT-ENDSTAND.pdf
 ```
 
 Die Ausgabe ist eine fertige Tabelle: zuerst die Sieg-Wetten, dann die schwächeren BTTS-Hinweise,
 jeweils mit der Zahl, wie oft die Wette bisher aufging. Antwort an den Nutzer auf Deutsch, einfach,
 ohne eigene Zählungen unter Forebets Angaben zu mischen.
 
-## Regeln (Stand 12.12.2026)
+## Regeln aus „Halbzeit/Endstand“ (Stand 12.12.2026)
 
 Gezählt auf 1.858 beendeten Spielen aus 1. und 2. Ligen, 9 Spieltage (24.11.–08.12.2026).
 
@@ -58,7 +59,7 @@ starkes stabiles Muster (Ja ab 63 % → 59 von 100; getippt 0:0 → Nein 58 von 
 bei 1/1 brauchbar oft ein (45 von 100, ab 20 % 49 von 100); X/X 19, X/1 17, X/2 13 von 100.
 Forebet tippt Halbzeit-Remis zu oft (56 von 100 getippt, 40 von 100 tatsächlich).
 
-## 1X2-Seite (ausgewertet 12.12.2026, noch nicht in der Auswahl)
+## 1X2-Seite (ausgewertet 12.12.2026, auf das Ja des Nutzers in die Auswahl aufgenommen)
 
 Gezählt auf 3.152 beendeten Spielen aus 1. und 2. Ligen, 17 Spieltage (24.11.–12.12.2026, ohne
 01.12. und 02.12.). Die Seite zeigt drei Prozentzahlen (1 · X · 2); Forebets Tipp ist immer die
@@ -74,6 +75,7 @@ größte.
 | 2 mit Gast ab 66 % | Auswärtssieg | 79 von 100 | 58 |
 | 2 mit Gast ab 68 % | Auswärtssieg | 80 von 100 | 49 |
 
+In der Auswahl gelten die Stufen 63 / 66 / 68 / 70 % für beide Seiten (`X12_SIEG` in `regeln.py`).
 Unter 50 % gewinnt der getippte Heimsieger in 51, der getippte Auswärtssieger in 38 von 100.
 Unentschieden ist nicht brauchbar (X-Tipp 33 von 100; X ab 50 % 40 von 100 und schwankend). BTTS
 bleibt schwach (getippt 2:3 → Ja 66; Heim ab 64 % → Nein 62; getippt 0:0 → Nein 59 von 100).
@@ -81,19 +83,21 @@ bleibt schwach (getippt 2:3 → Ja 66; Heim ab 64 % → Nein 62; getippt 0:0 →
 Zusammen mit „Halbzeit/Endstand“ (1.755 Spiele auf beiden Seiten): Heim ab 60 % und 1/1 ab 28 % →
 Heimsieg 80 von 100 (54 Spiele), ohne dieses 1/1 nur 59 (34). Heim 50–59 % mit 1/1 → 68 (84), mit
 X/1 → 51 (87). Gast ab 60 % und 2/2 ab 28 % → Auswärtssieg 70 (40), ohne 52 (29).
+Liegen beide Seiten eines Spieltags vor, zeigt die Auswahl bei jedem Spiel mit getipptem Sieger ab
+60 %, ob Halbzeit/Endstand ihn stützt (1/1 bzw. 2/2 ab 28 %) oder nicht, mit der passenden Zahl.
 
 ## Dateien
 
 | Datei | Zweck |
 |---|---|
-| `auswahl.py` | Spieltags-PDF → ausgewählte Spiele mit Wette und bisheriger Trefferzahl |
+| `auswahl.py` | Spieltags-PDF(s) → ausgewählte Spiele mit Wette und bisheriger Trefferzahl; erkennt den Seitentyp |
 | `regeln.py` | Liga-Auswahl und Regeln; die Trefferzahlen werden bei jedem Aufruf aus den Daten gezählt |
 | `zaehlen.py` | zählt alle Regeln nach, getrennt nach früheren und späteren Spieltagen |
 | `aufnehmen.py` | nimmt beendete Spieltage (PDF) in die Daten auf, ohne Doppelte |
 | `parser.py` | liest die PDF-Exporte der Forebet-Seiten „Halbzeit/Endstand“, „Beide treffen“ und „1X2“ |
 | `daten/htft.json` | 4.095 beendete Spiele der Seite „Halbzeit/Endstand“ (9 Spieltage) |
 | `daten/btts.json` | 5.742 beendete Spiele der Seite „Beide treffen“ (16 Spieltage) – aufbewahrt, von der Auswahl nicht benutzt |
-| `daten/x12.json` | 6.536 beendete Spiele der Seite „1X2“ (17 Spieltage, 24.11.–12.12.2026) – ausgewertet, von der Auswahl noch nicht benutzt |
+| `daten/x12.json` | 6.536 beendete Spiele der Seite „1X2“ (17 Spieltage, 24.11.–12.12.2026) |
 
 ## Ablauf, wenn der Nutzer eine Seite schickt
 
