@@ -124,7 +124,7 @@ HTFT = Seite(
     ),
     ergebnis=(sp(498, ENDE, TEIL, GROSS), sp(498, ENDE, TEIL_KLAMMER, KLEIN)),
     werte=_werte_h,
-    felder=('tag', 'zeit', 'lg', 'h', 'g', 'p', 'tht', 'tft', 'ts', 'ft', 'ht'),
+    felder=('tag', 'zeit', 'lg', 'h', 'g', 'p', 'tht', 'tft', 'ts', 'koeff', 'ft', 'ht'),
     pflicht=('p', 'tht', 'tft'), pflicht_beendet=('ht',),
 )
 

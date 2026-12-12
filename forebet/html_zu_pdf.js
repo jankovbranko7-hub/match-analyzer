@@ -1,4 +1,4 @@
-// Macht aus einer HTML-Vorlage (analyse_1x2.py --html DATEI) ein PDF.
+// Macht aus einer HTML-Vorlage (htft.py --html DATEI) ein PDF. htft.py ruft das selbst auf.
 //   node forebet/html_zu_pdf.js VORLAGE.html ZIEL.pdf
 // Braucht Playwright mit Chromium. Nicht Teil des Systems „Spielbild“.
 const { chromium } = require('playwright');
