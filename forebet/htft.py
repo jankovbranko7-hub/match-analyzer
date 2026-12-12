@@ -343,13 +343,13 @@ def teil_btts(b, H, B):
     zeile = lambda name, L: zellen(name, tz(len(L)), pz(L, lambda s: s['btts'])) + zellen_btts(L, B, 'Ja') + zellen_btts(L, B, 'Nein')
     Z = [zeile(', '.join(g), [s for s in H if s['kl'] in g]) for g in (('X/X',), ('X/1',), ('X/2',), ('1/1',), ('2/2',), ('1/X',), ('2/X',))]
     b.tabelle(['Prognose'] + BTTS_KOPF, Z + [zeile('alle', H)], 'eng fest', summe_unten=True, darueber=BTTS_GRUPPEN)
+    Z = [zeile('%s %s' % (kl, name), [s for s in H if s['kl'] == kl and lo <= s['p'] < hi])
+         for kl in ('1/1', '2/2') for name, lo, hi in STUFEN_SIEG]
+    b.tabelle(['Nach Prozent'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
     Z = [zeile('X/X, getippt ' + ts.replace('-', ':'), [s for s in H if s['kl'] == 'X/X' and s['ts'] == ts])
          for ts in ('0-0', '1-1', '2-2')]
-    for kl in ('1/1', '2/2'):
-        Z += [zeile('%s %s' % (kl, name), [s for s in H if s['kl'] == kl and lo <= s['p'] < hi]) for name, lo, hi in STUFEN_SIEG]
-    b.tabelle(['Nach Prozent'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
-    Z = [zeile('%s, %s' % (kl, name if name == 'andere' else 'getippt ' + name), L)
-         for kl in ('1/1', '2/2') for name, L in nach_ergebnis(H, kl)]
+    Z += [zeile('%s, %s' % (kl, name if name == 'andere' else 'getippt ' + name), L)
+          for kl in ('1/1', '2/2') for name, L in nach_ergebnis(H, kl)]
     b.tabelle(['Nach getipptem Ergebnis'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
     xx = [s for s in H if s['kl'] == 'X/X']
     e1 = [s for s in H if s['kl'] == '1/1']
