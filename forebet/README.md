@@ -35,6 +35,8 @@ Gezählt auf 1.858 beendeten Spielen aus 1. und 2. Ligen, 9 Spieltage (24.11.–
 | 2/2 ab 33 % | Auswärtssieg | 86 von 100 | 37 |
 
 Unter 28 % gewinnt bei 1/1 das Heimteam nur in 55 von 100, bei 2/2 der Gast in 43 von 100.
+Jede Stufe einzeln gezählt (gründliche Auswertung in **`berichte/htft.md`**): Der Sprung liegt bei
+32 % (1/1 → Heimsieg 80, 2/2 → Auswärtssieg 80 von 100); von 28 bis 31 % sind es erst 66 und 46.
 X/1, X/2 und X/X taugen nicht für Sieg-Wetten (50, 36 und 35 von 100, bei jeder Prozentzahl).
 
 **BTTS-Hinweise** – schwächer, kleine Gruppen, schwanken zwischen den Spieltagen:
@@ -51,6 +53,11 @@ Die Zahlen zeigen, wie oft etwas eintraf – nicht, ob sich die Wette bei der Qu
 wertet diese Auswahl nicht aus (Nutzer: „Quote brauchst du nicht“).
 
 ## Was nicht hält
+
+Gründliche Auswertung der Seite „Beide treffen“ in **`berichte/btts.md`** (2.730 Spiele aus 1. und
+2. Ligen): Die Ja-Zahl stimmt im Einzelnen kaum (Ja 22 → beide treffen 44, Ja 86 → 57 von 100). Nur
+bei Ja 60–69 % schlägt sie aus (62 von 100; ohne klaren Favoriten auf der 1X2-Seite 65), ab 70 %
+fällt es wieder auf 51. Nichts kommt stabil über rund 65 von 100.
 
 Geprüft auf allen Spielen (4.095 „Halbzeit/Endstand“, 5.742 „Beide treffen“), Regeln in frühen
 Spieltagen gesucht und an späten geprüft: Für BTTS Ja/Nein gibt es auf den Forebet-Seiten kein
@@ -94,6 +101,7 @@ Jede Datei hat genau eine Aufgabe. Von unten nach oben:
 | `zahlen.py` | **Zählen**: Treffer von 100, getrennt nach früheren und späteren Spieltagen. |
 | `regeln.py` | **Die Regeln der Auswahl** als Liste (Sieg-Stufen, beide Seiten zusammen, BTTS-Hinweise). |
 | `bericht.py` | **Bericht-Bausteine**: Abschnitt, Merksatz, Tabelle → Markdown oder HTML. |
+| `analyse.py` | **Gerüst der Analysen**: die Spiele einer Seite, Helfer für Texte, Bericht schreiben. |
 
 Darauf sitzen die Aufrufe:
 
@@ -103,8 +111,10 @@ Darauf sitzen die Aufrufe:
 | `python3 forebet/aufnehmen.py PDF …` | beendete Spieltage in die Daten aufnehmen, ohne Doppelte |
 | `python3 forebet/zaehlen.py` | alle Regeln nachzählen, früher / später |
 | `python3 forebet/analyse_1x2.py [--html DATEI]` | gründliche Analyse der 1X2-Seite → `berichte/1x2.md` (und HTML-Vorlage) |
+| `python3 forebet/analyse_htft.py [--html DATEI]` | dasselbe für „Halbzeit/Endstand“ → `berichte/htft.md` |
+| `python3 forebet/analyse_btts.py [--html DATEI]` | dasselbe für „Beide treffen“ → `berichte/btts.md` |
 | `node forebet/html_zu_pdf.js VORLAGE.html ZIEL.pdf` | HTML-Vorlage → PDF (braucht Playwright) |
-| `python3 forebet/pruefen.py [ORDNER_MIT_PDFS]` | Selbsttest: Daten, Ligen, Regeln, Bericht; mit Ordner: alle PDFs neu lesen und mit den Daten vergleichen |
+| `python3 forebet/pruefen.py [ORDNER_MIT_PDFS]` | Selbsttest: Daten, Ligen, Regeln, die drei Berichte; mit Ordner: alle PDFs neu lesen und mit den Daten vergleichen |
 
 Daten und Berichte:
 
@@ -113,13 +123,13 @@ Daten und Berichte:
 | `daten/htft.json` | 4.095 beendete Spiele der Seite „Halbzeit/Endstand“ (9 Spieltage) |
 | `daten/btts.json` | 5.742 beendete Spiele der Seite „Beide treffen“ (16 Spieltage) – aufbewahrt, von der Auswahl nicht benutzt |
 | `daten/x12.json` | 6.536 beendete Spiele der Seite „1X2“ (17 Spieltage, 24.11.–12.12.2026) |
-| `berichte/1x2.md` | die gründliche 1X2-Analyse, aus den Daten erzeugt |
+| `berichte/1x2.md`, `htft.md`, `btts.md` | die drei gründlichen Analysen, aus den Daten erzeugt – alle gleich aufgebaut: vorn „So liest du eine Zeile“, dann die Begründung, hinten die Grenzen |
 
 ## Ablauf, wenn der Nutzer eine Seite schickt
 
 1. Seite eines **kommenden** Spieltags: `auswahl.py` laufen lassen, Tabelle ausgeben.
 2. Seite eines **beendeten** Spieltags: erst `aufnehmen.py` (die Daten wachsen), dann `zaehlen.py`
-   ansehen und `analyse_1x2.py` neu laufen lassen. Verschieben sich die Zahlen deutlich, das dem
+   ansehen und die drei Analysen (`analyse_1x2.py`, `analyse_htft.py`, `analyse_btts.py`) neu laufen lassen. Verschieben sich die Zahlen deutlich, das dem
    Nutzer sagen; an den Regeln in `regeln.py` wird nur auf sein Ja hin etwas geändert.
 3. Meldet der Parser „nicht lesbar“ oder auffällig wenige Spiele, ist der Export unvollständig
    oder Forebet hat das Seitenbild geändert – dem Nutzer sagen, nicht raten.

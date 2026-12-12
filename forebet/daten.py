@@ -6,7 +6,8 @@ Forebet es zeigte). Beim Laden bekommt jedes Spiel die abgeleiteten Angaben dazu
 
   ta, tb        getippte Tore Heim, Gast          hg, ag     tatsächliche Tore
   rft           Ausgang: '1', 'X' oder '2'        btts       beide haben getroffen
-  tore          Tore zusammen
+  tore          Tore zusammen                     rht        Stand zur Pause: '1', 'X', '2'
+  rkl           tatsächlicher Halbzeit/Endstand, z. B. 'X/1'
   nur „Halbzeit/Endstand“:  kl   getippte Klasse, z. B. '1/1'
   nur „1X2“:                d    Abstand = Heim-Zahl minus Gast-Zahl
                             pt   Zahl des Tipps (die größte der drei)
@@ -58,6 +59,9 @@ def ergaenze(s, seite):
         s['rft'] = ausgang(s['hg'], s['ag'])
         s['btts'] = s['hg'] > 0 and s['ag'] > 0
         s['tore'] = s['hg'] + s['ag']
+        if s.get('ht'):
+            s['rht'] = ausgang(*(int(v) for v in s['ht'].split('-')))
+            s['rkl'] = '%s/%s' % (s['rht'], s['rft'])
     return s
 
 

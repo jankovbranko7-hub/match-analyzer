@@ -10,6 +10,7 @@ Nicht Teil des Systems „Spielbild“ – siehe forebet/README.md.
 import html, re
 
 KLEIN = 30   # Gruppen mit weniger Spielen werden mit * markiert
+LANG = 12    # Tabellen ab so vielen Zeilen dürfen im PDF über die Seite laufen
 
 
 class Q:
@@ -86,7 +87,7 @@ class Bericht:
 
     # ---- HTML (Vorlage fürs PDF)
     def html(self):
-        e = lambda t: _fett(html.escape(t), '<b>', '</b>')
+        e = lambda t: _fett(html.escape(t), '<b>', '</b>').replace(' %', '\u00a0%')
         out = ['<!doctype html><html lang="de"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>'
                % (html.escape(self.titel), CSS),
                '<h1>%s</h1><p class="unter">%s</p>' % (e(self.titel), e(self.unter))]
@@ -105,12 +106,14 @@ class Bericht:
                 out.append('<p class="merke">%s</p>' % e(t[1]))
             else:
                 _, kopf, zeilen, fuss = t
-                out.append('<table><tr>' + ''.join('<th>%s</th>' % e(k) for k in kopf) + '</tr>')
+                # lange Tabellen dürfen über die Seite laufen (der Kopf wiederholt sich), kurze bleiben zusammen
+                out.append('<table%s><thead><tr>' % (' class="lang"' if len(zeilen) >= LANG else '')
+                           + ''.join('<th>%s</th>' % e(k) for k in kopf) + '</tr></thead><tbody>')
                 for zeile in zeilen:
                     out.append('<tr>' + ''.join(
                         '<td class="q %s">%s</td>' % (z.klasse(), z.text()) if isinstance(z, Q) else '<td>%s</td>' % e(str(z))
                         for z in zeile) + '</tr>')
-                out.append('</table>')
+                out.append('</tbody></table>')
                 if fuss:
                     out.append('<p class="fuss">%s</p>' % e(fuss))
         if offen:
@@ -131,6 +134,8 @@ h1 { font-size: 19pt; margin: 0 0 2pt; letter-spacing: -.2pt; }
 section { margin: 0 0 8pt; padding-top: 5pt; border-top: 1.6pt solid #1c2430; }
 h2, .frage { break-after: avoid; }
 table, .merke { break-inside: avoid; }
+table.lang { break-inside: auto; }
+thead { display: table-header-group; }
 tr { break-inside: avoid; }
 h2 { font-size: 12.6pt; margin: 0 0 2pt; }
 .frage { color: #5a6676; font-style: italic; margin: 0 0 5pt; }
@@ -139,7 +144,7 @@ p { margin: 0 0 4pt; }
 table { border-collapse: collapse; width: 100%; margin: 4pt 0 4pt; font-size: 8.9pt; }
 th { text-align: left; font-weight: 600; background: #1c2430; color: #fff; padding: 2.6pt 6pt; vertical-align: bottom; }
 td { padding: 2.1pt 6pt; border-bottom: .6pt solid #d9dee6; vertical-align: top; }
-tr:nth-child(odd) td { background: #f7f8fa; }
+tbody tr:nth-child(even) td { background: #f7f8fa; }
 td:first-child { white-space: nowrap; }
 td.q { font-weight: 700; text-align: center; white-space: nowrap; }
 .q.a { background: #1e8e4e !important; color: #fff; }

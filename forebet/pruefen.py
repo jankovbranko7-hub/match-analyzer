@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Selbsttest der Forebet-Auswahl.
 
-  python3 forebet/pruefen.py                    prüft Datensätze, Regeln und Bericht
+  python3 forebet/pruefen.py                    prüft Datensätze, Regeln und die drei Berichte
   python3 forebet/pruefen.py ORDNER_MIT_PDFS    liest zusätzlich alle Forebet-PDFs des Ordners neu
                                                 und vergleicht sie mit den Datensätzen
 
@@ -9,7 +9,7 @@ Der zweite Aufruf ist die Probe nach jeder Änderung an parser.py oder seiten.py
 beendete Spiel der PDFs muss genau so im Datensatz stehen, wie es dort schon steht.
 """
 import glob, os, sys
-import analyse_1x2, daten, regeln, seiten
+import analyse_1x2, analyse_btts, analyse_htft, daten, regeln, seiten
 from ligen import top_liga
 from parser import lies_pdf, seite_von
 
@@ -68,14 +68,14 @@ def regelwerk():
     pruefe('Tipp 1 mit 62 % wird nicht ausgewählt', regeln.sieg_regel(dict(s, p1=62, px=24, p2=14), seiten.X12, X) is None)
 
 
-def bericht():
-    b = analyse_1x2.baue()
-    md, html = b.markdown(), b.html()
-    pruefe('Bericht 1X2 lässt sich bauen (Markdown und HTML)', '## 1 ·' in md and '</html>' in html)
-    ziel = analyse_1x2.ZIEL
-    pruefe('berichte/1x2.md ist auf dem Stand der Daten',
-           os.path.exists(ziel) and open(ziel, encoding='utf-8').read() == md,
-           'python3 forebet/analyse_1x2.py laufen lassen')
+def berichte():
+    for name, modul in (('1X2', analyse_1x2), ('Halbzeit/Endstand', analyse_htft), ('Beide treffen', analyse_btts)):
+        b = modul.baue()
+        md, html = b.markdown(), b.html()
+        pruefe('Bericht %s lässt sich bauen (Markdown und HTML)' % name, '## 1 ·' in md and '</html>' in html)
+        pruefe('%s ist auf dem Stand der Daten' % os.path.relpath(modul.ZIEL),
+               os.path.exists(modul.ZIEL) and open(modul.ZIEL, encoding='utf-8').read() == md,
+               'python3 forebet/%s.py laufen lassen' % modul.__name__)
 
 
 def pdfs(ordner):
@@ -101,7 +101,7 @@ def pdfs(ordner):
 
 
 if __name__ == '__main__':
-    datensaetze(); ligen(); regelwerk(); bericht()
+    datensaetze(); ligen(); regelwerk(); berichte()
     if len(sys.argv) > 1:
         pdfs(sys.argv[1])
     print('\n%s' % ('ALLES IN ORDNUNG' if not fehler else '%d FEHLER' % len(fehler)))

@@ -19,65 +19,19 @@ steht fest im Text. Aufbau des Berichts = Aufbau dieser Datei: je Abschnitt eine
 
 Nicht Teil des Systems „Spielbild“ – siehe forebet/README.md.
 """
-import collections, os, sys
-import daten, regeln, seiten
-from bericht import Bericht, Q
-from zahlen import WETTEN, baender, fruehe_tage, spieltage, verteilung, von100, zaehle
+import os, sys
+import analyse, daten, regeln, seiten
+from analyse import drei, haeufigste, schnitt, spanne, zahl
+from bericht import Q
+from zahlen import WETTEN, baender, verteilung, von100
 
-ZIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'berichte', '1x2.md')
+ZIEL = os.path.join(analyse.BERICHTE, '1x2.md')
 NAME = {'1': 'Heimsieg', 'X': 'Unentschieden', '2': 'Auswärtssieg'}
-
-
-class Lage:
-    """Alles, was die Abschnitte brauchen: die Spiele und die Trennung früh/spät."""
-
-    def __init__(self):
-        self.T = daten.lade(seiten.X12)                    # 1./2. Ligen
-        self.alle = daten.lade(seiten.X12, nur_top=False)  # alle Ligen, nur als Gegenprobe
-        self.frueh = fruehe_tage(self.T)
-        self.paare = daten.verknuepfe(self.T, daten.lade(seiten.HTFT))
-        self.tage = spieltage(self.T)
-
-    def z(self, spiele, wette):
-        return zaehle(spiele, wette, self.frueh)
-
-    def q(self, spiele, wette):
-        z = self.z(spiele, wette)
-        return Q(z.q, z.n)
-
-    def halb(self, spiele, wette):
-        """„früher / später“ als Text."""
-        z = self.z(spiele, wette)
-        f = lambda q: '–' if q is None else str(q)
-        return '%s / %s' % (f(z.q_frueh), f(z.q_spaet))
-
-
-def zahl(n):
-    """1234 -> '1.234'"""
-    return f'{n:,}'.replace(',', '.')
-
-
-def schnitt(spiele, feld):
-    return round(sum(s[feld] for s in spiele) / len(spiele)) if spiele else None
-
-
-def drei(werte):
-    return ' · '.join('–' if v is None else str(v) for v in werte)
-
-
-def haeufigste(spiele, feld, k=3):
-    c = collections.Counter(s[feld] for s in spiele)
-    return ', '.join('%s (%d)' % (e.replace('-', ':'), round(100 * n / len(spiele))) for e, n in c.most_common(k))
 
 
 def tipp_text(tipp, von, bis):
     """'Tipp 1 unter 45 %' · 'Tipp 1 mit 45–49 %' · 'Tipp 1 ab 68 %'"""
-    sp = spanne(von, bis)
-    return 'Tipp %s %s%s %%' % (tipp, '' if sp[0] in 'au' else 'mit ', sp)
-
-
-def spanne(von, bis, ende=101):
-    return 'ab %d' % von if bis >= ende else 'unter %d' % bis if von <= 0 else '%d–%d' % (von, bis - 1)
+    return analyse.mit_spanne('Tipp ' + tipp, von, bis)
 
 
 # ------------------------------------------------------------------ 1 · Was auf der Seite steht
@@ -336,40 +290,16 @@ def teil_kurz(b, L):
     ))
 
 
-# ------------------------------------------------------------------ Grenzen
-def teil_grenzen(b, L):
-    b.abschnitt('Grenzen')
-    b.text('Gezählt sind %d Spieltage (%s bis %s) – gut drei Wochen. Jede Zahl ist getrennt für frühere und spätere '
-           'Spieltage geprüft; wo beide weit auseinanderliegen, ist die Aussage unsicher. Die Zahlen zeigen, wie oft '
-           'etwas eintraf – nicht, ob sich die Wette bei der Quote lohnt.' % (len(L.tage), L.tage[0][:5] + '.', L.tage[-1]))
-
 
 TEILE = (teil_kurz, teil_seite, teil_stimmen, teil_abstand, teil_sieg, teil_gegenprobe, teil_remis, teil_btts,
-         teil_ergebnisse, teil_grenzen)
+         teil_ergebnisse, analyse.teil_grenzen)
 
 
 def baue():
-    L = Lage()
-    b = Bericht('Forebet-Seite „1X2“: Was die drei Zahlen wirklich sagen',
-                '%s beendete Spiele aus 1. und 2. Ligen (ohne Jugend und Frauen) · %d Spieltage, %s bis %s · '
-                'alle Zahlen „von 100“' % (f'{len(L.T):,}'.replace(',', '.'), len(L.tage), L.tage[0][:5] + '.', L.tage[-1]))
-    for teil in TEILE:
-        teil(b, L)
-    return b
-
-
-def main(argv):
-    b = baue()
-    os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
-    with open(ZIEL, 'w', encoding='utf-8') as f:
-        f.write(b.markdown())
-    print('geschrieben:', os.path.relpath(ZIEL))
-    if '--html' in argv:
-        ziel = argv[argv.index('--html') + 1]
-        with open(ziel, 'w', encoding='utf-8') as f:
-            f.write(b.html())
-        print('geschrieben:', ziel)
+    L = analyse.Lage(seiten.X12)
+    L.paare = L.paare_mit(seiten.HTFT)
+    return analyse.baue('Forebet-Seite „1X2“: Was die drei Zahlen wirklich sagen', L, TEILE)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    analyse.schreibe(baue(), ZIEL, sys.argv[1:])
