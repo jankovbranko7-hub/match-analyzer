@@ -29,11 +29,13 @@ Je HT/FT-Prognose von Forebet (X/X, X/1, X/2, 1/1, 2/2 …), was wirklich heraus
 
 1. Je Prognose: Halbzeit richtig, Endstand richtig, beides richtig, BTTS, über 2,5 Tore
 2. X/X im Detail: nach Prozentzahl und nach getipptem Ergebnis
-3. 1/1 und 2/2 nach Prozentstufen
+3. 1/1 und 2/2 nach Prozentstufen und nach getipptem Ergebnis (Nutzer 12.12.2026: „Bei 1/1 oder
+   2/2 mit welchem Ergebnis bitte das auch immer anführen“) – Ergebnisse mit weniger als 10 Spielen
+   stehen zusammen als „andere“
 4. Je exaktem Prozentwert (13 bis 40+) für 1/1, 2/2 und X/X
 5. X/1, X/2 und die Wende-Tipps
 6. Der Pausenstand: was aus Führung, Remis und Rückstand des getippten Siegers wurde
-7. BTTS Ja und BTTS Nein je Prognose, mit Quote und Bilanz (Nutzer 12.12.2026: „BTTS aus X/X
+7. BTTS Ja und BTTS Nein je Prognose, nach Prozent und nach getipptem Ergebnis, mit Quote und Bilanz (Nutzer 12.12.2026: „BTTS aus X/X
    oder 1/1 2/2 … oder BTTS No hast du nicht gerechnet“)
 8. „Was du daraus holen kannst“ (vor dem Spiel · zur Pause) und die Einordnung
 

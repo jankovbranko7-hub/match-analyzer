@@ -35,6 +35,8 @@ XX_ERGEBNISSE = ('1-1', '2-2')
 # Stufen der Tabellen: (Name, von, bis ausschließlich)
 STUFEN_XX = (('bis 16 %', 0, 17), ('17–19 %', 17, 20), ('20–24 %', 20, 25), ('ab 25 %', 25, 101))
 STUFEN_SIEG = (('bis 19 %', 0, 20), ('20–27 %', 20, 28), ('28–31 %', 28, 32), ('ab 32 %', 32, 101))
+# Getippte Ergebnisse mit weniger Spielen stehen zusammen in der Zeile „andere“
+ERGEBNIS_AB = 10
 GRUPPEN = (('X/X',), ('X/1',), ('X/2',), ('1/1',), ('2/2',), ('1/X', '2/X'), ('1/2', '2/1'))
 
 
@@ -103,6 +105,19 @@ def geld_btts(L, B, tipp):
             100.0 * sum(1 for s, b in M if trifft(s)) / len(M))
 
 
+def nach_ergebnis(H, kl):
+    """Spiele der Prognose kl, getrennt nach getipptem Ergebnis -> [(Name, Spiele)], häufigste
+    zuerst; Ergebnisse mit weniger als ERGEBNIS_AB Spielen zusammen als „andere“."""
+    je = collections.defaultdict(list)
+    for s in H:
+        if s['kl'] == kl:
+            je[s['ts']].append(s)
+    gross = sorted((L for L in je.values() if len(L) >= ERGEBNIS_AB), key=lambda L: (-len(L), L[0]['ts']))
+    rest = [s for L in je.values() if len(L) < ERGEBNIS_AB for s in L]
+    out = [(L[0]['ts'].replace('-', ':'), L) for L in gross]
+    return out + ([('andere', rest)] if rest else [])
+
+
 def tage_im_plus(L):
     je = collections.defaultdict(float)
     for s in L:
@@ -162,8 +177,8 @@ class Seite:
     def roh(self, t):
         self.teile.append(t)
 
-    def abschnitt(self, t):
-        self.roh('<h2>%s</h2>' % t)
+    def abschnitt(self, t, neue_seite=False):
+        self.roh('<h2%s>%s</h2>' % (' class="neu"' if neue_seite else '', t))
 
     def text(self, t):
         self.roh('<p>%s</p>' % t)
@@ -233,7 +248,7 @@ def teil_xx(b, H):
 
 
 def teil_sieg(b, H):
-    b.abschnitt('3. 1/1 und 2/2 nach Prozent')
+    b.abschnitt('3. 1/1 und 2/2 – nach Prozent und nach getipptem Ergebnis')
     Z = []
     for kl in ('1/1', '2/2'):
         for name, lo, hi in STUFEN_SIEG:
@@ -241,6 +256,13 @@ def teil_sieg(b, H):
             Z.append(zellen(kl, name, len(L), pz(L, beides), pz(L, lambda s: s['rft'] == s['tft']),
                             pz(L, lambda s: s['btts'])) + zellen_geld(L))
     b.tabelle(['Prognose', 'Prozent', 'Spiele', 'beides richtig', 'Sieger gewinnt', 'BTTS'] + GELD_KOPF, Z)
+    Z = []
+    for kl in ('1/1', '2/2'):
+        for name, L in nach_ergebnis(H, kl):
+            Z.append(zellen(kl, name, len(L), pz(L, beides), pz(L, lambda s: s['rft'] == s['tft']),
+                            pz(L, lambda s: s['btts']), pz(L, lambda s: s['tore'] > 2.5)) + zellen_geld(L))
+    b.tabelle(['Prognose', 'getipptes Ergebnis', 'Spiele', 'beides richtig', 'Sieger gewinnt', 'BTTS', 'Über 2,5']
+              + GELD_KOPF, Z, 'fest')
     name, lo, hi = STUFEN_SIEG[-1]
     L = [s for s in H if s['kl'] in ('1/1', '2/2') and s['p'] >= lo]
     b.punkte('<b>%s</b> gewinnt der getippte Sieger in %s Spielen. Als HT/FT-Wette bringt das trotzdem %s Einheiten '
@@ -314,7 +336,7 @@ BTTS_GRUPPEN = ('<tr class="gruppe"><th colspan="3"></th><th colspan="5" class="
 
 
 def teil_btts(b, H, B):
-    b.abschnitt('7. BTTS Ja und BTTS Nein je Prognose')
+    b.abschnitt('7. BTTS Ja und BTTS Nein je Prognose', neue_seite=True)
     b.text('„BTTS Ja“ = so oft trafen beide, auf allen Spielen der Zeile. Die Quote für die BTTS-Wette steht auf '
            'der Forebet-Seite „Beide treffen“ – nur für die Seite, die Forebet dort tippt. „Ja-Wette“ zählt deshalb '
            'die Spiele, bei denen Forebet dort Ja tippt, „Nein-Wette“ die mit Tipp Nein.')
@@ -325,7 +347,10 @@ def teil_btts(b, H, B):
          for ts in ('0-0', '1-1', '2-2')]
     for kl in ('1/1', '2/2'):
         Z += [zeile('%s %s' % (kl, name), [s for s in H if s['kl'] == kl and lo <= s['p'] < hi]) for name, lo, hi in STUFEN_SIEG]
-    b.tabelle(['Genauer'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
+    b.tabelle(['Nach Prozent'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
+    Z = [zeile('%s, %s' % (kl, name if name == 'andere' else 'getippt ' + name), L)
+         for kl in ('1/1', '2/2') for name, L in nach_ergebnis(H, kl)]
+    b.tabelle(['Nach getipptem Ergebnis'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
     xx = [s for s in H if s['kl'] == 'X/X']
     e1 = [s for s in H if s['kl'] == '1/1']
     gx, tx = geld_btts(xx, B, 'Ja')
@@ -350,12 +375,18 @@ def teil_holen(b, H, B):
     ergebnisse = ' oder '.join(t.replace('-', ':') for t in XX_ERGEBNISSE)
     ja = geld_btts([s for s in XX if s['ts'] == '1-1'], B, 'Ja')[0]
     nein = geld_btts(H, B, 'Nein')[0]
+    beste = []
+    for kl in ('1/1', '2/2'):
+        zeilen_kl = [(geld(L), name) for name, L in nach_ergebnis(H, kl) if name != 'andere' and geld(L).n >= ERGEBNIS_AB]
+        if zeilen_kl:
+            g, name = max(zeilen_kl, key=lambda t: t[0].bilanz)
+            beste.append('%s mit getipptem %s %s auf %d' % (kl, name, plusminus(g.bilanz), g.n))
     je_prognose = [(geld_btts([s for s in H if s['kl'] == kl], B, 'Nein')[0], kl) for kl in ('X/X', 'X/1', 'X/2', '1/1', '2/2')]
     bestes = max((t for t in je_prognose if t[0].n), key=lambda t: t[0].bilanz)
     b.roh('<div class="zwei"><div class="karte gut"><h3>Vor dem Spiel</h3><ul>'
           '<li><b>Spielen:</b> X/X ab %d %% mit getipptem %s – als HT/FT-Wette X/X (%s Einheiten auf %d Spielen).</li>'
           '<li><b>Meiden:</b> X/1, X/2, Wende-Tipps, X/X mit getipptem 0:0 (zusammen %s Einheiten auf %d Spielen).</li>'
-          '<li><b>1/1 und 2/2:</b> als HT/FT-Wette %s Einheiten auf %d Spielen.</li>'
+          '<li><b>1/1 und 2/2:</b> als HT/FT-Wette %s Einheiten auf %d Spielen. Beste Zeile je getipptem Ergebnis: %s.</li>'
           '<li><b>BTTS Ja:</b> bei X/X mit getipptem 1:1 %s Einheiten auf %d Spielen.</li>'
           '<li><b>BTTS Nein:</b> insgesamt %s Einheiten auf %d Spielen; beste Prognose %s mit %s auf %d.</li></ul></div>'
           '<div class="karte blau"><h3>Zur Pause (nur live)</h3><ul>'
@@ -363,7 +394,7 @@ def teil_holen(b, H, B):
           '<li>Steht es 0:0, bleibt es in %s bei unter 2,5 Toren.</li>'
           '<li>Führt die Heimelf gegen einen getippten Gast, gewinnt der Gast noch in %s.</li></ul></div></div>'
           % (XX_AB, ergebnisse, plusminus(geld(spielen).bilanz), geld(spielen).n,
-             plusminus(geld(meiden).bilanz), geld(meiden).n, plusminus(geld(sieg).bilanz), geld(sieg).n,
+             plusminus(geld(meiden).bilanz), geld(meiden).n, plusminus(geld(sieg).bilanz), geld(sieg).n, '; '.join(beste) or '–',
              plusminus(ja.bilanz), ja.n, plusminus(nein.bilanz), nein.n, bestes[1],
              plusminus(bestes[0].bilanz), bestes[0].n,
              von100(fuehrt, lambda s: s['rft'] == s['tft']), von100(n0, lambda s: s['tore'] < 2.5),
@@ -406,6 +437,7 @@ body { font: 9.5pt/1.35 -apple-system, "Helvetica Neue", Arial, sans-serif; colo
 h1 { font-size: 18pt; margin: 0 0 2pt; } .unter { color: #5a6676; margin: 0 0 8pt; }
 h2 { font-size: 12.5pt; margin: 13pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.5pt solid #1f4e79;
      color: #1f4e79; break-after: avoid; }
+h2.neu { break-before: page; margin-top: 0; }
 h3 { font-size: 11pt; margin: 0 0 4pt; }
 p { margin: 4pt 0; } ul { margin: 4pt 0; padding-left: 14pt; } li { margin: 1.5pt 0; }
 .kern { background: #e8eefb; border-left: 4pt solid #1f4e79; padding: 7pt 10pt; border-radius: 4pt;
