@@ -3,7 +3,8 @@
 
   python3 forebet/htft.py                      Bericht aus den vorhandenen Daten
   python3 forebet/htft.py SPIELTAG.pdf …       erst die beendeten Spiele dieser Forebet-Seiten
-                                               aufnehmen, dann der Bericht
+                                               aufnehmen („Halbzeit/Endstand“ und, für die
+                                               BTTS-Quoten, „Beide treffen“), dann der Bericht
   … --pdf ZIEL.pdf                             Ziel des PDF (sonst ausgabe/Forebet_Halbzeit-Endstand.pdf)
   … --html ZIEL.html                           nur die HTML-Vorlage schreiben, kein PDF
 
@@ -11,6 +12,10 @@ Gezählt wird auf beendeten Spielen aus 1. und 2. Ligen, ohne Jugend und Frauen 
 Trefferzahlen auf allen Spielen; die Bilanz nur auf den Spielen, bei denen die Quote auf der
 Forebet-Seite steht (Spalte „Koeff.“ = Quote für Forebets HT/FT-Tipp): 1 Einheit je Tipp,
 ein Treffer bringt Quote − 1, sonst −1.
+
+BTTS-Wetten: Die Quote dafür steht auf der Seite „Beide treffen“ desselben Spieltags – und dort
+nur für die Seite, die Forebet tippt (Ja oder Nein). Die Bilanz „BTTS Ja“ zählt deshalb nur
+Spiele, bei denen Forebet dort Ja tippt, „BTTS Nein“ nur die mit Tipp Nein.
 
 Der Bericht zeigt, wie oft etwas eintraf und was es zur Quote brachte. Was er als „Spielen“
 nennt, ist auf denselben Spielen gefunden, auf denen es gezählt ist.
@@ -36,18 +41,24 @@ GRUPPEN = (('X/X',), ('X/1',), ('X/2',), ('1/1',), ('2/2',), ('1/X', '2/X'), ('1
 # ---------------------------------------------------------------- aufnehmen
 
 def nimm_auf(pdfs):
-    """Beendete Spiele aus Forebet-PDFs der Seite „Halbzeit/Endstand“ in den Datensatz."""
-    D = daten.roh(seiten.HTFT)
-    da = {daten.schluessel(s) for s in D}
-    for pdf in pdfs:
-        if seite_von(pdf) is not seiten.HTFT:
-            print('%s: nicht die Seite „Halbzeit/Endstand“ – übersprungen' % os.path.basename(pdf))
+    """Beendete Spiele aus Forebet-PDFs in die Datensätze: „Halbzeit/Endstand“ (die Prognosen)
+    und „Beide treffen“ (die BTTS-Quoten). Andere Seiten werden übersprungen."""
+    welche = {p: seite_von(p) for p in pdfs}
+    for seite in (seiten.HTFT, seiten.BTTS):
+        dateien = [p for p in pdfs if welche[p] is seite]
+        if not dateien:
             continue
-        G = lies_pdf(pdf, seiten.HTFT)
-        print('%s: %d Zeilen · neu aufgenommen %d · schon vorhanden %d · nicht beendet/unvollständig %d'
-              % ((os.path.basename(pdf), len(G)) + daten.nimm_auf(seiten.HTFT, G, D, da)))
-    daten.speichere(seiten.HTFT, D)
-    print('%s: %d Spiele' % (os.path.relpath(daten.pfad(seiten.HTFT)), len(D)))
+        D = daten.roh(seite)
+        da = {daten.schluessel(s) for s in D}
+        for pdf in dateien:
+            G = lies_pdf(pdf, seite)
+            print('%s: %d Zeilen · neu aufgenommen %d · schon vorhanden %d · nicht beendet/unvollständig %d'
+                  % ((os.path.basename(pdf), len(G)) + daten.nimm_auf(seite, G, D, da)))
+        daten.speichere(seite, D)
+        print('%s: %d Spiele' % (os.path.relpath(daten.pfad(seite)), len(D)))
+    for p in pdfs:
+        if welche[p] not in (seiten.HTFT, seiten.BTTS):
+            print('%s: Seite „%s“ – übersprungen' % (os.path.basename(p), welche[p].name))
 
 
 # ---------------------------------------------------------------- zählen
@@ -76,6 +87,20 @@ def geld(L):
         return Geld(0, None, None, None)
     b = sum((s['koeff'] - 1) if beides(s) else -1 for s in M)
     return Geld(len(M), sum(s['koeff'] for s in M) / len(M), b, 100 * b / len(M))
+
+
+def geld_btts(L, B, tipp):
+    """BTTS-Wette (tipp = 'Ja' oder 'Nein'), 1 Einheit je Spiel – nur Spiele, bei denen die
+    Seite „Beide treffen“ (B: Schlüssel -> Spiel) genau diese Seite tippt und die Quote zeigt.
+    -> (Geld, Treffer von 100 unter diesen Spielen)"""
+    trifft = (lambda s: s['btts']) if tipp == 'Ja' else (lambda s: not s['btts'])
+    M = [(s, B[daten.schluessel(s)]) for s in L if daten.schluessel(s) in B]
+    M = [(s, b) for s, b in M if b['tipp'] == tipp and hat_quote(b)]
+    if not M:
+        return Geld(0, None, None, None), None
+    bil = sum((b['koeff'] - 1) if trifft(s) else -1 for s, b in M)
+    return (Geld(len(M), sum(b['koeff'] for s, b in M) / len(M), bil, 100 * bil / len(M)),
+            100.0 * sum(1 for s, b in M if trifft(s)) / len(M))
 
 
 def tage_im_plus(L):
@@ -146,11 +171,12 @@ class Seite:
     def punkte(self, *punkte):
         self.roh('<ul>%s</ul>' % ''.join('<li>%s</li>' % x for x in punkte))
 
-    def tabelle(self, kopf, zeilen, klasse='', summe_unten=False):
+    def tabelle(self, kopf, zeilen, klasse='', summe_unten=False, darueber=''):
+        """darueber: fertige Kopfzeile über `kopf` (für Spaltengruppen)."""
         z = ['<tr%s>%s</tr>' % (' class="sum"' if summe_unten and i == len(zeilen) - 1 else '', zeile)
              for i, zeile in enumerate(zeilen)]
-        self.roh('<table class="%s"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>'
-                 % (klasse, ''.join('<th>%s</th>' % k for k in kopf), ''.join(z)))
+        self.roh('<table class="%s"><thead>%s<tr>%s</tr></thead><tbody>%s</tbody></table>'
+                 % (klasse, darueber, ''.join('<th>%s</th>' % k for k in kopf), ''.join(z)))
 
     def html(self):
         return ('<!doctype html><html lang="de"><meta charset="utf-8"><style>%s</style><body>%s</body></html>'
@@ -274,7 +300,45 @@ def teil_pause(b, H):
              % (sum(s['rft'] == '2' for s in g2), len(g2)))
 
 
-def teil_holen(b, H):
+def zellen_btts(L, B, tipp):
+    g, trifft = geld_btts(L, B, tipp)
+    if not g.n:
+        return '<td class="r l">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td><td class="r">–</td>'
+    return '<td class="r l">%s</td><td class="r">%d&nbsp;%%</td><td class="r">%s</td>%s%s' % (
+        tz(g.n), round(trifft), komma(g.quote), zelle_geld(g.bilanz), zelle_geld(g.je100, 0))
+
+
+BTTS_KOPF = ['Spiele', 'beide treffen'] + ['Spiele', 'trifft', 'Quote Ø', 'Bilanz', 'je 100'] * 2
+BTTS_GRUPPEN = ('<tr class="gruppe"><th colspan="3"></th><th colspan="5" class="l">Wette BTTS Ja (Forebet tippt Ja)</th>'
+                '<th colspan="5" class="l">Wette BTTS Nein (Forebet tippt Nein)</th></tr>')
+
+
+def teil_btts(b, H, B):
+    b.abschnitt('7. BTTS Ja und BTTS Nein je Prognose')
+    b.text('„BTTS Ja“ = so oft trafen beide, auf allen Spielen der Zeile. Die Quote für die BTTS-Wette steht auf '
+           'der Forebet-Seite „Beide treffen“ – nur für die Seite, die Forebet dort tippt. „Ja-Wette“ zählt deshalb '
+           'die Spiele, bei denen Forebet dort Ja tippt, „Nein-Wette“ die mit Tipp Nein.')
+    zeile = lambda name, L: zellen(name, tz(len(L)), pz(L, lambda s: s['btts'])) + zellen_btts(L, B, 'Ja') + zellen_btts(L, B, 'Nein')
+    Z = [zeile(', '.join(g), [s for s in H if s['kl'] in g]) for g in (('X/X',), ('X/1',), ('X/2',), ('1/1',), ('2/2',), ('1/X',), ('2/X',))]
+    b.tabelle(['Prognose'] + BTTS_KOPF, Z + [zeile('alle', H)], 'eng fest', summe_unten=True, darueber=BTTS_GRUPPEN)
+    Z = [zeile('X/X, getippt ' + ts.replace('-', ':'), [s for s in H if s['kl'] == 'X/X' and s['ts'] == ts])
+         for ts in ('0-0', '1-1', '2-2')]
+    for kl in ('1/1', '2/2'):
+        Z += [zeile('%s %s' % (kl, name), [s for s in H if s['kl'] == kl and lo <= s['p'] < hi]) for name, lo, hi in STUFEN_SIEG]
+    b.tabelle(['Genauer'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
+    xx = [s for s in H if s['kl'] == 'X/X']
+    e1 = [s for s in H if s['kl'] == '1/1']
+    gx, tx = geld_btts(xx, B, 'Ja')
+    ja1, nein1 = geld_btts(e1, B, 'Ja')[0], geld_btts(e1, B, 'Nein')[0]
+    alle_nein = geld_btts(H, B, 'Nein')[0]
+    b.punkte('<b>BTTS Ja bei X/X:</b> %d Spiele, trifft in %d %%, Quote Ø %s, Bilanz %s Einheiten.'
+             % (gx.n, round(tx), komma(gx.quote), plusminus(gx.bilanz)),
+             '<b>BTTS bei 1/1:</b> Ja-Wette %s Einheiten auf %d Spielen, Nein-Wette %s auf %d.'
+             % (plusminus(ja1.bilanz), ja1.n, plusminus(nein1.bilanz), nein1.n),
+             '<b>BTTS Nein insgesamt:</b> %s Einheiten auf %d Spielen.' % (plusminus(alle_nein.bilanz), alle_nein.n))
+
+
+def teil_holen(b, H, B):
     b.abschnitt('Was du daraus holen kannst')
     XX = [s for s in H if s['kl'] == 'X/X']
     spielen = [s for s in XX if s['p'] >= XX_AB and s['ts'] in XX_ERGEBNISSE]
@@ -284,16 +348,24 @@ def teil_holen(b, H):
     n0 = [s for s in H if s['ht'] == '0-0']
     g2 = [s for s in H if s['tft'] == '2' and s['rht'] == '1']
     ergebnisse = ' oder '.join(t.replace('-', ':') for t in XX_ERGEBNISSE)
+    ja = geld_btts([s for s in XX if s['ts'] == '1-1'], B, 'Ja')[0]
+    nein = geld_btts(H, B, 'Nein')[0]
+    je_prognose = [(geld_btts([s for s in H if s['kl'] == kl], B, 'Nein')[0], kl) for kl in ('X/X', 'X/1', 'X/2', '1/1', '2/2')]
+    bestes = max((t for t in je_prognose if t[0].n), key=lambda t: t[0].bilanz)
     b.roh('<div class="zwei"><div class="karte gut"><h3>Vor dem Spiel</h3><ul>'
           '<li><b>Spielen:</b> X/X ab %d %% mit getipptem %s – als HT/FT-Wette X/X (%s Einheiten auf %d Spielen).</li>'
           '<li><b>Meiden:</b> X/1, X/2, Wende-Tipps, X/X mit getipptem 0:0 (zusammen %s Einheiten auf %d Spielen).</li>'
-          '<li><b>1/1 und 2/2:</b> als HT/FT-Wette %s Einheiten auf %d Spielen.</li></ul></div>'
+          '<li><b>1/1 und 2/2:</b> als HT/FT-Wette %s Einheiten auf %d Spielen.</li>'
+          '<li><b>BTTS Ja:</b> bei X/X mit getipptem 1:1 %s Einheiten auf %d Spielen.</li>'
+          '<li><b>BTTS Nein:</b> insgesamt %s Einheiten auf %d Spielen; beste Prognose %s mit %s auf %d.</li></ul></div>'
           '<div class="karte blau"><h3>Zur Pause (nur live)</h3><ul>'
           '<li>Führt der getippte Sieger, gewinnt er in %s.</li>'
           '<li>Steht es 0:0, bleibt es in %s bei unter 2,5 Toren.</li>'
           '<li>Führt die Heimelf gegen einen getippten Gast, gewinnt der Gast noch in %s.</li></ul></div></div>'
           % (XX_AB, ergebnisse, plusminus(geld(spielen).bilanz), geld(spielen).n,
              plusminus(geld(meiden).bilanz), geld(meiden).n, plusminus(geld(sieg).bilanz), geld(sieg).n,
+             plusminus(ja.bilanz), ja.n, plusminus(nein.bilanz), nein.n, bestes[1],
+             plusminus(bestes[0].bilanz), bestes[0].n,
              von100(fuehrt, lambda s: s['rft'] == s['tft']), von100(n0, lambda s: s['tore'] < 2.5),
              von100(g2, lambda s: s['rft'] == '2')))
     g = geld(spielen)
@@ -315,7 +387,7 @@ def teil_einordnung(b, spielen):
              'Seite fehlen in der Bilanz.')
 
 
-def baue(H):
+def baue(H, B):
     b = Seite()
     kopf(b, H)
     teil_je_prognose(b, H)
@@ -324,7 +396,8 @@ def baue(H):
     teil_exakt(b, H)
     teil_spaet(b, H)
     teil_pause(b, H)
-    teil_einordnung(b, teil_holen(b, H))
+    teil_btts(b, H, B)
+    teil_einordnung(b, teil_holen(b, H, B))
     return b.html()
 
 
@@ -339,6 +412,8 @@ p { margin: 4pt 0; } ul { margin: 4pt 0; padding-left: 14pt; } li { margin: 1.5p
         margin: 6pt 0; font-size: 10.5pt; }
 table { border-collapse: collapse; width: 100%; margin: 5pt 0 6pt; font-size: 9pt; break-inside: avoid; }
 table.eng { break-inside: auto; font-size: 8.5pt; } table.schmal { width: 62%; }
+table.fest { break-inside: avoid; } table.fest td:first-child { white-space: nowrap; }
+tr.gruppe th { text-align: center; background: #163a5c; } th.l { border-left: 1pt solid #9aa7b6; }
 thead { display: table-header-group; } tr { break-inside: avoid; }
 th { background: #1f4e79; color: #fff; font-weight: 600; padding: 3.5pt 5pt; text-align: right; }
 th:first-child { text-align: left; }
@@ -369,7 +444,7 @@ def main(argv):
     H = daten.lade(seiten.HTFT)
     if not H:
         sys.exit('Keine Spiele in %s.' % os.path.relpath(daten.pfad(seiten.HTFT)))
-    seite = baue(H)
+    seite = baue(H, {daten.schluessel(s): s for s in daten.roh(seiten.BTTS)})
     if '--html' in wahl:
         with open(wahl['--html'], 'w', encoding='utf-8') as f:
             f.write(seite)

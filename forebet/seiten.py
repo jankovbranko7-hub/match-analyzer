@@ -169,7 +169,7 @@ BTTS = Seite(
     ),
     ergebnis=(sp(-ENDE, 80, TEIL, GROSS), sp(-ENDE, 80, TEIL_KLAMMER, KLEIN)),
     werte=_werte_b,
-    felder=('tag', 'zeit', 'lg', 'h', 'g', 'pn', 'pj', 'tipp', 'ts', 'avg', 'ft', 'ht'),
+    felder=('tag', 'zeit', 'lg', 'h', 'g', 'pn', 'pj', 'tipp', 'ts', 'avg', 'koeff', 'ft', 'ht'),
     pflicht=('pn', 'pj', 'tipp'), pflicht_beendet=(),
 )
 

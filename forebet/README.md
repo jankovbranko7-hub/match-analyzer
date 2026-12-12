@@ -16,9 +16,11 @@ python3 forebet/htft.py … --pdf ZIEL.pdf     Ziel des PDF (sonst ausgabe/Foreb
 python3 forebet/htft.py … --html ZIEL.html   nur die HTML-Vorlage, kein PDF
 ```
 
-Der Nutzer schickt die Forebet-Seite „Halbzeit/Endstand“ **beendeter** Spieltage als PDF (Safari →
-Teilen → „Als PDF sichern“, Seite vorher bis ganz unten laden). Das Programm nimmt die beendeten
-Spiele in die Daten auf (ohne Doppelte) und schreibt den Bericht als PDF.
+Der Nutzer schickt die Forebet-Seiten „Halbzeit/Endstand“ und „Beide treffen“ **beendeter**
+Spieltage als PDF (Safari → Teilen → „Als PDF sichern“, Seite vorher bis ganz unten laden). Das
+Programm nimmt die beendeten Spiele in die Daten auf (ohne Doppelte) und schreibt den Bericht als
+PDF. „Halbzeit/Endstand“ liefert die Prognosen, „Beide treffen“ desselben Spieltags die Quoten
+für die BTTS-Wetten; fehlt sie, fehlt für diesen Tag nur die BTTS-Bilanz.
 
 ## Was der Bericht zeigt
 
@@ -31,13 +33,19 @@ Je HT/FT-Prognose von Forebet (X/X, X/1, X/2, 1/1, 2/2 …), was wirklich heraus
 4. Je exaktem Prozentwert (13 bis 40+) für 1/1, 2/2 und X/X
 5. X/1, X/2 und die Wende-Tipps
 6. Der Pausenstand: was aus Führung, Remis und Rückstand des getippten Siegers wurde
-7. „Was du daraus holen kannst“ (vor dem Spiel · zur Pause) und die Einordnung
+7. BTTS Ja und BTTS Nein je Prognose, mit Quote und Bilanz (Nutzer 12.12.2026: „BTTS aus X/X
+   oder 1/1 2/2 … oder BTTS No hast du nicht gerechnet“)
+8. „Was du daraus holen kannst“ (vor dem Spiel · zur Pause) und die Einordnung
 
 **Mit Quoten** (Nutzer 12.12.2026: „Ja mit Quoten, und als pdf“): Jede Tabelle zeigt die
 Durchschnittsquote, die Bilanz in Einheiten und den Gewinn oder Verlust je 100 Einsatz. Die Quote
 ist die der Forebet-Seite (Spalte „Koeff.“ = Quote für Forebets HT/FT-Tipp). Gerechnet wird
 1 Einheit je Tipp; ein Treffer bringt Quote − 1, sonst −1. Trefferzahlen gelten für alle Spiele,
 die Bilanz nur für die Spiele, bei denen die Quote auf der Seite steht.
+
+Die Quote für BTTS steht auf der Seite „Beide treffen“ – und dort nur für die Seite, die Forebet
+tippt (Ja oder Nein). Die Bilanz „BTTS Ja“ zählt deshalb nur Spiele, bei denen Forebet dort Ja
+tippt, „BTTS Nein“ nur die mit Tipp Nein.
 
 Alle Zahlen und Sätze des Berichts entstehen bei jedem Lauf neu aus den Daten. Die Zeile „Spielen“
 (X/X ab 17 % mit getipptem 1:1 oder 2:2) ist auf denselben Spielen gefunden, auf denen sie gezählt
@@ -55,7 +63,8 @@ ist – ob sie hält, zeigen erst neue Spieltage. Ihre Grenzen stehen oben in `h
 | `daten.py` | Datensatz laden, abgeleitete Angaben ergänzen, speichern |
 | `html_zu_pdf.js` | HTML-Vorlage → PDF (wird von `htft.py` aufgerufen) |
 | `daten/htft.json` | 4.095 beendete Spiele der Seite „Halbzeit/Endstand“ mit Quote (9 Spieltage, 24.11.–08.12.2026), davon 1.858 aus 1. und 2. Ligen |
-| `daten/x12.json`, `daten/btts.json` | früher aufgenommene Spiele der Seiten „1X2“ und „Beide treffen“ – aufbewahrt, vom Programm nicht benutzt |
+| `daten/btts.json` | 5.742 beendete Spiele der Seite „Beide treffen“ mit Quote (16 Spieltage) – daraus kommen die BTTS-Quoten |
+| `daten/x12.json` | früher aufgenommene Spiele der Seite „1X2“ – aufbewahrt, vom Programm nicht benutzt |
 
 ## Hinweise
 
