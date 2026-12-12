@@ -350,7 +350,7 @@ def teil_btts(b, H, B):
          for ts in ('0-0', '1-1', '2-2')]
     Z += [zeile('%s, %s' % (kl, name if name == 'andere' else 'getippt ' + name), L)
           for kl in ('1/1', '2/2') for name, L in nach_ergebnis(H, kl)]
-    b.tabelle(['Nach getipptem Ergebnis'] + BTTS_KOPF, Z, 'eng fest', darueber=BTTS_GRUPPEN)
+    b.tabelle(['Nach getipptem Ergebnis'] + BTTS_KOPF, Z, 'eng lauf', darueber=BTTS_GRUPPEN)
     xx = [s for s in H if s['kl'] == 'X/X']
     e1 = [s for s in H if s['kl'] == '1/1']
     gx, tx = geld_btts(xx, B, 'Ja')
@@ -444,7 +444,7 @@ p { margin: 4pt 0; } ul { margin: 4pt 0; padding-left: 14pt; } li { margin: 1.5p
         margin: 6pt 0; font-size: 10.5pt; }
 table { border-collapse: collapse; width: 100%; margin: 5pt 0 6pt; font-size: 9pt; break-inside: avoid; }
 table.eng { break-inside: auto; font-size: 8.5pt; } table.schmal { width: 62%; }
-table.fest { break-inside: avoid; } table.fest td:first-child { white-space: nowrap; }
+table.fest { break-inside: avoid; } table.fest td:first-child, table.lauf td:first-child { white-space: nowrap; }
 tr.gruppe th { text-align: center; background: #163a5c; } th.l { border-left: 1pt solid #9aa7b6; }
 thead { display: table-header-group; } tr { break-inside: avoid; }
 th { background: #1f4e79; color: #fff; font-weight: 600; padding: 3.5pt 5pt; text-align: right; }
