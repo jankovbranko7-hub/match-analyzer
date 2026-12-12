@@ -1,0 +1,82 @@
+# Forebet-Auswahl
+
+Eine eigene Sache neben dem System „Spielbild“. Sie gehört **nicht** zu `spielbild/SPIELBILD.md`,
+ändert daran nichts und fließt in kein Spielbild und keinen Spielbild-Tipp ein. Angelegt auf Wunsch
+des Nutzers am 12.12.2026 in einem eigenen Branch.
+
+## Wozu
+
+Der Nutzer schickt die Forebet-Seite „Halbzeit/Endstand“ eines Spieltags als PDF
+(Safari → Teilen → „Als PDF sichern“, Seite vorher bis ganz unten laden). Daraus werden die Spiele
+herausgesucht, auf die eine der Regeln passt – nur 1. und 2. Ligen, ohne Jugend- und Frauenfußball.
+
+```
+python3 forebet/auswahl.py PFAD/ZUR/DATEI.pdf
+```
+
+Die Ausgabe ist eine fertige Tabelle: zuerst die Sieg-Wetten, dann die schwächeren BTTS-Hinweise,
+jeweils mit der Zahl, wie oft die Wette bisher aufging. Antwort an den Nutzer auf Deutsch, einfach,
+ohne eigene Zählungen unter Forebets Angaben zu mischen.
+
+## Regeln (Stand 12.12.2026)
+
+Gezählt auf 1.858 beendeten Spielen aus 1. und 2. Ligen, 9 Spieltage (24.11.–08.12.2026).
+
+**Sieg-Wetten** – Forebet tippt Halbzeit/Endstand 1/1 oder 2/2 mit hoher Prozentzahl:
+
+| Forebet tippt | Wette | Trifft | Spiele |
+|---|---|---|---|
+| 1/1 ab 28 % | Heimsieg | 74 von 100 | 97 |
+| 1/1 ab 30 % | Heimsieg | 78 von 100 | 76 |
+| 1/1 ab 32 % | Heimsieg | 80 von 100 | 56 |
+| 2/2 ab 28 % | Auswärtssieg | 67 von 100 | 69 |
+| 2/2 ab 32 % | Auswärtssieg | 80 von 100 | 41 |
+| 2/2 ab 33 % | Auswärtssieg | 86 von 100 | 37 |
+
+Unter 28 % gewinnt bei 1/1 das Heimteam nur in 55 von 100, bei 2/2 der Gast in 43 von 100.
+X/1, X/2 und X/X taugen nicht für Sieg-Wetten (50, 36 und 35 von 100, bei jeder Prozentzahl).
+
+**BTTS-Hinweise** – schwächer, kleine Gruppen, schwanken zwischen den Spieltagen:
+
+| Forebet tippt | Wette | Trifft | Spiele |
+|---|---|---|---|
+| 2/X | BTTS Ja | 68 von 100 | 60 |
+| 2/2 unter 25 % | BTTS Ja | 62 von 100 | 134 |
+| 1/1 unter 20 % | BTTS Ja | 60 von 100 | 97 |
+| 1/1 ab 28 % mit getipptem Gast-Tor (2:1, 3:1 …) | BTTS Nein | 67 von 100 | 49 |
+| X/X mit getipptem 0:0 | BTTS Nein | 62 von 100 | 99 |
+
+Die Zahlen zeigen, wie oft etwas eintraf – nicht, ob sich die Wette bei der Quote lohnt. Quoten
+wertet diese Auswahl nicht aus (Nutzer: „Quote brauchst du nicht“).
+
+## Was nicht hält
+
+Geprüft auf allen Spielen (4.095 „Halbzeit/Endstand“, 5.742 „Beide treffen“), Regeln in frühen
+Spieltagen gesucht und an späten geprüft: Für BTTS Ja/Nein gibt es auf den Forebet-Seiten kein
+starkes stabiles Muster (Ja ab 63 % → 59 von 100; getippt 0:0 → Nein 58 von 100; Ja ab 90 % →
+72 von 100 bei nur 101 Spielen und fällt später ab). Der exakte Halbzeit/Endstand trifft höchstens
+bei 1/1 brauchbar oft ein (45 von 100, ab 20 % 49 von 100); X/X 19, X/1 17, X/2 13 von 100.
+Forebet tippt Halbzeit-Remis zu oft (56 von 100 getippt, 40 von 100 tatsächlich).
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `auswahl.py` | Spieltags-PDF → ausgewählte Spiele mit Wette und bisheriger Trefferzahl |
+| `regeln.py` | Liga-Auswahl und Regeln; die Trefferzahlen werden bei jedem Aufruf aus den Daten gezählt |
+| `zaehlen.py` | zählt alle Regeln nach, getrennt nach früheren und späteren Spieltagen |
+| `aufnehmen.py` | nimmt beendete Spieltage (PDF) in die Daten auf, ohne Doppelte |
+| `parser.py` | liest die PDF-Exporte beider Forebet-Seiten |
+| `daten/htft.json` | 4.095 beendete Spiele der Seite „Halbzeit/Endstand“ (9 Spieltage) |
+| `daten/btts.json` | 5.742 beendete Spiele der Seite „Beide treffen“ (16 Spieltage) – aufbewahrt, von der Auswahl nicht benutzt |
+
+## Ablauf, wenn der Nutzer eine Seite schickt
+
+1. Seite eines **kommenden** Spieltags: `auswahl.py` laufen lassen, Tabelle ausgeben.
+2. Seite eines **beendeten** Spieltags: erst `aufnehmen.py` (die Daten wachsen), dann `zaehlen.py`
+   ansehen. Verschieben sich die Zahlen deutlich, das dem Nutzer sagen; an den Regeln in
+   `regeln.py` wird nur auf sein Ja hin etwas geändert.
+3. Meldet der Parser „nicht lesbar“ oder auffällig wenige Spiele, ist der Export unvollständig
+   oder Forebet hat das Seitenbild geändert – dem Nutzer sagen, nicht raten.
+
+Braucht `pdftotext` (poppler-utils). Kein Schlüssel, kein Netzwerk.
