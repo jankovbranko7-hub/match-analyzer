@@ -37,6 +37,10 @@ STUFEN_XX = (('bis 16 %', 0, 17), ('17–19 %', 17, 20), ('20–24 %', 20, 25), 
 STUFEN_SIEG = (('bis 19 %', 0, 20), ('20–27 %', 20, 28), ('28–31 %', 28, 32), ('ab 32 %', 32, 101))
 # Getippte Ergebnisse mit weniger Spielen stehen zusammen in der Zeile „andere“
 ERGEBNIS_AB = 10
+# Gegenrichtung: Zeilen mit weniger Spielen fehlen in den Tabellen; in die Kurzliste kommen nur
+# Zeilen mit mindestens GEGEN_LISTE Spielen
+GEGEN_AB = 20
+GEGEN_LISTE = 40
 GRUPPEN = (('X/X',), ('X/1',), ('X/2',), ('1/1',), ('2/2',), ('1/X', '2/X'), ('1/2', '2/1'))
 
 
@@ -116,6 +120,63 @@ def nach_ergebnis(H, kl):
     rest = [s for L in je.values() if len(L) < ERGEBNIS_AB for s in L]
     out = [(L[0]['ts'].replace('-', ':'), L) for L in gross]
     return out + ([('andere', rest)] if rest else [])
+
+
+def fruehe_tage(H):
+    """Die frühere Hälfte der Spieltage – zum Prüfen, ob etwas in beiden Hälften gleich liegt."""
+    tage = sorted({s['tag'] for s in H}, key=daten.tag_key)
+    return set(tage[:len(tage) // 2])
+
+
+# Gegenrichtung zum getippten Endstand: (Name der Wette, Bedingung)
+GEGEN_ENDSTAND = {
+    '1': ('Heim gewinnt nicht (X2)', lambda s: s['rft'] != '1'),
+    '2': ('Gast gewinnt nicht (1X)', lambda s: s['rft'] != '2'),
+    'X': ('kein Remis (12)', lambda s: s['rft'] != 'X'),
+}
+# Gegenrichtung zu Forebets BTTS-Tipp
+GEGEN_BTTS = {
+    'Ja': ('BTTS Nein', lambda s: not s['btts']),
+    'Nein': ('BTTS Ja', lambda s: s['btts']),
+}
+
+Gegen = collections.namedtuple('Gegen', 'zeile wette spiele trifft frueh spaet quote')
+
+
+def zeilen_gegen(H):
+    """Die Zeilen der Gegenrichtung: je Prognose und je Prognose mit getipptem Ergebnis
+    -> [(Name, Spiele)], nur Zeilen mit mindestens GEGEN_AB Spielen."""
+    out = []
+    for kl in ('X/X', 'X/1', 'X/2', '1/1', '2/2'):
+        out.append((kl + ' – alle', [s for s in H if s['kl'] == kl]))
+        out += [('%s, getippt %s' % (kl, name), L) for name, L in nach_ergebnis(H, kl) if name != 'andere']
+    return [(name, L) for name, L in out if len(L) >= GEGEN_AB]
+
+
+def gegen(name, wette, bedingung, L, frueh, quote=None):
+    F = [s for s in L if s['tag'] in frueh]
+    S = [s for s in L if s['tag'] not in frueh]
+    return Gegen(name, wette, len(L), anteil(L, bedingung), anteil(F, bedingung), anteil(S, bedingung), quote)
+
+
+def gegen_endstand(H):
+    frueh = fruehe_tage(H)
+    return [gegen(name, *GEGEN_ENDSTAND[L[0]['tft']], L=L, frueh=frueh) for name, L in zeilen_gegen(H)]
+
+
+def gegen_btts(H, B):
+    """Je Zeile und je BTTS-Tipp von Forebet (Seite „Beide treffen“): wie oft kam das Gegenteil."""
+    frueh = fruehe_tage(H)
+    out = []
+    for name, L in zeilen_gegen(H):
+        for tipp in ('Ja', 'Nein'):
+            M = [s for s in L if daten.schluessel(s) in B and B[daten.schluessel(s)]['tipp'] == tipp]
+            if len(M) < GEGEN_AB:
+                continue
+            q = [B[daten.schluessel(s)]['koeff'] for s in M if hat_quote(B[daten.schluessel(s)])]
+            wette, bedingung = GEGEN_BTTS[tipp]
+            out.append((tipp, gegen(name, wette, bedingung, M, frueh, sum(q) / len(q) if q else None)))
+    return out
 
 
 def tage_im_plus(L):
@@ -363,6 +424,56 @@ def teil_btts(b, H, B):
              '<b>BTTS Nein insgesamt:</b> %s Einheiten auf %d Spielen.' % (plusminus(alle_nein.bilanz), alle_nein.n))
 
 
+def mindestquote(trifft):
+    return komma(100 / trifft) if trifft else '–'
+
+
+def zelle_trifft(g):
+    """Trefferzahl der Gegenwette – hervorgehoben, wenn sie insgesamt und in beiden Hälften der
+    Spieltage öfter als jedes zweite Mal kam."""
+    stabil = min(g.trifft, g.frueh or 0, g.spaet or 0) > 50
+    return '<td class="r %s">%d&nbsp;%%</td>' % ('plus' if stabil else '', round(g.trifft))
+
+
+def halb(v):
+    return '–' if v is None else '%d' % round(v)
+
+
+def teil_gegen(b, H, B):
+    b.abschnitt('8. Die Gegenrichtung – was kam, wenn man gegen Forebet setzt')
+    b.text('Für die Gegenwette steht auf den Forebet-Seiten <b>keine Quote</b>. Deshalb steht hier, wie oft sie kam, '
+           'und die <b>Mindestquote</b>: Zahlt dein Wettanbieter mehr als diese Quote, lag die Gegenwette im Plus – '
+           'zahlt er weniger, im Minus. „Früher / später“ = dieselbe Zahl in der früheren und der späteren Hälfte der '
+           'Spieltage. Grün: kam insgesamt und in beiden Hälften öfter als jedes zweite Mal.')
+    b.roh('<h3>Endstand: Forebet nennt einen Ausgang – wie oft kam er nicht?</h3>')
+    Z = []
+    for (name, L), g in zip(zeilen_gegen(H), gegen_endstand(H)):
+        Z.append(zellen(name, len(L), pz(L, lambda s: s['rft'] == '1'), pz(L, lambda s: s['rft'] == 'X'),
+                        pz(L, lambda s: s['rft'] == '2'))
+                 + '<td class="l">%s</td>' % g.wette + zelle_trifft(g)
+                 + '<td class="r">%s / %s</td><td class="r"><b>%s</b></td>' % (halb(g.frueh), halb(g.spaet), mindestquote(g.trifft)))
+    b.tabelle(['Forebet tippt', 'Spiele', 'Heimsieg', 'Remis', 'Auswärtssieg', 'Gegenwette', 'kam in',
+               'früher / später', 'Mindestquote'], Z, 'eng lauf links6')
+    b.roh('<h3>BTTS: Forebet tippt Ja oder Nein – wie oft kam das Gegenteil?</h3>')
+    b.text('Nur Spiele, die auch auf der Seite „Beide treffen“ stehen. „Forebets Quote“ ist die Quote für Forebets '
+           'eigenen BTTS-Tipp – die Quote der Gegenwette steht dort nicht.')
+    Z = []
+    for tipp, g in gegen_btts(H, B):
+        Z.append(zellen(g.zeile, g.spiele, 'BTTS ' + tipp, komma(g.quote) if g.quote else '–')
+                 + '<td class="l">%s</td>' % g.wette + zelle_trifft(g)
+                 + '<td class="r">%s / %s</td><td class="r"><b>%s</b></td>' % (halb(g.frueh), halb(g.spaet), mindestquote(g.trifft)))
+    b.tabelle(['HT/FT-Prognose', 'Spiele', 'Forebet tippt', 'Forebets Quote Ø', 'Gegenwette', 'kam in',
+               'früher / später', 'Mindestquote'], Z, 'eng lauf links5')
+
+
+def liste_gegen(H, B, wie_viele=4):
+    """Kurzliste: die Gegenwetten mit getipptem Ergebnis und genug Spielen, die am öftesten kamen."""
+    kandidaten = [g for g in gegen_endstand(H) + [g for _, g in gegen_btts(H, B)]
+                  if 'getippt' in g.zeile and g.spiele >= GEGEN_LISTE and min(g.trifft, g.frueh or 0, g.spaet or 0) > 50]
+    kandidaten.sort(key=lambda g: -g.trifft)
+    return kandidaten[:wie_viele]
+
+
 def teil_holen(b, H, B):
     b.abschnitt('Was du daraus holen kannst')
     XX = [s for s in H if s['kl'] == 'X/X']
@@ -399,6 +510,12 @@ def teil_holen(b, H, B):
              plusminus(bestes[0].bilanz), bestes[0].n,
              von100(fuehrt, lambda s: s['rft'] == s['tft']), von100(n0, lambda s: s['tore'] < 2.5),
              von100(g2, lambda s: s['rft'] == '2')))
+    kurz = liste_gegen(H, B)
+    if kurz:
+        b.roh('<div class="karte gelb"><h3>Gegen Forebet – nur, wenn dein Anbieter mehr als die Mindestquote zahlt</h3><ul>%s</ul></div>'
+              % ''.join('<li>Forebet tippt <b>%s</b> → <b>%s</b>: kam in %d von 100 (%d Spiele, früher %s / später %s) · '
+                        'Mindestquote <b>%s</b></li>' % (g.zeile, g.wette, round(g.trifft), g.spiele, halb(g.frueh),
+                                                          halb(g.spaet), mindestquote(g.trifft)) for g in kurz))
     g = geld(spielen)
     plus, tage = tage_im_plus(spielen)
     b.text('<b>Die „Spielen“-Zeile nachgezählt:</b> %d Spiele, davon %d mit Quote · beides richtig %s · Quote Ø %s · '
@@ -428,6 +545,7 @@ def baue(H, B):
     teil_spaet(b, H)
     teil_pause(b, H)
     teil_btts(b, H, B)
+    teil_gegen(b, H, B)
     teil_einordnung(b, teil_holen(b, H, B))
     return b.html()
 
@@ -438,7 +556,7 @@ h1 { font-size: 18pt; margin: 0 0 2pt; } .unter { color: #5a6676; margin: 0 0 8p
 h2 { font-size: 12.5pt; margin: 13pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.5pt solid #1f4e79;
      color: #1f4e79; break-after: avoid; }
 h2.neu { break-before: page; margin-top: 0; }
-h3 { font-size: 11pt; margin: 0 0 4pt; }
+h3 { font-size: 11pt; margin: 8pt 0 4pt; break-after: avoid; } .karte h3 { margin-top: 0; }
 p { margin: 4pt 0; } ul { margin: 4pt 0; padding-left: 14pt; } li { margin: 1.5pt 0; }
 .kern { background: #e8eefb; border-left: 4pt solid #1f4e79; padding: 7pt 10pt; border-radius: 4pt;
         margin: 6pt 0; font-size: 10.5pt; }
@@ -456,6 +574,9 @@ tr.sum td { font-weight: 700; border-top: 1pt solid #1c2430; background: #eef1f5
 td.plus { color: #136b34; font-weight: 700; background: #dff3e4 !important; }
 td.minus { color: #a12a22; font-weight: 700; background: #fbe3e0 !important; }
 .zwei { display: flex; gap: 8pt; break-inside: avoid; } .karte { flex: 1; border-radius: 5pt; padding: 7pt 10pt; }
+.gelb { background: #fdf3d7; border-left: 4pt solid #d9a514; margin: 7pt 0; break-inside: avoid; }
+table.links6 td:nth-child(6), table.links6 th:nth-child(6), table.links5 td:nth-child(5), table.links5 th:nth-child(5),
+table.links5 td:nth-child(3), table.links5 th:nth-child(3) { text-align: left; white-space: nowrap; }
 .gut { background: #e3f2e6; border-left: 4pt solid #2e8b57; } .blau { background: #e8eefb; border-left: 4pt solid #3a6fd8; }
 '''
 

@@ -37,7 +37,12 @@ Je HT/FT-Prognose von Forebet (X/X, X/1, X/2, 1/1, 2/2 …), was wirklich heraus
 6. Der Pausenstand: was aus Führung, Remis und Rückstand des getippten Siegers wurde
 7. BTTS Ja und BTTS Nein je Prognose, nach Prozent und nach getipptem Ergebnis, mit Quote und Bilanz (Nutzer 12.12.2026: „BTTS aus X/X
    oder 1/1 2/2 … oder BTTS No hast du nicht gerechnet“)
-8. „Was du daraus holen kannst“ (vor dem Spiel · zur Pause) und die Einordnung
+8. Die Gegenrichtung (Nutzer 12.12.2026: „wo wäre die Gegenrichtung … und was tatsächlich
+   rauskommt, ob Sieg Heim, Auswärts oder BTTS yes or no“): je Prognose und getipptem Ergebnis, wie
+   oft Forebets Ausgang **nicht** kam (Endstand und BTTS), in der früheren und späteren Hälfte der
+   Spieltage, mit der Mindestquote (100 / Trefferzahl). Für die Gegenwette steht auf den
+   Forebet-Seiten keine Quote – eine Bilanz in Einheiten gibt es dafür deshalb nicht
+9. „Was du daraus holen kannst“ (vor dem Spiel · zur Pause · gegen Forebet) und die Einordnung
 
 **Mit Quoten** (Nutzer 12.12.2026: „Ja mit Quoten, und als pdf“): Jede Tabelle zeigt die
 Durchschnittsquote, die Bilanz in Einheiten und den Gewinn oder Verlust je 100 Einsatz. Die Quote
