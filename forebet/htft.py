@@ -128,12 +128,22 @@ def fruehe_tage(H):
     return set(tage[:len(tage) // 2])
 
 
-# Gegenrichtung zum getippten Endstand: (Name der Wette, Bedingung)
-GEGEN_ENDSTAND = {
-    '1': ('Heim gewinnt nicht (X2)', lambda s: s['rft'] != '1'),
-    '2': ('Gast gewinnt nicht (1X)', lambda s: s['rft'] != '2'),
-    'X': ('kein Remis (12)', lambda s: s['rft'] != 'X'),
-}
+# Gegenrichtung zum getippten Endstand, immer als einfache Sieg-Wette (keine doppelte Chance):
+# tippt Forebet den Gast, ist es der Heimsieg, tippt Forebet das Heimteam, der Auswärtssieg;
+# tippt Forebet Remis, der Sieg, der öfter kam.
+SIEG = {'1': ('Heimsieg', lambda s: s['rft'] == '1'), '2': ('Auswärtssieg', lambda s: s['rft'] == '2')}
+
+
+def gegen_sieg(L):
+    """-> (Name der Wette, Bedingung) für die Spiele L einer Zeile (alle mit demselben Endstand-Tipp)."""
+    tft = L[0]['tft']
+    if tft == '1':
+        return SIEG['2']
+    if tft == '2':
+        return SIEG['1']
+    return max(SIEG.values(), key=lambda w: anteil(L, w[1]))
+
+
 # Gegenrichtung zu Forebets BTTS-Tipp
 GEGEN_BTTS = {
     'Ja': ('BTTS Nein', lambda s: not s['btts']),
@@ -161,7 +171,7 @@ def gegen(name, wette, bedingung, L, frueh, quote=None):
 
 def gegen_endstand(H):
     frueh = fruehe_tage(H)
-    return [gegen(name, *GEGEN_ENDSTAND[L[0]['tft']], L=L, frueh=frueh) for name, L in zeilen_gegen(H)]
+    return [gegen(name, *gegen_sieg(L), L=L, frueh=frueh) for name, L in zeilen_gegen(H)]
 
 
 def gegen_btts(H, B):
@@ -445,7 +455,9 @@ def teil_gegen(b, H, B):
            'und die <b>Mindestquote</b>: Zahlt dein Wettanbieter mehr als diese Quote, lag die Gegenwette im Plus – '
            'zahlt er weniger, im Minus. „Früher / später“ = dieselbe Zahl in der früheren und der späteren Hälfte der '
            'Spieltage. Grün: kam insgesamt und in beiden Hälften öfter als jedes zweite Mal.')
-    b.roh('<h3>Endstand: Forebet nennt einen Ausgang – wie oft kam er nicht?</h3>')
+    b.roh('<h3>Endstand: Forebet nennt einen Sieger – wie oft gewann der andere?</h3>')
+    b.text('Gegenwette ist immer eine einfache Sieg-Wette: tippt Forebet den Gast, der Heimsieg; tippt Forebet das '
+           'Heimteam, der Auswärtssieg; tippt Forebet Remis (X/X), der Sieg, der öfter kam.')
     Z = []
     for (name, L), g in zip(zeilen_gegen(H), gegen_endstand(H)):
         Z.append(zellen(name, len(L), pz(L, lambda s: s['rft'] == '1'), pz(L, lambda s: s['rft'] == 'X'),
