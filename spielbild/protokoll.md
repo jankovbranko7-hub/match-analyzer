@@ -1,8 +1,8 @@
 # Tipp-Protokoll
 
 Hier steht jeder Tipp des Systems „Spielbild“ – eine Zeile je Spiel, eingetragen direkt nach der
-Ausgabe des Batches, ergänzt bei der Auswertung des Batches (Abschnitt „Auswerten und Lernen“ in
-`SPIELBILD.md`) – sie folgt, sobald alle Spiele beendet sind, spätestens vor dem nächsten Batch.
+Ausgabe, ergänzt bei der Auswertung (Abschnitt „Auswerten und Lernen“ in `SPIELBILD.md`) – sie folgt,
+sobald das Spiel beendet ist, spätestens zu Beginn des nächsten Chats.
 Das Protokoll ist die einzige Grundlage der Auswertung; der Ordner `ausgabe/` bleibt nicht erhalten.
 Analysen lesen diese Datei nicht.
 
@@ -18,6 +18,22 @@ und in **Quote (nötig)** steht hinter der nötigen Trefferquote der Preis-Verme
 schlüsselt die Bilanz je Wettart, Liga, Team und Preis-Vermerk auf; für ältere Zeilen holt es die Liga
 über die FootyStats-Kennung. Die Spaltenköpfe „Spiel (ID)“, „Tipp“, „Quote (nötig)“, „⚠️“ und „Tipp
 richtig“ bleiben wörtlich so – das Skript liest sie.
+
+**Seit dem 15.12.2026: ein Chat, ein Spiel.** Jedes Spiel bekommt einen eigenen Abschnitt, eingefügt vor
+„Stand über alle Tipps“ – vorher den neuesten Stand dieser Datei holen, andere Chats tragen auch ein.
+Die Überschrift bleibt wörtlich in dieser Form (das Skript liest sie), DATUM = Tag des Spiels:
+
+```
+## 2026-12-19 · Spiel 8572550 – Heim – Gast
+
+| Spiel (ID) | Liga | Tipp | Quote (nötig) | ⚠️ | Prüfung | Ergebnis | Tipp richtig | Einordnung |
+|---|---|---|---|---|---|---|---|---|
+| Heim – Gast (8572550) | Liga | Tipp | 1,91 (52 %) · gedeckt | Grund oder – | bestätigt · gerecht: ja | offen | offen | offen |
+
+- **Bild und tragende Zahlen:** …
+- **Meldungen:** API-Football SPIEL · Team | Spieler | Erwartung | Status · …
+- **Auswertung (Datum):** … (bei der Auswertung ergänzt)
+```
 
 ## 2026-12-06 · Batch 1
 
@@ -164,9 +180,9 @@ Auswertung (09.12.2026, 06:05 UTC, mit den Spieldaten von FootyStats; die Endst�
 - **Lehre 1** lag bei Nr. 3 vor (sprach für Over 2.5 oder BTTS Ja): Der Tipp BTTS Ja verlor gegen die
   Chancen – das zählt nicht gegen die Lehre. Bei Nr. 4 (sprach für Over 2.5) lag sie richtig.
 
-## Stand über alle Batches
+## Stand über alle Tipps
 
-Wird mit jeder Auswertung fortgeschrieben. Stand 09.12.2026, nach Batch 1, 3 und 4:
+Wird mit jeder Auswertung fortgeschrieben (`spielbild/bilanz.py` rechnet ihn aus dem Protokoll). Stand 09.12.2026, nach Batch 1, 3 und 4:
 
 - **Alle Tipps:** 15, davon 9 richtig · Bilanz −0,84 Einheiten.
 - **Freigegebene Tipps (ohne ⚠️):** 1, davon 0 richtig · Bilanz −1.

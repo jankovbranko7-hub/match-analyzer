@@ -12,40 +12,41 @@ entsteht neu aus dem heute gebauten Topf des Spiels und heute gelesenen Quellen.
 Lernliste dieses Systems werden nur beim Auswerten gelesen und für den Abgleich mit den Lehren auf
 Probe, wenn Tipp und Prüfung feststehen – nie, um Spielbild oder Tipp zu bilden.
 
-**Immer der ganze Ablauf** aus `SPIELBILD.md`, für jedes Spiel: Spiel zuordnen → Topf bauen
-(`spielbild/topf.py`) → News vervollständigen (der eine Agent des Batches) → Spielbild → sechs Märkte (Heimsieg,
-Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ → Prüf-Agent
-(`spielbild-pruefer`, derselbe eine Agent des Batches) → Ausgabe.
+**Ein Chat, ein Spiel – ohne Agenten** (Nutzer 15.12.: „Agent je Batch raus. Es muss eine neue
+Formulierung her. Da ich ja je Spiel ein Chat nutzen werde.“): Jeder Chat bearbeitet ein Spiel, von
+Anfang bis Ende, und fängt neu an – er kennt keinen anderen Chat. News und Gegenprüfung macht der Chat
+selbst; es wird kein Agent gestartet, auch nicht für die Auswertung. Batches und Batch-Nummern gibt es
+nicht mehr: Das Spiel heißt „Heim – Gast (Spiel FOOTYSTATS-ID)“. Schickt der Nutzer doch mehrere Spiele
+in einem Chat, wird eines nach dem anderen vollständig bearbeitet.
+
+**Immer der ganze Ablauf** aus `SPIELBILD.md`: Spiel zuordnen → Topf bauen (`spielbild/topf.py`) → News
+vervollständigen (im selben Chat) → Spielbild → sechs Märkte (Heimsieg, Auswärtssieg, Over 2.5,
+Under 2.5, BTTS Ja, BTTS Nein) → Tipp, dann ⚠️ → Gegenprüfung (im selben Chat) → Ausgabe.
 
 **Zu jedem Spielbild ein präziser Tipp** (Nutzer 06.12.): immer genau eine der sechs Wettarten, nie
 „keine Wette“. Ist das Bild knapp oder hat der Topf Lücken, wird trotzdem getippt – mit ⚠️ und Grund.
 
-**Der Prüf-Agent bestätigt nicht nur** (Nutzer 06.12.): Er bildet erst blind sein eigenes Bild aus dem
-Topf und prüft dann gegen, ob der abgegebene Tipp dem gerecht wird, was aus Analyse und Spielbild
-entsteht. Ist er es nicht, wird der Tipp neu gewählt und noch einmal geprüft.
-
-**Ein einziger Agent je Batch – für News und Prüfung derselbe** (Nutzer 06.12.: „je Batch der 5 Spiele
-ein einziger Prüf-Agent – es soll das Limit nicht extrem auslasten“; „News soll auch nur derselbe
-1 Agent je Batch arbeiten“). `spielbild-pruefer` recherchiert erst die News für alle Spiele des Batches
-(Auftrag A, vor der Analyse) und wird nach den Analysen fortgesetzt und prüft sie nacheinander
-(Auftrag B). Nie ein Agent je Spiel, nie ein zweiter Agent daneben.
+**Die Gegenprüfung bestätigt nicht nur** (Nutzer 06.12.; seit 15.12. ohne Agenten): Sie sucht Fehler.
+Die tragenden Zahlen werden im Topf noch einmal nachgeschlagen, die tragenden Meldungen an der Quelle;
+dann wird der stärkste Fall für die Gegenseite des Tipps und für den zweitbesten Markt aufgeschrieben
+und geprüft, ob der abgegebene Tipp dem gerecht wird, was aus Analyse und Spielbild entsteht. Ist er es
+nicht, wird der Tipp neu gewählt und noch einmal geprüft. Sie ist kein unabhängiger zweiter Blick mehr
+– das steht so in `SPIELBILD.md` unter „Grenzen“.
 
 **Fest:** keine Schwellen, keine Backtests, keine Zahl und kein Wissen über Kader, Trainer oder
 Verletzungen aus dem Gedächtnis; fehlt etwas, steht „fehlt“. Am System wird nur etwas geändert,
 wenn der Nutzer es verlangt.
 
-**Spiele kommen als Batch:** Ein Batch sind die Spiele, die der Nutzer in einer Nachricht schickt – so
-viele, wie er schickt, meist fünf oder sechs (Nutzer 09.12.: „ich sende einfach Spiele 5-6 oder so auf
-einmal“), in seiner Reihenfolge von 1 an nummeriert. Jedes Spiel heißt „Batch X · Nr. Y“ – nichts
-vertauschen. Im Chat: Übersicht (Spiel | Tipp | Quote (nötig) | ⚠️ Gefahr | Prüfung) mit einem Tipp je
-Spiel und die Liste der freigegebenen Tipps; die vollständige Analyse je Spiel als Datei.
+**Ausgabe – kurz und eindeutig:** Im Chat steht der Tipp in wenigen Zeilen – Spiel, Tipp mit einem
+Satz, Quote (nötig) und Preis-Vermerk, ⚠️ Gefahr oder „freigegeben“, Gegenprüfung. Die vollständige
+Analyse steht als Datei (`ausgabe/DATUM/Spiel-ID.md`).
 
 **Quote, Abgabe-Liste, schlankere Prüfung** (Nutzer 09.12.: „Ja“ auf den Vorschlag): Unter jedem Tipp
 und im Protokoll stehen die Quote aus dem Topf und die nötige Trefferquote (100 / Quote) – nur Anzeige,
 nie Grund für Tipp oder ⚠️; jede Auswertung nennt die Bilanz in Einheiten (1 Einheit je Tipp). Vor der
 Prüfung wird die Abgabe-Liste aus `SPIELBILD.md` durchgegangen (xG gepaart, Tore gegen xG im Dagegen,
-Vorrang begründet, „knapper Tipp“ im ⚠️). Der Prüf-Agent rechnet nicht mehr jede Zahl nach: Das macht
-`zahlencheck.py`; er prüft die tragenden Zahlen auf Zeile, Spalte und Team.
+Vorrang begründet, „knapper Tipp“ im ⚠️). Die Gegenprüfung rechnet nicht jede Zahl nach: Das macht
+`zahlencheck.py`; sie prüft die tragenden Zahlen auf Zeile, Spalte und Team.
 
 **Vier Lesarten – eingeführt, nicht auf Probe** (Nutzer 09.12.: „Nicht auf Probe sondern einführen
 jetzt“): Bei den sechs Märkten gelten die vier Lesarten aus `SPIELBILD.md` – jüngste Form der Abwehr
@@ -73,18 +74,25 @@ Tipp standen, wird als „News falsch“ erforscht – auch bei gewonnenem Tipp.
 gegen die Chancen“ gilt nur, wenn die xG von FootyStats und API-Football es beide zeigen; sonst
 „unklar“. Für die Lesarten zur jüngsten Form gilt in Ligaspielen L5 nur aus dem Wettbewerb.
 
-**Nicht im System** (Nutzer 09.12.): Sportmonks, Trainerwechsel, Wetter, ein Aufstellungs-Check kurz vor
-dem Anpfiff (die Tipps werden vorher abgegeben).
+**Sportmonks ist wieder Quelle** (Nutzer 15.12.: „Sportmonks einführen wieder als Quelle“; am 09.12.
+entfernt): `topf.py` liest dort eine zweite Liste der Ausfälle – mit Art, Beginn und verpassten Spielen
+– und eine voraussichtliche Aufstellung. Sportmonks ist ein Datenanbieter wie API-Football: seine
+Meldungen sind „gemeldet“, nie „bestätigt“. Es deckt nur die Ligen des gebuchten Pakets ab; sonst steht
+„nicht zugeordnet“.
 
-**Auswerten – je Batch, sofort** (Nutzer 06.12.): Jeder Tipp kommt nach der Ausgabe in
-`spielbild/protokoll.md`. Sobald alle Spiele eines Batches beendet sind – spätestens vor dem nächsten
-Batch –, wird er ausgewertet (`spielbild/ergebnis.py`, `spielbild/newscheck.py`, `spielbild/bilanz.py`),
-ohne dass der Nutzer es sagen muss. „Auswerten“
+**Nicht im System** (Nutzer 09.12.): Trainerwechsel, Wetter – auch nicht aus Sportmonks –, ein
+Aufstellungs-Check kurz vor dem Anpfiff (die Tipps werden vorher abgegeben).
+
+**Auswerten – je Spiel, sofort** (Nutzer 06.12.; seit 15.12. je Spiel statt je Batch): Der Tipp kommt
+nach der Ausgabe in `spielbild/protokoll.md`, als eigener Abschnitt. Zu Beginn jedes Chats – vor der
+neuen Analyse – wird der neueste Stand des Protokolls geholt und jeder Tipp ausgewertet, der noch offen
+ist und dessen Spiel beendet ist (`spielbild/ergebnis.py`, `spielbild/newscheck.py`,
+`spielbild/bilanz.py`), ohne dass der Nutzer es sagen muss. „Auswerten“
 mit Zeitraum fasst das Protokoll zusammen – nur Tipps dieses Systems. Die Trefferquote gilt den
 freigegebenen Tipps (ohne ⚠️); die Tipps mit ⚠️ stehen getrennt daneben.
 
 **Lernen aus Fehlern** (Nutzer 06.12.: „je Batch die falschen Tipps sofort erforschen, um zu sehen, ob
-es beim nächsten Mal richtig lag“): Jeder falsche Tipp wird in der Auswertung sofort erforscht – was
+es beim nächsten Mal richtig lag“ – seit 15.12. je Spiel): Jeder falsche Tipp wird in der Auswertung sofort erforscht – was
 zeigte das Spiel, welcher Satz des Bildes traf nicht zu, was stand im Topf dagegen – und eingeordnet:
 Bild richtig (Pech) · Bild falsch · News. Aus „Bild falsch“ und „News“ entsteht eine **Lehre auf
 Probe** in `spielbild/lernliste.md`. Liegt ihre Lage in einem späteren Spiel wieder vor, steht das als
@@ -100,10 +108,17 @@ Vorschlag hin. Die Lernliste ist keine Regel: Spielbild, Tipp und ⚠️ entsteh
 - API-Football (`v3.football.api-sports.io`) ist ein zweiter Datenanbieter neben FootyStats (eigenes Abo,
   hier als verbundener Dienst eingerichtet): braucht keinen Schlüssel, der Proxy setzt ihn. Fällt er
   weg, fehlen Ausfälle, Kader, Belastung, die zweite xG-Quelle und der Abgleich mit der Aufstellung.
+- Sportmonks (`api.sportmonks.com`): Der Zugang liegt in dieser Umgebung als `SPORTMONKS_API_TOKEN`;
+  `topf.py` liest ihn selbst. Fehlt er oder ist das Paket abgelaufen, steht im Topf „nicht erreichbar“
+  – dem Nutzer sagen, und ohne Sportmonks weiterarbeiten.
 - Schlüssel **nie** im Chat erfragen, ausgeben, loggen, in eine Datei schreiben oder committen.
 - Ein `HTTP 417` ist das Stundenlimit von FootyStats – dann warten.
 - `ausgabe/` wird nicht committet; `spielbild/protokoll.md` und `spielbild/lernliste.md` schon – nach
   jeder Ausgabe und jeder Auswertung. Saison-IDs und Namensvarianten: `spielbild/api_hinweise.md`.
+- Mehrere Chats schreiben in dasselbe Protokoll: vor dem Lesen und vor jedem Eintrag `main` neu holen
+  (`git fetch origin main`) und den Eintrag auf diesem Stand machen. Lässt sich der Eintrag nicht
+  einbringen, weil ein anderer Chat schneller war: neu holen, den eigenen Abschnitt noch einmal anfügen
+  – nie den Abschnitt eines anderen Chats überschreiben.
 - Mergen: Einträge, die nur `spielbild/protokoll.md` und `spielbild/lernliste.md` betreffen, dürfen ohne
   Rückfrage nach `main` gemergt werden (Nutzer 06.12.: „Ja darfst du“). Jede andere Änderung – am
   System, an Skripten, an diesen Regeln – wird nur auf das Ja des Nutzers hin gemergt.
