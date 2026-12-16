@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Listet je Spiel die Zahlen einer Spielbild-Analyse, die im Topf des Spiels nicht vorkommen.
 
-    python3 spielbild/zahlencheck.py ausgabe/2026-12-06/Batch-1.md ausgabe/2026-12-06
+    python3 spielbild/zahlencheck.py ausgabe/2026-12-19/Spiel-8572550.md ausgabe/2026-12-19
 
 Die Analyse hat je Spiel eine Ueberschrift mit "(Spiel FOOTYSTATS-ID)"; der Topf liegt im Ordner als
 <ID>_....md (dazu die .json). Ein Treffer heisst nur: Die Zahl steht irgendwo im Topf - ob in der richtigen Zeile und
-Spalte, prueft der Pruef-Agent. Nicht gefundene Zahlen sind entweder Fehler oder eigene Rechnungen;
+Spalte, prueft die Gegenpruefung im Chat. Nicht gefundene Zahlen sind entweder Fehler oder eigene Rechnungen;
 Rechnungen muessen in der Analyse "berechnet" heissen (solche Zeilen werden uebersprungen).
 """
 import glob, os, re, sys
@@ -40,7 +40,7 @@ def main(analyse, ordner):
         fehlend = []
         for nr, zeile in enumerate(inhalt.split('\n'), 1):
             if zeile.lstrip('#* ').startswith('Prüfvermerk'):
-                break  # der Vermerk nennt Zählwerte des Prüfers, keine Werte aus dem Topf
+                break  # der Vermerk nennt Zählwerte der Prüfung, keine Werte aus dem Topf
             if 'berechnet' in zeile.lower():
                 continue
             nicht = sorted(zahlen(zeile) - vorhanden, key=float)

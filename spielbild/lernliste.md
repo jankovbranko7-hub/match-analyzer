@@ -1,9 +1,10 @@
 # Lernliste
 
-Hier steht, was die Fehlerforschung nach jedem Batch ergibt (Abschnitt „Auswerten und Lernen“ in
+Hier steht, was die Fehlerforschung nach jeder Auswertung ergibt (Abschnitt „Auswerten und Lernen“ in
 `SPIELBILD.md`). **Die Lernliste ist keine Regel.** Spielbild, Märkte, Tipp und ⚠️ entstehen ohne sie;
-der Agent des Batches liest sie nicht. Erst wenn Tipp und Prüfung feststehen, wird jedes Spiel mit den
-Lehren auf Probe abgeglichen. Wirksam wird eine Lehre erst, wenn der Nutzer einem Vorschlag zugestimmt
+die Gegenprüfung liest sie nicht. Erst wenn Tipp und Prüfung feststehen, wird jedes Spiel mit den
+Lehren auf Probe abgeglichen. Seit dem 16.12.2026 heißt ein Fall nach seinem Spiel („Spiel ID“), nicht
+mehr nach Batch und Nummer. Wirksam wird eine Lehre erst, wenn der Nutzer einem Vorschlag zugestimmt
 hat und sie in `SPIELBILD.md` steht.
 
 ## Fälle

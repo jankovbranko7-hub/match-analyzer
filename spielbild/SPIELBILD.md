@@ -5,10 +5,33 @@ ersetzen“). Das frühere System, seine Tabellen, Berichte und Auswertungen sin
 nicht mehr herangezogen: keine alten Analysen, keine alten Trefferquoten, keine früheren Fassungen –
 auch nicht aus dem Verlauf des Repositorys. Jede Analyse entsteht neu aus dem Topf des Spiels.
 
-Aus zwei Töpfen – **Daten** (FootyStats) und **News** (API-Football, Sports Mole,
-Länderquellen) – entsteht je Spiel ein Bild davon, wie das Spiel gespielt wird. Aus dem Bild werden die
-sechs Märkte bewertet: **Heimsieg, Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein**. Ein
-Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
+Aus zwei Töpfen – **Daten** (FootyStats) und **News** (Sports Mole, Länderquellen je Team,
+API-Football) – entsteht je Spiel ein Bild davon, wie das Spiel gespielt wird. Aus dem Bild werden die
+sechs Märkte bewertet: **Heimsieg, Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein**. Danach
+wird gegengeprüft: die tragenden Zahlen, jede Meldung und das Bild selbst.
+
+## Ein Chat, ein Spiel
+
+Der Nutzer hat am 15.12.2026 entschieden: „Agent je Batch raus. Es muss eine neue Formulierung her. Da
+ich ja je Spiel ein Chat nutzen werde.“ Und am 16.12.: „Ich möchte, dass alles auf einem eigenen Branch
+läuft und dort alles neu aufgebaut wird. Einen eigenen Speicher, wo jeder einzelne Chat dann seinen Tipp
+speichert.“ Seitdem gilt:
+
+- **Eigener Branch.** Das System läuft im Branch `spielbild`. Jeder Chat wird auf diesem Branch
+  gestartet; dort stehen die Regeln, die Skripte und der Tipp-Speicher.
+
+- **Ein Chat bearbeitet ein Spiel** – vom Zuordnen bis zum Eintrag in den Tipp-Speicher. Batches und
+  Batch-Nummern gibt es nicht mehr; das Spiel heißt nach seiner Paarung und seiner FootyStats-Kennung:
+  „Heim – Gast (Spiel ID)“. Die Einträge von Batch 1 bis 4 behalten ihren Namen.
+- **Ohne Agenten.** News und Gegenprüfung macht der Chat selbst, als eigene Schritte des Ablaufs. Es
+  wird kein Agent gestartet – nicht für die News, nicht für die Prüfung, nicht für die Auswertung.
+- **Jeder Chat fängt neu an.** Er kennt keinen anderen Chat. Was er braucht, baut er selbst: den Topf,
+  die News, das Bild. Aus früheren Chats zählt nur, was im Tipp-Speicher und in der Lernliste steht –
+  und das nur für die Auswertung und den Abgleich mit den Lehren auf Probe.
+- **Jeder Chat speichert seinen Tipp** im Tipp-Speicher (`spielbild/tipps/`, eine Datei je Spiel) – immer
+  eine der sechs Wettarten: Heimsieg, Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein.
+- Schickt der Nutzer in einem Chat doch mehrere Spiele, wird eines nach dem anderen vollständig
+  bearbeitet – jedes mit eigenem Topf, eigener Analyse-Datei und eigener Datei im Tipp-Speicher.
 
 ## Ablauf je Spiel (immer in dieser Reihenfolge)
 
@@ -24,27 +47,27 @@ Prüf-Agent prüft danach jede Zahl, jede Meldung und das Bild selbst.
    - Weicht FootyStats von der Tabelle bei API-Football ab → erst klären, welche Quelle stimmt, und es in
      der Analyse nennen. Meist ist ein Spiel in einer Quelle noch nicht verbucht.
    - Ist API-Football nicht zugeordnet, fehlt dieser Teil des News-Topfs. Dann steht in
-     der Analyse „fehlt“, und die Länderquellen tragen die News allein. Nie raten.
-3. **News vervollständigen.** Sports Mole und die Ausfälle laut API-Football stehen schon im Topf.
-   Dazu je Team mindestens eine Quelle aus dem Land des Wettbewerbs lesen (Tabelle am Ende des Topfs,
-   aus `quellen.md`), in der Landessprache, per Websuche oder direktem Abruf – **mit dem Stand des
-   Spieltags**: die neueste Fassung der voraussichtlichen Aufstellungen und, wo es sie gibt, die
-   amtliche Kaderliste des Vereins. Ergebnis ist die **News-Liste** (siehe unten). Wird dafür ein Agent
-   eingesetzt, dann **der eine Agent des Batches** für alle Spiele des Batches – derselbe, der später prüft
-   (siehe „Gegenprüfung“); nie ein Agent je Spiel.
+     der Analyse „fehlt“, und Sports Mole und die Länderquellen tragen die News allein. Nie raten.
+3. **News vervollständigen – im selben Chat.** Zwei Quellen gehören zu jedem Spiel (Nutzer 16.12.):
+   **Sports Mole** – die Vorschau steht im Wortlaut im Topf – und **länderspezifische News je Team**:
+   je Team mindestens eine Quelle aus seinem Land, in der Landessprache, per Websuche oder direktem
+   Abruf, **mit dem Stand des Spieltags** (Tabelle am Ende des Topfs, aus `quellen.md`). Die Ausfälle
+   laut API-Football stehen daneben im Topf. Ergebnis ist die **News-Liste** (Abschnitte „News
+   recherchieren“ und „News-Liste“ unten), gespeichert als `news_<ID>.md` im Ordner des Topfs.
 4. **Spielbild schreiben** – die sieben Fragen unten, jede mit Feld und Zahl aus dem Topf.
 5. **Die sechs Märkte bewerten** – je Markt dafür und dagegen.
 6. **Tipp abgeben, dann ⚠️ setzen.** Jedes Spielbild bekommt genau einen Tipp aus den sechs Wettarten
    – erst der Tipp nur aus dem Bild, dann das Warnsignal. Danach die **Abgabe-Liste** durchgehen
    (Abschnitt unten) und die Quote des Tipps als Anzeige darunter setzen.
-7. **Gegenprüfung** durch den Prüf-Agenten: Er bestätigt den Tipp nicht einfach, er prüft, ob der Tipp
-   dem gerecht wird, was aus Analyse und Spielbild entsteht. Sein Vermerk steht in der Analyse.
-8. **Ausgabe** – erst, wenn Tipp und Prüfung feststehen, der Abgleich mit den Lehren auf Probe
-   (Abschnitt „Auswerten und Lernen“); dann Übersicht im Chat, vollständige Analyse als Datei, jeder
-   Tipp als Zeile ins Tipp-Protokoll (`spielbild/protokoll.md`).
+7. **Gegenprüfung – im selben Chat** (Abschnitt unten): Sie bestätigt den Tipp nicht einfach, sie sucht
+   Fehler und prüft, ob der Tipp dem gerecht wird, was aus Analyse und Spielbild entsteht. Der Vermerk
+   steht in der Analyse.
+8. **Ausgabe und Speichern** – erst, wenn Tipp und Prüfung feststehen, der Abgleich mit den Lehren auf
+   Probe (Abschnitt „Auswerten und Lernen“); dann der Tipp im Chat, die vollständige Analyse als Datei
+   und der Tipp im Tipp-Speicher (`spielbild/speicher.py neu …`, Abschnitt „Tipp-Speicher“).
 
-Vor einem neuen Batch wird zuerst der vorige ausgewertet, wenn das noch offen ist (Abschnitt „Auswerten
-und Lernen“).
+Zu Beginn jedes Chats – vor der neuen Analyse – wird zuerst ausgewertet, was im Tipp-Speicher noch offen
+und schon gespielt ist (Abschnitt „Auswerten und Lernen“).
 
 Der Topf ist eine Momentaufnahme. Er wird am Spieltag gebaut; liegt zwischen Topf und Analyse mehr als
 ein halber Tag, oder ist inzwischen ein Spiel eines der Teams gespielt, wird er neu gebaut. Amtliche
@@ -64,13 +87,13 @@ Aufstellungen gibt es erst rund eine Stunde vor Anpfiff – steht in der Analyse
   finden. Gelernt wird nur aus den eigenen Tipps dieses Systems, auf dem Weg im Abschnitt „Auswerten
   und Lernen“ – und am System geändert wird erst mit dem Ja des Nutzers.
 - **Nichts Altes.** Frühere Analysen, Berichte und Daten werden nicht aufgerufen. Was über ein Team
-  zählt, steht im heute gebauten Topf. Tipp-Protokoll und Lernliste gehören zum System, werden aber
+  zählt, steht im heute gebauten Topf. Tipp-Speicher und Lernliste gehören zum System, werden aber
   nur beim Auswerten gelesen und für den Abgleich mit den Lehren auf Probe, wenn Tipp und Prüfung
   feststehen – nie, um Spielbild, Märkte, Tipp oder ⚠️ zu bilden.
 - **Quoten und Vorhersagen Dritter** (FootyStats-Potentiale, API-Football, „We say“ von Sports Mole)
   sind Gegenprobe, nie Grundlage. Weicht der Tipp deutlich vom Markt ab, steht in der Analyse, warum.
   Die Quote des Tipps und die nötige Trefferquote (100 / Quote, berechnet) stehen als **Anzeige** unter
-  dem Tipp und im Protokoll (Nutzer 09.12.). Sie zeigen, was der Preis verlangt; sie ändern weder den
+  dem Tipp und im Tipp-Speicher (Nutzer 09.12.). Sie zeigen, was der Preis verlangt; sie ändern weder den
   Tipp noch das ⚠️ und sind keine Schwelle. Dasselbe gilt für den Preis-Vermerk und die Quotenbewegung
   (Abschnitt „Preis und Quotenbewegung“).
 
@@ -117,6 +140,43 @@ Ruhetage, Spiele der letzten 14 und 30 Tage, die nächsten Spiele, die deutlichs
 letzten sechs Spiele (alle Wettbewerbe) mit den Stammkräften, die damals nicht in der Startelf standen,
 Stadion, Schiedsrichter und die Sports-Mole-Vorschau im Wortlaut. Trainerwechsel und Wetter gehören nicht zum System (Nutzer 09.12.):
 Sie werden weder recherchiert noch ins Bild gelesen.
+
+**Sports Mole und Länderquellen je Team – beide gehören zu jedem Spiel** (Nutzer 16.12.: „Sports Mole
+und länderspezifische News je Team, diese beiden rein“). Sportmonks gehört nicht zum System (am 09.12.
+entfernt; am 15.12. war mit „Sports monk“ Sports Mole gemeint).
+
+- **Sports Mole:** `topf.py` sucht die Vorschau des Spiels und legt sie im Wortlaut in den Topf (Team
+  News, mögliche Aufstellungen). Findet das Skript keine, wird die Vorschau einmal von Hand gesucht
+  (sportsmole.co.uk, Websuche „<Heim> vs <Gast> preview Sports Mole“); gibt es keine, steht „Sports
+  Mole: fehlt“ in der Analyse. Sports Mole ist eine Presse-Vorschau: „gemeldet“, nie „bestätigt“.
+- **Länderquellen je Team:** für **jedes der beiden Teams** mindestens eine Quelle aus seinem Land, in
+  der Landessprache – zuerst der Verein selbst (Mitteilung, Kaderliste, Pressekonferenz), dann die
+  führende Zeitung des Landes (`quellen.md`). In Ligaspielen ist das Land beider Teams das des
+  Wettbewerbs; im Europapokal hat jedes Team sein eigenes Land – dann gelten die Zeilen dieses Landes
+  aus `quellen.md`. Konnte für ein Team keine Länderquelle gelesen werden, steht das als „fehlt“ in
+  der Analyse, und ein Tipp, der an den News dieses Teams hängt, bekommt ⚠️.
+
+### News recherchieren
+
+Der Chat liest die Länderquellen selbst, nacheinander für beide Teams – nur das, was das Bild
+verschieben kann:
+
+1. Amtliche Kaderliste oder Mitteilung des Vereins und die neueste voraussichtliche (oder amtliche)
+   Aufstellung – daraus: Ist jeder der elf meistgenutzten Spieler erklärt (Elf, Bank, fehlt, offen)?
+2. Ausfälle und Rückkehrer unter den 16 meistgenutzten Spielern: bestätigt oder nicht, seit wann, **neu
+   oder schon in den Daten**. Bei Rückkehrern: wie lange gefehlt, und stand der Spieler seither schon
+   wieder in der Startelf (Lesart 8)?
+3. Sperren, Rotation oder Schonung – nur, wenn eine Quelle sie nennt.
+4. Worum es geht (Lesart 9) – nur, wenn Tabelle und Restprogramm im Topf es nahelegen: eine Quelle dazu,
+   ob für ein Team noch etwas zu erreichen oder zu verlieren ist. Sonst „Lage: offen“.
+
+Sparsam: je Team die Vereinsquelle und ein bis zwei Presse-Quellen; eine dritte nur, wenn sich die
+ersten widersprechen. Sperrt eine Seite den Abruf, die nächste Quelle nehmen; was offen bleibt, heißt
+„nicht prüfbar“. Nichts aus dem Gedächtnis. Kein Spielstand und kein Ergebnis des heutigen Spiels.
+
+Die Datei `news_<FOOTYSTATS-ID>.md` enthält die News-Liste als Tabelle mit genau den Spaltenköpfen unten
+(ein Skript liest sie nach dem Spiel), darunter die Aufstellungen mit Abgleich gegen die elf
+meistgenutzten Spieler und die Zeile „nicht prüfbar“.
 
 ### News-Liste
 
@@ -237,7 +297,7 @@ Zeile „Lesarten“.
 
 Die Fälle, aus denen die Lesarten stammen, stehen in `spielbild/lernliste.md` (Abschnitt „Muster“).
 Sie standen bei der Einführung auf 15 Spielen – deshalb zählt jede Auswertung je Lesart weiter mit, ob
-sie vorlag und wie das Spiel ausging. Liegt eine Lesart über mehrere Batches falsch, wird dem Nutzer
+sie vorlag und wie das Spiel ausging. Liegt eine Lesart über mehrere Auswertungen falsch, wird dem Nutzer
 vorgeschlagen, sie zu streichen; gestrichen wird nur mit seinem Ja.
 
 ### Fünf Lesarten aus den Büchern
@@ -293,7 +353,7 @@ Quote ist „nie Grund für Tipp oder ⚠️“), wird aber vollständiger gezei
   beider Teams in ihrer Spalte; BTTS Nein – 100 − BTTS % (berechnet); dazu der Wert der Liga. Daraus
   ein Wort: **gedeckt** (die Spalten liegen über dem, was der Preis verlangt) · **knapp** · **nicht
   gedeckt** · **nicht lesbar** (die Spalten stehen auf zwei, drei Spielen, Lesart 3). Qualitativ, ohne
-  Grenzwert. Der Vermerk ändert weder Tipp noch ⚠️; er steht im Protokoll, und die Bilanz wird nach
+  Grenzwert. Der Vermerk ändert weder Tipp noch ⚠️; er steht im Tipp-Speicher, und die Bilanz wird nach
   ihm aufgeschlüsselt.
 - **Quotenbewegung.** Eröffnungsquoten liefert keine der beiden Quellen. Gezeigt wird, was messbar ist:
   Wird der Topf neu gebaut, nennt er die Bewegung seit dem ersten Topf; nach dem Spiel nennt
@@ -366,7 +426,7 @@ Heim-Anfälligkeit.
   - der Tipp an einer Meldung hängt, die nur „gemeldet“, „fraglich“ oder „widersprüchlich“ ist;
   - ein neuer Ausfall mit hohem Gewicht die Seite trifft, auf der der Tipp steht;
   - ein Teil des Topfs fehlt, den der Tipp braucht (z. B. keine Ausfalldaten für ein Team);
-  - der Prüf-Agent das Spielbild nicht bestätigt.
+  - die Gegenprüfung das Spielbild nicht bestätigt.
 
 Kein ⚠️ bei klarer, sauberer Stärke-Differenz ohne Heim-Anfälligkeit, bei solider Heim-Abwehr des
 Gegners und wenn weder die Teamfelder noch die News ein Risiko zeigen; dann steht in der Übersicht „–“.
@@ -376,8 +436,8 @@ freigegeben.
 
 ## Abgabe-Liste
 
-Vier Punkte, die der Prüf-Agent in den ersten Batches wiederholt korrigieren musste, die vier
-Lesarten und die Lesarten aus den Büchern mit dem Preis-Vermerk (Nutzer 09.12.). Sie werden je Spiel durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Gegenprüfung beginnt:
+Vier Punkte, die die Prüfung in den ersten Batches wiederholt korrigieren musste, die vier
+Lesarten und die Lesarten aus den Büchern mit dem Preis-Vermerk (Nutzer 09.12.). Sie werden durchgegangen, wenn Tipp und ⚠️ stehen und bevor die Gegenprüfung beginnt:
 
 1. **xG gepaart.** Over/Under und BTTS sind mit den xG für des einen und den xG dagegen des anderen
    begründet, je in der passenden Spalte, und gegen Liga Ø xG je Team gelesen – nie nur die xG für
@@ -406,79 +466,96 @@ Lesarten und die Lesarten aus den Büchern mit dem Preis-Vermerk (Nutzer 09.12.)
 Die Liste ändert keinen Tipp und ist keine Schwelle. Sie stellt sicher, dass geschrieben steht, was
 die Abschnitte oben schon verlangen.
 
-## Gegenprüfung
+## Gegenprüfung – im selben Chat
 
-**Je Batch arbeitet ein einziger Agent – für News und Prüfung derselbe** (Nutzer 06.12.: „je Batch der
-5 Spiele ein einziger Prüf-Agent“, „News soll auch nur derselbe 1 Agent je Batch“ – das Limit soll
-nicht stark belastet werden). Es ist der Agent `spielbild-pruefer` (`.claude/agents/spielbild-pruefer.md`);
-nie ein Agent je Spiel, nie ein zweiter daneben. Er hat zwei Aufträge nacheinander:
+Bis Batch 4 prüfte ein Agent je Batch. Der Nutzer hat ihn am 15.12. gestrichen („Agent je Batch
+raus“). Die Gegenprüfung macht der Chat jetzt selbst – als eigenen Schritt, nachdem Tipp, ⚠️ und
+Abgabe-Liste stehen.
 
-- **Auftrag A – News (Schritt 3), vor der Analyse.** Er bekommt die Pfade aller Töpfe des Batches, liest für
-  alle Spiele nacheinander die Länderquellen und schreibt je Spiel die Datei `news_<ID>.md` in den
-  Ordner des Batches. Zurück gibt er je Spiel nur eine Kurzfassung.
-- **Auftrag B – Gegenprüfung (Schritt 7), nach der Analyse.** Derselbe Agent wird fortgesetzt, sobald
-  alle Analysen des Batches fertig sind. Er bekommt den Pfad der Batch-Datei und nicht die Begründung im Chat,
-  prüft die Spiele nacheinander, jedes für sich und vollständig, und gibt je Spiel einen eigenen
-  Bericht. Die Analysen hat er bis dahin nicht gesehen. Die Quellen der News hat er selbst gelesen; in
-  der Prüfung sucht er je Team nur noch nach neueren Meldungen und den amtlichen Aufstellungen und
-  prüft, ob die Analyse seine News-Liste richtig übernommen hat.
+**Sie ist kein Bestätigen des Tipps (Nutzer 06.12.).** Sie sucht Fehler und prüft, ob der abgegebene
+Tipp dem gerecht wird, was aus Analyse und Spielbild entsteht. Geprüft wird am Topf und an den Quellen,
+nicht an der Erinnerung an die eigene Analyse: Jede tragende Zahl wird im Topf noch einmal
+nachgeschlagen, jede tragende Meldung an ihrer Quelle.
 
-Lässt sich der Agent nach Auftrag A nicht fortsetzen (z. B. nach einem Neustart der Sitzung), übernimmt
-ein einziger neuer Agent den Auftrag B für den ganzen Batch. Ist der Agententyp in der Sitzung nicht
-geladen, bekommt ein allgemeiner Agent den Auftrag, die Agenten-Datei zu lesen und zu befolgen.
+1. **Identität.** Stimmen Heim, Gast, Datum, Anpfiff und Wettbewerb in Analyse und Topf überein? Sind
+   API-Football im Topf demselben Spiel zugeordnet (gleiche Teams, gleiche Anstoßzeit)? Gehört die
+   Sports-Mole-Vorschau zu genau diesem Spiel (Teams und Datum)?
+   Steht bei der Zuordnung ein Hinweis, wird er nachgeprüft.
+2. **Zahlen.** `python3 spielbild/zahlencheck.py ANALYSE.md ORDNER` listet die Zahlen der Analyse, die
+   im Topf nicht vorkommen; jede gemeldete wird geklärt. Nicht jede Zahl wird einzeln nachgerechnet
+   (Nutzer 09.12.) – nachgeschlagen werden die **tragenden Zahlen**: die des Spielbilds, des Tipp-Satzes
+   und des Dafür und Dagegen beim Tipp und beim zweitbesten Markt. Richtige Zeile, richtige Spalte (zu
+   Hause und auswärts nicht vertauscht), richtiges Team, richtige Einheit – das sieht das Skript nicht.
+   Was „berechnet“ heißt, wird an diesen Stellen nachgerechnet. Die Zeilen „Quote des Tipps“ und „Preis“
+   sind Anzeige: geprüft wird nur, ob die Quote beim getippten Markt steht und die Quoten der Zeile
+   „Preis“ aus den passenden Spalten stammen.
+3. **Ist der Topf noch frisch?** Ist er älter als ein halber Tag, oder hat eines der Teams seitdem
+   gespielt, wird er neu gebaut und die Analyse an den neuen Zahlen geprüft.
+4. **News.** Ist Sports Mole gelesen und für **jedes** Team mindestens eine Länderquelle – oder steht
+   „fehlt“ da? Jede Zeile der News-Liste: Wurde die Quelle selbst gelesen, mit Datum? Trägt eine Meldung
+   „bestätigt“, ohne aus erster Hand zu stammen (Verein, Verband, Trainer wörtlich; kein Suchauszug,
+   kein Datenanbieter)? Stimmen Spieler, Team, Gewicht und „neu oder schon in den Daten“? Dann je Team
+   **einmal** nach dem neuesten Stand suchen: amtliche Aufstellung, falls schon veröffentlicht, und eine
+   neuere Meldung, die widerspricht (Rückkehr, neue Verletzung, Sperre).
+5. **Vollständigkeit.** Ist jeder der elf meistgenutzten Spieler beider Teams erklärt (in der
+   voraussichtlichen oder amtlichen Aufstellung oder in der News-Liste)? Fehlt eine Sperre, eine
+   englische Woche? Ist ein Ausfall als „neu“ gewertet, obwohl der Spieler seit Wochen fehlt – oder
+   umgekehrt?
+6. **Die Gegenseite.** Für die Gegenseite des Tipps (Heimsieg – das Heimteam gewinnt nicht; Over – Under;
+   BTTS Ja – BTTS Nein; und umgekehrt) und für den zweitbesten Markt wird der stärkste Fall
+   aufgeschrieben, den der Topf hergibt, mit Feld und Zahl – so, als sollte er den Tipp schlagen. Dazu
+   das **stärkste Gegenargument** gegen das Spielbild: passende Spalte gegen Gesamtbild, Tore gegen xG,
+   wenige Spiele, Stärke der Gegner in der Form.
+7. **Ist der Tipp gerecht?** Fünf Fragen, jede mit Ja oder Nein und der Stelle in der Analyse:
+   - **a) Tipp gegen Spielbild.** Was sagen die Sätze des Spielbilds über den Sieger, über die Zahl der
+     Tore, über das Tor der schwächeren Seite? Passt der Tipp dazu – oder beschreibt das Bild ein
+     anderes Spiel als das, auf das getippt wird?
+   - **b) Tipp gegen Analyse.** Ist der getippte Markt in der Tabelle der sechs Märkte der mit der
+     stärksten Einstufung? Steht ein anderer gleich oder besser da, ohne Begründung? Stimmen Dafür und
+     Dagegen der Tabelle mit der Prüfung je Feldgruppe überein?
+   - **c) Tipp gegen die Gegenseite.** Hält der Tipp gegen den Fall aus Schritt 6? Ist der Fall der
+     Gegenseite stärker als das Dafür des Tipps, ist der Tipp nicht gerecht.
+   - **d) Begründung.** Nennt der Satz am Tipp die Zahlen, auf denen er wirklich steht, mit richtigem
+     Feld und richtiger Spalte? Trägt er auch ohne die schwächste davon?
+   - **e) Lesarten, Stärke und ⚠️.** Steht die Zeile „Lesarten“ mit richtigen Zahlen da, und folgen die
+     Tabelle der sechs Märkte und das ⚠️ daraus (Lesarten 1 bis 9)? Passt die Sicherheit, mit der der
+     Tipp dasteht, zu Einstufung und Dagegen? Fehlt ein ⚠️, oder wurde der Tipp gewählt, weil er keines hat?
 
-**Der Agent ist kein Bestätiger des Tipps (Nutzer 06.12.).** Er prüft gegen, ob der abgegebene Tipp
-dem gerecht wird, was aus Analyse und Spielbild entsteht:
-
-1. **Blind zuerst.** Er liest je Spiel nur den Topf, schreibt sein eigenes Spielbild und seine eigene
-   Rangfolge der sechs Märkte auf – und öffnet erst dann den Abschnitt dieses Spiels in der Analyse
-   (nie die ganze Batch-Datei auf einmal).
-2. **Richtigkeit.** Identität des Spiels, die Zahlen gegen den Topf, die tragenden Zahlen frisch gegen
-   die API, jede Meldung der Analyse gegen seine News-Liste und den neuesten Stand, und ob etwas
-   Wichtiges fehlt. Bei den Zahlen rechnet er nicht mehr jede einzeln nach (Nutzer 09.12.; das schont
-   das Limit): `zahlencheck.py` zeigt, was im Topf nicht vorkommt, und er klärt jede gemeldete Zahl.
-   Selbst prüft er nur die **tragenden Zahlen** – die des Spielbilds, des Tipp-Satzes und des Dafür
-   und Dagegen beim Tipp und beim zweitbesten Markt – auf richtige Zeile, richtige Spalte und
-   richtiges Team, denn das sieht das Skript nicht.
-3. **Ist der Tipp gerecht?** Passt der Tipp zu den Sätzen des Spielbilds? Ist er in der Tabelle der
-   sechs Märkte der stärkste, und stimmt die Tabelle mit der Prüfung je Feldgruppe überein? Steht er
-   auch in der eigenen Rangfolge des Agenten vorn? Nennt die Begründung die Zahlen, auf denen er
-   wirklich steht? Passt das ⚠️?
-
-Sein Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestätigt** – dazu ausdrücklich
-**Tipp gerecht: ja / nein** und bei „nein“ der Markt, der aus Analyse und Spielbild folgt.
+Das Urteil: **bestätigt** · **bestätigt mit Korrekturen** · **nicht bestätigt** – dazu ausdrücklich
+**Tipp gerecht: ja / nein** und bei „nein“ der Markt, der aus Analyse und Spielbild folgt. „Bestätigt“
+nur, wenn nichts gefunden wurde **und** der Tipp gerecht ist. Ein falscher Wert, der Bild oder Tipp
+nicht berührt, ist „bestätigt mit Korrekturen“. „Nicht bestätigt“, sobald eine der Fragen a bis c mit
+Nein endet, der Tipp an einer unbelegten Meldung hängt oder der Topf veraltet ist.
 
 - Korrekturen werden eingearbeitet; ändert eine davon das Bild, wird der Tipp neu gewählt.
-- **Tipp nicht gerecht:** Die sechs Märkte werden neu durchgegangen. Hält der Einwand, wird der Tipp
-  auf den Markt geändert, der aus Bild und Analyse folgt, und der neue Tipp wird noch einmal geprüft –
-  alle neu gewählten Tipps eines Batches zusammen, vom selben Agenten des Batches. Hält der Einwand nicht, steht in der Analyse, warum, und der Tipp bekommt ⚠️ mit dem Einwand.
-  Ein Tipp steht am Ende immer da.
-- Der Vermerk des Prüfers steht wörtlich gekürzt in der Analyse, mit seiner eigenen Rangfolge der
-  Märkte. Der Prüfer ändert keine Datei; den Tipp setzt die Analyse, nicht der Prüfer.
-
-Hilfsmittel: `python3 spielbild/zahlencheck.py ANALYSE.md ORDNER` listet je Spiel die Zahlen der
-Analyse, die im Topf nicht vorkommen.
+- **Tipp nicht gerecht:** Die sechs Märkte werden neu durchgegangen, der Tipp wird auf den Markt
+  geändert, der aus Bild und Analyse folgt, und der neue Tipp wird noch einmal geprüft. Ein Tipp steht
+  am Ende immer da.
+- Der Prüfvermerk steht in der Analyse: Urteil, Tipp gerecht, der stärkste Fall der Gegenseite, was
+  korrigiert wurde, was nicht prüfbar war. Nichts wird behauptet, was nicht nachgesehen wurde.
 
 ## Ausgabe
 
-**Spiele kommen als Batch:** Ein Batch sind die Spiele, die der Nutzer in einer Nachricht schickt –
-so viele, wie er schickt, meist fünf oder sechs (Nutzer 09.12.: „ich sende einfach Spiele 5-6 oder so
-auf einmal“; vorher fest fünf). Sie werden in seiner Reihenfolge von 1 an nummeriert. Jedes Spiel
-heißt „Batch X · Nr. Y“ – jede Nummer genau ihr Spiel, nichts vertauschen. Jedes Spiel bekommt sein
-Spielbild und seinen Tipp. Es bleibt bei einem einzigen Agenten je Batch, wie viele Spiele es auch
-sind; mehr Spiele kosten entsprechend mehr vom Limit.
-
-**Im Chat:** oben die Übersicht je Nummer – Spiel | Tipp | Quote (nötig) | ⚠️ Gefahr | Prüfung –, in
-jeder Zeile ein Tipp; danach die Liste der freigegebenen Tipps (ohne ⚠️). Lässt sich ein Spiel nicht zuordnen oder
-kein Topf bauen, gibt es kein Spielbild und damit keinen Tipp – das steht mit Grund in der Zeile, es
-wird nichts geraten.
-
-**Als Datei** (`ausgabe/DATUM/Batch-X.md`), je Spiel:
+**Im Chat** – kurz und eindeutig, ein Tipp:
 
 ```
-## Batch X · Nr. Y – Heim – Gast (Spiel FOOTYSTATS-ID)
+Heim – Gast · Liga · Anpfiff
+Tipp: Wettart (bei Siegwetten mit Team) – ein Satz, worauf er steht
+Quote … · nötige Trefferquote … % · Preis: gedeckt / knapp / nicht gedeckt / nicht lesbar
+⚠️ Gefahr: … – oder „freigegeben“ (kein ⚠️)
+Gegenprüfung: bestätigt / bestätigt mit Korrekturen · Tipp gerecht: ja
+Lehre auf Probe: … (nur wenn eine zutrifft)
+```
+
+Lässt sich das Spiel nicht zuordnen oder kein Topf bauen, gibt es kein Spielbild und damit keinen Tipp –
+das steht mit Grund im Chat, es wird nichts geraten.
+
+**Als Datei** (`ausgabe/DATUM/Spiel-ID.md`, DATUM = Tag des Spiels):
+
+```
+## Heim – Gast (Spiel FOOTYSTATS-ID)
 Liga · Anpfiff · Stand des Topfs · Aufstellungen: amtlich / noch offen
-Quellen: FootyStats ✓ · API-Football ✓/fehlt · Sports Mole ✓/fehlt · Länderquellen: …
+Quellen: FootyStats ✓ · API-Football ✓/fehlt · Sports Mole ✓/fehlt · Länderquellen Heim: … · Gast: …
 
 News-Liste (Tabelle)
 Prüfung je Feldgruppe – Stärke, Angriff, Abwehr, Torprofil, Spielverlauf, Form und Gegner, News,
@@ -495,48 +572,73 @@ Quote des Tipps: … · nötige Trefferquote … % (berechnet: 100 / Quote) – 
 Preis: passende Spalten Heim … % · Gast … % · Liga … % – gedeckt / knapp / nicht gedeckt / nicht lesbar – nur Anzeige
 Gegenprobe Markt: Quote und was sie sagt; bei Abweichung der Grund; Quotenbewegung seit dem ersten Topf,
   wenn er neu gebaut wurde
-Prüfvermerk: Urteil des Prüf-Agenten · Tipp gerecht: ja / nein · seine eigene Rangfolge der Märkte ·
+Prüfvermerk: Urteil der Gegenprüfung · Tipp gerecht: ja / nein · der stärkste Fall der Gegenseite ·
   was korrigiert wurde
 Lehre auf Probe: … (nur wenn eine zutrifft; ändert den Tipp nicht)
 ```
 
+Die Überschrift mit „(Spiel FOOTYSTATS-ID)“ bleibt wörtlich so – `zahlencheck.py` liest sie.
+
 ## Auswerten und Lernen
 
-Der Nutzer hat am 06.12. entschieden, dass das System aus seinen Fehlern lernt: Je Batch werden die
-falschen Tipps **sofort** erforscht, und beim nächsten Mal wird nachgesehen, ob die Lehre richtig lag.
+Der Nutzer hat am 06.12. entschieden, dass das System aus seinen Fehlern lernt: Die falschen Tipps
+werden **sofort** erforscht, und beim nächsten Mal wird nachgesehen, ob die Lehre richtig lag.
 Am System selbst wird nur mit seiner Freigabe geändert.
 
-**Tipp-Protokoll.** Nach der Ausgabe eines Batches steht jeder Tipp in `spielbild/protokoll.md`:
-Datum, Batch · Nr., Spiel mit FootyStats-ID, Liga (seit 09.12.2026 als eigene Spalte), Tipp, Quote des
-Tipps aus dem Topf mit der nötigen Trefferquote und dem Preis-Vermerk („1,91 (52 %) · gedeckt“), ⚠️ mit Grund (oder „–“), Prüfung, dazu das Bild in
-einem Satz und die tragenden Zahlen mit dem wichtigsten Dagegen – und die Zeile „Meldungen“: das Spiel
-bei API-Football (Kennung) und jede Meldung, auf der Bild oder Tipp stehen, als
-„Team | Spieler | Erwartung | Status“. Damit lässt sich der Abgleich mit der Aufstellung auch dann
-machen, wenn der Ordner `ausgabe/` nicht mehr da ist. Das Protokoll wird committet; der
-Ordner `ausgabe/` bleibt nicht erhalten.
+**Tipp-Speicher** (Nutzer 16.12.: „Einen eigenen Speicher, wo jeder einzelne Chat dann seinen Tipp
+speichert“). Der Speicher ist der Ordner `spielbild/tipps/` im Branch `spielbild` – **eine Datei je
+Spiel**, `DATUM_ID_Heim-Gast.md` (DATUM = Tag des Spiels, UTC). Weil jeder Chat nur seine eigene Datei
+schreibt, kommen sich Chats nicht in die Quere.
 
-**Auswerten – je Batch, sofort.** Ein Batch wird ausgewertet, sobald alle seine Spiele beendet sind,
-ohne dass der Nutzer es sagen muss – spätestens zu Beginn des nächsten Batches, vor der neuen Analyse.
+- **Speichern:** Stehen Tipp und Gegenprüfung fest, legt der Chat den Tipp ab:
+  `python3 spielbild/speicher.py neu ausgabe/DATUM/ID_….json --tipp "…" --preis … --pruefung "…"
+  [--warnung "…"] --bild "…" --meldung "Team | Spieler | Erwartung | Status" …`. Spiel, Liga, Anpfiff,
+  Quote des Tipps und das Spiel bei API-Football liest das Skript aus dem Topf – nichts wird abgetippt.
+- **Was drinsteht:** Spiel mit FootyStats-ID, Datum, Anpfiff, Liga, **Tipp – genau eine der sechs
+  Wettarten** (Heimsieg, Auswärtssieg, Over 2.5, Under 2.5, BTTS Ja, BTTS Nein; bei Siegwetten mit dem
+  Team), Quote mit nötiger Trefferquote und Preis-Vermerk, ⚠️ mit Grund (oder „–“ = freigegeben),
+  Prüfung; dazu das Bild in einem Satz mit den tragenden Zahlen und dem wichtigsten Dagegen und die
+  **Meldungen**, auf denen Bild oder Tipp stehen („Team | Spieler | Erwartung | Status“). Ergebnis, „Tipp
+  richtig“ und Einordnung stehen bis zur Auswertung auf „offen“.
+- **Nichts überschreiben:** Steht zu einem Spiel schon eine Datei im Speicher, schreibt das Skript
+  nicht. Der eigene Tipp wird nur vor dem Anpfiff ersetzt (`--ersetzen`), nie der eines anderen Chats.
+- **In den Branch:** Die Datei wird committet und sofort in den Branch `spielbild` gebracht – der Tipp
+  ist erst gespeichert, wenn er dort steht. Der Ordner `ausgabe/` bleibt nicht erhalten; was die
+  Auswertung braucht, steht deshalb in der Datei des Speichers.
+- **Lesen:** `python3 spielbild/speicher.py liste` zeigt alle Tipps, `liste --offen` die noch nicht
+  ausgewerteten – mit den fertigen Aufrufen für `ergebnis.py` und `newscheck.py`.
+- Die 15 Tipps aus Batch 1 bis 4 stehen weiter in `spielbild/protokoll.md` (Archiv, wird nicht mehr
+  fortgeschrieben); die Bilanz zählt Speicher und Archiv zusammen.
+
+Analysen lesen den Speicher nicht: Er wird nur beim Auswerten gelesen und für den Abgleich mit den
+Lehren auf Probe.
+
+**Auswerten – je Spiel, sofort.** Ein Tipp wird ausgewertet, sobald sein Spiel beendet ist, ohne dass
+der Nutzer es sagen muss: Zu Beginn jedes Chats – vor der neuen Analyse – wird der neueste Stand des
+Branches `spielbild` geholt und jeder Tipp ausgewertet, der im Speicher noch „offen“ ist und dessen Spiel
+beendet ist (`speicher.py liste --offen`). Ein Chat nur zum Auswerten geht genauso („auswerten“).
 `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/ergebnis.py --ordner ausgabe/DATUM ID="Tipp"@Quote …` holt je
 Spiel Endstand, Tore nach Minuten, xG, Schüsse, Schüsse aufs Tor, Ballbesitz, Elfmetertore und
 Platzverweise und sagt, ob der Tipp richtig war; dazu die xG von API-Football als zweite Quelle (ohne
-Ordner: `ID,af=SPIEL="Tipp"@Quote` mit der Kennung aus dem Protokoll). `python3 spielbild/newscheck.py
+Ordner: `ID,af=SPIEL="Tipp"@Quote` mit der Kennung aus dem Speicher). `python3 spielbild/newscheck.py
 ausgabe/DATUM` gleicht die News-Liste und die Ausfall-Liste von API-Football mit den tatsächlichen
-Aufstellungen ab (ohne Ordner: `--af SPIEL "Team | Spieler | Erwartung | Status" …` aus der Zeile
-„Meldungen“ des Protokolls). Ergebnis, „Tipp richtig“ und Einordnung kommen ins Protokoll; im Chat steht die
-Auswertung als Tabelle (Nr. | Spiel | Tipp | Ergebnis | richtig? | Einordnung | Lehre auf Probe).
-Sagt der Nutzer „auswerten“ mit einem Zeitraum, wird dieser Zeitraum aus dem Protokoll zusammengefasst
+Aufstellungen ab (ohne Ordner: `--af SPIEL "Team | Spieler | Erwartung | Status" …` mit den
+Meldungen aus dem Speicher – der Normalfall, weil der Ordner `ausgabe/` des anderen Chats nicht da ist).
+Ergebnis, „Tipp richtig“ und Einordnung kommen in die Datei des Spiels
+(`speicher.py ergebnis ID --ergebnis "…" --richtig ja|nein --einordnung "…" --text "…"`); im Chat steht die
+Auswertung als Tabelle (Spiel | Tipp | Ergebnis | richtig? | Einordnung | Lehre auf Probe).
+Sagt der Nutzer „auswerten“ mit einem Zeitraum, wird dieser Zeitraum aus dem Speicher zusammengefasst
 – nur Tipps dieses Systems. Die Trefferquote gilt den **freigegebenen Tipps** (ohne ⚠️); die Tipps
 mit ⚠️ werden getrennt daneben ausgewiesen – sie zeigen, ob die Warnzeichen richtig sitzen.
 
 **Bilanz in Einheiten** (Nutzer 09.12.). Zu jeder Auswertung gehört die Bilanz bei 1 Einheit je Tipp:
-richtig = Quote − 1, falsch = −1, mit der Quote aus dem Protokoll; je Batch und gesamt, freigegebene
+richtig = Quote − 1, falsch = −1, mit der Quote aus dem Speicher; für die ausgewerteten Spiele und gesamt, freigegebene
 Tipps und Tipps mit ⚠️ getrennt. `ergebnis.py` rechnet sie, wenn die Quote mitgegeben wird
 (`ID="Tipp"@Quote`). Nennt der Nutzer die Quote, die er tatsächlich bekommen hat, zählt diese. Die
 Bilanz ist Anzeige – aus ihr wird kein Tipp und keine Schwelle.
 
 **Bilanz aufgeschlüsselt** (Nutzer 09.12.). `FOOTYSTATS_KEY="$APIKEY" python3 spielbild/bilanz.py
-[--von DATUM --bis DATUM]` liest das Protokoll und zeigt Tipps, Treffer, nötige Trefferquote und Bilanz
+[--von DATUM --bis DATUM]` liest den Speicher (und das Archiv der Batches 1 bis 4) und zeigt Tipps, Treffer, nötige Trefferquote und Bilanz
 gesamt, freigegeben und mit ⚠️, je Wettart, je Liga, je Team (bei mehr als einem Tipp) und je
 Preis-Vermerk. Die Tabellen je Wettart und je Liga stehen in jeder Auswertung im Chat, über alle
 bisherigen Tipps; „auswerten“ mit Zeitraum zeigt sie für den Zeitraum. Gezählt werden nur Tipps dieses
@@ -544,7 +646,7 @@ Systems – es wird kein altes Spiel nachgerechnet. Auch das ist Anzeige: Wenige
 wenig, und aus einer Zeile wird weder ein Tipp noch eine Auswahl von Ligen.
 
 **Quote nach der Abgabe.** `ergebnis.py` zeigt je Tipp die letzte Quote vor dem Anpfiff neben der Quote
-bei der Abgabe und zählt je Batch, wie oft sie gefallen oder gestiegen ist. Der Stand steht in der
+bei der Abgabe und zählt, wie oft sie gefallen oder gestiegen ist. Der Stand steht in der
 Auswertung; er ist Anzeige.
 
 **Lesarten mitzählen.** Wie die vier Lesarten zählt jede Auswertung auch die Lesarten 5 bis 9 mit: Lag
@@ -556,7 +658,7 @@ die Lage vor, was folgte daraus in der Analyse, und wie ging das Spiel aus (`spi
    Schüsse aufs Tor gehen dem Endstand vor, wie in der Analyse. Die xG stehen aus **zwei Quellen** da
    (FootyStats und API-Football); sie rechnen verschieden und weichen oft ab.
 2. **Welcher Satz des Bildes traf nicht zu?** Sieger, Zahl der Chancen, Tor der schwächeren Seite,
-   Verlauf – gegen das Bild und die tragenden Zahlen aus dem Protokoll (und die Analyse, solange die
+   Verlauf – gegen das Bild und die tragenden Zahlen aus dem Speicher (und die Analyse, solange die
    Datei noch da ist).
 3. **Was stand im Topf dagegen?** War es als Dagegen genannt und wog zu leicht, stand es im Topf und
    fehlte in der Analyse, oder konnte der Topf es nicht zeigen?
@@ -579,27 +681,27 @@ die Lage vor, was folgte daraus in der Analyse, und wie ging das Spiel aus (`spi
 
 Ein **richtiger** Tipp bekommt „Bild traf zu“ oder „Glück“ (Tipp gewonnen, obwohl das Spiel anders lief
 als das Bild); „Glück“ wird wie ein falscher Tipp erforscht. Auch bei richtigen Tipps stehen beide
-xG-Quellen im Protokoll.
+xG-Quellen in der Datei des Spiels.
 
 **News gegen Aufstellung – bei jedem Tipp, ob richtig oder falsch** (Nutzer 09.12.). `newscheck.py`
 zeigt je Meldung, ob die Erwartung zutraf. Jede Meldung „trifft nicht zu“, auf der Bild oder Tipp
-standen, steht als „News falsch“ im Protokoll und wird wie ein falscher Tipp erforscht (welche Quelle,
+standen, steht als „News falsch“ in der Datei des Spiels und wird wie ein falscher Tipp erforscht (welche Quelle,
 welcher Status, was hätte ihn verhindert) – auch wenn der Tipp gewonnen hat. Die Auswertung zählt je
-Status mit, wie oft die Erwartung zutraf (bestätigt · gemeldet · fraglich · API-Football). Die Fehlerforschung macht die Sitzung
+Status mit, wie oft die Erwartung zutraf (bestätigt · gemeldet · fraglich · API-Football). Die Fehlerforschung macht der Chat
 selbst, ohne Agenten.
 
 **Lernliste.** Fälle und Lehren auf Probe stehen in `spielbild/lernliste.md`. **Die Lernliste ist
-keine Regel.** Spielbild, Märkte, Tipp, ⚠️ und der Agent des Batches entstehen ohne sie.
+keine Regel.** Spielbild, Märkte, Tipp, ⚠️ und die Gegenprüfung entstehen ohne sie.
 
-**Beim nächsten Mal: Lag die Lehre richtig?** Wenn Tipp und Prüfung eines neuen Batches feststehen –
-nie vorher –, wird jedes Spiel mit den Lehren auf Probe abgeglichen. Liegt die Lage einer Lehre wieder
-vor, steht in der Analyse und in der Übersicht im Chat die Zeile „Lehre auf Probe (aus Batch X · Nr. Y):
+**Beim nächsten Mal: Lag die Lehre richtig?** Wenn Tipp und Prüfung eines neuen Spiels feststehen –
+nie vorher –, wird es mit den Lehren auf Probe abgeglichen. Liegt die Lage einer Lehre wieder
+vor, steht in der Analyse und im Chat die Zeile „Lehre auf Probe (aus Batch X · Nr. Y oder Spiel ID):
 … – sie spräche für …“. Der Tipp wird dadurch nicht geändert und bekommt dadurch kein ⚠️. Bei der
-Auswertung dieses Batches wird bei der Lehre eingetragen: Tipp richtig oder falsch, und hätte die
+Auswertung dieses Spiels wird bei der Lehre eingetragen: Tipp richtig oder falsch, und hätte die
 Lehre richtig gelegen. So zeigt sich Spiel für Spiel, ob eine Lehre trägt oder nur ein Einzelfall war.
 
 **Vorschlag an den Nutzer.** Hat sich eine Lehre bewährt – zusammen mindestens drei Fälle aus
-verschiedenen Batches, in denen sie richtig lag, und die Gegenbeispiele wiegen sie nicht auf –, wird
+verschiedenen Batches oder Chats, in denen sie richtig lag, und die Gegenbeispiele wiegen sie nicht auf –, wird
 daraus ein Vorschlag: welche Stelle in `SPIELBILD.md` sich ändern soll (Lesart, Spielbild-Frage,
 ⚠️-Regel), mit altem und neuem Wortlaut und allen Fällen und Gegenbeispielen. **Geändert wird nur mit
 dem Ja des Nutzers**; die Änderung steht dann mit den Fällen im Änderungsverlauf. Lag eine Lehre
@@ -610,7 +712,11 @@ nie ein fester Grenzwert.
 ## Grenzen
 
 - **Präzise heißt hier:** das richtige Spiel, jede Zahl belegt, jede Meldung an der Quelle geprüft,
-  das Bild von einem zweiten Blick gegengelesen. Es heißt nicht, dass das Ergebnis sicher ist.
+  das Bild gegengeprüft. Es heißt nicht, dass das Ergebnis sicher ist.
+- **Die Gegenprüfung ist kein unabhängiger zweiter Blick mehr.** Seit dem 16.12.2026 prüft der Chat
+  seine eigene Analyse; bis dahin tat es ein Agent, der die Analyse nicht kannte. Fehler in Zeile,
+  Spalte, Team und Quelle findet die Prüfung weiter; einen Denkfehler im Bild übersieht derselbe Chat
+  eher. Dagegen stehen Schritt 6 (der stärkste Fall der Gegenseite) und das Nachschlagen am Topf.
 - **Aufstellungen:** Die Tipps werden vor der amtlichen Aufstellung abgegeben (Nutzer 09.12.). Jede
   Analyse steht deshalb auf gemeldeten Ausfällen und voraussichtlichen Aufstellungen, nie auf der
   amtlichen Elf – „Aufstellungen: noch offen“ ist der Normalfall.
@@ -626,7 +732,7 @@ nie ein fester Grenzwert.
   nur wenige. Spalten ohne Spiele sind „fehlt“; das Bild steht dann auf wenigen Spielen.
 - **Lesarten 5 bis 9** stammen aus Ratgebern, nicht aus eigenen Tipps, und sind dort nicht belegt. Ob
   sie tragen, zeigt nur das Mitzählen in den Auswertungen.
-- **Quoten:** Eröffnungsquoten liefert weder FootyStats noch API-Football. Die Bewegung ist nur zwischen
+- **Quoten:** Eröffnungsquoten liefert weder FootyStats noch API-Football; Die Bewegung ist nur zwischen
   zwei Töpfen und zwischen Abgabe und Anpfiff messbar.
 - **Deutlichste Niederlage:** verglichen wird mit den elf Spielern, die **heute** die meisten Ligaminuten
   haben; wer erst später Stammspieler wurde, erscheint für ein frühes Spiel als „nicht in der Startelf“.
