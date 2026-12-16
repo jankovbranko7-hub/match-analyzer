@@ -82,21 +82,6 @@ Jede Zeile von `topf.py --liste` nennt die Saison-ID des Spiels. Welche Ligen ve
 - **API-Football, Ausfälle:** „Missing Fixture“ traf am 08.12.2026 in 66 von 68 Fällen zu,
   „Questionable“ in 8 von 14.
 
-## Sportmonks
-
-- Seit 15.12.2026 wieder Quelle (am 09.12. entfernt). `topf.py` ordnet das Spiel über Anstoßzeit und
-  Teamnamen zu; von Hand: `ID,sm=SPORTMONKS-SPIEL` (auch zusammen mit `af=`).
-- **Paket, Stand 15.12.2026:** Starter, Testphase bis 18.12.2026 – Bundesliga, 2. Bundesliga, Ligue 1,
-  Serie A, La Liga. Jedes andere Spiel ist „nicht zugeordnet“; nach dem Ende der Testphase ohne Abo
-  „nicht erreichbar“.
-- Gelesen werden nur Ausfälle (`sidelined`: Art, `start_date`, `end_date`, `games_missed`), Aufstellung
-  und Formation, Schiedsrichter. Wetter und Trainer werden nicht abgerufen (nicht im System).
-- Die Aufstellung steht bei Sportmonks schon Tage vor dem Spiel da – das ist eine voraussichtliche Elf,
-  keine amtliche.
-- Der Zugang steht in der Umgebung als `SPORTMONKS_API_TOKEN` und wird als Parameter der Abfrage
-  gesendet; `topf.py` gibt ihn nie aus. Der im Proxy für `api.sportmonks.com` hinterlegte Zugang wurde
-  am 15.12.2026 abgelehnt („Invalid token“) – er wird nicht benutzt.
-
 ## Quoten
 
 - FootyStats führt je Spiel nur die **aktuelle** Quote (`odds_ft_1`, `odds_ft_over25`, `odds_btts_yes` …,

@@ -3,7 +3,7 @@
 
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py --liste 2026-12-06 [Teil des Liga- oder Teamnamens]
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py 8572550 8572546 [--ordner ausgabe/2026-12-06]
-    FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py 8572550,af=1575246,sm=19735091   (Zuordnung von Hand)
+    FOOTYSTATS_KEY="$APIKEY" python3 spielbild/topf.py 8572550,af=1575246   (Zuordnung von Hand)
     python3 spielbild/topf.py --suche 17210 schalke dortm   (Spiel in einer Saison suchen, wenn es in der Tagesliste fehlt)
     python3 spielbild/topf.py --felder        (Zeile -> API-Feld)
 
@@ -17,8 +17,6 @@ und .json (dieselben Werte fuer die Gegenpruefung). Der Topf enthaelt nur, was d
   API-Football  Ausfaelle, Kader mit Einsatzminuten und Toren, Aufstellung (sobald da),
                 Spielplan aller Wettbewerbe (Ruhetage, naechste Spiele), deutlichste Niederlage der letzten sechs
                 Spiele mit der Startelf von damals, Tabelle zur Gegenprobe.
-  Sportmonks    Ausfaelle mit Art, Beginn und verpassten Spielen, voraussichtliche Aufstellung,
-                Schiedsrichter - nur in den Ligen des gebuchten Pakets, sonst "nicht zugeordnet".
   Sports Mole   Vorschau mit Team News und moeglichen Aufstellungen.
 
 Bild, Maerkte und Tipp schreibt das Skript NICHT. Fehlt etwas, steht dort "fehlt" - nichts wird
@@ -31,7 +29,6 @@ from zoneinfo import ZoneInfo
 
 FS = "https://api.football-data-api.com/"
 AF = "https://v3.football.api-sports.io/"
-SM = "https://api.sportmonks.com/v3/football/"
 MOLE = "https://www.sportsmole.co.uk"
 HIER = os.path.dirname(os.path.abspath(__file__))
 SAISON = ['overall', 'home', 'away']
@@ -156,22 +153,6 @@ def af(pfad, **params):
             raise Quelle(f"API-Football meldet: {json.dumps(d['errors'], ensure_ascii=False)[:120]}")
         _af[k] = d
     return _af[k]
-
-
-_sm = {}
-
-
-def sm(pfad, **params):
-    """Sportmonks. Der Zugang steht in der Umgebung (SPORTMONKS_API_TOKEN) und wird nie ausgegeben."""
-    k = (pfad, tuple(sorted(params.items())))
-    if k not in _sm:
-        if not os.environ.get('SPORTMONKS_API_TOKEN'):
-            raise Quelle("Zugang fehlt in der Umgebung (SPORTMONKS_API_TOKEN)")
-        d = http(SM + pfad + "?" + urllib.parse.urlencode({**params, 'api_token': os.environ['SPORTMONKS_API_TOKEN']}, safe=';.'))
-        if 'data' not in d:
-            raise Quelle(f"Sportmonks meldet: {str(d.get('message'))[:120]}")
-        _sm[k] = d
-    return _sm[k]
 
 
 # ---------- Namen und Zahlen ----------
@@ -584,68 +565,6 @@ def api_football(k, land, von_hand=None):
     return aus
 
 
-# ---------- Sportmonks ----------
-
-def sportmonks(k, von_hand=None):
-    """Zweite Quelle fuer Ausfaelle und Aufstellung. Deckt nur die Ligen des gebuchten Pakets ab."""
-    aus = {'status': 'fehlt', 'hinweise': []}
-    try:
-        if von_hand:
-            fid, hinweis = von_hand, 'Zuordnung von Hand'
-        else:
-            tag, seite = [], 1
-            while seite <= 20:
-                d = sm(f"fixtures/date/{zeit(k['date_unix'], fmt='%Y-%m-%d')}", include='participants', per_page=50, page=seite)
-                tag += d['data']
-                if not (d.get('pagination') or {}).get('has_more'):
-                    break
-                seite += 1
-
-            def name(x, ort):
-                return next((p['name'] for p in x.get('participants') or [] if (p.get('meta') or {}).get('location') == ort), '')
-            gleich = [(x, name(x, 'home'), name(x, 'away')) for x in tag if x.get('starting_at_timestamp') == k['date_unix']]
-            fx, hinweis = paarung(k['home_name'], k['away_name'], gleich)
-            if not fx:
-                aus['status'] = f"nicht zugeordnet ({hinweis}) – Liga nicht im Sportmonks-Paket oder anderer Name"
-                return aus
-            fid = fx['id']
-        d = sm(f'fixtures/{fid}', include='participants;sidelined.sideline.player;sidelined.sideline.type;'
-                                          'referees.referee;lineups.type;formations;league')['data']
-    except Quelle as e:
-        aus['status'] = f"nicht erreichbar ({e})"
-        return aus
-    if hinweis:
-        aus['hinweise'].append(hinweis)
-    teil = {(p.get('meta') or {}).get('location'): p for p in d.get('participants') or []}
-    aus.update(status='zugeordnet', spiel_id=d['id'], anpfiff=d.get('starting_at_timestamp'),
-               heim=(teil.get('home') or {}).get('name'), gast=(teil.get('away') or {}).get('name'),
-               liga=(d.get('league') or {}).get('name'),
-               schiedsrichter=next((r['referee'].get('name') for r in d.get('referees') or []
-                                    if r.get('type_id') == 6 and r.get('referee')), None))
-    for ort, schluessel in (('home', 'heimteam'), ('away', 'gastteam')):
-        tid = (teil.get(ort) or {}).get('id')
-        aus[schluessel] = {
-            'id': tid, 'name': (teil.get(ort) or {}).get('name'),
-            'formation': next((x.get('formation') for x in d.get('formations') or [] if x.get('participant_id') == tid), None),
-            'ausfaelle': [{'name': ((s.get('sideline') or {}).get('player') or {}).get('display_name'),
-                           'kategorie': (s.get('sideline') or {}).get('category'),
-                           'art': ((s.get('sideline') or {}).get('type') or {}).get('name'),
-                           'seit': (s.get('sideline') or {}).get('start_date'), 'bis': (s.get('sideline') or {}).get('end_date'),
-                           'verpasste_spiele': (s.get('sideline') or {}).get('games_missed')}
-                          for s in d.get('sidelined') or [] if s.get('participant_id') == tid],
-            'startelf': [x.get('player_name') for x in d.get('lineups') or []
-                         if x.get('team_id') == tid and (x.get('type') or {}).get('name') == 'Lineup']}
-    return aus
-
-
-def gleicher_spieler(a, b):
-    """Gleicher Nachname und ein gemeinsamer Anfangsbuchstabe der Vornamen (oder nur ein Name bekannt)."""
-    wa, wb = woerter(a), woerter(b)
-    if not wa or not wb or wa[-1] != wb[-1]:
-        return False
-    return len(wa) == 1 or len(wb) == 1 or bool({w[0] for w in wa[:-1]} & {w[0] for w in wb[:-1]})
-
-
 # ---------- Sports Mole ----------
 
 def text_aus(h):
@@ -766,8 +685,8 @@ def team_md(name, t):
     return '\n'.join(z)
 
 
-def kader_md(titel, a, s, spiele_saison):
-    """a = API-Football-Team, s = Sportmonks-Team (jeweils oder None)."""
+def kader_md(titel, a, spiele_saison):
+    """a = API-Football-Team (oder None)."""
     z = [f"### {titel} – Kader, Ausfälle, Aufstellung"]
     kader = (a or {}).get('kader') or []
     nach_id = {p['id']: p for p in kader}
@@ -779,35 +698,17 @@ def kader_md(titel, a, s, spiele_saison):
         anteil = f", {round(100 * p['minuten'] / minuten_max)} % der Ligaminuten" if minuten_max else ''
         return (f"{p['pos'] or 'Position fehlt'} · {p['einsaetze']} Einsätze, {p['startelf']} Startelf, {p['minuten']} Min{anteil} · "
                 f"{p['tore']} Tore, {p['vorlagen']} Vorlagen · Rang {p['rang']} nach Minuten")
-    sm_liste = (s or {}).get('ausfaelle') or []
-    zeilen, verbraucht = [], set()
-    for x in (a or {}).get('ausfaelle') or []:
-        i = next((i for i, y in enumerate(sm_liste) if i not in verbraucht and gleicher_spieler(x['name'], y['name'])), None)
-        if i is not None:
-            verbraucht.add(i)
-        zeilen.append((x['name'], f"{x['art'] or 'fehlt'} – {x['grund'] or 'fehlt'}", None if i is None else sm_liste[i], nach_id.get(x['id'])))
-    for i, y in enumerate(sm_liste):
-        if i not in verbraucht:
-            zeilen.append((y['name'], None, y, next((p for p in kader if gleicher_spieler(p['voll'] or p['name'], y['name'])
-                                                     or gleicher_spieler(p['name'], y['name'])), None)))
-    if a is None and s is None:
-        z.append("\nAusfälle: fehlt (weder API-Football noch Sportmonks zugeordnet).")
+    zeilen = [(x['name'], f"{x['art'] or 'fehlt'} – {x['grund'] or 'fehlt'}", nach_id.get(x['id'])) for x in (a or {}).get('ausfaelle') or []]
+    if a is None:
+        z.append("\nAusfälle: fehlt (API-Football nicht zugeordnet).")
     elif not zeilen:
-        z.append("\nAusfälle: keine gemeldet (" + ' und '.join(n for n, q in (('API-Football', a), ('Sportmonks', s)) if q is not None)
-                 + "). Das heißt nicht, dass niemand fehlt – Presse prüfen.")
+        z.append("\nAusfälle: keine gemeldet (API-Football). Das heißt nicht, dass niemand fehlt – Presse prüfen.")
     else:
-        z += ["\n**Ausfälle laut den Datenanbietern**\n", "| Spieler | API-Football | Sportmonks | Gewicht in der Liga (API-Football) |", "|---|---|---|---|"]
-        for name, aftext, y, p in sorted(zeilen, key=lambda r: (r[3] or {}).get('rang', 999)):
-            smtext = "nicht gemeldet" if not y else (f"{y['kategorie'] or 'fehlt'}: {y['art'] or 'fehlt'}, seit {y['seit'] or 'fehlt'}"
-                                                   f"{', bis ' + y['bis'] if y['bis'] else ', Ende offen'}, verpasste Spiele: {f(y['verpasste_spiele'])}")
-            z.append(f"| {name} | {aftext or ('nicht gemeldet' if a is not None else 'Quelle fehlt')} | "
-                     f"{smtext if s is not None else 'Quelle fehlt'} | {gewicht(p)} |")
-        if s is not None:
-            z.append("\n„Seit“ und „verpasste Spiele“ (Sportmonks) zeigen, ob ein Ausfall neu ist oder schon in den Daten steckt.")
+        z += ["\n**Ausfälle laut API-Football**\n", "| Spieler | API-Football | Gewicht in der Liga (API-Football) |", "|---|---|---|"]
+        for name, aftext, p in sorted(zeilen, key=lambda r: (r[2] or {}).get('rang', 999)):
+            z.append(f"| {name} | {aftext} | {gewicht(p)} |")
     if kader:
         fehlt_ids = {x['id'] for x in (a or {}).get('ausfaelle') or []}
-        fehlt_ids |= {p['id'] for p in kader if any(gleicher_spieler(p['voll'] or p['name'], y['name']) or gleicher_spieler(p['name'], y['name'])
-                                                    for y in sm_liste)}
         z += ["\n**Kader nach Ligaminuten** (API-Football, die 16 meistgenutzten Spieler)\n",
               "| Rang | Spieler | Position | Einsätze | Startelf | Minuten | Tore | Vorlagen | Note | gemeldet als Ausfall |", "|---|---|---|---|---|---|---|---|---|---|"]
         for p in kader[:16]:
@@ -824,14 +725,6 @@ def kader_md(titel, a, s, spiele_saison):
         z.append("Von den 11 Spielern mit den meisten Ligaminuten nicht in der Startelf: " + (', '.join(nicht) or 'keiner') + '.')
     else:
         z.append("\nAufstellung (API-Football): noch nicht veröffentlicht.")
-    if s and s.get('startelf'):
-        nicht = [p['name'] for p in kader[:11] if not any(gleicher_spieler(p['voll'] or p['name'], n) or gleicher_spieler(p['name'], n) for n in s['startelf'])]
-        z.append(f"\n**Aufstellung laut Sportmonks ({s.get('formation') or 'Formation fehlt'}) – Stand beim Abruf, vor dem Spieltag eine "
-                 f"voraussichtliche Elf, nicht amtlich:** " + ', '.join(s['startelf']))
-        if kader:
-            z.append("Von den 11 Spielern mit den meisten Ligaminuten nicht dabei (Namensabgleich): " + (', '.join(nicht) or 'keiner') + '.')
-    elif s is not None:
-        z.append("Aufstellung (Sportmonks): noch nicht vorhanden.")
     sp = (a or {}).get('spielplan')
     if sp:
         z.append(f"\n**Belastung (API-Football, alle Wettbewerbe):** Ruhetage seit dem letzten Spiel {f(sp['ruhetage'])} · "
@@ -879,7 +772,7 @@ def gegenprobe_tabelle(d, a):
     return zeilen, anzahl
 
 
-def topf_md(d, a, s, mole, quellen, abweichungen, verglichen, erster=None):
+def topf_md(d, a, mole, quellen, abweichungen, verglichen, erster=None):
     k = d['kopf']
     z = [f"# {k['home_name']} – {k['away_name']}",
          f"**{d['liga'] or 'Liga fehlt'}** · Spieltag {f(k.get('game_week'))} · Anpfiff {zeit(k['date_unix'])} UTC "
@@ -887,7 +780,7 @@ def topf_md(d, a, s, mole, quellen, abweichungen, verglichen, erster=None):
          f"Topf erstellt {datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M')} UTC.\n",
          "## Zuordnung des Spiels in den Quellen\n", "| Quelle | Spiel | Anpfiff UTC | Kennung | Status |", "|---|---|---|---|---|",
          f"| FootyStats | {k['home_name']} – {k['away_name']} | {zeit(k['date_unix'])} | Spiel {k['id']}, Saison {k['competition_id']}, Teams {k['homeID']}/{k['awayID']} | Grundlage |"]
-    for name, q in (('API-Football', a), ('Sportmonks', s)):
+    for name, q in (('API-Football', a),):
         if q['status'] == 'zugeordnet':
             z.append(f"| {name} | {q['heim']} – {q['gast']} | {zeit(q['anpfiff']) if q.get('anpfiff') else 'fehlt'} | Spiel {q['spiel_id']} | zugeordnet"
                      + (' – ' + '; '.join(q['hinweise']) if q['hinweise'] else '') + ' |')
@@ -964,14 +857,13 @@ def topf_md(d, a, s, mole, quellen, abweichungen, verglichen, erster=None):
         z.append(f"- Sports Mole: „{mole['tipp']}“")
 
     z += ["\n## Teil 2 – News-Topf\n",
-          kader_md(k['home_name'], a.get('heimteam'), s.get('heimteam'), d['heim']['werte']['Spiele|overall']), '',
-          kader_md(k['away_name'], a.get('gastteam'), s.get('gastteam'), d['gast']['werte']['Spiele|overall'])]
+          kader_md(k['home_name'], a.get('heimteam'), d['heim']['werte']['Spiele|overall']), '',
+          kader_md(k['away_name'], a.get('gastteam'), d['gast']['werte']['Spiele|overall'])]
     z.append("\n### Rahmen\n")
     z.append("- Stadion: " + (a.get('stadion') or k.get('stadium_name') or 'fehlt'))
-    z.append(f"- Schiedsrichter: {a.get('schiedsrichter') or s.get('schiedsrichter') or 'fehlt'}")
-    for q, name in ((a, 'API-Football'), (s, 'Sportmonks')):
-        if q.get('hinweise'):
-            z.append(f"- Hinweise {name}: " + '; '.join(q['hinweise']))
+    z.append(f"- Schiedsrichter: {a.get('schiedsrichter') or 'fehlt'}")
+    if a.get('hinweise'):
+        z.append("- Hinweise API-Football: " + '; '.join(a['hinweise']))
 
     z.append("\n### Sports Mole – Vorschau\n")
     if mole['status'] == 'gefunden':
@@ -1038,7 +930,6 @@ def main(args):
         abweichungen = sorted(p for p in set(eins) | set(zwei) if eins.get(p) != zwei.get(p))
         a = api_football(d['kopf'], d['land'], hand.get('af'))
         gegnerplatz_nachtragen(d, a)
-        s = sportmonks(d['kopf'], hand.get('sm'))
         mole = sportsmole(d['kopf'])
         quellen = laenderquellen(d['land'], d['liga'])
         name = '-'.join(w.capitalize() for w in re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFKD', f"{d['kopf']['home_name']} {d['kopf']['away_name']}".lower().replace('ß', 'ss')).encode('ascii', 'ignore').decode()).split())
@@ -1051,12 +942,12 @@ def main(args):
             except (ValueError, KeyError):
                 erster = None
         with open(pfad + '.md', 'w', encoding='utf-8') as fh:
-            fh.write(topf_md(d, a, s, mole, quellen, abweichungen, len(eins), erster))
+            fh.write(topf_md(d, a, mole, quellen, abweichungen, len(eins), erster))
         with open(pfad + '.json', 'w', encoding='utf-8') as fh:
             json.dump({'erstellt': int(time.time()), 'footystats': d, 'footystats_abweichungen': abweichungen,
                        'markt_erster_topf': erster,
-                       'api_football': a, 'sportmonks': s, 'sports_mole': mole, 'laenderquellen': quellen}, fh, ensure_ascii=False, indent=1)
-        print(f"{pfad}.md  ·  {d['kopf']['home_name']} – {d['kopf']['away_name']}  ·  API-Football: {a['status']}  ·  Sportmonks: {s['status'][:40]}  ·  "
+                       'api_football': a, 'sports_mole': mole, 'laenderquellen': quellen}, fh, ensure_ascii=False, indent=1)
+        print(f"{pfad}.md  ·  {d['kopf']['home_name']} – {d['kopf']['away_name']}  ·  API-Football: {a['status']}  ·  "
               f"Sports Mole: {mole['status'][:40]}  ·  Gegenprobe: {'ABWEICHUNG' if abweichungen else 'identisch'}")
 
 

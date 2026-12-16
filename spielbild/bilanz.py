@@ -27,7 +27,7 @@ def lies(pfad, von=None, bis=None):
     """Alle ausgewerteten Tipps: Zeilen der Tabellen mit den Spalten 'Tipp', 'Quote (nötig)' und 'Tipp richtig'."""
     tipps, datum, batch, kopf, warnungen = [], None, None, None, []
     for zeile in open(pfad, encoding='utf-8'):
-        m = re.match(r'## (\d{4}-\d{2}-\d{2}) · (Batch \d+|Spiel \d+)', zeile)  # bis 14.12.2026 je Batch, danach je Spiel
+        m = re.match(r'## (\d{4}-\d{2}-\d{2}) · (Batch \d+)', zeile)
         if m:
             datum, batch, kopf = m.group(1), m.group(2), None
             continue
@@ -54,7 +54,7 @@ def lies(pfad, von=None, bis=None):
         q = re.match(r'\s*(\d+(?:[.,]\d+)?)', r['Quote (nötig)'])
         spiel = re.match(r'(.*?)\s*\((\d+)\)\s*$', r['Spiel (ID)'])
         if not wettart or not spiel:
-            warnungen.append(f"{datum} {batch}{' Nr. ' + r['Nr.'] if r.get('Nr.') else ''}: Tipp oder Spiel nicht lesbar – übersprungen")
+            warnungen.append(f"{datum} {batch} Nr. {r.get('Nr.')}: Tipp oder Spiel nicht lesbar – übersprungen")
             continue
         quote = float(q.group(1).replace(',', '.')) if q else None
         warn = r['⚠️'].strip()
