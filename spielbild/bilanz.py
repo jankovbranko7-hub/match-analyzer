@@ -6,7 +6,8 @@ je Team und je Preis-Vermerk (Abschnitt "Auswerten und Lernen" in SPIELBILD.md).
     FOOTYSTATS_KEY="$APIKEY" python3 spielbild/bilanz.py --von 2026-12-08 --bis 2026-12-14
     python3 spielbild/bilanz.py --ohne-abruf        (Liga nur aus der Spalte "Liga"; fehlt sie, steht "fehlt")
 
-Gelesen wird nur spielbild/protokoll.md - nur Tipps dieses Systems, kein altes Spiel wird nachgerechnet. Die
+Gelesen werden der Tipp-Speicher (spielbild/tipps/, seit 16.12.2026 - eine Datei je Spiel) und spielbild/protokoll.md
+(Batch 1 bis 4) - nur Tipps dieses Systems, kein altes Spiel wird nachgerechnet. --nur-speicher zaehlt nur den Speicher. Die
 Liga steht seit dem 09.12.2026 als Spalte im Protokoll; bei aelteren Zeilen holt das Skript sie ueber die
 FootyStats-Kennung des Spiels. Bilanz = 1 Einheit je Tipp, richtig = Quote - 1, falsch = -1. Alles hier ist
 Anzeige: Aus einer Zeile wird kein Tipp, kein Warnzeichen und keine Schwelle; wenige Tipps je Zeile sagen wenig.
@@ -97,12 +98,14 @@ if __name__ == '__main__':
         sys.exit(__doc__)
     von = args[args.index('--von') + 1] if '--von' in args else None
     bis = args[args.index('--bis') + 1] if '--bis' in args else None
-    tipps, warnungen = lies(os.path.join(HIER, 'protokoll.md'), von, bis)
+    import speicher
+    tipps, warnungen = ([], []) if '--nur-speicher' in args else lies(os.path.join(HIER, 'protokoll.md'), von, bis)
+    tipps += speicher.ausgewertet(von, bis)
     if not tipps:
         sys.exit("Keine ausgewerteten Tipps im Zeitraum.")
     if '--ohne-abruf' not in args:
         ligen_nachtragen(tipps)
-    print(f"Bilanz aus dem Tipp-Protokoll – {len(tipps)} ausgewertete Tipps"
+    print(f"Bilanz aus Tipp-Speicher und Protokoll – {len(tipps)} ausgewertete Tipps"
           + (f", {von or 'Anfang'} bis {bis or 'heute'}" if von or bis else '')
           + ". 1 Einheit je Tipp. Nur Anzeige – wenige Tipps je Zeile sagen wenig.")
     tabelle("Gesamt", [('alle Tipps', tipps), ('freigegeben (ohne ⚠️)', [t for t in tipps if t['frei']]),

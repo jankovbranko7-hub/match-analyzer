@@ -1,4 +1,8 @@
-# Tipp-Protokoll
+# Tipp-Protokoll – Archiv der Batches 1 bis 4
+
+**Diese Datei wird nicht mehr fortgeschrieben.** Seit dem 16.12.2026 speichert jeder Chat seinen Tipp im
+Tipp-Speicher `spielbild/tipps/` (eine Datei je Spiel, `spielbild/speicher.py`). Die 15 Tipps hier
+zählen in der Bilanz weiter mit (`spielbild/bilanz.py`).
 
 Hier steht jeder Tipp des Systems „Spielbild“ – eine Zeile je Spiel, eingetragen direkt nach der
 Ausgabe des Batches, ergänzt bei der Auswertung des Batches (Abschnitt „Auswerten und Lernen“ in
